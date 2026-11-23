@@ -87,9 +87,11 @@ def main : IO Unit := do
   let o17m := minusOddSteps 18 17
   let (end17m, c3_17m, sumPop17m) := syracuseMinusCycleStats o17m 17 0 0
   let kummer17m := c3_17m + o17m == sumPop17m
+  let esc517 := iterCollatz 9 517
+  let cycle5mPops := [0, 1, 2, 3, 4].map (fun k => popcount (iterCollatzMinus k 5))
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-8 (zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-9 (zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -102,6 +104,7 @@ def main : IO Unit := do
   IO.println "  [Phase 6] dobrushin_contraction_mod_nine    : exact 90 / 126 = 5 / 7 < 1 Markov contraction on (Z/9Z)*"
   IO.println "  [Phase 7] lorenz_knot_is_borel_eigenvector  : Lorenz knots are exact 2^e-eigenvectors in B(Q) < GL_2(Q)"
   IO.println "  [Phase 8] kummer_popcount_add_carries       : s_2(a+b) + carries(a,b) = s_2(a) + s_2(b) & +1 avalanche"
+  IO.println "  [Phase 9] no_nontrivial_cycle_odd_popcount_le_three : every nontrivial cycle must hit popcount >= 4 (contrast: 3n-1 at 5 stays <= 3)"
   IO.println "  [Bounded] collatz_verified_up_to_5000       : all 1 <= n <= 5000 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -125,6 +128,10 @@ def main : IO Unit := do
   IO.println s!"  * 3n + 1 on n = 5  ({odd5p} odd step, 3*5=15=1111_2): mul3={c3_5p}, +1_avalanche={c1_5p}, sumPop={sumPop5p} -> hits 1"
   IO.println s!"  * 3n - 1 cycle n = 5  ({o5m} odd steps, period 5): end={end5m}, mul3={c3_5m}, -1_avalanche=0, sumPop={sumPop5m}, eq={kummer5m}"
   IO.println s!"  * 3n - 1 cycle n = 17 ({o17m} odd steps, period 18): end={end17m}, mul3={c3_17m}, -1_avalanche=0, sumPop={sumPop17m}, eq={kummer17m}"
+  IO.println ""
+  IO.println "Phase 9 Popcount-3 Obstruction Telemetry:"
+  IO.println s!"  * 3n + 1 escape of 517 (=2^9+2^2+1, popcount={popcount 517}): T^9(517)={esc517}, popcount={popcount esc517} (>= 4)"
+  IO.println s!"  * 3n - 1 cycle at 5 popcounts [k=0..4]        : {cycle5mPops} (always <= 3)"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

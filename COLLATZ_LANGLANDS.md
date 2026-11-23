@@ -2,7 +2,7 @@
 
 The classical **Langlands Program** unifies disparate branches of mathematics by translating hard arithmetic problems over $\mathbb{Z}$ into **linear representations of $\text{GL}_n$**, **adelic harmonic analysis** across all local completions $\{2, 3, \dots, \infty\}$, and **function-field algebraic geometry** over $\mathbb{F}_q[t]$.
 
-In `collatz_lean`, **seven seemingly unrelated mathematical worlds** (across all 16 verified modules) collapse into facets of a single arithmetic object formalized in [CollatzLean/LanglandsBridge.lean](CollatzLean/LanglandsBridge.lean): lifting any integer $n$ to $\binom{n}{1}$ under the **$2 \times 2$ upper-triangular Borel monoid**, juxtaposed with **binary carry cohomology** ([CollatzLean/CarryDynamics.lean](CollatzLean/CarryDynamics.lean)) separating $\mathbb{Z}$ from $\mathbb{F}_2[t]$:
+In `collatz_lean`, **seven seemingly unrelated mathematical worlds** (across all 17 verified modules) collapse into facets of a single arithmetic object formalized in [CollatzLean/LanglandsBridge.lean](CollatzLean/LanglandsBridge.lean): lifting any integer $n$ to $\binom{n}{1}$ under the **$2 \times 2$ upper-triangular Borel monoid**, juxtaposed with **binary carry cohomology** ([CollatzLean/CarryDynamics.lean](CollatzLean/CarryDynamics.lean) & [CollatzLean/CarryObstruction.lean](CollatzLean/CarryObstruction.lean)) separating $\mathbb{Z}$ from $\mathbb{F}_2[t]$:
 
 $$\widetilde{M}(w) = \begin{pmatrix} 3^{o(w)} & C(w) \\ 0 & 2^{e(w)} \end{pmatrix} \in M_2(\mathbb{N}) \subset B(\mathbb{Q}) \subset \text{GL}_2(\mathbb{Q})$$
 
@@ -47,7 +47,7 @@ flowchart TD
 | **6. Statistical Mechanics** | Ruelle transfer operator & partition sums | [CollatzLean/MGF.lean](CollatzLean/MGF.lean) | `mgf_shortcut_identity`, `chernoff_terras_exponential_decay` ($0.7767^m \to 0$) |
 | **7. Algebraic Geometry ($\mathbb{F}_2[t]$)** | Weil's Rosetta Stone (number field $\leftrightarrow \mathbb{F}_q[t]$) | [CollatzLean/FunctionField.lean](CollatzLean/FunctionField.lean) | `frobenius_rising_pow_two`, `poly_collatz_conjecture` *(proved globally)* |
 | **8. Computability Obstruction** | Limits of general functoriality | [CollatzLean/ConwayFractran.lean](CollatzLean/ConwayFractran.lean) | `fractran_rule_depends_only_on_mod`, `compileMinsky_simulates_steps` |
-| **9. Arakelov / Carry Cohomology** | Base-2 carries vs. Frobenius-flat $\mathbb{F}_q[t]$ | [CollatzLean/CarryDynamics.lean](CollatzLean/CarryDynamics.lean) | `add_eq_f2Add_add_two_mul_f2And`, `kummer_popcount_add_carries`, `plus_one_trailing_ones_avalanche` |
+| **9. Arakelov / Carry Cohomology** | Base-2 carries vs. Frobenius-flat $\mathbb{F}_q[t]$ | [CollatzLean/CarryDynamics.lean](CollatzLean/CarryDynamics.lean), [CollatzLean/CarryObstruction.lean](CollatzLean/CarryObstruction.lean) | `add_eq_f2Add_add_two_mul_f2And`, `kummer_popcount_add_carries`, `no_nontrivial_cycle_odd_popcount_le_three` |
 
 ---
 
@@ -68,6 +68,7 @@ $$s_2(a + b) + \text{carries}(a, b) = s_2(a) + s_2(b) \implies s_2(\text{Syrac}_
 This conservation law explains why $+1$ and $-1$ bifurcate so dramatically:
 - **Under $+1$ (`plus_one_trailing_ones_avalanche`):** an integer ending in $r$ trailing `1`-bits triggers an exact $r$-carry avalanche (`...011...1 + 1 = ...100...0`), erasing $r - 1$ ones (`plus_one_avalanche_popcount_drop`) and releasing $r$ halving factors. For instance, at $n = 5$, $3n = 15 = 1111_2$ triggers $c_{+1} = 4$ and collapses $5 \to 1$ immediately.
 - **Under $-1$ (`minus_one_zero_avalanche`, `syracuseMinus_popcount_balance`):** subtracting $1$ from odd $3n$ operates on an even predecessor $3n - 1$, yielding **$c_{-1} \equiv 0$** (`addCarries (3n - 1) 1 = 0`). Without trailing-ones avalanches, $3n - 1$ carries can match Hamming-weight growth in a closed periodic equilibrium ($5 \to 7 \to 5$ and the period-18 cycle at $17$).
+- **Global Popcount-3 Cycle Obstruction ([CollatzLean/CarryObstruction.lean](CollatzLean/CarryObstruction.lean)):** Using zero-carry block decomposition (`popcount_add_mul_two_pow`) and uniform escape bounds, `no_nontrivial_cycle_odd_popcount_le_three` proves unconditionally across all of $\mathbb{N}$ that **no nontrivial $3n + 1$ cycle of any length can keep its binary popcount $s_2(x) \le 3$** (every nontrivial cycle must visit $s_2(x) \ge 4$), in sharp contrast with `minus_nontrivial_cycle_stays_popcount_le_three` showing the $3n - 1$ cycle at $5$ remains forever within $s_2 \le 3$.
 
 **Where the exact wall sits:** No known **carry-potential / Lyapunov functional** $E(n)$ mixes $\log n$ with $2$-adic and $3$-adic carry propagation to bound how `collatzOddCarry(n)` regenerates from low bits to high bits over arbitrarily many Syracuse steps without retreating either to density-1 Fourier averages (Tao / `ModThreeMarkov.lean`) or to universal register-machine undecidability (Conway / `ConwayFractran.lean`).
 
