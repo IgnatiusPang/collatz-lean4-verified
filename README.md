@@ -1,0 +1,41 @@
+# CollatzLean
+
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **16 modules** (Phases 1–8), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+
+## Mathematical Honesty
+
+The global **Collatz Conjecture** (`∀ n ≥ 1, ∃ k, iterCollatz k n = 1`) over $\mathbb{Z}_{>0}$ remains an **open problem in mathematics**. In `CollatzLean.Blueprint`, we prove `CollatzConjecture ↔ (NoDivergentOrbits ∧ NoNontrivialCycles)`, cleanly isolating the two open frontier hypotheses without claiming them as theorems or axioms. By contrast, in `CollatzLean.FunctionField`, we prove the **complete, unconditional Global Collatz Conjecture over $\mathbb{F}_2[t]$** (`poly_collatz_conjecture`).
+
+Every theorem proved in this repository passes Lean 4's kernel with:
+- **Zero `sorry`s**
+- **Zero custom `axiom`s**
+- **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
+
+## Module Inventory (All 16 Modules)
+
+| Module | Verified Highlights |
+| :--- | :--- |
+| `CollatzLean.Basic` | Positivity invariants, `iterCollatz_add`, strong-induction bounded reduction, and global Terras equivalence (`collatz_iff_stopping_time`). |
+| `CollatzLean.Structural` | Powers of two (`collatz_two_pow`), odd two-step shortcut (`odd_two_steps`), 1-step even descent, and 3-step descent for `n % 4 = 1`. |
+| `CollatzLean.Cycles` | `{1, 2, 4}` invariance, global exclusion of 1-cycles and 2-cycles, uniqueness of `{1, 2, 4}` among positive 3-cycles, and `periodic_reaches_one_in_trivial_cycle`. |
+| `CollatzLean.Diophantine` | Bohm–Sontacchi Diophantine identity (`bohm_sontacchi_identity`), universal cycle bound `3^o < 2^e` (`cycle_ratio_bound`), and `cycle_min_period_three`. |
+| `CollatzLean.Steiner` | Shortcut embedding (`iterShortcut_embeds`), Steiner's rising/falling chains, 1-circuit equation, and infinite-family exclusions for `b = 1` and `a = 1`. |
+| `CollatzLean.Parity` | Terras `2`-adic parity vectors (`parityVec`) and $2^k$-periodicity (`terras_parity_periodicity`, `parityVec_periodic`). |
+| `CollatzLean.Blueprint` | Finite Pigeonhole Principle (`bounded_seq_repeats`) and Global Dichotomy Theorem (`collatz_iff_dichotomy`). |
+| `CollatzLean.Bounded` | Pure kernel `decide` verification up to `1,000` (`drops_verified_1000`) and `5,000` (`collatz_verified_up_to_5000`, `no_nontrivial_cycle_up_to_5000`). |
+| `CollatzLean.MGF` | Opposite-parity pairing, Terras Parity Bijection, exact binomial MGF (`mgf_shortcut_identity`), and Chernoff–Terras exponential tail decay (`chernoff_terras_exponential_decay`). |
+| `CollatzLean.FunctionField` | Carry-free `𝔽₂[t]` polynomial arithmetic (`f2Add`), Frobenius doubling (`frobenius_rising_pow_two`), and unconditional `𝔽₂[t]` convergence (`poly_collatz_conjecture`). |
+| `CollatzLean.LorenzCycle` | Rational branch actions, Universal Rational Lorenz Cycle theorem (`lorenz_rational_cycle_exists`), `integer_cycle_divisibility`, and 6-step ghost knot `5/7` (`ghost_lorenz_cycle`). |
+| `CollatzLean.NegativeCycles` | Conjugacy between `3x + 1` on `ℤ_{<0}` and `3n - 1` on `ℕ_{≥1}`, reversed ratio `2^e < 3^o`, nontrivial cycles at `5` (period 5) and `17` (period 18), and non-termination (`five_never_reaches_one`, `seventeen_never_reaches_one`). |
+| `CollatzLean.ConwayFractran` | Equivalence of FRACTRAN to generalized Collatz maps (`fractran_rule_depends_only_on_mod`), Minsky register-machine compilation, and exact multi-step simulation (`compileMinsky_simulates_steps`). |
+| `CollatzLean.ModThreeMarkov` | Odd-to-odd `syracuseStep`, annihilation of `3ℤ`, Tao's `3^m` memory-loss theorem (`tao_two_adic_cylinder_determines_mod_three_pow`), `chi3` multiplicativity, and Dobrushin contraction `90 / 126 = 5 / 7 < 1` on `(ℤ/9ℤ)ˣ`. |
+| `CollatzLean.LanglandsBridge` | Unifying `BorelMat` monoid & 1-cocycle law, functoriality (`wordToBorel_append`), Lorenz-knot eigenvector theorem (`lorenz_knot_is_borel_eigenvector`), lattice cycle equivalence, and mod-`3^m` eigenvalue annihilation. |
+| `CollatzLean.CarryDynamics` | Exact carry perturbation `a + b = f2Add a b + 2 * f2And a b`, `collatzStep_eq_poly_plus_carry`, halving invariance of `popcount`, Kummer's binary carry law (`kummer_popcount_add_carries`), Syracuse carry balance, and `+1` trailing-ones avalanche vs. `-1` zero-avalanche trap. |
+
+## Build & Run
+
+```powershell
+cd collatz_lean
+lake build
+lake exe collatzlean
+```

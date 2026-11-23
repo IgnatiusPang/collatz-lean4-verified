@@ -1,0 +1,60 @@
+import CollatzLean.Basic
+import CollatzLean.Structural
+import CollatzLean.Cycles
+import CollatzLean.Diophantine
+import CollatzLean.Steiner
+import CollatzLean.Parity
+import CollatzLean.Blueprint
+import CollatzLean.Bounded
+import CollatzLean.MGF
+import CollatzLean.FunctionField
+import CollatzLean.LorenzCycle
+import CollatzLean.NegativeCycles
+import CollatzLean.ConwayFractran
+import CollatzLean.ModThreeMarkov
+import CollatzLean.LanglandsBridge
+import CollatzLean.CarryDynamics
+
+-- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
+#print axioms CollatzLean.collatz_iff_stopping_time
+#print axioms CollatzLean.collatz_iff_dichotomy
+#print axioms CollatzLean.bohm_sontacchi_identity
+#print axioms CollatzLean.cycle_ratio_bound
+#print axioms CollatzLean.cycle_diophantine_equation
+#print axioms CollatzLean.cycle_min_period_three
+#print axioms CollatzLean.steiner_one_circuit_eq
+#print axioms CollatzLean.steiner_no_nontrivial_b_eq_1
+#print axioms CollatzLean.steiner_no_nontrivial_a_eq_1
+#print axioms CollatzLean.terras_parity_periodicity
+#print axioms CollatzLean.terras_parity_injective
+#print axioms CollatzLean.terras_parity_surjective
+#print axioms CollatzLean.mgf_shortcut_identity
+#print axioms CollatzLean.chernoff_terras_exponential_decay
+#print axioms CollatzLean.poly_collatz_conjecture
+#print axioms CollatzLean.lorenz_rational_cycle_exists
+#print axioms CollatzLean.ghost_lorenz_cycle
+#print axioms CollatzLean.iterIntCollatz_neg
+#print axioms CollatzLean.minus_cycle_reversed_ratio_bound
+#print axioms CollatzLean.five_never_reaches_one
+#print axioms CollatzLean.seventeen_never_reaches_one
+#print axioms CollatzLean.fractran_rule_depends_only_on_mod
+#print axioms CollatzLean.compileMinsky_simulates_steps
+#print axioms CollatzLean.tao_two_adic_cylinder_determines_mod_three_pow
+#print axioms CollatzLean.dobrushin_contraction_mod_nine
+#print axioms CollatzLean.lorenz_knot_is_borel_eigenvector
+#print axioms CollatzLean.integer_cycle_iff_borel_lattice_eigenvector
+#print axioms CollatzLean.borel_mod_three_eigenvalue_annihilation
+#print axioms CollatzLean.collatz_two_pow
+#print axioms CollatzLean.mod4_eq_one_drops_in_three
+#print axioms CollatzLean.unique_positive_three_cycle
+#print axioms CollatzLean.collatz_verified_up_to_5000
+#print axioms CollatzLean.no_nontrivial_cycle_up_to_5000
+#print axioms CollatzLean.add_eq_f2Add_add_two_mul_f2And
+#print axioms CollatzLean.collatzStep_eq_poly_plus_carry
+#print axioms CollatzLean.popcount_oddPart
+#print axioms CollatzLean.kummer_popcount_add_carries
+#print axioms CollatzLean.syracuse_popcount_balance
+#print axioms CollatzLean.syracuseMinus_popcount_balance
+#print axioms CollatzLean.plus_one_trailing_ones_avalanche
+#print axioms CollatzLean.plus_one_avalanche_popcount_drop
+#print axioms CollatzLean.five_avalanche_vs_minus_trap

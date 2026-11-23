@@ -1,0 +1,10 @@
+name = "collatz_lean"
+version = "0.1.0"
+defaultTargets = ["CollatzLean", "collatzlean"]
+
+[[lean_lib]]
+name = "CollatzLean"
+
+[[lean_exe]]
+name = "collatzlean"
+root = "Main"

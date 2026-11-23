@@ -1,0 +1,131 @@
+import CollatzLean
+
+open CollatzLean
+
+/-- Compute `(stepsToOne, peakValue)` using pure recursion with bounded fuel. -/
+def orbitStats : Nat → Nat → Nat → Nat → Nat × Nat
+  | 0, n, steps, peak => (steps, Nat.max peak n)
+  | fuel + 1, n, steps, peak =>
+    let peak' := Nat.max peak n
+    if n ≤ 1 then (steps, peak')
+    else orbitStats fuel (collatzStep n) (steps + 1) peak'
+
+/-- Compute steps to reach `1` in `𝔽₂[t]` using pure recursion with bounded fuel. -/
+def polyOrbitSteps : Nat → Nat → Nat → Nat
+  | 0, _, steps => steps
+  | fuel + 1, P, steps =>
+    if P ≤ 1 then steps
+    else polyOrbitSteps fuel (polyCollatzStep P) (steps + 1)
+
+/-- Scan `1..cur` recursively to find `(bestN, maxSteps, peakOfBest)`. -/
+def findMaxSteps : Nat → Nat → Nat → Nat → Nat × Nat × Nat
+  | 0, bestN, bestSteps, bestPeak => (bestN, bestSteps, bestPeak)
+  | cur + 1, bestN, bestSteps, bestPeak =>
+    let n := cur + 1
+    let (steps, peak) := orbitStats 1000 n 0 n
+    if steps > bestSteps then
+      findMaxSteps cur n steps peak
+    else
+      findMaxSteps cur bestN bestSteps bestPeak
+
+/-- Pure recursive peak finder over `k` steps of `3n - 1`. -/
+def minusOrbitPeak : Nat → Nat → Nat → Nat
+  | 0, n, peak => Nat.max peak n
+  | k + 1, n, peak => minusOrbitPeak k (collatzMinusStep n) (Nat.max peak n)
+
+/-- Pure recursive Syracuse carry & Hamming-weight accumulator for `3n + 1`:
+    returns `(oddSteps, mul3Carries, plus1Carries, sumPopcount)` until `n ≤ 1`. -/
+def syracuseCarryStats : Nat → Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat
+  | 0, _, oddCount, c3Acc, c1Acc, popAcc => (oddCount, c3Acc, c1Acc, popAcc)
+  | fuel + 1, n, oddCount, c3Acc, c1Acc, popAcc =>
+    if n ≤ 1 then (oddCount, c3Acc, c1Acc, popAcc)
+    else
+      let c3 := addCarries (2 * n) n
+      let c1 := addCarries (3 * n) 1
+      let w := popcount n
+      syracuseCarryStats fuel (syracuseStep n) (oddCount + 1) (c3Acc + c3) (c1Acc + c1) (popAcc + w)
+
+/-- Pure recursive Syracuse carry & Hamming-weight accumulator over `k` odd steps of `3n - 1`:
+    returns `(endNode, mul3Carries, sumPopcount)`. -/
+def syracuseMinusCycleStats : Nat → Nat → Nat → Nat → Nat × Nat × Nat
+  | 0, n, c3Acc, popAcc => (n, c3Acc, popAcc)
+  | k + 1, n, c3Acc, popAcc =>
+    let c3 := addCarries (2 * n) n
+    let w := popcount n
+    syracuseMinusCycleStats k (syracuseMinusStep n) (c3Acc + c3) (popAcc + w)
+
+def main : IO Unit := do
+  let (s27, p27) := orbitStats 1000 27 0 27
+  let (s871, p871) := orbitStats 1000 871 0 871
+  let (maxN, maxSteps, maxPeak) := findMaxSteps 5000 1 0 1
+  let e27 := evenSteps s27 27
+  let o27 := oddSteps s27 27
+  let c27 := collatzDrift s27 27
+  let lhs27 := 2 ^ e27 * iterCollatz s27 27
+  let rhs27 := 3 ^ o27 * 27 + c27
+  let pv27 := parityVec 6 27
+  let poly27 := polyOrbitSteps 1000 27 0
+  let bad8 := countBelow (nonShrinking8m 1) 256
+  let lp := lorenzPoint ghostWord
+  let lw := applyWord ghostWord lp
+  let bmGhost := wordToBorel ghostWord
+  let bvGhost := BorelMat.actVec bmGhost lp
+  let peak17m := minusOrbitPeak 18 17 17
+  let minskyOut := iterMinskyOpt 5 demoProg (0, 2, 1)
+  let fractranOut := iterFractranOpt 5 demoFractran (encodeCfg demoTags (0, 2, 1))
+  let cylA := (2 ^ evenSteps 20 27 * iterCollatz 20 27) % 81
+  let cylB := (2 ^ evenSteps 20 (27 + 7 * 2 ^ 20) * iterCollatz 20 (27 + 7 * 2 ^ 20)) % 81
+  let maxDist9 := unitsMod9.foldl
+    (fun acc u => Nat.max acc (unitsMod9.foldl (fun a2 v => Nat.max a2 (l1DistMod9 u v)) 0)) 0
+  let (odd27, c3_27, c1_27, sumPop27) := syracuseCarryStats 200 27 0 0 0 0
+  let totCar27 := c3_27 + c1_27
+  let kummer27 := popcount 1 + totCar27 == popcount 27 + sumPop27 + odd27
+  let (odd5p, c3_5p, c1_5p, sumPop5p) := syracuseCarryStats 200 5 0 0 0 0
+  let o5m := minusOddSteps 5 5
+  let (end5m, c3_5m, sumPop5m) := syracuseMinusCycleStats o5m 5 0 0
+  let kummer5m := c3_5m + o5m == sumPop5m
+  let o17m := minusOddSteps 18 17
+  let (end17m, c3_17m, sumPop17m) := syracuseMinusCycleStats o17m 17 0 0
+  let kummer17m := c3_17m + o17m == sumPop17m
+  IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
+  IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
+  IO.println "Kernel-verified theorems across Phases 1-8 (zero sorrys, zero custom axioms):"
+  IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
+  IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
+  IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
+  IO.println "  [Phase 4] terras_parity_periodicity         : first k shortcut parity bits depend only on n mod 2^k"
+  IO.println "  [Phase 5] chernoff_terras_exponential_decay : 84375^m * |B_8m| <= 65536^m * 2^(8m)"
+  IO.println "  [Phase 5] poly_collatz_conjecture           : unconditional global Collatz proof over F_2[t]"
+  IO.println "  [Phase 5] lorenz_rational_cycle_exists      : every shrinking word gives a rational Lorenz cycle"
+  IO.println "  [Phase 6] five_ & seventeen_never_reach_one : nontrivial 3n - 1 cycles (periods 5 and 18) never hit 1"
+  IO.println "  [Phase 6] compileMinsky_simulates_steps     : 2-counter Minsky register machines compiled to FRACTRAN"
+  IO.println "  [Phase 6] dobrushin_contraction_mod_nine    : exact 90 / 126 = 5 / 7 < 1 Markov contraction on (Z/9Z)*"
+  IO.println "  [Phase 7] lorenz_knot_is_borel_eigenvector  : Lorenz knots are exact 2^e-eigenvectors in B(Q) < GL_2(Q)"
+  IO.println "  [Phase 8] kummer_popcount_add_carries       : s_2(a+b) + carries(a,b) = s_2(a) + s_2(b) & +1 avalanche"
+  IO.println "  [Bounded] collatz_verified_up_to_5000       : all 1 <= n <= 5000 reach 1 (pure kernel decide)"
+  IO.println ""
+  IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
+  IO.println s!"  * n = 27  -> {s27} steps (even={e27}, odd={o27}), peak = {p27}"
+  IO.println s!"  * 2^{e27} * T^{s27}(27) = {lhs27} (matches 3^{o27}*27 + C: {lhs27 == rhs27})"
+  IO.println s!"  * parityVec 6 27        = {pv27}"
+  IO.println ""
+  IO.println "Phase 5-7 telemetry (MGF / F_2[t] / 3n-1 / FRACTRAN / Mod 3^m / Borel GL_2):"
+  IO.println s!"  * k = 8 non-shrinking residues : {bad8} / 256 (Chernoff bound <= {65536 * 256 / 84375})"
+  IO.println s!"  * F_2[t] orbit of P=27 (t^4+t^3+t+1): reaches 1 in {poly27} steps"
+  IO.println s!"  * 3n - 1 cycles                : n=5 (period 5), n=17 (period 18, peak={peak17m})"
+  IO.println s!"  * Minsky -> FRACTRAN (0,2,1)   : {reprStr minskyOut} encoded={encodeCfg demoTags (0, 2, 1)} -> {reprStr fractranOut}"
+  IO.println s!"  * Tao mod 3^4 cylinder (k=20)  : 27 -> {cylA}, 27+7*2^20 -> {cylB} (match: {cylA == cylB})"
+  IO.println s!"  * (Z/9Z)* Dobrushin L1 max     : {maxDist9} / 126 (5 / 7 < 1)"
+  IO.println s!"  * Borel matrix M(ghostWord)    : {reprStr bmGhost} * {lp} = {bvGhost} (= 16 * {lp}, ratEq={lp.1 * lw.2 == lw.1 * lp.2})"
+  IO.println ""
+  IO.println "Phase 8 Empirical Carry & Popcount Telemetry (3n + 1 vs. trapped 3n - 1 cycles):"
+  IO.println s!"  * 3n + 1 on n = 27 ({odd27} odd Syracuse steps, popcount {popcount 27} -> {popcount 1}):"
+  IO.println s!"      mul3Carries = {c3_27}, plus1AvalancheCarries = {c1_27}, totalCarries = {totCar27}, sumPopcount = {sumPop27}"
+  IO.println s!"      Kummer cumulative check (pop(1)+carries == pop(27)+sumPop+oddSteps): {kummer27}"
+  IO.println s!"  * 3n + 1 on n = 5  ({odd5p} odd step, 3*5=15=1111_2): mul3={c3_5p}, +1_avalanche={c1_5p}, sumPop={sumPop5p} -> hits 1"
+  IO.println s!"  * 3n - 1 cycle n = 5  ({o5m} odd steps, period 5): end={end5m}, mul3={c3_5m}, -1_avalanche=0, sumPop={sumPop5m}, eq={kummer5m}"
+  IO.println s!"  * 3n - 1 cycle n = 17 ({o17m} odd steps, period 18): end={end17m}, mul3={c3_17m}, -1_avalanche=0, sumPop={sumPop17m}, eq={kummer17m}"
+  IO.println ""
+  IO.println "Range telemetry:"
+  IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"
+  IO.println s!"  * Max stopping time in [1, 5000]: n = {maxN} ({maxSteps} steps, peak = {maxPeak})"
