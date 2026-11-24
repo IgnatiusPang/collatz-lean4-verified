@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **29 modules** (Phases 1–12), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **33 modules** (Phases 1–13), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 29 Modules)
+## Module Inventory (All 33 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -44,6 +44,10 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.BakerSteiner` | Conditional 1-circuit closure (`EffectiveBaker23 → NoNontrivialOneCircuitCycles`), Simons–de Weger `m`-circuit sandwich (`simons_de_weger_m_circuit_sandwich`), and unconditional 2-circuit bound (`a1 + a2 ≥ 13,000`, `p ≥ 33,605`). |
 | `CollatzLean.TerrasDensity` | Unconditional formal proof of Terras's 1976 natural-density-1 stopping-time theorem (`terras_asymptotic_density_one`) and depth-16 binary `DropTree` certifying `63,422 / 65,536` (`96.77%`, `stopping_time_density_mod_65536`). |
 | `CollatzLean.TwoAdicConjugacy` | Projective `ℤ₂` Bernstein–Lagarias shift conjugacy (`parityMap_left_inv`, `parityMap_right_inv`, `bernstein_lagarias_conjugacy`) + conditional `CarryLyapunov` global completion bridges (`lyapunov_500k_implies_collatz`, `lyapunov_implies_no_divergent_orbits`). |
+| `CollatzLean.SimonsDeWeger` | Canonical `m`-circuit decomposition (`canonical_circuit_decomposition`), general `m`-circuit linear-form squeeze (`m_circuit_linear_form_squeeze`), unconditional `m ≤ 68` bound (`simons_de_weger_68_circuits_bound`: `A ≥ 11,801`, `S ≥ 18,705`, `p ≥ 30,506`), and conditional `EffectiveBaker23` `m`-circuit rise bound. |
+| `CollatzLean.ClusterAutomaton` | Reflected Horner symbolic bit-cluster automaton (`certifyCluster`, `certifyCluster_sound`) proving global `popcount ≤ 5` and `popcount ≤ 6` cycle obstructions (`no_nontrivial_cycle_odd_popcount_le_five`, `no_nontrivial_cycle_odd_popcount_le_six`: every nontrivial cycle must hit `7 ≤ popcount`). |
+| `CollatzLean.Mod27Contraction` | Infinite `3`-adic Lifting-the-Exponent theorem (`two_order_three_pow_lift`), `two_primitive_root_mod_27`, and exact Dobrushin `ℓ¹` Markov contraction `521,730 / 524,286 = 28,985 / 29,127 < 1` on `(ℤ/27ℤ)ˣ` (`dobrushin_contraction_mod_27`). |
+| `CollatzLean.AdelicCycleBridge` | Continuous `2`-adic shortcut Bohm–Sontacchi equation (`two_adic_shortcut_bohm_sontacchi`), periodic-point bijection (`bernstein_lagarias_periodic_iff`), and exact `2`-adic shift reformulation (`no_nontrivial_cycles_iff_two_adic_shift`). |
 
 ## Build & Run
 

@@ -100,9 +100,15 @@ def main : IO Unit := do
   let round27 := (invParityMap phi27).approx 6
   let conjLHS := (parityMap (shortcut2Adic (TwoAdicInt.ofNat 27))).approx 6
   let conjRHS := (shift2Adic phi27).approx 6
+  let row27_1 := rowSumMod27 1
+  let dist27_1_2 := l1DistMod27 1 2
+  let scO6 := shortcutOddSteps 6 27
+  let scD6 := shortcutDrift 6 27
+  let scLHS := (mulNat2Adic (2 ^ 6) (iterShortcut2Adic 6 (TwoAdicInt.ofNat 27))).approx 10
+  let scRHS := (add2Adic (mulNat2Adic (3 ^ scO6) (TwoAdicInt.ofNat 27)) (TwoAdicInt.ofNat scD6)).approx 10
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-12 (29 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-13 (33 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -126,6 +132,10 @@ def main : IO Unit := do
   IO.println "  [Phase12] baker_implies_no_nontrivial_one_circuit   : EffectiveBaker23 => NoNontrivialOneCircuitCycles; 2-circuit p >= 33,605"
   IO.println "  [Phase12] terras_asymptotic_density_one             : Terras (1976) natural-density-1 theorem & 96.77% Mod-65536 DropTree"
   IO.println "  [Phase12] bernstein_lagarias_conjugacy              : Z_2 parityMap <=> shift2Adic + CarryLyapunov completion bridges"
+  IO.println "  [Phase13] simons_de_weger_68_circuits_bound         : canonical m-circuit decomp + m<=68 => A>=11801, S>=18705, p>=30506"
+  IO.println "  [Phase13] no_nontrivial_cycle_odd_popcount_le_six   : Horner bit-cluster automaton => every cycle hits popcount >= 7"
+  IO.println "  [Phase13] dobrushin_contraction_mod_27              : 3^m order lift + (Z/27Z)* Markov contraction 28985 / 29127 < 1"
+  IO.println "  [Phase13] no_nontrivial_cycles_iff_two_adic_shift   : Z_2 Bohm-Sontacchi & NoNontrivialCycles <-> Z_2 shift periodicity"
   IO.println "  [Bounded] collatz_verified_up_to_500000             : all 1 <= n <= 500,000 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -170,6 +180,12 @@ def main : IO Unit := do
   IO.println "  * Unconditional 2-circuit astronomical bound     : a1+a2 >= 13000, S >= 20605, p >= 33605"
   IO.println "  * Depth-16 DropTree Mod-65536 density            : 63422 / 65536 = 96.77% symbolic descent (2114 survivors)"
   IO.println s!"  * Z_2 Bernstein-Lagarias (n=27, mod 64)          : roundtrip={round27}, conj({conjLHS} == {conjRHS}): {conjLHS == conjRHS}"
+  IO.println ""
+  IO.println "Phase 13 Telemetry (Simons-de Weger m<=68, Popcount<=6 Automaton, (Z/27Z)*, Z_2 Shift):"
+  IO.println "  * Unconditional Simons-de Weger m<=68 bound      : oddSteps >= 11801, evenSteps >= 18705, p >= 30506"
+  IO.println "  * Symbolic Horner cluster automaton (pop<=6)     : global popcount <= 5 & <= 6 cycles unconditionally excluded (pop >= 7)"
+  IO.println s!"  * (Z/27Z)* Dobrushin L1 (rowSum & d(1,2))        : rowSum={row27_1}, d(1,2)={dist27_1_2} (max <= 521730 / 524286)"
+  IO.println s!"  * Z_2 shortcut Bohm-Sontacchi (t=6, n=27, 2^10)  : odd={scO6}, drift={scD6}, match={scLHS == scRHS}"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

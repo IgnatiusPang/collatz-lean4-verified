@@ -27,6 +27,10 @@ import CollatzLean.CycleCarryLaw
 import CollatzLean.BakerSteiner
 import CollatzLean.TerrasDensity
 import CollatzLean.TwoAdicConjugacy
+import CollatzLean.SimonsDeWeger
+import CollatzLean.ClusterAutomaton
+import CollatzLean.Mod27Contraction
+import CollatzLean.AdelicCycleBridge
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -104,3 +108,16 @@ import CollatzLean.TwoAdicConjugacy
 #print axioms CollatzLean.bernstein_lagarias_conjugacy
 #print axioms CollatzLean.lyapunov_implies_no_divergent_orbits
 #print axioms CollatzLean.lyapunov_500k_implies_collatz
+#print axioms CollatzLean.canonical_circuit_decomposition
+#print axioms CollatzLean.m_circuit_linear_form_squeeze
+#print axioms CollatzLean.simons_de_weger_68_circuits_bound
+#print axioms CollatzLean.baker_m_circuit_min_rise_bound
+#print axioms CollatzLean.odd_popcount_le_five_escapes_or_reaches_one
+#print axioms CollatzLean.no_nontrivial_cycle_odd_popcount_le_five
+#print axioms CollatzLean.odd_popcount_le_six_escapes_or_reaches_one
+#print axioms CollatzLean.no_nontrivial_cycle_odd_popcount_le_six
+#print axioms CollatzLean.two_order_three_pow_lift
+#print axioms CollatzLean.dobrushin_contraction_mod_27
+#print axioms CollatzLean.two_adic_shortcut_bohm_sontacchi
+#print axioms CollatzLean.bernstein_lagarias_periodic_iff
+#print axioms CollatzLean.no_nontrivial_cycles_iff_two_adic_shift

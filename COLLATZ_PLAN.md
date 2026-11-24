@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **29 machine-verified Lean 4 modules** (Phases 1–12, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **33 machine-verified Lean 4 modules** (Phases 1–13, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 29 Modules
+## Verified Status Across All 33 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -40,10 +40,14 @@ This document tracks all **29 machine-verified Lean 4 modules** (Phases 1–12, 
 | [CollatzLean/BakerSteiner.lean](CollatzLean/BakerSteiner.lean) | ✅ Verified (Phase 12B) | Steiner 1-circuit squeeze, conditional `EffectiveBaker23 → NoNontrivialOneCircuitCycles`, Simons–de Weger $m$-circuit sandwich, and unconditional 2-circuit bound (`a1+a2 ≥ 13,000, p ≥ 33,605`). |
 | [CollatzLean/TerrasDensity.lean](CollatzLean/TerrasDensity.lean) | ✅ Verified (Phase 12C) | Unconditional proof of Terras's 1976 natural-density-1 stopping-time theorem (`terras_asymptotic_density_one`) and depth-16 binary `DropTree` certifying **96.77%** (`63,422 / 65,536`). |
 | [CollatzLean/TwoAdicConjugacy.lean](CollatzLean/TwoAdicConjugacy.lean) | ✅ Verified (Phase 12D) | Projective $\mathbb{Z}_2$ Bernstein–Lagarias conjugacy (`parityMap_left_inv`, `parityMap_right_inv`, `bernstein_lagarias_conjugacy`) + `CarryLyapunov` completion bridges (`lyapunov_500k_implies_collatz`). |
+| [CollatzLean/SimonsDeWeger.lean](CollatzLean/SimonsDeWeger.lean) | ✅ Verified (Phase 13A) | Canonical `m`-circuit decomposition, linear-form squeeze (`m ≤ 500,001`), unconditional `m ≤ 68` bound (`A ≥ 11,801, S ≥ 18,705, p ≥ 30,506`), and conditional `EffectiveBaker23` `m`-circuit rise bound. |
+| [CollatzLean/ClusterAutomaton.lean](CollatzLean/ClusterAutomaton.lean) | ✅ Verified (Phase 13B) | Reflected Horner symbolic bit-cluster automaton (`certifyCluster_sound`) excluding all nontrivial cycles staying within `popcount ≤ 5` or `popcount ≤ 6` (`no_nontrivial_cycle_odd_popcount_le_six`). |
+| [CollatzLean/Mod27Contraction.lean](CollatzLean/Mod27Contraction.lean) | ✅ Verified (Phase 13C) | Symbolic $3$-adic Lifting-the-Exponent theorem (`two_order_three_pow_lift`) and Dobrushin contraction `28,985 / 29,127 < 1` on $(\mathbb{Z}/27\mathbb{Z})^\times$. |
+| [CollatzLean/AdelicCycleBridge.lean](CollatzLean/AdelicCycleBridge.lean) | ✅ Verified (Phase 13D) | Continuous $\mathbb{Z}_2$ shortcut Bohm–Sontacchi equation (`two_adic_shortcut_bohm_sontacchi`), `bernstein_lagarias_periodic_iff`, and `no_nontrivial_cycles_iff_two_adic_shift`. |
 
 ---
 
 ## Remaining Open Problems Over $\mathbb{Z}_{>0}$
 
-1. **`NoNontrivialCycles` (and `EffectiveBaker23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words. Phases 11–12 prove any nontrivial cycle must exceed `500,000`, have period `p ≥ 4,229`, satisfy `389 * o + 1 ≤ 665 * ∑ onesRuns(x_i)`, reach `p ≥ 33,866` (`1`-circuit) or `p ≥ 33,605` (`2`-circuit), and eliminate all `1`-circuits given `EffectiveBaker23`.
+1. **`NoNontrivialCycles` (and `EffectiveBaker23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift`). Phases 11–13 prove any nontrivial cycle must exceed `500,000`, visit `popcount ≥ 7`, have period `p ≥ 4,229` (and **`p ≥ 30,506`** whenever `m ≤ 68`), satisfy `389 * o + 1 ≤ 665 * ∑ onesRuns(x_i)`, reach `p ≥ 33,866` (`1`-circuit), and bound any Baker `m`-circuit rise by `2^B ≤ m(A^10 + 1)`.
 2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt M` potential preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently (`lyapunov_implies_no_divergent_orbits`, `lyapunov_500k_implies_collatz`).
