@@ -18,6 +18,15 @@ import CollatzLean.CarryObstruction
 import CollatzLean.PopcountFour
 import CollatzLean.Sieve
 import CollatzLean.EliahouBound
+import CollatzLean.ResidueTree
+import CollatzLean.Sieve500kA
+import CollatzLean.Sieve500kB
+import CollatzLean.SternBrocotEliahou
+import CollatzLean.MultiplierBarrier
+import CollatzLean.CycleCarryLaw
+import CollatzLean.BakerSteiner
+import CollatzLean.TerrasDensity
+import CollatzLean.TwoAdicConjugacy
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -75,3 +84,23 @@ import CollatzLean.EliahouBound
 #print axioms CollatzLean.no_nontrivial_cycle_up_to_100000
 #print axioms CollatzLean.eliahou_cycle_sandwich
 #print axioms CollatzLean.nontrivial_cycle_min_period_2510
+#print axioms CollatzLean.stopping_time_density_mod_1024
+#print axioms CollatzLean.collatz_verified_up_to_500000
+#print axioms CollatzLean.nontrivial_cycle_min_period_4229
+#print axioms CollatzLean.steiner_one_circuit_astronomical_bound
+#print axioms CollatzLean.thirteen_never_reaches_one_5n1
+#print axioms CollatzLean.seventeen_never_reaches_one_5n1
+#print axioms CollatzLean.syracuse_cycle_mul3_expansion_eq
+#print axioms CollatzLean.popcount_mul3_ones_block
+#print axioms CollatzLean.nontrivial_cycle_carry_and_runs_bound
+#print axioms CollatzLean.steiner_one_circuit_exponential_squeeze
+#print axioms CollatzLean.baker_implies_no_nontrivial_one_circuit
+#print axioms CollatzLean.simons_de_weger_m_circuit_sandwich
+#print axioms CollatzLean.nontrivial_two_circuit_astronomical_bound
+#print axioms CollatzLean.terras_asymptotic_density_one
+#print axioms CollatzLean.stopping_time_density_mod_65536
+#print axioms CollatzLean.parityMap_left_inv
+#print axioms CollatzLean.parityMap_right_inv
+#print axioms CollatzLean.bernstein_lagarias_conjugacy
+#print axioms CollatzLean.lyapunov_implies_no_divergent_orbits
+#print axioms CollatzLean.lyapunov_500k_implies_collatz

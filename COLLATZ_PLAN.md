@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **20 machine-verified Lean 4 modules** (Phases 1–10, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **29 machine-verified Lean 4 modules** (Phases 1–12, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 20 Modules
+## Verified Status Across All 29 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -31,10 +31,19 @@ This document tracks all **20 machine-verified Lean 4 modules** (Phases 1–10, 
 | [CollatzLean/PopcountFour.lean](CollatzLean/PopcountFour.lean) | ✅ Verified (Phase 10A) | Universal $k$-bit separation jump (`sparse_bits_jump_popcount`, $k \mapsto 2k-1$ in 1 step), classification of odd $s_2 = 4$, and global exclusion of all nontrivial cycles staying within $s_2 \le 4$ (`no_nontrivial_cycle_odd_popcount_le_four`). |
 | [CollatzLean/Sieve.lean](CollatzLean/Sieve.lean) | ✅ Verified (Phase 10B) | Algebraic Mod-32 descent sieve (28 residues proved symbolically + 4 shortcut-checked), `collatz_verified_up_to_100000`, and `nontrivial_cycle_all_ge_100001`. |
 | [CollatzLean/EliahouBound.lean](CollatzLean/EliahouBound.lean) | ✅ Verified (Phase 10C) | Pure-integer `eliahou_cycle_sandwich` ($3^o < 2^e$, $2^e M^o \le (3M+1)^o$) and kernel-verified minimum cycle bounds `nontrivial_cycle_min_period_2510` ($o \ge 971, e \ge 1{,}539, p \ge 2{,}510$). |
+| [CollatzLean/ResidueTree.lean](CollatzLean/ResidueTree.lean) | ✅ Verified (Phase 11A) | Reflected symbolic `affineDrops` prover and certified `93.75%` (`960 / 1024`) stopping-time density modulo `1024` (`stopping_time_density_mod_1024`). |
+| [CollatzLean/Sieve500kA.lean](CollatzLean/Sieve500kA.lean) | ✅ Verified (Phase 11B) | Parallel reflected Mod-1024 sieve covering quotients `q ∈ [97, 293)`. |
+| [CollatzLean/Sieve500kB.lean](CollatzLean/Sieve500kB.lean) | ✅ Verified (Phase 11B) | Parallel reflected Mod-1024 sieve covering quotients `q ∈ [293, 489)`. |
+| [CollatzLean/SternBrocotEliahou.lean](CollatzLean/SternBrocotEliahou.lean) | ✅ Verified (Phase 11C) | `collatz_verified_up_to_500000`, pure-integer Bernoulli & Stern–Brocot engine pushing period to **`p ≥ 4,229`**, and Steiner 1-circuit bound **`a ≥ 13,101, p ≥ 33,866, n ≥ 2^13101 - 1`**. |
+| [CollatzLean/MultiplierBarrier.lean](CollatzLean/MultiplierBarrier.lean) | ✅ Verified (Phase 11D) | `5n + 1` guardrail preserving $+1$ avalanches yet cycling at `13` and `17` (period `10`, `thirteen_never_reaches_one_5n1`). |
+| [CollatzLean/CycleCarryLaw.lean](CollatzLean/CycleCarryLaw.lean) | ✅ Verified (Phase 12A) | Exact `addCarries n 1 = val2 (n + 1)`, cycle-averaged $\sum s_2(3x_i) + o = \sum s_2(x_i) + e$, run-block zero-gain `popcount_mul3_ones_block`, and `389 * o + 1 ≤ 665 * ∑ onesRuns`. |
+| [CollatzLean/BakerSteiner.lean](CollatzLean/BakerSteiner.lean) | ✅ Verified (Phase 12B) | Steiner 1-circuit squeeze, conditional `EffectiveBaker23 → NoNontrivialOneCircuitCycles`, Simons–de Weger $m$-circuit sandwich, and unconditional 2-circuit bound (`a1+a2 ≥ 13,000, p ≥ 33,605`). |
+| [CollatzLean/TerrasDensity.lean](CollatzLean/TerrasDensity.lean) | ✅ Verified (Phase 12C) | Unconditional proof of Terras's 1976 natural-density-1 stopping-time theorem (`terras_asymptotic_density_one`) and depth-16 binary `DropTree` certifying **96.77%** (`63,422 / 65,536`). |
+| [CollatzLean/TwoAdicConjugacy.lean](CollatzLean/TwoAdicConjugacy.lean) | ✅ Verified (Phase 12D) | Projective $\mathbb{Z}_2$ Bernstein–Lagarias conjugacy (`parityMap_left_inv`, `parityMap_right_inv`, `bernstein_lagarias_conjugacy`) + `CarryLyapunov` completion bridges (`lyapunov_500k_implies_collatz`). |
 
 ---
 
 ## Remaining Open Problems Over $\mathbb{Z}_{>0}$
 
-1. **`NoNontrivialCycles`:** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, $\widetilde{M}(w)$ has no integral lattice $2^{e_p}$-eigenvectors $\binom{n}{1}$ outside $\{1, 2, 4\}$). Phase 10 proves any nontrivial cycle must visit $s_2(x) \ge 5$, exceed $100{,}000$ at every step, and have period $p \ge 2{,}510$; extending carry obstructions to arbitrary $s_2$ while distinguishing $+1$ avalanches from $-1$ zero-carry steps remains open.
-2. **`NoDivergentOrbits`:** Upgrade bulk MGF contraction ($0.7767^m \to 0$) and $3$-adic Dobrushin mixing ($5/7 < 1$) to eliminate measure-zero divergent trajectories across $\mathbb{Z}_{>0}$—which reduces via `CarryDynamics.lean` to discovering a deterministic **carry-potential / Lyapunov functional** bounding low-to-high-bit carry regeneration without retreating to statistical averages or hitting Conway's FRACTRAN undecidability barrier.
+1. **`NoNontrivialCycles` (and `EffectiveBaker23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words. Phases 11–12 prove any nontrivial cycle must exceed `500,000`, have period `p ≥ 4,229`, satisfy `389 * o + 1 ≤ 665 * ∑ onesRuns(x_i)`, reach `p ≥ 33,866` (`1`-circuit) or `p ≥ 33,605` (`2`-circuit), and eliminate all `1`-circuits given `EffectiveBaker23`.
+2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt M` potential preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently (`lyapunov_implies_no_divergent_orbits`, `lyapunov_500k_implies_collatz`).

@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **20 modules** (Phases 1–10), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **29 modules** (Phases 1–12), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 20 Modules)
+## Module Inventory (All 29 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -35,6 +35,15 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.PopcountFour` | Universal `k`-bit separation jump (`sparse_bits_jump_popcount`, jumping `k ↦ 2k-1` in 1 step), odd `s₂ = 4` classification, and global exclusion of nontrivial cycles staying within `popcount ≤ 4` (`no_nontrivial_cycle_odd_popcount_le_four`). |
 | `CollatzLean.Sieve` | Algebraic Mod-32 descent sieve (28 symbolic residues + 4 shortcut-checked), `collatz_verified_up_to_100000`, and `nontrivial_cycle_all_ge_100001`. |
 | `CollatzLean.EliahouBound` | Pure-integer `eliahou_cycle_sandwich` (`3^o < 2^e` and `2^e M^o ≤ (3M+1)^o`) and global minimum cycle period `nontrivial_cycle_min_period_2510` (`o ≥ 971`, `e ≥ 1,539`, `p ≥ 2,510`). |
+| `CollatzLean.ResidueTree` | Reflected symbolic affine shortcut prover (`affineDrops_sound`) and `93.75%` stopping-time density modulo `1024` (`stopping_time_density_mod_1024`). |
+| `CollatzLean.Sieve500kA` | Reflected Mod-1024 sieve covering `surv1024` for quotients `97 ≤ q < 293`. |
+| `CollatzLean.Sieve500kB` | Reflected Mod-1024 sieve covering `surv1024` for quotients `293 ≤ q < 489`. |
+| `CollatzLean.SternBrocotEliahou` | `collatz_verified_up_to_500000`, Bernoulli & Stern–Brocot convergent engine proving `p ≥ 4,229` (`nontrivial_cycle_min_period_4229`), and Steiner 1-circuit astronomical bound (`a ≥ 13,101`, `p ≥ 33,866`, `n ≥ 2^13101 - 1`). |
+| `CollatzLean.MultiplierBarrier` | `5n + 1` guardrail preserving `+1` carry avalanches yet cycling at `13` and `17` (period `10`, `thirteen_never_reaches_one_5n1`, `seventeen_never_reaches_one_5n1`). |
+| `CollatzLean.CycleCarryLaw` | Exact `addCarries n 1 = val2 (n + 1)`, cycle-averaged `∑ s₂(3x_i) + o = ∑ s₂(x_i) + e` (`syracuse_cycle_mul3_expansion_eq`), contiguous `1`-block zero-gain (`popcount_mul3_ones_block`), and `389 * o + 1 ≤ 665 * ∑ onesRuns` (`nontrivial_cycle_carry_and_runs_bound`). |
+| `CollatzLean.BakerSteiner` | Conditional 1-circuit closure (`EffectiveBaker23 → NoNontrivialOneCircuitCycles`), Simons–de Weger `m`-circuit sandwich (`simons_de_weger_m_circuit_sandwich`), and unconditional 2-circuit bound (`a1 + a2 ≥ 13,000`, `p ≥ 33,605`). |
+| `CollatzLean.TerrasDensity` | Unconditional formal proof of Terras's 1976 natural-density-1 stopping-time theorem (`terras_asymptotic_density_one`) and depth-16 binary `DropTree` certifying `63,422 / 65,536` (`96.77%`, `stopping_time_density_mod_65536`). |
+| `CollatzLean.TwoAdicConjugacy` | Projective `ℤ₂` Bernstein–Lagarias shift conjugacy (`parityMap_left_inv`, `parityMap_right_inv`, `bernstein_lagarias_conjugacy`) + conditional `CarryLyapunov` global completion bridges (`lyapunov_500k_implies_collatz`, `lyapunov_implies_no_divergent_orbits`). |
 
 ## Build & Run
 

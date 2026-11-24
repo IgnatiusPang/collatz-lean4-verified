@@ -92,9 +92,17 @@ def main : IO Unit := do
   let sp4 := sparseSum [10, 7, 4]
   let sp4Step := iterCollatz 1 sp4
   let esc2069 := iterCollatz 11 2069
+  let five13 := iterCollatzFive 10 13
+  let five17 := iterCollatzFive 10 17
+  let runs27 := onesRuns 27
+  let blk31_eq := popcount (3 * 31) == popcount 31
+  let phi27 := parityMap (TwoAdicInt.ofNat 27)
+  let round27 := (invParityMap phi27).approx 6
+  let conjLHS := (parityMap (shortcut2Adic (TwoAdicInt.ofNat 27))).approx 6
+  let conjRHS := (shift2Adic phi27).approx 6
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-10 (20 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-12 (29 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -110,7 +118,15 @@ def main : IO Unit := do
   IO.println "  [Phase 9] no_nontrivial_cycle_odd_popcount_le_three : every nontrivial cycle must hit popcount >= 4 (contrast: 3n-1 at 5 stays <= 3)"
   IO.println "  [Phase10] no_nontrivial_cycle_odd_popcount_le_four  : universal k-bit jump & every nontrivial cycle hits popcount >= 5"
   IO.println "  [Phase10] nontrivial_cycle_min_period_2510          : Mod-32 sieve (<= 100,000) + Eliahou sandwich => period >= 2,510"
-  IO.println "  [Bounded] collatz_verified_up_to_100000             : all 1 <= n <= 100,000 reach 1 (pure kernel decide)"
+  IO.println "  [Phase11] stopping_time_density_mod_1024            : 960 / 1024 = 93.75% symbolic descent; 64 surviving classes"
+  IO.println "  [Phase11] nontrivial_cycle_min_period_4229          : 500k sieve + Stern-Brocot convergent => period >= 4,229"
+  IO.println "  [Phase11] steiner_one_circuit_astronomical_bound    : 1-circuit cycle => a >= 13,101, p >= 33,866, n >= 2^13101 - 1"
+  IO.println "  [Phase11] thirteen_never_reaches_one_5n1            : 5n + 1 preserves +1 avalanche yet cycles at 13 & 17 (period 10)"
+  IO.println "  [Phase12] nontrivial_cycle_carry_and_runs_bound     : sum s_2(3x_i)+o = sum s_2(x_i)+e & 389*o+1 <= 665*sum onesRuns"
+  IO.println "  [Phase12] baker_implies_no_nontrivial_one_circuit   : EffectiveBaker23 => NoNontrivialOneCircuitCycles; 2-circuit p >= 33,605"
+  IO.println "  [Phase12] terras_asymptotic_density_one             : Terras (1976) natural-density-1 theorem & 96.77% Mod-65536 DropTree"
+  IO.println "  [Phase12] bernstein_lagarias_conjugacy              : Z_2 parityMap <=> shift2Adic + CarryLyapunov completion bridges"
+  IO.println "  [Bounded] collatz_verified_up_to_500000             : all 1 <= n <= 500,000 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
   IO.println s!"  * n = 27  -> {s27} steps (even={e27}, odd={o27}), peak = {p27}"
@@ -142,6 +158,18 @@ def main : IO Unit := do
   IO.println s!"  * sparseSum [10, 7, 4] = {sp4} (pop={popcount sp4}) -> T^1 = {sp4Step} (pop={popcount sp4Step} = 2*4-1)"
   IO.println s!"  * Popcount-4 worst escape 2069 (=2^11+21, pop={popcount 2069}): T^11(2069)={esc2069}, pop={popcount esc2069} (>= 5)"
   IO.println s!"  * Eliahou first surviving period at M=100,001: o >= 971, e >= 1539, p >= 2510"
+  IO.println ""
+  IO.println "Phase 11 Telemetry (Mod-1024 Density, 500k Stern-Brocot, 1-Circuit Bound, 5n + 1):"
+  IO.println s!"  * Reflected Mod-1024 sieve density             : 960 / 1024 = 93.75% symbolic descent ({surv1024.length} surviving classes)"
+  IO.println "  * Stern-Brocot Eliahou bound at M = 500,001      : o >= 1636, e >= 2593, p >= 4229"
+  IO.println "  * Steiner 1-circuit astronomical bound           : a >= 13101, p >= 33866, n >= 2^13101 - 1"
+  IO.println s!"  * 5n + 1 cycles (period 10, preserves +1)        : iterFive 10 13 = {five13}, iterFive 10 17 = {five17}"
+  IO.println ""
+  IO.println "Phase 12 Telemetry (Carry-Run Law, 2-Circuit Bound, Mod-65536 DropTree, Z_2 Conjugacy):"
+  IO.println s!"  * Binary run count on 27 (11011_2) & 3*31 block  : onesRuns 27 = {runs27}, s_2(3*31)==s_2(31): {blk31_eq}"
+  IO.println "  * Unconditional 2-circuit astronomical bound     : a1+a2 >= 13000, S >= 20605, p >= 33605"
+  IO.println "  * Depth-16 DropTree Mod-65536 density            : 63422 / 65536 = 96.77% symbolic descent (2114 survivors)"
+  IO.println s!"  * Z_2 Bernstein-Lagarias (n=27, mod 64)          : roundtrip={round27}, conj({conjLHS} == {conjRHS}): {conjLHS == conjRHS}"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"
