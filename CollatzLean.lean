@@ -15,6 +15,9 @@ import CollatzLean.ModThreeMarkov
 import CollatzLean.LanglandsBridge
 import CollatzLean.CarryDynamics
 import CollatzLean.CarryObstruction
+import CollatzLean.PopcountFour
+import CollatzLean.Sieve
+import CollatzLean.EliahouBound
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -65,3 +68,10 @@ import CollatzLean.CarryObstruction
 #print axioms CollatzLean.no_nontrivial_cycle_odd_popcount_le_three
 #print axioms CollatzLean.no_nontrivial_cycle_popcount_le_two
 #print axioms CollatzLean.minus_nontrivial_cycle_stays_popcount_le_three
+#print axioms CollatzLean.sparse_bits_jump_popcount
+#print axioms CollatzLean.odd_popcount_le_four_escapes_or_reaches_one
+#print axioms CollatzLean.no_nontrivial_cycle_odd_popcount_le_four
+#print axioms CollatzLean.collatz_verified_up_to_100000
+#print axioms CollatzLean.no_nontrivial_cycle_up_to_100000
+#print axioms CollatzLean.eliahou_cycle_sandwich
+#print axioms CollatzLean.nontrivial_cycle_min_period_2510

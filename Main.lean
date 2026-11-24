@@ -89,9 +89,12 @@ def main : IO Unit := do
   let kummer17m := c3_17m + o17m == sumPop17m
   let esc517 := iterCollatz 9 517
   let cycle5mPops := [0, 1, 2, 3, 4].map (fun k => popcount (iterCollatzMinus k 5))
+  let sp4 := sparseSum [10, 7, 4]
+  let sp4Step := iterCollatz 1 sp4
+  let esc2069 := iterCollatz 11 2069
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-9 (zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-10 (20 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -105,7 +108,9 @@ def main : IO Unit := do
   IO.println "  [Phase 7] lorenz_knot_is_borel_eigenvector  : Lorenz knots are exact 2^e-eigenvectors in B(Q) < GL_2(Q)"
   IO.println "  [Phase 8] kummer_popcount_add_carries       : s_2(a+b) + carries(a,b) = s_2(a) + s_2(b) & +1 avalanche"
   IO.println "  [Phase 9] no_nontrivial_cycle_odd_popcount_le_three : every nontrivial cycle must hit popcount >= 4 (contrast: 3n-1 at 5 stays <= 3)"
-  IO.println "  [Bounded] collatz_verified_up_to_5000       : all 1 <= n <= 5000 reach 1 (pure kernel decide)"
+  IO.println "  [Phase10] no_nontrivial_cycle_odd_popcount_le_four  : universal k-bit jump & every nontrivial cycle hits popcount >= 5"
+  IO.println "  [Phase10] nontrivial_cycle_min_period_2510          : Mod-32 sieve (<= 100,000) + Eliahou sandwich => period >= 2,510"
+  IO.println "  [Bounded] collatz_verified_up_to_100000             : all 1 <= n <= 100,000 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
   IO.println s!"  * n = 27  -> {s27} steps (even={e27}, odd={o27}), peak = {p27}"
@@ -132,6 +137,11 @@ def main : IO Unit := do
   IO.println "Phase 9 Popcount-3 Obstruction Telemetry:"
   IO.println s!"  * 3n + 1 escape of 517 (=2^9+2^2+1, popcount={popcount 517}): T^9(517)={esc517}, popcount={popcount esc517} (>= 4)"
   IO.println s!"  * 3n - 1 cycle at 5 popcounts [k=0..4]        : {cycle5mPops} (always <= 3)"
+  IO.println ""
+  IO.println "Phase 10 Telemetry (Universal k-Bit Jump, Popcount-4 Escape, Mod-32 Sieve, Eliahou):"
+  IO.println s!"  * sparseSum [10, 7, 4] = {sp4} (pop={popcount sp4}) -> T^1 = {sp4Step} (pop={popcount sp4Step} = 2*4-1)"
+  IO.println s!"  * Popcount-4 worst escape 2069 (=2^11+21, pop={popcount 2069}): T^11(2069)={esc2069}, pop={popcount esc2069} (>= 5)"
+  IO.println s!"  * Eliahou first surviving period at M=100,001: o >= 971, e >= 1539, p >= 2510"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

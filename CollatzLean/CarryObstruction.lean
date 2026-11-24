@@ -163,7 +163,7 @@ theorem popcount_eq_three_odd (n : Nat) (hodd : n % 2 = 1) (hp : popcount n = 3)
   rw [hdiv, hab, Nat.mul_add, Nat.pow_succ, Nat.pow_succ,
       Nat.mul_comm (2 ^ a) 2, Nat.mul_comm (2 ^ b) 2]
 
-private theorem two_pow_mono {a b : Nat} (h : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
+theorem two_pow_mono_le {a b : Nat} (h : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
   have hsplit : b = a + (b - a) := by omega
   rw [hsplit, Nat.pow_add]
   have hpos : 1 ≤ 2 ^ (b - a) := one_le_pow_pos 2 (b - a) (by omega)
@@ -172,7 +172,7 @@ private theorem two_pow_mono {a b : Nat} (h : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
 
 /-- Well-separated odd numbers `2^a + 2^b + 1` (`3 ≤ b`, `b + 2 ≤ a`)
     experience zero carries across bit blocks under `3n + 1`, jumping to `popcount = 5` in 1 step. -/
-private theorem well_separated_jumps_to_five (a b : Nat) (hb : 3 ≤ b) (hab : b + 2 ≤ a) :
+theorem well_separated_jumps_to_five (a b : Nat) (hb : 3 ≤ b) (hab : b + 2 ≤ a) :
     popcount (iterCollatz 1 (2 ^ a + 2 ^ b + 1)) = 5 := by
   have h2b : 2 ^ b = 2 ^ (b - 1) * 2 := by
     rw [← Nat.pow_succ]; congr 1; omega
@@ -186,11 +186,11 @@ private theorem well_separated_jumps_to_five (a b : Nat) (hb : 3 ≤ b) (hab : b
     omega
   rw [hstep]
   have hr1 : 4 < 2 ^ b := by
-    have : 2 ^ 3 ≤ 2 ^ b := two_pow_mono hb
+    have : 2 ^ 3 ≤ 2 ^ b := two_pow_mono_le hb
     have h8 : 2 ^ 3 = 8 := rfl
     omega
   have hr2 : 2 ^ b * 3 + 4 < 2 ^ a := by
-    have hle : 2 ^ (b + 2) ≤ 2 ^ a := two_pow_mono hab
+    have hle : 2 ^ (b + 2) ≤ 2 ^ a := two_pow_mono_le hab
     have h4 : 2 ^ (b + 2) = 2 ^ b * 4 := by rw [Nat.pow_add]
     omega
   rw [popcount_add_mul_two_pow a 3 (2 ^ b * 3 + 4) hr2,
@@ -199,7 +199,7 @@ private theorem well_separated_jumps_to_five (a b : Nat) (hb : 3 ≤ b) (hab : b
 
 /-- Adjacent top bits `2^(b+1) + 2^b + 1` (`5 ≤ b`) separate in 3 steps to `2^(b+1) + 2^(b-2) + 1`,
     then jump to `popcount = 5` on step 4. -/
-private theorem adjacent_top_jumps_to_five (b : Nat) (hb : 5 ≤ b) :
+theorem adjacent_top_jumps_to_five (b : Nat) (hb : 5 ≤ b) :
     popcount (iterCollatz 4 (2 ^ (b + 1) + 2 ^ b + 1)) = 5 := by
   have hstep3 : iterCollatz 3 (2 ^ (b + 1) + 2 ^ b + 1) = 2 ^ (b + 1) + 2 ^ (b - 2) + 1 := by
     have h2b : 2 ^ b = 2 ^ (b - 2) * 4 := by
@@ -285,7 +285,7 @@ theorem odd_popcount_le_three_escapes_or_reaches_one (x : Nat) (hodd : x % 2 = 1
           omega
         rw [hstep1]
         have hr : 10 < 2 ^ (a' + 4) := by
-          have : 2 ^ 4 ≤ 2 ^ (a' + 4) := two_pow_mono (by omega)
+          have : 2 ^ 4 ≤ 2 ^ (a' + 4) := two_pow_mono_le (by omega)
           have h16 : 2 ^ 4 = 16 := rfl
           omega
         rw [popcount_add_mul_two_pow (a' + 4) 3 10 hr, popcount_three, popcount_ten]

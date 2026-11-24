@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **17 modules** (Phases 1–9), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **20 modules** (Phases 1–10), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 17 Modules)
+## Module Inventory (All 20 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -32,6 +32,9 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.LanglandsBridge` | Unifying `BorelMat` monoid & 1-cocycle law, functoriality (`wordToBorel_append`), Lorenz-knot eigenvector theorem (`lorenz_knot_is_borel_eigenvector`), lattice cycle equivalence, and mod-`3^m` eigenvalue annihilation. |
 | `CollatzLean.CarryDynamics` | Exact carry perturbation `a + b = f2Add a b + 2 * f2And a b`, `collatzStep_eq_poly_plus_carry`, halving invariance of `popcount`, Kummer's binary carry law (`kummer_popcount_add_carries`), Syracuse carry balance, and `+1` trailing-ones avalanche vs. `-1` zero-avalanche trap. |
 | `CollatzLean.CarryObstruction` | Zero-carry block decomposition (`popcount_add_mul_two_pow`), odd `s₂ ≤ 3` classification, uniform `≤ 9`-step escape, unconditional global exclusion of nontrivial cycles with `popcount ≤ 3` (`no_nontrivial_cycle_odd_popcount_le_three`), and `3n - 1` sharpness contrast (`minus_nontrivial_cycle_stays_popcount_le_three`). |
+| `CollatzLean.PopcountFour` | Universal `k`-bit separation jump (`sparse_bits_jump_popcount`, jumping `k ↦ 2k-1` in 1 step), odd `s₂ = 4` classification, and global exclusion of nontrivial cycles staying within `popcount ≤ 4` (`no_nontrivial_cycle_odd_popcount_le_four`). |
+| `CollatzLean.Sieve` | Algebraic Mod-32 descent sieve (28 symbolic residues + 4 shortcut-checked), `collatz_verified_up_to_100000`, and `nontrivial_cycle_all_ge_100001`. |
+| `CollatzLean.EliahouBound` | Pure-integer `eliahou_cycle_sandwich` (`3^o < 2^e` and `2^e M^o ≤ (3M+1)^o`) and global minimum cycle period `nontrivial_cycle_min_period_2510` (`o ≥ 971`, `e ≥ 1,539`, `p ≥ 2,510`). |
 
 ## Build & Run
 
