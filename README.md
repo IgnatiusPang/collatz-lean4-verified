@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **88 modules** (Phases 1–24), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **93 modules** (Phases 1–25), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 88 Modules)
+## Module Inventory (All 93 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -103,6 +103,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.LorenzBorelEigenvalueRigidity` | Borel eigenbasis diagonalization `M * P(M) = P(M) * D(M)` (`BorelMat.intertwine_diag`, `BorelMat.pow_intertwine_diag`), discriminant identity (`BorelMat.discriminant_identity`), Levi ben Gerson's Catalan theorem `levi_ben_gerson_catalan_2_3`, & `det P(w) ≥ 5` non-unimodularity (`borel_eigenbasis_det_ge_five_of_odd_ge_two`). |
 | `CollatzLean.ThreeAdicProfiniteMeasure` | Continuous profinite `3`-adic unit inverse limit `ThreeAdicUnit` (`ℤ₃ˣ`), injective cycle embedding (`ofCoprime3_injective`, `nontrivial_cycle_embeds_threeAdicUnit`), commutative monoid & `twoPow_add`, & exact Kolmogorov cylinder consistency (`profinite_kolmogorov_cylinder_eq`, `kolmogorov_tower_243_to_81`/`_27`/`_9`). |
 | `CollatzLean.AdelicProductCarrySynthesis` | Global `{2, 3, 6^⊥}` adelic factorization (`adelic_two_three_factorization`, `wordToBorel_det_pure_two_three`, `cycle_collatzDrift_adelic_splitting`), sharpened `(111202, 176251)` Kummer carry-runs law with **`3 * o`** carry conservation (`nontrivial_cycle_carry_and_runs_111202`), **`36,828`** global & **`5.736 × 10³⁰³`** `m ≤ 18` carry floors, & `master_phase24_cycle_obstructions`. |
+| `CollatzLean.SteinerGeneralCircuitVal` | Universal `m`-circuit trough `v_2` locking (`one_circuit_trough_exact_val2`, `m_circuit_all_troughs_exact_val2`), arbitrary `m`-circuit exact equation (`steiner_m_circuit_exact_eq`), shift drift (`circuitShiftDrift_exact_val2`), & periodic block collapse (`repeatCircuits_collapses`). |
+| `CollatzLean.AdelicUnitInvertibility` | Constructive `2`-adic (`inv2Adic`, `mul2Adic_inv_right`) and `3`-adic (`ThreeAdicUnit.inv`, `ThreeAdicUnit.mul_right_inv`) Hensel unit groups, `adelic_lorenz_explicit_solution`, & `lorenz_integrality_iff_adelic_coherence`. |
+| `CollatzLean.BorelAdjugateRigidity` | Exact integer Borel adjugate rigidity (`IntBorelMat.adj_antihom`, `IntBorelMat.adj_eigenbasis_conjugates_to_diag`), Lucas powers `BorelMat.pow_eq_lucas` with `borelLucasU_coprime_six`, & repeat-word `(v_2, v_3)` cocycle invariance (`repeatWord_cocycle_preserves_val2_val3`). |
+| `CollatzLean.InverseTreeQuantitativeDensity` | Inverse Syracuse path disjointness (`invSyracusePath_disjoint_of_ne`), Crandall `3 | n` dead-end & `2`-step trunk (`crandall_three_mul_dead_end`, `crandall_two_step_family_reaches_one`), & `UniformSyracuseBitLenDropAbove` `16M` convergence (`syracuse_bitLen_drop_16m_implies_collatz`). |
+| `CollatzLean.CyclePopcountThreeSynthesis` | Exact commutation `oddPart_iterCollatz_eq_iterSyracuse`, popcount-2 3-step boost (`iterSyracuse_three_two_pow_add_one`), amortized cycle popcount **`3o + 7`** & **`4o + 7`** carry law, `128`-bit `c[14]` (`2^16785921 < 3^10590737`), **`49,111`** global / **`7.648 × 10³⁰³`** `m ≤ 18` carry floors, & `master_phase25_cycle_obstructions`. |
 
 ## Build & Run
 

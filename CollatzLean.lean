@@ -86,6 +86,11 @@ import CollatzLean.SteinerTwoCircuitObstruction
 import CollatzLean.LorenzBorelEigenvalueRigidity
 import CollatzLean.ThreeAdicProfiniteMeasure
 import CollatzLean.AdelicProductCarrySynthesis
+import CollatzLean.SteinerGeneralCircuitVal
+import CollatzLean.AdelicUnitInvertibility
+import CollatzLean.BorelAdjugateRigidity
+import CollatzLean.InverseTreeQuantitativeDensity
+import CollatzLean.CyclePopcountThreeSynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -400,3 +405,30 @@ import CollatzLean.AdelicProductCarrySynthesis
 #print axioms CollatzLean.syracuse_cycle_runs_and_carries_36k_floor
 #print axioms CollatzLean.m_le_18_cycle_runs_and_carries_centillion_3x_floor
 #print axioms CollatzLean.master_phase24_cycle_obstructions
+#print axioms CollatzLean.one_circuit_trough_exact_val2
+#print axioms CollatzLean.m_circuit_affine_shift_eq
+#print axioms CollatzLean.steiner_m_circuit_exact_eq
+#print axioms CollatzLean.m_circuit_all_troughs_exact_val2
+#print axioms CollatzLean.repeatCircuits_collapses
+#print axioms CollatzLean.mul2Adic_inv_right
+#print axioms CollatzLean.ThreeAdicUnit.mul_right_inv
+#print axioms CollatzLean.adelic_lorenz_explicit_solution
+#print axioms CollatzLean.lorenz_integrality_iff_adelic_coherence
+#print axioms CollatzLean.IntBorelMat.adj_antihom
+#print axioms CollatzLean.IntBorelMat.adj_eigenbasis_conjugates_to_diag
+#print axioms CollatzLean.BorelMat.pow_eq_lucas
+#print axioms CollatzLean.borelLucasU_coprime_six
+#print axioms CollatzLean.repeatWord_cocycle_preserves_val2_val3
+#print axioms CollatzLean.invSyracusePath_disjoint_of_ne
+#print axioms CollatzLean.crandall_three_mul_dead_end
+#print axioms CollatzLean.crandall_two_step_family_reaches_one
+#print axioms CollatzLean.uniform_carry_avalanche_implies_bitLen_drop
+#print axioms CollatzLean.syracuse_bitLen_drop_16m_implies_collatz
+#print axioms CollatzLean.oddPart_iterCollatz_eq_iterSyracuse
+#print axioms CollatzLean.popcount_syracuseStep_le_two_mul
+#print axioms CollatzLean.iterSyracuse_three_two_pow_add_one
+#print axioms CollatzLean.conv_10590737_16785921
+#print axioms CollatzLean.nontrivial_cycle_carry_and_runs_10590737
+#print axioms CollatzLean.syracuse_cycle_runs_and_carries_49k_floor
+#print axioms CollatzLean.m_le_18_cycle_runs_and_carries_centillion_4x_floor
+#print axioms CollatzLean.master_phase25_cycle_obstructions

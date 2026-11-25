@@ -146,9 +146,16 @@ def main : IO Unit := do
   let detW := (wordToBorel [true, false, true]).det
   let v3Drift27 := val3 cDrift27
   let eigenP2 := (BorelMat.eigenbasis (wordToBorel [true, true, false, false, false, false])).det
+  let shiftC2 := circuitShiftDrift [(1, 2), (2, 1)]
+  let prod2Adic7 := (mul2Adic (TwoAdicInt.ofNat 7) (inv2Adic (TwoAdicInt.ofNat 7) (by decide))).approx 8
+  let z3U5 := ThreeAdicUnit.ofCoprime3 5 (by decide)
+  let prod3Adic5 := (ThreeAdicUnit.mul z3U5 (ThreeAdicUnit.inv z3U5)).approx 4
+  let lucas4 := borelLucasU 3 4 4
+  let crand2 := crandallNode 2
+  let syr2Pow7 := iterSyracuse 3 (2 ^ 7 + 1)
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-24 (88 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-25 (93 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -222,6 +229,11 @@ def main : IO Unit := do
   IO.println "  [Phase24] borel_eigenbasis_det_ge_five_of_odd_ge_two: Levi ben Gerson 2^e = 3^o + 1 => GL2(Z) eigenbasis iff trivial; det P >= 5"
   IO.println "  [Phase24] profinite_kolmogorov_cylinder_eq          : Z_3* inverse limit & Kolmogorov coherence across 243 -> 81 -> 27 -> 9"
   IO.println "  [Phase24] nontrivial_cycle_carry_and_runs_111202    : {2,3,6^perp} splitting + (111202,176251) slope + >= 36,828 / 5.736e303 carries"
+  IO.println "  [Phase25] m_circuit_all_troughs_exact_val2        : universal m-circuit val2(x_j+1)=a_j locking, shift drift, & repeat collapse"
+  IO.println "  [Phase25] mul2Adic_inv_right & ThreeAdicUnit.inv    : constructive Hensel Z_2* & Z_3* inverse groups + adelic Lorenz solution"
+  IO.println "  [Phase25] IntBorelMat.adj_eigenbasis_conjugates_to_diag : integer adjugate rigidity, borelLucasU_coprime_six, & cocycle val preservation"
+  IO.println "  [Phase25] crandall_two_step_family_reaches_one      : Crandall path disjointness, 3|n dead ends, & 16M bitLen-drop avalanche"
+  IO.println "  [Phase25] master_phase25_cycle_obstructions         : popcount-2 3-step boost (>=5) => 3o+7 / c[14] / 49,111 & 7.648e303 carries"
   IO.println "  [Bounded] collatz_verified_up_to_16777216           : all 1 <= n <= 16,777,216 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -338,6 +350,13 @@ def main : IO Unit := do
   IO.println s!"  * Z_3* unit monoid & Kolmogorov tower (243->9)   : (ofCoprime3 25) mod 243 = {z3_25}; cylinder ratios exact"
   IO.println s!"  * Borel eigenbasis P(w) & Levi ben Gerson        : det P(o=2,e=4)={eigenP2} (>= 5); (2,3)-unit det([T,F,T])=(v2={val2 detW}, v3={val3 detW}, c6={coprime6Part detW})"
   IO.println s!"  * (2,3,6^perp) drift & (111202,176251) carries   : v3(C_111(27))={v3Drift27}; global >= 36,828 carries, m<=18 >= 5.736e303"
+  IO.println ""
+  IO.println "Phase 25 Telemetry:"
+  IO.println s!"  * Universal m-circuit trough val2 & shift drift    : circuitShiftDrift [(1,2),(2,1)] = {shiftC2}"
+  IO.println s!"  * Constructive Z_2* & Z_3* Hensel unit groups      : (7 * 7^-1) mod 2^8 = {prod2Adic7}; (5 * 5^-1) mod 3^4 = {prod3Adic5}"
+  IO.println s!"  * Adjugate eigenbasis & Borel Lucas U_4            : U_4(3,4) = {lucas4}; repeat-word cocycle preserves (v2, v3)"
+  IO.println s!"  * Crandall inverse tree & uniform bitLen drop      : crandallNode(2) = {crand2} -> 1; 16M avalanche implies Collatz"
+  IO.println s!"  * Popcount-3 (3o+7), c[14], & 4o+7 carry upgrade   : iterSyracuse^3(2^7+1) = {syr2Pow7} (pop={popcount syr2Pow7}); global >= 49,111, m<=18 >= 7.648e303 carries"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"
