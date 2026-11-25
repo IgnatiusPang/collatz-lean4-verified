@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **53 modules** (Phases 1–17), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **58 modules** (Phases 1–18), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 53 Modules)
+## Module Inventory (All 58 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -68,6 +68,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.Convergent492k` | Convergents `(111202, 176251)` & `(190537, 301994)` at `M = 2^22`: `simons_de_weger_183_circuits_bound` (`m ≤ 183 ⇒ p ≥ 40,328`), `simons_de_weger_45_circuits_205k_bound` (`m ≤ 45 ⇒ p ≥ 205,078`), `simons_de_weger_15_circuits_492k_bound` (`m ≤ 15 ⇒ p ≥ 492,531`), Baker `m ≤ 13`, and Laurent `m ≤ 5` closure. |
 | `CollatzLean.AdelicRationalCycle` | Odd-unit cancellation (`mulNat2Adic_odd_injective`), prefix uniqueness (`unique_two_adic_periodic_of_prefix`), and `two_adic_periodic_ofNat_iff_lorenz_integrality` equating `ℤ₂` periodicity to `(2^p - 3^o) * n = D`. |
 | `CollatzLean.UniversalHaarShift` | Universal `3`-adic non-stationarity (`∀ k ≥ 2`): exact column-sum factorization `universal_mod3pow_colsum_formula`, exact `8 : 1` skew (`universal_mod3pow_eight_to_one_skew`), and `uniform_not_stationary_all_mod_three_pow`. |
+| `CollatzLean.PopcountNineA` | Nibble-based reflected Horner bit-cluster certifier (`certifyFast9`, leaf fuel `300`) discharging `g1 = 1` and `g1 ≥ 3` branches for `popcount = 9` (`pop9_branch_g1_eq_1`, `pop9_branch_g1_ge_3`). |
+| `CollatzLean.PopcountNineB` | Completion of `popcount ≤ 9` Horner automaton (`odd_popcount_le_nine_escapes_or_reaches_one`) proving every nontrivial cycle visits an odd integer with double-digit Hamming weight `10 ≤ popcount` (`no_nontrivial_cycle_odd_popcount_le_nine`). |
+| `CollatzLean.DropTreeMod262144` | Depth-18 binary `DropTree` modulo `262,144` (`dropsMod262144`) certifying `254,649 / 262,144` (`97.14%`) stopping-time density with `7,495` survivors (`stopping_time_density_mod_262144`). |
+| `CollatzLean.SuperConvergent166M` | Two-stage `64`-bit rational continued-fraction accelerator + `2^68` telescoping bootstrap (`m_circuit_bootstrap_two_pow_68`): `simons_de_weger_16_circuits_166m_bound` (`m ≤ 16 ⇒ A ≥ 64,497,107, S ≥ 102,225,496, p ≥ 166,722,603`), `steiner_one_circuit_166m_bound` (`n ≥ 2^64497107 - 1`), and both Baker & Laurent `m ≤ 16` closures. |
+| `CollatzLean.AdelicCocycleHeight` | Adelic `(2, 3)` Borel cocycle coprimality (`collatzDrift_mod_three_ne_zero`, `cycle_never_visits_multiple_of_three`, `odd_cycle_drift_coprime_six`), multi-step Arakelov carry-height laws (`iterSyracuse_bitLen_carry_sandwich`, `carry_sum_gt_two_steps_drops_value`), and `master_phase18_cycle_obstructions`. |
 
 ## Build & Run
 

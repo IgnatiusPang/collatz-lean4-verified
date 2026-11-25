@@ -51,6 +51,11 @@ import CollatzLean.Sieve4MB
 import CollatzLean.Convergent492k
 import CollatzLean.AdelicRationalCycle
 import CollatzLean.UniversalHaarShift
+import CollatzLean.PopcountNineA
+import CollatzLean.PopcountNineB
+import CollatzLean.DropTreeMod262144
+import CollatzLean.SuperConvergent166M
+import CollatzLean.AdelicCocycleHeight
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -227,3 +232,18 @@ import CollatzLean.UniversalHaarShift
 #print axioms CollatzLean.universal_mod3pow_colsum_formula
 #print axioms CollatzLean.universal_mod3pow_eight_to_one_skew
 #print axioms CollatzLean.uniform_not_stationary_all_mod_three_pow
+#print axioms CollatzLean.odd_popcount_le_nine_escapes_or_reaches_one
+#print axioms CollatzLean.no_nontrivial_cycle_odd_popcount_le_nine
+#print axioms CollatzLean.stopping_time_density_mod_262144
+#print axioms CollatzLean.m_circuit_bootstrap_two_pow_68
+#print axioms CollatzLean.simons_de_weger_16_circuits_166m_bound
+#print axioms CollatzLean.steiner_one_circuit_166m_bound
+#print axioms CollatzLean.baker_implies_no_nontrivial_le_sixteen_circuits
+#print axioms CollatzLean.laurent_implies_no_nontrivial_le_sixteen_circuits
+#print axioms CollatzLean.collatzDrift_mod_three_ne_zero
+#print axioms CollatzLean.cycle_never_visits_multiple_of_three
+#print axioms CollatzLean.odd_cycle_drift_coprime_six
+#print axioms CollatzLean.iterSyracuse_bitLen_carry_sandwich
+#print axioms CollatzLean.iterSyracuse_bitLen_le_add_steps
+#print axioms CollatzLean.carry_sum_gt_two_steps_drops_value
+#print axioms CollatzLean.master_phase18_cycle_obstructions

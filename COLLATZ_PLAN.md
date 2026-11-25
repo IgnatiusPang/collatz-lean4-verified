@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **53 machine-verified Lean 4 modules** (Phases 1–17, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **58 machine-verified Lean 4 modules** (Phases 1–18, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 53 Modules
+## Verified Status Across All 58 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -64,10 +64,15 @@ This document tracks all **53 machine-verified Lean 4 modules** (Phases 1–17, 
 | [CollatzLean/Convergent492k.lean](CollatzLean/Convergent492k.lean) | ✅ Verified (Phase 17B) | Convergents at `2^22`: **`m ≤ 183 ⇒ p ≥ 40,328`**, **`m ≤ 45 ⇒ p ≥ 205,078`**, **`m ≤ 15 ⇒ p ≥ 492,531`**, `EffectiveBaker23` **`m ≤ 13`**, & `EffectiveLaurent23` **`m ≤ 5`**. |
 | [CollatzLean/AdelicRationalCycle.lean](CollatzLean/AdelicRationalCycle.lean) | ✅ Verified (Phase 17C) | Odd-unit injectivity on `ℤ₂` (`mulNat2Adic_odd_injective`), prefix uniqueness (`unique_two_adic_periodic_of_prefix`), & Lorenz integrality `two_adic_periodic_ofNat_iff_lorenz_integrality`. |
 | [CollatzLean/UniversalHaarShift.lean](CollatzLean/UniversalHaarShift.lean) | ✅ Verified (Phase 17D) | Universal `3`-adic non-stationarity (`∀ k ≥ 2`): exact column-sum factorization, `8 : 1` skew (`universal_mod3pow_eight_to_one_skew`), & `uniform_not_stationary_all_mod_three_pow`. |
+| [CollatzLean/PopcountNineA.lean](CollatzLean/PopcountNineA.lean) | ✅ Verified (Phase 18A-1) | Reflected Horner `certifyFast9` automaton (`targetPop = 10`, leaf fuel `300`) discharging `g1 = 1` & `g1 ≥ 3` branches of `popcount = 9`. |
+| [CollatzLean/PopcountNineB.lean](CollatzLean/PopcountNineB.lean) | ✅ Verified (Phase 18A-2) | Global `popcount ≤ 9` cycle obstruction (`no_nontrivial_cycle_odd_popcount_le_nine`: every nontrivial cycle must hit **`10 ≤ popcount`**). |
+| [CollatzLean/DropTreeMod262144.lean](CollatzLean/DropTreeMod262144.lean) | ✅ Verified (Phase 18B) | Depth-18 binary `DropTree` modulo `262,144` certifying **`254,649 / 262,144` (`97.14%`)** stopping-time density (`7,495` survivors). |
+| [CollatzLean/SuperConvergent166M.lean](CollatzLean/SuperConvergent166M.lean) | ✅ Verified (Phase 18C) | `2^68` bootstrap + `64`-bit CF accelerator: **`m ≤ 16 ⇒ p ≥ 166,722,603`** (`A ≥ 64,497,107`), `1`-circuit `n ≥ 2^64497107 - 1`, & Baker/Laurent **`m ≤ 16`** closures. |
+| [CollatzLean/AdelicCocycleHeight.lean](CollatzLean/AdelicCocycleHeight.lean) | ✅ Verified (Phase 18D) | Adelic `3 ∤ C_k(n)` & `cycle_never_visits_multiple_of_three`, multi-step `iterSyracuse_bitLen_carry_sandwich`, & `master_phase18_cycle_obstructions`. |
 
 ---
 
 ## Remaining Open Problems Over $\mathbb{Z}_{>0}$
 
-1. **`NoNontrivialCycles` (and `EffectiveBaker23` / `EffectiveLaurent23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out integral periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift` and `two_adic_periodic_ofNat_iff_lorenz_integrality`). Phases 11–17 prove any nontrivial cycle must exceed `4,194,304`, visit `popcount ≥ 9`, have period `p ≥ 19,700` (**`p ≥ 40,328`** whenever `m ≤ 183`, **`p ≥ 205,078`** whenever `m ≤ 45`, **`p ≥ 492,531`** whenever `m ≤ 15`), obey `389 * o + 1 ≤ 665 * (∑ s_2(x_i) - ∑ c_{×3}(x_i))`, reach `p ≥ 287,455` (`1`-circuit), eliminate all `m ≤ 13`-circuit cycles under `EffectiveBaker23`, and eliminate all `m ≤ 5`-circuit cycles under `EffectiveLaurent23`.
+1. **`NoNontrivialCycles` (and `EffectiveBaker23` / `EffectiveLaurent23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out integral periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift` and `two_adic_periodic_ofNat_iff_lorenz_integrality`). Phases 11–18 prove any nontrivial cycle must exceed `4,194,304`, avoid `3ℤ` (`3 ∤ T^j(n)` and `gcd(C_p, 6) = 1`), visit double-digit `popcount ≥ 10`, have period `p ≥ 19,700` (**`p ≥ 40,328`** whenever `m ≤ 183`, **`p ≥ 205,078`** whenever `m ≤ 45`, **`p ≥ 166,722,603`** whenever `m ≤ 16`), obey `389 * o + 1 ≤ 665 * (∑ s_2(x_i) - ∑ c_{×3}(x_i))`, reach `p ≥ 166,722,603` & `n ≥ 2^64497107 - 1` (`1`-circuit), and eliminate all **`1 ≤ m ≤ 16`**-circuit cycles under **both** `EffectiveBaker23` and `EffectiveLaurent23`.
 2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt 4194304` potential (via `lyapunov_4m_implies_collatz`) preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently. While `korec_arbitrary_exponent_density_one` drops $n$ below $n^{p/q}$ for every $p/q > \log_4 3 \approx 0.792481$ at natural density $1$, extending contraction from density $1$ to every $n > 4{,}194{,}304$ remains open.
