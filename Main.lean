@@ -117,9 +117,13 @@ def main : IO Unit := do
   let invPath3 := invSyracusePath [1, 4]
   let bl21 := bitLen 21
   let blSyr21 := bitLen (syracuseStep 21) + addCarries (3 * 21) 1
+  let push27_2 := syracUniformPushMod3Pow 2 2
+  let push27_7 := syracUniformPushMod3Pow 2 7
+  let push81_2 := syracUniformPushMod3Pow 3 2
+  let push81_7 := syracUniformPushMod3Pow 3 7
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-16 (48 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-17 (53 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -159,7 +163,11 @@ def main : IO Unit := do
   IO.println "  [Phase16] simons_de_weger_low_circuits_high_period : m<=91 p>=40,328, m<=22 p>=205,078, 1-circuit a>=111,203, Baker m<=12"
   IO.println "  [Phase16] stationary_eigenvector_mod_81           : exact 54-state pi_81 (sum 2^54-1) & 81->27->9 projective coherence"
   IO.println "  [Phase16] supercritical_multiplier_expands_density_one : odd q >= 5 expands at density 1; Arakelov carry-height law"
-  IO.println "  [Bounded] collatz_verified_up_to_2097152            : all 1 <= n <= 2,097,152 reach 1 (pure kernel decide)"
+  IO.println "  [Phase17] nontrivial_cycle_min_period_19700         : DropTree 2^22 (4,194,304) sieve => p >= 19,700 (o >= 7,621)"
+  IO.println "  [Phase17] simons_de_weger_15_circuits_492k_bound    : m<=183 p>=40,328; m<=45 p>=205,078; m<=15 p>=492,531; Baker m<=13; Laurent m<=5"
+  IO.println "  [Phase17] unique_two_adic_periodic_of_prefix        : Z_2 odd-unit cancellation & Lorenz integrality (2^p - 3^o)*n = D"
+  IO.println "  [Phase17] uniform_not_stationary_all_mod_three_pow  : exact 8 : 1 Haar skew & non-stationarity across all (Z/3^kZ)* (k >= 2)"
+  IO.println "  [Bounded] collatz_verified_up_to_4194304            : all 1 <= n <= 4,194,304 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
   IO.println s!"  * n = 27  -> {s27} steps (even={e27}, odd={o27}), peak = {p27}"
@@ -227,6 +235,11 @@ def main : IO Unit := do
   IO.println "  * Convergents (79335,125743) & (111202,176251)   : m<=91 p>=40,328; m<=22 p>=205,078; 1-circuit p>=287,455; Baker m<=12"
   IO.println s!"  * (Z/81Z)* stationary tower & odd q>=5 rigidity  : pi_81 sum={stat81Sum} (81->27->9); q=1 drops, q>=5 explodes"
   IO.println s!"  * Inverse path & Arakelov bitLen sandwich (n=21) : invPath[1,4]={reprStr invPath3}, bitLen(21)={bl21}, Syr+c1={blSyr21}"
+  IO.println ""
+  IO.println "Phase 17 Telemetry (2^22 DropTree Sieve, 492k Convergents, Baker m<=13 / Laurent m<=5, Z_2 Lorenz & 3^k Haar Skew):"
+  IO.println "  * Mod-65536 DropTree sieve (1 <= n <= 4,194,304)  : oddSteps >= 7,621, evenSteps >= 12,079, p >= 19,700"
+  IO.println "  * Convergents (111202,176251) & (190537,301994)  : m<=183 p>=40,328; m<=45 p>=205,078; m<=15 p>=492,531; Baker m<=13; Laurent m<=5"
+  IO.println s!"  * Universal 3^k Haar 8:1 skew (k=2 & k=3)        : k=2 ({push27_2} == 8*{push27_7}), k=3 ({push81_2} == 8*{push81_7}), skew={(push81_2 == 8 * push81_7)}"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

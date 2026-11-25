@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **48 modules** (Phases 1–16), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **53 modules** (Phases 1–17), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 48 Modules)
+## Module Inventory (All 53 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -63,6 +63,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.StationaryMod81` | Exact 54-state `(ℤ/81ℤ)ˣ` left-eigenvector `stationaryMod81` (mass `2^54 - 1`), `uniform_not_stationary_mod_27`/`_81`, projective compatibility `81 → 27 → 9`, and geometric `ℓ¹` stationary convergence (`mod81_converges_to_stationary`). |
 | `CollatzLean.MultiplierRigidity` | Universal odd-multiplier phase transition: `q = 1` global convergence (`collatz_one_reaches_one`), general MGF (`mgf_mult_identity`), and density-1 expansion for every odd `q ≥ 5` (`supercritical_multiplier_expands_density_one`). |
 | `CollatzLean.SyracuseHeightLyapunov` | Multi-step inverse Syracuse completeness (`collatz_iff_inverse_syracuse_surjective`), exact Arakelov carry-height sandwich (`syracuse_bitLen_carry_sandwich`, `carry_avalanche_ge_three_drops_bitLen`), and unified `master_nontrivial_cycle_obstructions`. |
+| `CollatzLean.Sieve4MA` | Pruned binary `DropTree` Mod-65,536 quotient-range certifier covering `16k+7`, `16k+11`, `32k+15` across `q ∈ [32, 64)` (`[2^21, 2^22)`). |
+| `CollatzLean.Sieve4MB` | Depth-6 Mod-65,536 `DropTree` completion proving `collatz_verified_up_to_4194304` (`2^22`), `nontrivial_cycle_all_ge_4194305`, `lyapunov_4m_implies_collatz`, and `nontrivial_cycle_min_period_19700` (`o ≥ 7,621`, `e ≥ 12,079`, `p ≥ 19,700`). |
+| `CollatzLean.Convergent492k` | Convergents `(111202, 176251)` & `(190537, 301994)` at `M = 2^22`: `simons_de_weger_183_circuits_bound` (`m ≤ 183 ⇒ p ≥ 40,328`), `simons_de_weger_45_circuits_205k_bound` (`m ≤ 45 ⇒ p ≥ 205,078`), `simons_de_weger_15_circuits_492k_bound` (`m ≤ 15 ⇒ p ≥ 492,531`), Baker `m ≤ 13`, and Laurent `m ≤ 5` closure. |
+| `CollatzLean.AdelicRationalCycle` | Odd-unit cancellation (`mulNat2Adic_odd_injective`), prefix uniqueness (`unique_two_adic_periodic_of_prefix`), and `two_adic_periodic_ofNat_iff_lorenz_integrality` equating `ℤ₂` periodicity to `(2^p - 3^o) * n = D`. |
+| `CollatzLean.UniversalHaarShift` | Universal `3`-adic non-stationarity (`∀ k ≥ 2`): exact column-sum factorization `universal_mod3pow_colsum_formula`, exact `8 : 1` skew (`universal_mod3pow_eight_to_one_skew`), and `uniform_not_stationary_all_mod_three_pow`. |
 
 ## Build & Run
 

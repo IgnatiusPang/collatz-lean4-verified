@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **48 machine-verified Lean 4 modules** (Phases 1–16, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **53 machine-verified Lean 4 modules** (Phases 1–17, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 48 Modules
+## Verified Status Across All 53 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -59,10 +59,15 @@ This document tracks all **48 machine-verified Lean 4 modules** (Phases 1–16, 
 | [CollatzLean/StationaryMod81.lean](CollatzLean/StationaryMod81.lean) | ✅ Verified (Phase 16C) | Exact 54-state $(\mathbb{Z}/81\mathbb{Z})^\times$ eigenvector `π_81` (mass $2^{54}-1$), projective tower `81 → 27 → 9`, & exponential convergence (`mod81_converges_to_stationary`). |
 | [CollatzLean/MultiplierRigidity.lean](CollatzLean/MultiplierRigidity.lean) | ✅ Verified (Phase 16D) | Universal odd-multiplier phase transition: `q = 1` convergence (`collatz_one_reaches_one`), arbitrary odd-$q$ MGF, & density-1 expansion for every odd `q ≥ 5` (`supercritical_multiplier_expands_density_one`). |
 | [CollatzLean/SyracuseHeightLyapunov.lean](CollatzLean/SyracuseHeightLyapunov.lean) | ✅ Verified (Phase 16E) | Inverse Syracuse surjectivity equivalence (`collatz_iff_inverse_syracuse_surjective`), Arakelov carry-height law (`syracuse_bitLen_carry_sandwich`), & `master_nontrivial_cycle_obstructions`. |
+| [CollatzLean/Sieve4MA.lean](CollatzLean/Sieve4MA.lean) | ✅ Verified (Phase 17A-1) | Pruned binary `DropTree` Mod-65,536 quotient-range certifier covering `16k+7`, `16k+11`, `32k+15` over `q ∈ [32, 64)` (`[2^21, 2^22)`). |
+| [CollatzLean/Sieve4MB.lean](CollatzLean/Sieve4MB.lean) | ✅ Verified (Phase 17A-2) | `collatz_verified_up_to_4194304` (`2^22`), `lyapunov_4m_implies_collatz`, & global period **`p ≥ 19,700`** (`o ≥ 7,621, e ≥ 12,079`). |
+| [CollatzLean/Convergent492k.lean](CollatzLean/Convergent492k.lean) | ✅ Verified (Phase 17B) | Convergents at `2^22`: **`m ≤ 183 ⇒ p ≥ 40,328`**, **`m ≤ 45 ⇒ p ≥ 205,078`**, **`m ≤ 15 ⇒ p ≥ 492,531`**, `EffectiveBaker23` **`m ≤ 13`**, & `EffectiveLaurent23` **`m ≤ 5`**. |
+| [CollatzLean/AdelicRationalCycle.lean](CollatzLean/AdelicRationalCycle.lean) | ✅ Verified (Phase 17C) | Odd-unit injectivity on `ℤ₂` (`mulNat2Adic_odd_injective`), prefix uniqueness (`unique_two_adic_periodic_of_prefix`), & Lorenz integrality `two_adic_periodic_ofNat_iff_lorenz_integrality`. |
+| [CollatzLean/UniversalHaarShift.lean](CollatzLean/UniversalHaarShift.lean) | ✅ Verified (Phase 17D) | Universal `3`-adic non-stationarity (`∀ k ≥ 2`): exact column-sum factorization, `8 : 1` skew (`universal_mod3pow_eight_to_one_skew`), & `uniform_not_stationary_all_mod_three_pow`. |
 
 ---
 
 ## Remaining Open Problems Over $\mathbb{Z}_{>0}$
 
-1. **`NoNontrivialCycles` (and `EffectiveBaker23` / `EffectiveLaurent23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift`). Phases 11–16 prove any nontrivial cycle must exceed `2,097,152`, visit `popcount ≥ 9`, have period `p ≥ 12,824` (**`p ≥ 40,328`** whenever `m ≤ 91`, **`p ≥ 205,078`** whenever `m ≤ 22`), obey `389 * o + 1 ≤ 665 * (∑ s_2(x_i) - ∑ c_{×3}(x_i))`, reach `p ≥ 287,455` (`1`-circuit), eliminate all `m ≤ 12`-circuit cycles under `EffectiveBaker23`, and give explicit finiteness bounds for every `m ≥ 1` under `EffectiveLaurent23`.
-2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt 2097152` potential (or shortcut contraction `drift_contraction_above_2m_implies_collatz`) preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently (`lyapunov_implies_no_divergent_orbits`, `lyapunov_2m_implies_collatz`). While `korec_arbitrary_exponent_density_one` drops $n$ below $n^{p/q}$ for every $p/q > \log_4 3 \approx 0.792481$ (e.g. $n^{0.793}$) at natural density $1$, extending contraction from density $1$ to every $n > 2{,}097{,}152$ remains open.
+1. **`NoNontrivialCycles` (and `EffectiveBaker23` / `EffectiveLaurent23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out integral periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift` and `two_adic_periodic_ofNat_iff_lorenz_integrality`). Phases 11–17 prove any nontrivial cycle must exceed `4,194,304`, visit `popcount ≥ 9`, have period `p ≥ 19,700` (**`p ≥ 40,328`** whenever `m ≤ 183`, **`p ≥ 205,078`** whenever `m ≤ 45`, **`p ≥ 492,531`** whenever `m ≤ 15`), obey `389 * o + 1 ≤ 665 * (∑ s_2(x_i) - ∑ c_{×3}(x_i))`, reach `p ≥ 287,455` (`1`-circuit), eliminate all `m ≤ 13`-circuit cycles under `EffectiveBaker23`, and eliminate all `m ≤ 5`-circuit cycles under `EffectiveLaurent23`.
+2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt 4194304` potential (via `lyapunov_4m_implies_collatz`) preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently. While `korec_arbitrary_exponent_density_one` drops $n$ below $n^{p/q}$ for every $p/q > \log_4 3 \approx 0.792481$ at natural density $1$, extending contraction from density $1$ to every $n > 4{,}194{,}304$ remains open.

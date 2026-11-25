@@ -46,6 +46,11 @@ import CollatzLean.HigherConvergents
 import CollatzLean.StationaryMod81
 import CollatzLean.MultiplierRigidity
 import CollatzLean.SyracuseHeightLyapunov
+import CollatzLean.Sieve4MA
+import CollatzLean.Sieve4MB
+import CollatzLean.Convergent492k
+import CollatzLean.AdelicRationalCycle
+import CollatzLean.UniversalHaarShift
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -205,3 +210,20 @@ import CollatzLean.SyracuseHeightLyapunov
 #print axioms CollatzLean.syracuse_bitLen_carry_sandwich
 #print axioms CollatzLean.carry_avalanche_ge_three_drops_bitLen
 #print axioms CollatzLean.master_nontrivial_cycle_obstructions
+#print axioms CollatzLean.collatz_verified_up_to_4194304
+#print axioms CollatzLean.nontrivial_cycle_all_ge_4194305
+#print axioms CollatzLean.nontrivial_cycle_min_period_19700
+#print axioms CollatzLean.lyapunov_4m_implies_collatz
+#print axioms CollatzLean.simons_de_weger_183_circuits_bound
+#print axioms CollatzLean.simons_de_weger_45_circuits_205k_bound
+#print axioms CollatzLean.simons_de_weger_15_circuits_492k_bound
+#print axioms CollatzLean.baker_implies_no_nontrivial_le_thirteen_circuits
+#print axioms CollatzLean.laurent_implies_no_nontrivial_le_five_circuits
+#print axioms CollatzLean.mulNat2Adic_odd_injective
+#print axioms CollatzLean.two_adic_periodic_linear_eq
+#print axioms CollatzLean.unique_two_adic_periodic_of_prefix
+#print axioms CollatzLean.two_adic_periodic_ofNat_iff_lorenz_integrality
+#print axioms CollatzLean.syracUniformPush_agrees_mod9_mod27
+#print axioms CollatzLean.universal_mod3pow_colsum_formula
+#print axioms CollatzLean.universal_mod3pow_eight_to_one_skew
+#print axioms CollatzLean.uniform_not_stationary_all_mod_three_pow
