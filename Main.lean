@@ -132,9 +132,18 @@ def main : IO Unit := do
   let v2ScD6 := val2 scD6
   let drop8m27 := dropsMod8388608 27
   let towerMassOk := sumInt (projectTowerMod3Pow 2 2 stationaryMod81) == sumInt stationaryMod81
+  let stat243Sum := sumInt stationaryMod243
+  let proj243Ok :=
+    projectMod3Pow 4 stationaryMod243 ==
+      scaleVecNat 324518553658426744797554530058241 stationaryMod81
+  let scB6 := shortcutOrbitBorel 6 27
+  let scB6Det := BorelMat.det scB6
+  let scB6Ok :=
+    scB6.cocycle == scD6 &&
+      BorelMat.actVec scB6 (27, 1) == (2 ^ 6 * iterShortcut 6 27, 2 ^ 6)
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-22 (78 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-23 (83 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -198,6 +207,11 @@ def main : IO Unit := do
   IO.println "  [Phase22] nontrivial_cycle_min_period_31733         : 2-step 2^24 (16,777,216) sieve => p >= 31,733 (o >= 12,276)"
   IO.println "  [Phase22] simons_de_weger_18_circuits_googol_bound  : 768-bit CF c[204] => m<=18 p >= 1.650e102 (> Googol); x_min >= 2^9.37e97"
   IO.println "  [Phase22] master_phase22_cycle_obstructions         : m<=1037/305/183/61 ladder + iterated (Z/3^kZ)* profinite intertwining"
+  IO.println "  [Phase23] nontrivial_18_circuit_min_vertex_ge_864m  : (24727/15601)^m telescoping => m<=18 x_min + 1 >= 864,000,000"
+  IO.println "  [Phase23] simons_de_weger_18_circuits_centillion_bound : 2240-bit CF c[581] => m<=18 & m=1 p >= 4.942e303 (> Centillion)"
+  IO.println "  [Phase23] stationary_eigenvector_mod_243            : 162-state (Z/243Z)* stationary pi_243 (mass 2^162-1) -> pi_81 -> pi_27 -> pi_9"
+  IO.println "  [Phase23] BorelMat.cayley_hamilton                  : M^2 + det(M)I = tr(M)M, adelic det splitting, & shortcutOrbitBorel"
+  IO.println "  [Phase23] baker_implies_finiteness_for_every_m      : unconditional all-m EffectiveBaker23 finiteness + >= 1.118e303 runs at m<=18"
   IO.println "  [Bounded] collatz_verified_up_to_16777216           : all 1 <= n <= 16,777,216 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -302,6 +316,12 @@ def main : IO Unit := do
   IO.println "  * Unimodular convergents at 2^24 (16,777,218)    : m<=1037 p>=40,328; m<=305 p>=122,703; m<=183 p>=205,078; m<=61 p>=492,531"
   IO.println "  * 768-bit CF Super-Convergents c[204] (m<=18)    : A >= 6.385e101, S >= 1.012e102, p >= 1.650e102 (> Googol); m=1 p >= 1.65e102"
   IO.println s!"  * Iterated (Z/3^kZ)* profinite tower & carries   : projTower(2,2,pi_81) sum preserved={towerMassOk}; >= 3.735e101 runs at m<=18"
+  IO.println ""
+  IO.println "Phase 23 Telemetry:"
+  IO.println s!"  * (24727/15601)^m telescoping (m<=18)            : x_min + 1 >= 864,000,000; 2^1050 bootstrap -> x_min >= 2^2.807e299"
+  IO.println "  * 2240-bit CF Super-Convergents c[581] (m<=18)   : A >= 1.912e303, S >= 3.030e303, p >= 4.942e303 (> Centillion); >= 1.118e303 runs"
+  IO.println s!"  * (Z/243Z)* stationary eigenvector & proj tower  : sum(pi_243)={stat243Sum}, proj243->81 exact={proj243Ok}"
+  IO.println s!"  * Borel det, Cayley-Hamilton & shortcutOrbitBorel: det(scBorel(6,27))={scB6Det}, projective orbit & cocycle={scB6Ok}"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

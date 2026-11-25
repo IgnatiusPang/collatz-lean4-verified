@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **78 modules** (Phases 1–22), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **83 modules** (Phases 1–23), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 78 Modules)
+## Module Inventory (All 83 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -93,6 +93,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.Convergent16M1000` | Unimodular CF convergents at `M = 16,777,218` (`simons_de_weger_1037_circuits_bound`, `simons_de_weger_305_circuits_122k_bound`, `simons_de_weger_183_circuits_205k_bound`, `simons_de_weger_61_circuits_492k_bound`): **`m ≤ 1,037 ⇒ p ≥ 40,328`**, **`m ≤ 305 ⇒ p ≥ 122,703`**, **`m ≤ 183 ⇒ p ≥ 205,078`**, & **`m ≤ 61 ⇒ p ≥ 492,531`**. |
 | `CollatzLean.SuperConvergentGoogol` | `768`-bit CF super-convergent cascade `c[12]..c[204]` + `2^400` bootstrap (`m_circuit_bootstrap_18_two_pow_400`): **`m ≤ 18 ⇒ A ≥ 6.385 × 10¹⁰¹`**, **`S ≥ 1.012 × 10¹⁰²`**, **`p ≥ 1.650 × 10¹⁰²`** (`> Googol`, `simons_de_weger_18_circuits_googol_bound`), `steiner_one_circuit_googol_bound`, & `x_min_exp_tower_18_circuits` (`2^(9.37 × 10⁹⁷)`). |
 | `CollatzLean.ProfiniteStationarySynthesis` | Multi-step profinite projection `projectTowerMod3Pow`, `t`-step iterated matrix intertwining (`projectMod3Pow_intertwines_iterMatVecMul`), `2^24` / Googol carry floors (`≥ 7,181` runs globally; `≥ 3.735 × 10¹⁰¹` runs at `m ≤ 18`), & `master_phase22_cycle_obstructions`. |
+| `CollatzLean.Telescoping24727` | `(24727/15601)` sharp affine & vertex circuit telescoping (`one_circuit_sharp_24727_15601`, `m_circuit_vertex_telescoping_24727`) pushing the unconditional `m ≤ 18` minimum-vertex obstruction to **`864,000,000 ≤ x_min + 1`** (`nontrivial_18_circuit_min_vertex_ge_864m`). |
+| `CollatzLean.SuperConvergentCentillion` | `2240`-bit CF super-convergent cascade `c[12]..c[581]` + `2^1050` bootstrap (`m_circuit_bootstrap_18_two_pow_1050`): **`m ≤ 18 ⇒ A ≥ 1.912 × 10³⁰³`**, **`S ≥ 3.030 × 10³⁰³`**, **`p ≥ 4.942 × 10³⁰³`** (`> Centillion`, `simons_de_weger_18_circuits_centillion_bound`), `steiner_one_circuit_centillion_bound`, & `x_min_exp_tower_centillion_18_circuits` (`2^(2.807 × 10²⁹⁹)`). |
+| `CollatzLean.StationaryMod243` | Exact 162-state `(ℤ/243ℤ)ˣ` left-eigenvector `stationaryMod243` (mass `2^162 - 1`), `uniform_not_stationary_mod_243`, projective compatibility `243 → 81 → 27 → 9` (`S81`/`S27`/`S9`), & geometric `ℓ¹` stationary convergence (`mod243_converges_to_stationary`). |
+| `CollatzLean.BorelCohomologyDeterminant` | Borel `GL₂(ℚ)` determinant multiplicativity (`BorelMat.det_mul`), universal Cayley–Hamilton identity `M² + det(M)·I = tr(M)·M` (`BorelMat.cayley_hamilton`), adelic `det` splitting (`wordToBorel_det_adelic_splitting`), power-cocycle eigenvector integrality (`repeatWord_preserves_lorenz_integrality`), & compressed `shortcutOrbitBorel`. |
+| `CollatzLean.CentillionCarrySynthesis` | Unconditional all-`m` `EffectiveBaker23` effective finiteness (`baker_implies_finiteness_for_every_m`), `m ≤ 18` Centillion runs/carries floor (`≥ 1.118 × 10³⁰³` runs, `≥ 3.824 × 10³⁰³` carries), & `master_phase23_cycle_obstructions`. |
 
 ## Build & Run
 

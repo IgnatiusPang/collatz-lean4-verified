@@ -76,6 +76,11 @@ import CollatzLean.StreamSieve16M
 import CollatzLean.Convergent16M1000
 import CollatzLean.SuperConvergentGoogol
 import CollatzLean.ProfiniteStationarySynthesis
+import CollatzLean.Telescoping24727
+import CollatzLean.SuperConvergentCentillion
+import CollatzLean.StationaryMod243
+import CollatzLean.BorelCohomologyDeterminant
+import CollatzLean.CentillionCarrySynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -346,3 +351,18 @@ import CollatzLean.ProfiniteStationarySynthesis
 #print axioms CollatzLean.syracuse_cycle_runs_and_carries_16m_floor
 #print axioms CollatzLean.m_le_18_cycle_runs_and_carries_googol_floor
 #print axioms CollatzLean.master_phase22_cycle_obstructions
+#print axioms CollatzLean.m_circuit_affine_telescoping_24727
+#print axioms CollatzLean.nontrivial_18_circuit_min_vertex_ge_864m
+#print axioms CollatzLean.simons_de_weger_18_circuits_centillion_bound
+#print axioms CollatzLean.x_min_exp_tower_centillion_18_circuits
+#print axioms CollatzLean.stationary_eigenvector_mod_243
+#print axioms CollatzLean.stationary_projective_compat_243_to_81
+#print axioms CollatzLean.mod243_converges_to_stationary
+#print axioms CollatzLean.BorelMat.det_mul
+#print axioms CollatzLean.BorelMat.cayley_hamilton
+#print axioms CollatzLean.wordToBorel_det_adelic_splitting
+#print axioms CollatzLean.borel_pow_eigenvalue_cocycle_law
+#print axioms CollatzLean.shortcutOrbitBorel_eq_invariants
+#print axioms CollatzLean.baker_implies_finiteness_for_every_m
+#print axioms CollatzLean.m_le_18_cycle_runs_and_carries_centillion_floor
+#print axioms CollatzLean.master_phase23_cycle_obstructions
