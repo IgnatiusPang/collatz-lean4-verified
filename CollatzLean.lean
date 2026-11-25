@@ -41,6 +41,11 @@ import CollatzLean.CircuitTelescoping
 import CollatzLean.PopcountEight
 import CollatzLean.StationaryMod3Pow
 import CollatzLean.InverseTreeLyapunov
+import CollatzLean.ArbitrarySublinear
+import CollatzLean.HigherConvergents
+import CollatzLean.StationaryMod81
+import CollatzLean.MultiplierRigidity
+import CollatzLean.SyracuseHeightLyapunov
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -173,3 +178,30 @@ import CollatzLean.InverseTreeLyapunov
 #print axioms CollatzLean.crandall_one_step_family_reaches_one
 #print axioms CollatzLean.lyapunov_2m_implies_collatz
 #print axioms CollatzLean.drift_contraction_above_2m_implies_collatz
+#print axioms CollatzLean.universal_mgf_tilt_gap
+#print axioms CollatzLean.general_tilted_mgf_decay
+#print axioms CollatzLean.sublinear_pq_contraction
+#print axioms CollatzLean.korec_arbitrary_exponent_density_one
+#print axioms CollatzLean.sublinear_four_fifths_density_one
+#print axioms CollatzLean.sublinear_793_1000_density_one
+#print axioms CollatzLean.simons_de_weger_91_circuits_bound
+#print axioms CollatzLean.simons_de_weger_low_circuits_high_period
+#print axioms CollatzLean.steiner_one_circuit_high_bound
+#print axioms CollatzLean.baker_implies_no_nontrivial_le_twelve_circuits
+#print axioms CollatzLean.uniform_not_stationary_mod_27
+#print axioms CollatzLean.uniform_not_stationary_mod_81
+#print axioms CollatzLean.stationary_eigenvector_mod_81
+#print axioms CollatzLean.stationary_projective_compat_81_to_27
+#print axioms CollatzLean.stationary_projective_compat_81_to_9
+#print axioms CollatzLean.mod81_converges_to_stationary
+#print axioms CollatzLean.collatz_one_reaches_one
+#print axioms CollatzLean.iterShortcutMult_lower_bound
+#print axioms CollatzLean.mgf_mult_identity
+#print axioms CollatzLean.supercritical_multiplier_expands_density_one
+#print axioms CollatzLean.invSyracusePath_sound
+#print axioms CollatzLean.odd_reaches_one_iff_in_inverse_tree
+#print axioms CollatzLean.collatz_iff_inverse_syracuse_surjective
+#print axioms CollatzLean.bitLen_oddPart_add_val2
+#print axioms CollatzLean.syracuse_bitLen_carry_sandwich
+#print axioms CollatzLean.carry_avalanche_ge_three_drops_bitLen
+#print axioms CollatzLean.master_nontrivial_cycle_obstructions

@@ -113,9 +113,13 @@ def main : IO Unit := do
   let stat27Sum := sumInt stationaryMod27
   let crandall5 := invSyracuse 10 1
   let crandall5Syr := syracuseStep crandall5
+  let stat81Sum := sumInt stationaryMod81
+  let invPath3 := invSyracusePath [1, 4]
+  let bl21 := bitLen 21
+  let blSyr21 := bitLen (syracuseStep 21) + addCarries (3 * 21) 1
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-15 (43 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-16 (48 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -151,6 +155,10 @@ def main : IO Unit := do
   IO.println "  [Phase15] baker_implies_no_nontrivial_le_nine_circuits : (27/17) circuit telescoping => Baker m<=9 & all-m Laurent bounds"
   IO.println "  [Phase15] no_nontrivial_cycle_odd_popcount_le_eight : Horner popcount<=8 exclusion => every cycle hits popcount >= 9"
   IO.println "  [Phase15] stationary_exponential_convergence        : skewed (Z/9Z)* & (Z/27Z)* eigenvectors + 2^21 inverse tree & Lyapunov"
+  IO.println "  [Phase16] korec_arbitrary_exponent_density_one    : universal log_4(3) contraction (n^0.793) at natural density 1"
+  IO.println "  [Phase16] simons_de_weger_low_circuits_high_period : m<=91 p>=40,328, m<=22 p>=205,078, 1-circuit a>=111,203, Baker m<=12"
+  IO.println "  [Phase16] stationary_eigenvector_mod_81           : exact 54-state pi_81 (sum 2^54-1) & 81->27->9 projective coherence"
+  IO.println "  [Phase16] supercritical_multiplier_expands_density_one : odd q >= 5 expands at density 1; Arakelov carry-height law"
   IO.println "  [Bounded] collatz_verified_up_to_2097152            : all 1 <= n <= 2,097,152 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -213,6 +221,12 @@ def main : IO Unit := do
   IO.println "  * Sharp (27/17) circuit telescoping              : EffectiveBaker23 excludes m <= 9 circuits; EffectiveLaurent23 bounds all m >= 1"
   IO.println "  * Popcount <= 8 exclusion (10 Horner sub-trees)  : every nontrivial cycle must visit popcount >= 9"
   IO.println s!"  * Skewed 3-adic stationary eigenvectors          : pi_9 sum={stat9Sum} (pi_27 sum={stat27Sum}), invSyr(10,1)={crandall5} -> {crandall5Syr}"
+  IO.println ""
+  IO.println "Phase 16 Telemetry (Universal Korec log_4(3), 205k Convergents, Pi_81 Tower, q>=5 Explosion, Arakelov Height):"
+  IO.println "  * Korec universal log_4(3) threshold             : 3^1000 < 4^793 => T^s(n) < n^{0.793} & n^{0.80} at density 1"
+  IO.println "  * Convergents (79335,125743) & (111202,176251)   : m<=91 p>=40,328; m<=22 p>=205,078; 1-circuit p>=287,455; Baker m<=12"
+  IO.println s!"  * (Z/81Z)* stationary tower & odd q>=5 rigidity  : pi_81 sum={stat81Sum} (81->27->9); q=1 drops, q>=5 explodes"
+  IO.println s!"  * Inverse path & Arakelov bitLen sandwich (n=21) : invPath[1,4]={reprStr invPath3}, bitLen(21)={bl21}, Syr+c1={blSyr21}"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

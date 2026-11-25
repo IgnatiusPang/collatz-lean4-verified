@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **43 modules** (Phases 1–15), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **48 modules** (Phases 1–16), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 43 Modules)
+## Module Inventory (All 48 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -58,6 +58,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.PopcountEight` | Reflected 10-branch Horner `popcount ≤ 8` cycle exclusion (`no_nontrivial_cycle_odd_popcount_le_eight`, forcing `9 ≤ popcount`). |
 | `CollatzLean.StationaryMod3Pow` | Non-uniformity of Haar measure modulo `9`, exact integer left-eigenvectors `π_9` & `π_27` with projective compatibility (`stationary_projective_compat_27_to_9`), and exponential `ℓ¹` stationary convergence (`stationary_exponential_convergence`). |
 | `CollatzLean.InverseTreeLyapunov` | Crandall–Applegate–Lagarias inverse Syracuse preimages (`invSyracuse_sound`, `invSyracuse_injective`, `invSyracuse_infinite_branches`, `crandall_one_step_family_reaches_one`) and `2^21` core completion (`lyapunov_2m_implies_collatz`, `drift_contraction_above_2m_implies_collatz`). |
+| `CollatzLean.ArbitrarySublinear` | Universal Korec `log₄(3)` sublinear contraction (`universal_mgf_tilt_gap`, `korec_arbitrary_exponent_density_one`): for every `3^q < 4^p`, `(iterCollatz s n)^q < n^p` at density `1` (`n^{0.80}`, `n^{0.793}`). |
+| `CollatzLean.HigherConvergents` | Higher convergents `(15601, 24727)`..`(111202, 176251)`: `simons_de_weger_91_circuits_bound` (`m ≤ 91, p ≥ 40,328`), `simons_de_weger_low_circuits_high_period` (`m ≤ 22 ⇒ p ≥ 205,078`), `steiner_one_circuit_high_bound` (`a ≥ 111,203, p ≥ 287,455`), and `EffectiveBaker23` `m ≤ 12` closure. |
+| `CollatzLean.StationaryMod81` | Exact 54-state `(ℤ/81ℤ)ˣ` left-eigenvector `stationaryMod81` (mass `2^54 - 1`), `uniform_not_stationary_mod_27`/`_81`, projective compatibility `81 → 27 → 9`, and geometric `ℓ¹` stationary convergence (`mod81_converges_to_stationary`). |
+| `CollatzLean.MultiplierRigidity` | Universal odd-multiplier phase transition: `q = 1` global convergence (`collatz_one_reaches_one`), general MGF (`mgf_mult_identity`), and density-1 expansion for every odd `q ≥ 5` (`supercritical_multiplier_expands_density_one`). |
+| `CollatzLean.SyracuseHeightLyapunov` | Multi-step inverse Syracuse completeness (`collatz_iff_inverse_syracuse_surjective`), exact Arakelov carry-height sandwich (`syracuse_bitLen_carry_sandwich`, `carry_avalanche_ge_three_drops_bitLen`), and unified `master_nontrivial_cycle_obstructions`. |
 
 ## Build & Run
 
