@@ -106,6 +106,11 @@ import CollatzLean.SixAdicBorelMonoid
 import CollatzLean.SyracuseRisingRail
 import CollatzLean.PopcountFourClassification
 import CollatzLean.NineHalfPopcountElevenHalfCarry
+import CollatzLean.HigherConvergentC28C33
+import CollatzLean.SixAdicBorelSpectral
+import CollatzLean.CircuitTroughPopcount
+import CollatzLean.PopcountFourFourLag
+import CollatzLean.FivePopcountSixCarrySynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -530,3 +535,32 @@ import CollatzLean.NineHalfPopcountElevenHalfCarry
 #print axioms CollatzLean.syracuse_cycle_runs_and_carries_78k_floor
 #print axioms CollatzLean.m_le_18_cycle_runs_and_carries_ten_centillion_floor
 #print axioms CollatzLean.master_phase28_cycle_obstructions
+#print axioms CollatzLean.conv_52449289519716_83130157078217
+#print axioms CollatzLean.conv_431166034846567_683381996816440
+#print axioms CollatzLean.conv_483615324366283_766512153894657
+#print axioms CollatzLean.conv_5750934602875680_9115015689657667
+#print axioms CollatzLean.conv_6234549927241963_9881527843552324
+#print axioms CollatzLean.conv_130441933147714940_206745572560704147
+#print axioms CollatzLean.convergent_c32_c33_bracket
+#print axioms CollatzLean.cycle_c32_even_odd_slope
+#print axioms CollatzLean.nontrivial_cycle_runs_c32_bound
+#print axioms CollatzLean.SixAdicBorelMat.proj_partition_of_unity
+#print axioms CollatzLean.SixAdicBorelMat.proj_orthogonality
+#print axioms CollatzLean.SixAdicBorelMat.proj_quasi_idempotent
+#print axioms CollatzLean.SixAdicBorelMat.spectral_resolution
+#print axioms CollatzLean.shrinkingGap_mul_inv
+#print axioms CollatzLean.SixAdicBorelMat.true_idempotent_decomposition
+#print axioms CollatzLean.sixAdic_trueProj2_projects_to_lorenz
+#print axioms CollatzLean.popcount_two_pow_sub_one
+#print axioms CollatzLean.popcount_two_pow_mul_sub_one
+#print axioms CollatzLean.rising_rail_step_popcount
+#print axioms CollatzLean.steiner_circuit_trough_popcount_eq
+#print axioms CollatzLean.m_circuit_trough_popcount_sum_ge_odd
+#print axioms CollatzLean.m_circuit_exists_trough_popcount_mul_ge_odd
+#print axioms CollatzLean.m_le_18_exists_vertex_centillion_popcount
+#print axioms CollatzLean.odd_popcount_three_nine_or_ten_eleven_step
+#print axioms CollatzLean.odd_popcount_four_four_lag_classification
+#print axioms CollatzLean.nontrivial_cycle_five_popcount_six_carry_c32
+#print axioms CollatzLean.syracuse_cycle_runs_and_carries_85k_floor
+#print axioms CollatzLean.m_le_18_cycle_runs_and_carries_6x_centillion_floor
+#print axioms CollatzLean.master_phase29_cycle_obstructions

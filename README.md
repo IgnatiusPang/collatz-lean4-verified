@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **108 modules** (Phases 1–28), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **113 modules** (Phases 1–29), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 108 Modules)
+## Module Inventory (All 113 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -123,6 +123,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.SyracuseRisingRail` | Universal `e`-step `v₂ = 1` rising Syracuse rail (`syracuseStep_two_pow_mul_sub_one_rail`, `iterSyracuse_two_pow_mul_sub_one_rail`, `iterSyracuse_exit_rising_rail`), Mersenne `2^p - 1` exit law (`mersenne_syracuse_rising_rail`), Steiner `m`-circuit Syracuse correspondence (`steiner_circuit_eq_syracuse_steps`, `m_circuit_cycle_eq_syracuse_orbit`). |
 | `CollatzLean.PopcountFourClassification` | Upgraded `popcount = 3` `(3, 11)` dichotomy (`odd_popcount_three_three_or_eleven_step`: `7 ≤ s₂(S³ z) ∨ 11 ≤ s₂(S¹¹ z)`) & first-ever `popcount = 4` `(1, 9)` dichotomy (`odd_popcount_four_one_or_nine_step`: `5 ≤ s₂(S z) ∨ 9 ≤ s₂(S⁹ z) ≤ 10`) above `2²⁵`. |
 | `CollatzLean.NineHalfPopcountElevenHalfCarry` | Half-integer **`9*o + 5`** popcount & **`11*o + 5`** carry laws (`nontrivial_cycle_nine_half_popcount_eleven_half_carry_c26`), **`78,493`** global (`64,222` pop / `8,348` runs) & **`1.0516 × 10³⁰⁴`** `m ≤ 18` Ten-Centillion `(11/2)×` carry floors (`m_le_18_cycle_runs_and_carries_ten_centillion_floor`), & `master_phase28_cycle_obstructions`. |
+| `CollatzLean.HigherConvergentC28C33` | `128`-bit binary-squaring CF cascade `c[28]..c[33]` up to `206Q`-scale (`conv_6234549927241963_9881527843552324`, `conv_130441933147714940_206745572560704147`, `convergent_c32_c33_bracket`), global `c[32]` slope (`cycle_c32_even_odd_slope`), & `c[32]` Kummer runs/carry-deficit law (`nontrivial_cycle_runs_c32_bound`). |
+| `CollatzLean.SixAdicBorelSpectral` | True profinite idempotent spectral decomposition on `B₂(ℤ₆)` (`proj3`, `proj2`, `spectral_resolution`), constructive shrinking spectral-gap inverse `(2^p - 3^o)⁻¹ ∈ ℤ₆` (`shrinkingGapInv`, `shrinkingGap_mul_inv`), exact unscaled orthogonal idempotents (`true_idempotent_decomposition`), & universal affine collapse `sixAdic_trueProj2_projects_to_lorenz`. |
+| `CollatzLean.CircuitTroughPopcount` | Exact rising-rail Hamming weights (`popcount_two_pow_sub_one`, `popcount_two_pow_mul_sub_one`, `rising_rail_step_popcount`), trough identity (`steiner_circuit_trough_popcount_eq`), `m`-circuit trough sum (`m_circuit_trough_popcount_sum_ge_odd`), & single-vertex **`1.0622 × 10³⁰²`** popcount floor (`m_le_18_exists_vertex_centillion_popcount`). |
+| `CollatzLean.PopcountFourFourLag` | Upgraded `popcount = 3` `(3, 11)` dichotomy (`odd_popcount_three_nine_or_ten_eleven_step`: `s₂(S³ z) = 9 ∨ 10 ≤ s₂(S¹¹ z)`) & complete `4`-lag `(1, 2, 3, 9)` `popcount = 4` dichotomy (`odd_popcount_four_four_lag_classification`) above `2²⁵`. |
+| `CollatzLean.FivePopcountSixCarrySynthesis` | Integer **`5*o + 1`** popcount & **`6*o + 1`** carry laws (`nontrivial_cycle_five_popcount_six_carry_c32`), **`85,627`** global (`71,356` pop / `8,348` runs) & **`1.1472 × 10³⁰⁴`** `m ≤ 18` Centillion `6×` carries (`m_le_18_cycle_runs_and_carries_6x_centillion_floor`), & `master_phase29_cycle_obstructions`. |
 
 ## Build & Run
 
