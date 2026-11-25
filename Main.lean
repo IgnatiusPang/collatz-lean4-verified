@@ -125,9 +125,12 @@ def main : IO Unit := do
   let syr27_5 := iterSyracuse 5 27
   let bl27 := bitLen 27
   let blSyr27_5 := bitLen syr27_5
+  let cDrift27 := collatzDrift s27 27
+  let v2Drift27 := val2 cDrift27
+  let oddDrift27Mod3 := oddPart cDrift27 % 3
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-19 (63 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-20 (68 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -179,6 +182,10 @@ def main : IO Unit := do
   IO.println "  [Phase19] simons_de_weger_30_circuits_492k_bound    : m<=375 p>=40,328; m<=91 (incl. m<=68) p>=205,078; m<=30 p>=492,531"
   IO.println "  [Phase19] simons_de_weger_17_circuits_29t_bound     : 128-bit CF cascade => m<=17 p>=29,912,458,879,543; Baker & Laurent m<=17"
   IO.println "  [Phase19] uniform_carry_avalanche_8m_implies_collatz : UniformCarryAvalancheAbove 8388608 => CollatzConjecture"
+  IO.println "  [Phase20] stopping_time_density_mod_2097152         : StreamDropTree 2^21 => 2,050,541 / 2,097,152 = 97.78% (46,611 survivors)"
+  IO.println "  [Phase20] x_min_floor_525m_at_18_circuits           : affine (485/306) telescoping => 525,000,000 <= x_min + 1"
+  IO.println "  [Phase20] simons_de_weger_18_circuits_octillion_bound : 256-bit CF c[51] => m<=18 p >= 2.249e27; Baker & Laurent m<=18"
+  IO.println "  [Phase20] universal_mod3pow_exponential_tv_decay    : universal (Z/3^kZ)* Dobrushin contraction & mixing (all k >= 2)"
   IO.println "  [Bounded] collatz_verified_up_to_8388608            : all 1 <= n <= 8,388,608 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -264,6 +271,12 @@ def main : IO Unit := do
   IO.println "  * Convergents at 2^23 (8,388,609)                : m<=375 p>=40,328; m<=91 (and m<=68) p>=205,078; m<=30 p>=492,531"
   IO.println "  * 128-bit CF Super-Convergents (m <= 17)         : A >= 11,571,718,688,839, S >= 18,340,740,190,704, p >= 29,912,458,879,543"
   IO.println "  * Baker & Laurent closures + cycle carry floor   : both close m<=17; >= 6,014 onesRuns & >= 20,562 carries"
+  IO.println ""
+  IO.println "Phase 20 Telemetry (2^21 StreamDropTree 97.78%, 485/306 Telescoping, 2.249e27 CF Cascade, Universal (Z/3^kZ)* Mixing):"
+  IO.println "  * Streaming DropTree mod 2^20 & 2^21             : 1,021,248 / 1,048,576 (97.39%, 27,328 surv) & 2,050,541 / 2,097,152 (97.78%, 46,611 surv)"
+  IO.println "  * Affine (485/306) telescoping & 2^145 bootstrap : 525,000,000 <= x_min+1 => 2^145 <= x_min+1 at m<=18"
+  IO.println "  * 256-bit CF Super-Convergents c[51] (m <= 18)   : A >= 870,121,826,425,948,596,728,844,073, p >= 2,249,232,292,370,079,883,216,574,725"
+  IO.println s!"  * Universal (Z/3^kZ)* mixing & v_2(C_p) bridge   : all k>=2 Dobrushin contraction; v_2(C_{s27}(27))={v2Drift27}, oddPart%3={oddDrift27Mod3}"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **63 modules** (Phases 1–19), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **68 modules** (Phases 1–20), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 63 Modules)
+## Module Inventory (All 68 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -78,6 +78,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.Convergent8M` | `2^23` convergent escalation: `simons_de_weger_375_circuits_bound` (`m ≤ 375 ⇒ p ≥ 40,328`), `simons_de_weger_91_circuits_205k_bound` (`m ≤ 91 ⇒ p ≥ 205,078`), `simons_de_weger_68_circuits_205k_bound` (`m ≤ 68 ⇒ p ≥ 205,078`), and `simons_de_weger_30_circuits_492k_bound` (`m ≤ 30 ⇒ p ≥ 492,531`). |
 | `CollatzLean.SuperConvergent29T` | `128`-bit rational CF cascade `c[12]..c[25]` + polymorphic unimodular advance (`cf_unimodular_advance`) and `2^68` bootstrap: `simons_de_weger_17_circuits_29t_bound` (`m ≤ 17 ⇒ A ≥ 11,571,718,688,839, S ≥ 18,340,740,190,704, p ≥ 29,912,458,879,543`), `steiner_one_circuit_29t_bound`, and both Baker & Laurent `m ≤ 17` closures. |
 | `CollatzLean.AdelicCarrySynthesis` | Adelic `3 ∤ shortcutDrift`, `lorenz_denominator_coprime_six`, `syracuse_cycle_runs_and_carries_8m_floor` (`≥ 6,014` runs, `≥ 20,562` carries), `uniform_carry_avalanche_8m_implies_collatz`, and `master_phase19_cycle_obstructions`. |
+| `CollatzLean.StreamDropTree2M` | Single-pass streaming binary `DropTree` (`streamDrops`, `streamSurvCount`) certifying **`1,021,248 / 1,048,576` (`97.39%`)** mod `2^20` and **`2,050,541 / 2,097,152` (`97.78%`)** mod `2^21` (`46,611` survivors). |
+| `CollatzLean.AffineTelescoping485` | Affine-sharpened `(485/306)` circuit telescoping (`one_circuit_sharp_485_306`, `m_circuit_affine_telescoping_485`), `x_min_pow2_floor_18` (`e = 6,810`), and **`525,000,000 ≤ x_min + 1`** at `m ≤ 18` (`x_min_floor_525m_at_18_circuits`). |
+| `CollatzLean.SuperConvergentOctillion` | `256`-bit CF cascade `c[12]..c[51]` + `2^145` bootstrap (`m_circuit_bootstrap_18_two_pow_145`): **`m ≤ 18 ⇒ A ≥ 870,121,826,425,948,596,728,844,073`**, **`p ≥ 2,249,232,292,370,079,883,216,574,725`** (`> 2.249` octillion!), `steiner_one_circuit_octillion_bound`, and both Baker & Laurent **`m ≤ 18`** closures. |
+| `CollatzLean.UniversalMod3PowMixing` | Universal `(ℤ/3^kℤ)ˣ` mixing for **all `k ≥ 2`**: primitive generator `two_pow_generates_units_mod_three_pow`, positivity `syracForwardWeight_pos_all_mod_three_pow`, Dobrushin contraction `universal_dobrushin_contraction_all_mod_three_pow`, and exponential TV decay (`universal_mod3pow_exponential_tv_decay`). |
+| `CollatzLean.AdelicValuationBridge` | Cycle `2`-adic drift invariance **`val2 (collatzDrift p x) = val2 x`** & coprime-`6` splitting (`cycle_collatzDrift_val2_and_oddPart`), octillion `m ≤ 18` runs/carries floor (`≥ 5.08 × 10²⁶` runs, `≥ 1.74 × 10²⁷` carries), and `master_phase20_cycle_obstructions`. |
 
 ## Build & Run
 

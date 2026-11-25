@@ -61,6 +61,11 @@ import CollatzLean.Sieve8MB
 import CollatzLean.Convergent8M
 import CollatzLean.SuperConvergent29T
 import CollatzLean.AdelicCarrySynthesis
+import CollatzLean.StreamDropTree2M
+import CollatzLean.AffineTelescoping485
+import CollatzLean.SuperConvergentOctillion
+import CollatzLean.UniversalMod3PowMixing
+import CollatzLean.AdelicValuationBridge
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -270,3 +275,23 @@ import CollatzLean.AdelicCarrySynthesis
 #print axioms CollatzLean.syracuse_cycle_runs_and_carries_8m_floor
 #print axioms CollatzLean.uniform_carry_avalanche_8m_implies_collatz
 #print axioms CollatzLean.master_phase19_cycle_obstructions
+#print axioms CollatzLean.streamDrops_sound
+#print axioms CollatzLean.stopping_time_density_mod_1048576
+#print axioms CollatzLean.stopping_time_density_mod_2097152
+#print axioms CollatzLean.one_circuit_sharp_485_306
+#print axioms CollatzLean.m_circuit_affine_telescoping_485
+#print axioms CollatzLean.x_min_pow2_floor_18
+#print axioms CollatzLean.x_min_floor_525m_at_18_circuits
+#print axioms CollatzLean.m_circuit_bootstrap_18_two_pow_145
+#print axioms CollatzLean.simons_de_weger_18_circuits_octillion_bound
+#print axioms CollatzLean.steiner_one_circuit_octillion_bound
+#print axioms CollatzLean.baker_implies_no_nontrivial_le_eighteen_circuits
+#print axioms CollatzLean.laurent_implies_no_nontrivial_le_eighteen_circuits
+#print axioms CollatzLean.two_pow_generates_units_mod_three_pow
+#print axioms CollatzLean.syracForwardWeight_pos_all_mod_three_pow
+#print axioms CollatzLean.syracRowSum_all_mod_three_pow
+#print axioms CollatzLean.universal_dobrushin_contraction_all_mod_three_pow
+#print axioms CollatzLean.universal_mod3pow_exponential_tv_decay
+#print axioms CollatzLean.cycle_collatzDrift_val2_and_oddPart
+#print axioms CollatzLean.m_le_18_cycle_runs_and_carries_octillion_floor
+#print axioms CollatzLean.master_phase20_cycle_obstructions
