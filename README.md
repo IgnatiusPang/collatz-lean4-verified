@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **83 modules** (Phases 1–23), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **88 modules** (Phases 1–24), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 83 Modules)
+## Module Inventory (All 88 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -98,6 +98,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.StationaryMod243` | Exact 162-state `(ℤ/243ℤ)ˣ` left-eigenvector `stationaryMod243` (mass `2^162 - 1`), `uniform_not_stationary_mod_243`, projective compatibility `243 → 81 → 27 → 9` (`S81`/`S27`/`S9`), & geometric `ℓ¹` stationary convergence (`mod243_converges_to_stationary`). |
 | `CollatzLean.BorelCohomologyDeterminant` | Borel `GL₂(ℚ)` determinant multiplicativity (`BorelMat.det_mul`), universal Cayley–Hamilton identity `M² + det(M)·I = tr(M)·M` (`BorelMat.cayley_hamilton`), adelic `det` splitting (`wordToBorel_det_adelic_splitting`), power-cocycle eigenvector integrality (`repeatWord_preserves_lorenz_integrality`), & compressed `shortcutOrbitBorel`. |
 | `CollatzLean.CentillionCarrySynthesis` | Unconditional all-`m` `EffectiveBaker23` effective finiteness (`baker_implies_finiteness_for_every_m`), `m ≤ 18` Centillion runs/carries floor (`≥ 1.118 × 10³⁰³` runs, `≥ 3.824 × 10³⁰³` carries), & `master_phase23_cycle_obstructions`. |
+| `CollatzLean.UniversalDropTreeMonotonicity` | Universal `DropTree` depth monotonicity (`streamDrops_mono_add`, `universal_droptree_density_monotone`) & all-depth `d ≥ 23` `> 97.987%` stopping-time density theorem (`droptree_density_above_8m_all_depths`). |
+| `CollatzLean.SteinerTwoCircuitObstruction` | Exact `2`-circuit Diophantine identity (`steiner_two_circuit_exact_eq`), exact `v_2` valuation locking `val2 (x₁ + 1) = a₁` & `val2 (x₂ + 1) = a₂` (`two_circuit_exact_val2`), symmetric `2`-circuit collapse (`two_circuit_symmetric_collapses`), & Centillion `2`-circuit lower bound (`two_circuit_centillion_bound`). |
+| `CollatzLean.LorenzBorelEigenvalueRigidity` | Borel eigenbasis diagonalization `M * P(M) = P(M) * D(M)` (`BorelMat.intertwine_diag`, `BorelMat.pow_intertwine_diag`), discriminant identity (`BorelMat.discriminant_identity`), Levi ben Gerson's Catalan theorem `levi_ben_gerson_catalan_2_3`, & `det P(w) ≥ 5` non-unimodularity (`borel_eigenbasis_det_ge_five_of_odd_ge_two`). |
+| `CollatzLean.ThreeAdicProfiniteMeasure` | Continuous profinite `3`-adic unit inverse limit `ThreeAdicUnit` (`ℤ₃ˣ`), injective cycle embedding (`ofCoprime3_injective`, `nontrivial_cycle_embeds_threeAdicUnit`), commutative monoid & `twoPow_add`, & exact Kolmogorov cylinder consistency (`profinite_kolmogorov_cylinder_eq`, `kolmogorov_tower_243_to_81`/`_27`/`_9`). |
+| `CollatzLean.AdelicProductCarrySynthesis` | Global `{2, 3, 6^⊥}` adelic factorization (`adelic_two_three_factorization`, `wordToBorel_det_pure_two_three`, `cycle_collatzDrift_adelic_splitting`), sharpened `(111202, 176251)` Kummer carry-runs law with **`3 * o`** carry conservation (`nontrivial_cycle_carry_and_runs_111202`), **`36,828`** global & **`5.736 × 10³⁰³`** `m ≤ 18` carry floors, & `master_phase24_cycle_obstructions`. |
 
 ## Build & Run
 

@@ -81,6 +81,11 @@ import CollatzLean.SuperConvergentCentillion
 import CollatzLean.StationaryMod243
 import CollatzLean.BorelCohomologyDeterminant
 import CollatzLean.CentillionCarrySynthesis
+import CollatzLean.UniversalDropTreeMonotonicity
+import CollatzLean.SteinerTwoCircuitObstruction
+import CollatzLean.LorenzBorelEigenvalueRigidity
+import CollatzLean.ThreeAdicProfiniteMeasure
+import CollatzLean.AdelicProductCarrySynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -366,3 +371,32 @@ import CollatzLean.CentillionCarrySynthesis
 #print axioms CollatzLean.baker_implies_finiteness_for_every_m
 #print axioms CollatzLean.m_le_18_cycle_runs_and_carries_centillion_floor
 #print axioms CollatzLean.master_phase23_cycle_obstructions
+#print axioms CollatzLean.dropsModTwoPow_periodic
+#print axioms CollatzLean.streamDrops_mono_add
+#print axioms CollatzLean.streamSurvCount_add_le_pow_mul
+#print axioms CollatzLean.universal_droptree_density_monotone
+#print axioms CollatzLean.droptree_density_above_8m_all_depths
+#print axioms CollatzLean.one_circuit_affine_shift_eq
+#print axioms CollatzLean.steiner_two_circuit_exact_eq
+#print axioms CollatzLean.two_circuit_exact_val2
+#print axioms CollatzLean.two_circuit_symmetric_collapses
+#print axioms CollatzLean.two_circuit_centillion_bound
+#print axioms CollatzLean.BorelMat.discriminant_identity
+#print axioms CollatzLean.BorelMat.intertwine_diag
+#print axioms CollatzLean.BorelMat.pow_intertwine_diag
+#print axioms CollatzLean.levi_ben_gerson_catalan_2_3
+#print axioms CollatzLean.borel_eigenbasis_unimodular_iff_trivial
+#print axioms CollatzLean.borel_eigenbasis_det_ge_five_of_odd_ge_two
+#print axioms CollatzLean.ofCoprime3_injective
+#print axioms CollatzLean.ThreeAdicUnit.mul_assoc
+#print axioms CollatzLean.twoPow_add
+#print axioms CollatzLean.profinite_kolmogorov_cylinder_eq
+#print axioms CollatzLean.kolmogorov_tower_243_to_81
+#print axioms CollatzLean.adelic_two_three_factorization
+#print axioms CollatzLean.val3_syracuseStep_eq_zero
+#print axioms CollatzLean.wordToBorel_det_pure_two_three
+#print axioms CollatzLean.cycle_collatzDrift_adelic_splitting
+#print axioms CollatzLean.nontrivial_cycle_carry_and_runs_111202
+#print axioms CollatzLean.syracuse_cycle_runs_and_carries_36k_floor
+#print axioms CollatzLean.m_le_18_cycle_runs_and_carries_centillion_3x_floor
+#print axioms CollatzLean.master_phase24_cycle_obstructions

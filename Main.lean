@@ -141,9 +141,14 @@ def main : IO Unit := do
   let scB6Ok :=
     scB6.cocycle == scD6 &&
       BorelMat.actVec scB6 (27, 1) == (2 ^ 6 * iterShortcut 6 27, 2 ^ 6)
+  let drop16M27 := dropsModTwoPow 24 27
+  let z3_25 := (ThreeAdicUnit.ofCoprime3 25 (by decide)).approx 4
+  let detW := (wordToBorel [true, false, true]).det
+  let v3Drift27 := val3 cDrift27
+  let eigenP2 := (BorelMat.eigenbasis (wordToBorel [true, true, false, false, false, false])).det
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-23 (83 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-24 (88 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -212,6 +217,11 @@ def main : IO Unit := do
   IO.println "  [Phase23] stationary_eigenvector_mod_243            : 162-state (Z/243Z)* stationary pi_243 (mass 2^162-1) -> pi_81 -> pi_27 -> pi_9"
   IO.println "  [Phase23] BorelMat.cayley_hamilton                  : M^2 + det(M)I = tr(M)M, adelic det splitting, & shortcutOrbitBorel"
   IO.println "  [Phase23] baker_implies_finiteness_for_every_m      : unconditional all-m EffectiveBaker23 finiteness + >= 1.118e303 runs at m<=18"
+  IO.println "  [Phase24] droptree_density_above_8m_all_depths      : universal monotonicity => >= 97.987% DropTree density for all depths d >= 23"
+  IO.println "  [Phase24] two_circuit_exact_val2                    : 2-circuit val2(x1+1)=a1 locking, symmetry collapse, & p >= 4.942e303"
+  IO.println "  [Phase24] borel_eigenbasis_det_ge_five_of_odd_ge_two: Levi ben Gerson 2^e = 3^o + 1 => GL2(Z) eigenbasis iff trivial; det P >= 5"
+  IO.println "  [Phase24] profinite_kolmogorov_cylinder_eq          : Z_3* inverse limit & Kolmogorov coherence across 243 -> 81 -> 27 -> 9"
+  IO.println "  [Phase24] nontrivial_cycle_carry_and_runs_111202    : {2,3,6^perp} splitting + (111202,176251) slope + >= 36,828 / 5.736e303 carries"
   IO.println "  [Bounded] collatz_verified_up_to_16777216           : all 1 <= n <= 16,777,216 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -322,6 +332,12 @@ def main : IO Unit := do
   IO.println "  * 2240-bit CF Super-Convergents c[581] (m<=18)   : A >= 1.912e303, S >= 3.030e303, p >= 4.942e303 (> Centillion); >= 1.118e303 runs"
   IO.println s!"  * (Z/243Z)* stationary eigenvector & proj tower  : sum(pi_243)={stat243Sum}, proj243->81 exact={proj243Ok}"
   IO.println s!"  * Borel det, Cayley-Hamilton & shortcutOrbitBorel: det(scBorel(6,27))={scB6Det}, projective orbit & cocycle={scB6Ok}"
+  IO.println ""
+  IO.println "Phase 24 Telemetry:"
+  IO.println s!"  * Universal DropTree monotonicity (all d >= 23)  : >= 97.987% density; dropsMod(2^24)(27)={drop16M27}"
+  IO.println s!"  * Z_3* unit monoid & Kolmogorov tower (243->9)   : (ofCoprime3 25) mod 243 = {z3_25}; cylinder ratios exact"
+  IO.println s!"  * Borel eigenbasis P(w) & Levi ben Gerson        : det P(o=2,e=4)={eigenP2} (>= 5); (2,3)-unit det([T,F,T])=(v2={val2 detW}, v3={val3 detW}, c6={coprime6Part detW})"
+  IO.println s!"  * (2,3,6^perp) drift & (111202,176251) carries   : v3(C_111(27))={v3Drift27}; global >= 36,828 carries, m<=18 >= 5.736e303"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"
