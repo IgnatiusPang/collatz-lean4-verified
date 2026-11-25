@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **113 modules** (Phases 1–29), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **118 modules** (Phases 1–30), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 113 Modules)
+## Module Inventory (All 118 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -128,6 +128,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.CircuitTroughPopcount` | Exact rising-rail Hamming weights (`popcount_two_pow_sub_one`, `popcount_two_pow_mul_sub_one`, `rising_rail_step_popcount`), trough identity (`steiner_circuit_trough_popcount_eq`), `m`-circuit trough sum (`m_circuit_trough_popcount_sum_ge_odd`), & single-vertex **`1.0622 × 10³⁰²`** popcount floor (`m_le_18_exists_vertex_centillion_popcount`). |
 | `CollatzLean.PopcountFourFourLag` | Upgraded `popcount = 3` `(3, 11)` dichotomy (`odd_popcount_three_nine_or_ten_eleven_step`: `s₂(S³ z) = 9 ∨ 10 ≤ s₂(S¹¹ z)`) & complete `4`-lag `(1, 2, 3, 9)` `popcount = 4` dichotomy (`odd_popcount_four_four_lag_classification`) above `2²⁵`. |
 | `CollatzLean.FivePopcountSixCarrySynthesis` | Integer **`5*o + 1`** popcount & **`6*o + 1`** carry laws (`nontrivial_cycle_five_popcount_six_carry_c32`), **`85,627`** global (`71,356` pop / `8,348` runs) & **`1.1472 × 10³⁰⁴`** `m ≤ 18` Centillion `6×` carries (`m_le_18_cycle_runs_and_carries_6x_centillion_floor`), & `master_phase29_cycle_obstructions`. |
+| `CollatzLean.StreamSieve67M` | Single-pass streaming `DropTree` verification across `[33,554,433, 67,108,864]` (`collatz_verified_up_to_67108864`: **`2²⁶ = 67,108,864`**), `67,108,865 ≤ T^j(n)`, `67M` Lyapunov/avalanche/bitLen reductions, & global minimum period **`38,609 ≤ p`** (`14,936 ≤ oddSteps`, `23,673 ≤ evenSteps`). |
+| `CollatzLean.Convergent67M4150` | Doubled Simons–de Weger tiers (`m ≤ 4,150 ⇒ p ≥ 40,328`, `m ≤ 1,221 ⇒ p ≥ 122,703`, `m ≤ 733 ⇒ p ≥ 205,078`, `m ≤ 245 ⇒ p ≥ 492,531`) & `192`-bit CF cascade `c[34]..c[39]` up to `4.35 × 10¹⁹`-scale (`convergent_c38_c39_bracket`, `nontrivial_cycle_runs_c38_bound`). |
+| `CollatzLean.SixAdicBorelPower` | Profinite matrix powers `M^r` (`ofBorel_pow`, `pow_true_idempotent_decomposition`: `M^r = d₃^r·E₃ + d₂^r·E₂`), iterated Lorenz eigenvectors (`sixAdic_lorenz_is_pow_eigenvector`, `sixAdic_borel_pow_affine_around_lorenz`), & deterministic `3`-adic memory erasure (`sixAdic_borel_pow_threeAdic_memory_erasure`). |
+| `CollatzLean.CircuitPeakAvalanche` | Dual circuit crest/peak bit-weight identity (`steiner_circuit_peak_popcount_eq`: peak = exit + `1`), exact crest `(b + 1)`-carry avalanche (`steiner_circuit_crest_avalanche_eq`), `peakPopcountSum` conservation (`m_circuit_cycle_peak_popcount_sum_eq`), & `m ≤ 18` single-peak `1.0622 × 10³⁰²` floor. |
+| `CollatzLean.SixtySevenMillionCarrySynthesis` | `67M+` integer **`5*o + 1`** popcount & **`6*o + 1`** carry synthesis (`nontrivial_cycle_five_popcount_six_carry_c38`), **`89,617`** global (`74,681` pop / `8,737` runs), **`1,143,223`** `m ≤ 245` carries (`doubled_circuit_tiers_carry_floors`), `1.1472 × 10³⁰⁴` Centillion `c[38]`/`peak` floor, & `master_phase30_cycle_obstructions`. |
 
 ## Build & Run
 

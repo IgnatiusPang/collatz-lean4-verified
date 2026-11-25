@@ -180,9 +180,18 @@ def main : IO Unit := do
   let pop3Step11Ex := popcount (iterSyracuse 11 (2 ^ 25 + 2 ^ 22 + 1))
   let pop4Step2Ex := popcount (iterSyracuse 2 (2 ^ 25 + 2 ^ 6 + 2 ^ 5 + 1))
   let pop4Step3Ex := popcount (iterSyracuse 3 (2 ^ 25 + 2 ^ 9 + 2 ^ 2 + 1))
+  let drops67mOk := fastDropsLeaf 180 67108863 (shortcutStep 67108863)
+  let bm30 := SixAdicBorelMat.ofBorel (wordToBorel [true, false, false, false])
+  let bm30X3 := (SixAdicInt.toAdelicRing
+    (SixAdicBorelMat.actVec (SixAdicBorelMat.pow bm30 3) (SixAdicInt.ofNat 7, SixAdicInt.one)).1).2.approx 3
+  let bm30Y3 := (SixAdicInt.toAdelicRing
+    (SixAdicBorelMat.actVec (SixAdicBorelMat.pow bm30 3) (SixAdicInt.ofNat 42, SixAdicInt.one)).1).2.approx 3
+  let crestAvalEx := addCarries (3 * (2 * 3 ^ 4 - 1)) 1
+  let peakExPop := popcount (3 ^ 5)
+  let exitExPop := popcount 121
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-29 (113 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-30 (118 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -281,7 +290,12 @@ def main : IO Unit := do
   IO.println "  [Phase29] m_le_18_exists_vertex_centillion_popcount : rising-rail Hamming weight => single trough popcount >= 1.0622e302 (m<=18)"
   IO.println "  [Phase29] odd_popcount_four_four_lag_classification : pop=3 (9 vs 10@S^11) & 4-lag pop=4 (6,7..8,8..9,9+) dichotomies (33M+)"
   IO.println "  [Phase29] master_phase29_cycle_obstructions         : integer 5*o+1 pop & 6*o+1 carry laws => 85,627 global / 1.1472e304 (m<=18)"
-  IO.println "  [Bounded] collatz_verified_up_to_33554432           : all 1 <= n <= 33,554,432 reach 1 (pure kernel decide)"
+  IO.println "  [Phase30] nontrivial_cycle_min_period_38609         : 2^26=67,108,864 streaming sieve => p >= 38,609 (14,936 odd / 23,673 even)"
+  IO.println "  [Phase30] simons_de_weger_4150_.._245_circuits      : doubled Tiers (m<=4150, 1221, 733, 245) + 192-bit CF cascade c[34]..c[39] (4.35e19)"
+  IO.println "  [Phase30] sixAdic_borel_pow_threeAdic_memory_erasure : M^r = d3^r E3 + d2^r E2 spectral power law & Z_3 memory erasure mod 3^n"
+  IO.println "  [Phase30] steiner_circuit_crest_avalanche_eq        : circuit peak pop = exit + 1, (b+1)-carry avalanche, & peak 1.0622e302"
+  IO.println "  [Phase30] master_phase30_cycle_obstructions         : 67M+ 5*o+1/6*o+1 => 89,617 global / 1.143M (m<=245) / 1.1472e304 (m<=18)"
+  IO.println "  [Bounded] collatz_verified_up_to_67108864           : all 1 <= n <= 67,108,864 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
   IO.println s!"  * n = 27  -> {s27} steps (even={e27}, odd={o27}), peak = {p27}"
@@ -432,6 +446,13 @@ def main : IO Unit := do
   IO.println s!"  * Rising-rail bit-weight & circuit trough floor    : popcount(2^10 * 5 - 1) = {railPop11}; m<=18 single vertex popcount >= 1.0622e302"
   IO.println s!"  * Pop=3 (9 vs 10) & 4-lag pop=4 dichotomies (33M+) : S^11(2^25+2^22+1) pop={pop3Step11Ex}; S^2(2^25+2^6+2^5+1) pop={pop4Step2Ex}; S^3(2^25+2^9+2^2+1) pop={pop4Step3Ex}"
   IO.println "  * Integer 5*o+1 pop & 6*o+1 carry synthesis (c[32]): global >= (71,356 pop, 8,348 runs, 85,627 carries); m<=18 >= 1.1472e304 carries"
+  IO.println ""
+  IO.println "Phase 30 Telemetry:"
+  IO.println s!"  * Streaming 2^26 = 67,108,864 verification          : m=67,108,863 drops below m within fuel 180 ({drops67mOk}); min p >= 38,609"
+  IO.println "  * 192-bit CF Cascade c[34]..c[39] (4.35e19-scale)  : c[38] 2^36143248623210700400 < 3^22803850947114245497; doubled m<=4150..245"
+  IO.println s!"  * B_2(Z_6) spectral power & Z_3 memory erasure     : M^3(7,1) vs M^3(42,1) mod 27 = ({bm30X3}, {bm30Y3}) (3-adic memory erased)"
+  IO.println s!"  * Circuit peak weight & crest (b+1)-avalanche      : popcount(3^5)={peakExPop} = popcount(121)+1={exitExPop + 1}; crest carries(3*161, 1)={crestAvalEx}"
+  IO.println "  * 67M+ 5*o+1/6*o+1 synthesis (c[38])               : global >= (74,681 pop, 8,737 runs, 89,617 carries); m<=245 >= 1,143,223 carries"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

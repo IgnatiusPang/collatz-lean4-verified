@@ -111,6 +111,11 @@ import CollatzLean.SixAdicBorelSpectral
 import CollatzLean.CircuitTroughPopcount
 import CollatzLean.PopcountFourFourLag
 import CollatzLean.FivePopcountSixCarrySynthesis
+import CollatzLean.StreamSieve67M
+import CollatzLean.Convergent67M4150
+import CollatzLean.SixAdicBorelPower
+import CollatzLean.CircuitPeakAvalanche
+import CollatzLean.SixtySevenMillionCarrySynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -564,3 +569,42 @@ import CollatzLean.FivePopcountSixCarrySynthesis
 #print axioms CollatzLean.syracuse_cycle_runs_and_carries_85k_floor
 #print axioms CollatzLean.m_le_18_cycle_runs_and_carries_6x_centillion_floor
 #print axioms CollatzLean.master_phase29_cycle_obstructions
+#print axioms CollatzLean.drops_verified_33m_to_67m
+#print axioms CollatzLean.collatz_verified_up_to_67108864
+#print axioms CollatzLean.no_nontrivial_cycle_up_to_67108864
+#print axioms CollatzLean.nontrivial_cycle_all_ge_67108865
+#print axioms CollatzLean.lyapunov_67m_implies_collatz
+#print axioms CollatzLean.syracuse_bitLen_drop_67m_implies_collatz
+#print axioms CollatzLean.uniform_carry_avalanche_67m_implies_collatz
+#print axioms CollatzLean.nontrivial_cycle_min_period_38609
+#print axioms CollatzLean.simons_de_weger_4150_circuits_bound
+#print axioms CollatzLean.simons_de_weger_1221_circuits_122k_bound
+#print axioms CollatzLean.simons_de_weger_733_circuits_205k_bound
+#print axioms CollatzLean.simons_de_weger_245_circuits_492k_bound
+#print axioms CollatzLean.conv_267118416222671843_423372672964960618
+#print axioms CollatzLean.conv_397560349370386783_630118245525664765
+#print axioms CollatzLean.conv_4242721909926539673_6724555128221608268
+#print axioms CollatzLean.conv_4640282259296926456_7354673373747273033
+#print axioms CollatzLean.conv_22803850947114245497_36143248623210700400
+#print axioms CollatzLean.conv_27444133206411171953_43497921996957973433
+#print axioms CollatzLean.convergent_c38_c39_bracket
+#print axioms CollatzLean.cycle_c38_even_odd_slope
+#print axioms CollatzLean.nontrivial_cycle_runs_c38_bound
+#print axioms CollatzLean.SixAdicInt.ofNat_pow
+#print axioms CollatzLean.SixAdicBorelMat.ofBorel_pow
+#print axioms CollatzLean.SixAdicBorelMat.pow_true_idempotent_decomposition
+#print axioms CollatzLean.sixAdic_lorenz_is_pow_eigenvector
+#print axioms CollatzLean.sixAdic_borel_pow_affine_around_lorenz
+#print axioms CollatzLean.sixAdic_borel_pow_threeAdic_memory_erasure
+#print axioms CollatzLean.steiner_circuit_peak_popcount_eq
+#print axioms CollatzLean.steiner_circuit_crest_avalanche_eq
+#print axioms CollatzLean.steiner_two_circuit_next_rise_le_peak_popcount
+#print axioms CollatzLean.m_circuit_peak_popcount_sum_eq_shifted_troughs
+#print axioms CollatzLean.m_circuit_cycle_peak_popcount_sum_eq
+#print axioms CollatzLean.m_circuit_exists_peak_popcount_mul_ge
+#print axioms CollatzLean.m_le_18_exists_peak_centillion_popcount
+#print axioms CollatzLean.nontrivial_cycle_five_popcount_six_carry_c38
+#print axioms CollatzLean.syracuse_cycle_runs_and_carries_89k_floor
+#print axioms CollatzLean.doubled_circuit_tiers_carry_floors
+#print axioms CollatzLean.m_le_18_cycle_c38_centillion_and_peak_floor
+#print axioms CollatzLean.master_phase30_cycle_obstructions
