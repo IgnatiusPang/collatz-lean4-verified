@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **58 machine-verified Lean 4 modules** (Phases 1–18, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **63 machine-verified Lean 4 modules** (Phases 1–19, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 58 Modules
+## Verified Status Across All 63 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -69,10 +69,15 @@ This document tracks all **58 machine-verified Lean 4 modules** (Phases 1–18, 
 | [CollatzLean/DropTreeMod262144.lean](CollatzLean/DropTreeMod262144.lean) | ✅ Verified (Phase 18B) | Depth-18 binary `DropTree` modulo `262,144` certifying **`254,649 / 262,144` (`97.14%`)** stopping-time density (`7,495` survivors). |
 | [CollatzLean/SuperConvergent166M.lean](CollatzLean/SuperConvergent166M.lean) | ✅ Verified (Phase 18C) | `2^68` bootstrap + `64`-bit CF accelerator: **`m ≤ 16 ⇒ p ≥ 166,722,603`** (`A ≥ 64,497,107`), `1`-circuit `n ≥ 2^64497107 - 1`, & Baker/Laurent **`m ≤ 16`** closures. |
 | [CollatzLean/AdelicCocycleHeight.lean](CollatzLean/AdelicCocycleHeight.lean) | ✅ Verified (Phase 18D) | Adelic `3 ∤ C_k(n)` & `cycle_never_visits_multiple_of_three`, multi-step `iterSyracuse_bitLen_carry_sandwich`, & `master_phase18_cycle_obstructions`. |
+| [CollatzLean/Sieve8MA.lean](CollatzLean/Sieve8MA.lean) | ✅ Verified (Phase 19A-1) | Depth-18 `DropTree` Mod-262,144 quotient-range certifier over `16k+7`, `16k+11`, `32k+15` across `q ∈ [16, 32)` (`[2^22, 2^23)`). |
+| [CollatzLean/Sieve8MB.lean](CollatzLean/Sieve8MB.lean) | ✅ Verified (Phase 19A-2) | `collatz_verified_up_to_8388608` (`2^23`), `lyapunov_8m_implies_collatz`, & global period **`p ≥ 26,576`** (`o ≥ 10,281`, `e ≥ 16,295`). |
+| [CollatzLean/Convergent8M.lean](CollatzLean/Convergent8M.lean) | ✅ Verified (Phase 19B) | Convergents at `2^23`: **`m ≤ 375 ⇒ p ≥ 40,328`**, **`m ≤ 91` (`& m ≤ 68`) `⇒ p ≥ 205,078`**, **`m ≤ 30 ⇒ p ≥ 492,531`**. |
+| [CollatzLean/SuperConvergent29T.lean](CollatzLean/SuperConvergent29T.lean) | ✅ Verified (Phase 19C) | `128`-bit CF cascade + unimodular advance: **`m ≤ 17 ⇒ p ≥ 29,912,458,879,543`** (`A ≥ 11.57T`), Baker & Laurent **`m ≤ 17`** closures. |
+| [CollatzLean/AdelicCarrySynthesis.lean](CollatzLean/AdelicCarrySynthesis.lean) | ✅ Verified (Phase 19D) | `3 ∤ shortcutDrift`, `lorenz_denominator_coprime_six`, `≥ 6,014` runs / `≥ 20,562` carries, & `uniform_carry_avalanche_8m_implies_collatz`. |
 
 ---
 
 ## Remaining Open Problems Over $\mathbb{Z}_{>0}$
 
-1. **`NoNontrivialCycles` (and `EffectiveBaker23` / `EffectiveLaurent23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out integral periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift` and `two_adic_periodic_ofNat_iff_lorenz_integrality`). Phases 11–18 prove any nontrivial cycle must exceed `4,194,304`, avoid `3ℤ` (`3 ∤ T^j(n)` and `gcd(C_p, 6) = 1`), visit double-digit `popcount ≥ 10`, have period `p ≥ 19,700` (**`p ≥ 40,328`** whenever `m ≤ 183`, **`p ≥ 205,078`** whenever `m ≤ 45`, **`p ≥ 166,722,603`** whenever `m ≤ 16`), obey `389 * o + 1 ≤ 665 * (∑ s_2(x_i) - ∑ c_{×3}(x_i))`, reach `p ≥ 166,722,603` & `n ≥ 2^64497107 - 1` (`1`-circuit), and eliminate all **`1 ≤ m ≤ 16`**-circuit cycles under **both** `EffectiveBaker23` and `EffectiveLaurent23`.
-2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt 4194304` potential (via `lyapunov_4m_implies_collatz`) preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently. While `korec_arbitrary_exponent_density_one` drops $n$ below $n^{p/q}$ for every $p/q > \log_4 3 \approx 0.792481$ at natural density $1$, extending contraction from density $1$ to every $n > 4{,}194{,}304$ remains open.
+1. **`NoNontrivialCycles` (and `EffectiveBaker23` / `EffectiveLaurent23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out integral periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift` and `two_adic_periodic_ofNat_iff_lorenz_integrality`). Phases 11–19 prove any nontrivial cycle must exceed `8,388,608`, avoid `3ℤ` (`3 ∤ T^j(n)` and `gcd(C_p, 6) = 1`), visit double-digit `popcount ≥ 10`, have period `p ≥ 26,576` (**`p ≥ 40,328`** whenever `m ≤ 375`, **`p ≥ 205,078`** whenever `m ≤ 91` including classical `m ≤ 68`, **`p ≥ 492,531`** whenever `m ≤ 30`, **`p ≥ 29,912,458,879,543`** whenever `m ≤ 17`), obey `389 * o + 1 ≤ 665 * (∑ s_2(x_i) - ∑ c_{×3}(x_i))` (`≥ 6,014` runs and `≥ 20,562` carries), reach `p ≥ 29,912,458,879,543` & `n ≥ 2^11571718688839 - 1` (`1`-circuit), and eliminate all **`1 ≤ m ≤ 17`**-circuit cycles under **both** `EffectiveBaker23` and `EffectiveLaurent23`.
+2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt 8388608` potential (via `lyapunov_8m_implies_collatz` or `uniform_carry_avalanche_8m_implies_collatz`) preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently. While `korec_arbitrary_exponent_density_one` drops $n$ below $n^{p/q}$ for every $p/q > \log_4 3 \approx 0.792481$ at natural density $1$, extending contraction from density $1$ to every $n > 8{,}388{,}608$ remains open.

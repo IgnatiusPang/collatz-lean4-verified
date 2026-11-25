@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **58 modules** (Phases 1–18), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **63 modules** (Phases 1–19), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 58 Modules)
+## Module Inventory (All 63 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -73,6 +73,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.DropTreeMod262144` | Depth-18 binary `DropTree` modulo `262,144` (`dropsMod262144`) certifying `254,649 / 262,144` (`97.14%`) stopping-time density with `7,495` survivors (`stopping_time_density_mod_262144`). |
 | `CollatzLean.SuperConvergent166M` | Two-stage `64`-bit rational continued-fraction accelerator + `2^68` telescoping bootstrap (`m_circuit_bootstrap_two_pow_68`): `simons_de_weger_16_circuits_166m_bound` (`m ≤ 16 ⇒ A ≥ 64,497,107, S ≥ 102,225,496, p ≥ 166,722,603`), `steiner_one_circuit_166m_bound` (`n ≥ 2^64497107 - 1`), and both Baker & Laurent `m ≤ 16` closures. |
 | `CollatzLean.AdelicCocycleHeight` | Adelic `(2, 3)` Borel cocycle coprimality (`collatzDrift_mod_three_ne_zero`, `cycle_never_visits_multiple_of_three`, `odd_cycle_drift_coprime_six`), multi-step Arakelov carry-height laws (`iterSyracuse_bitLen_carry_sandwich`, `carry_sum_gt_two_steps_drops_value`), and `master_phase18_cycle_obstructions`. |
+| `CollatzLean.Sieve8MA` | Depth-18 binary `DropTree` Mod-262,144 quotient-range certifier (`fuel = 45`, `sFuel = 300`) proving `16k+7`, `16k+11`, `32k+15` over `q ∈ [16, 32)` (`[2^22, 2^23)`). |
+| `CollatzLean.Sieve8MB` | Full `2^23 = 8,388,608` verification (`collatz_verified_up_to_8388608`), `nontrivial_cycle_all_ge_8388609`, `lyapunov_8m_implies_collatz`, and `nontrivial_cycle_min_period_26576` (`o ≥ 10,281`, `e ≥ 16,295`, `p ≥ 26,576`). |
+| `CollatzLean.Convergent8M` | `2^23` convergent escalation: `simons_de_weger_375_circuits_bound` (`m ≤ 375 ⇒ p ≥ 40,328`), `simons_de_weger_91_circuits_205k_bound` (`m ≤ 91 ⇒ p ≥ 205,078`), `simons_de_weger_68_circuits_205k_bound` (`m ≤ 68 ⇒ p ≥ 205,078`), and `simons_de_weger_30_circuits_492k_bound` (`m ≤ 30 ⇒ p ≥ 492,531`). |
+| `CollatzLean.SuperConvergent29T` | `128`-bit rational CF cascade `c[12]..c[25]` + polymorphic unimodular advance (`cf_unimodular_advance`) and `2^68` bootstrap: `simons_de_weger_17_circuits_29t_bound` (`m ≤ 17 ⇒ A ≥ 11,571,718,688,839, S ≥ 18,340,740,190,704, p ≥ 29,912,458,879,543`), `steiner_one_circuit_29t_bound`, and both Baker & Laurent `m ≤ 17` closures. |
+| `CollatzLean.AdelicCarrySynthesis` | Adelic `3 ∤ shortcutDrift`, `lorenz_denominator_coprime_six`, `syracuse_cycle_runs_and_carries_8m_floor` (`≥ 6,014` runs, `≥ 20,562` carries), `uniform_carry_avalanche_8m_implies_collatz`, and `master_phase19_cycle_obstructions`. |
 
 ## Build & Run
 

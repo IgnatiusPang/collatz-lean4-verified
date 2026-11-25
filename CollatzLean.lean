@@ -56,6 +56,11 @@ import CollatzLean.PopcountNineB
 import CollatzLean.DropTreeMod262144
 import CollatzLean.SuperConvergent166M
 import CollatzLean.AdelicCocycleHeight
+import CollatzLean.Sieve8MA
+import CollatzLean.Sieve8MB
+import CollatzLean.Convergent8M
+import CollatzLean.SuperConvergent29T
+import CollatzLean.AdelicCarrySynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -247,3 +252,21 @@ import CollatzLean.AdelicCocycleHeight
 #print axioms CollatzLean.iterSyracuse_bitLen_le_add_steps
 #print axioms CollatzLean.carry_sum_gt_two_steps_drops_value
 #print axioms CollatzLean.master_phase18_cycle_obstructions
+#print axioms CollatzLean.collatz_verified_up_to_8388608
+#print axioms CollatzLean.nontrivial_cycle_all_ge_8388609
+#print axioms CollatzLean.nontrivial_cycle_min_period_26576
+#print axioms CollatzLean.lyapunov_8m_implies_collatz
+#print axioms CollatzLean.simons_de_weger_375_circuits_bound
+#print axioms CollatzLean.simons_de_weger_91_circuits_205k_bound
+#print axioms CollatzLean.simons_de_weger_68_circuits_205k_bound
+#print axioms CollatzLean.simons_de_weger_30_circuits_492k_bound
+#print axioms CollatzLean.m_circuit_bootstrap_17_two_pow_68
+#print axioms CollatzLean.simons_de_weger_17_circuits_29t_bound
+#print axioms CollatzLean.steiner_one_circuit_29t_bound
+#print axioms CollatzLean.baker_implies_no_nontrivial_le_seventeen_circuits
+#print axioms CollatzLean.laurent_implies_no_nontrivial_le_seventeen_circuits
+#print axioms CollatzLean.shortcutDrift_mod_three_ne_zero
+#print axioms CollatzLean.lorenz_denominator_coprime_six
+#print axioms CollatzLean.syracuse_cycle_runs_and_carries_8m_floor
+#print axioms CollatzLean.uniform_carry_avalanche_8m_implies_collatz
+#print axioms CollatzLean.master_phase19_cycle_obstructions
