@@ -130,9 +130,11 @@ def main : IO Unit := do
   let oddDrift27Mod3 := oddPart cDrift27 % 3
   let proj81Ok := projectMod3Pow 3 stationaryMod81 == scaleVecNat 68719738881 stationaryMod27
   let v2ScD6 := val2 scD6
+  let drop8m27 := dropsMod8388608 27
+  let towerMassOk := sumInt (projectTowerMod3Pow 2 2 stationaryMod81) == sumInt stationaryMod81
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-21 (73 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-22 (78 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -192,7 +194,11 @@ def main : IO Unit := do
   IO.println "  [Phase21] simons_de_weger_518_circuits_bound        : unimodular c[8]/c[9] & 2^300 bootstrap => m<=518 p>=40,328, m<=152 p>=122,703"
   IO.println "  [Phase21] simons_de_weger_18_circuits_eddington_bound : 640-bit CF c[171] => m<=18 p >= 2.469e82 (> Eddington number)"
   IO.println "  [Phase21] universal_stationary_uniqueness_all_mod_three_pow : profinite (Z/3^kZ)* projective coherence + shortcutDrift v_2 bridge"
-  IO.println "  [Bounded] collatz_verified_up_to_8388608            : all 1 <= n <= 8,388,608 reach 1 (pure kernel decide)"
+  IO.println "  [Phase22] stopping_time_density_mod_8388608         : StreamDropTree 2^23 => 8,247,534 / 8,388,608 = 98.32% (141,074 survivors)"
+  IO.println "  [Phase22] nontrivial_cycle_min_period_31733         : 2-step 2^24 (16,777,216) sieve => p >= 31,733 (o >= 12,276)"
+  IO.println "  [Phase22] simons_de_weger_18_circuits_googol_bound  : 768-bit CF c[204] => m<=18 p >= 1.650e102 (> Googol); x_min >= 2^9.37e97"
+  IO.println "  [Phase22] master_phase22_cycle_obstructions         : m<=1037/305/183/61 ladder + iterated (Z/3^kZ)* profinite intertwining"
+  IO.println "  [Bounded] collatz_verified_up_to_16777216           : all 1 <= n <= 16,777,216 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
   IO.println s!"  * n = 27  -> {s27} steps (even={e27}, odd={o27}), peak = {p27}"
@@ -289,6 +295,13 @@ def main : IO Unit := do
   IO.println "  * Unimodular convergents & 2^300 bootstrap       : m<=518 p>=40,328; m<=152 p>=122,703; 2^300 <= x_min + 1 at m<=18"
   IO.println "  * 640-bit CF Super-Convergents c[171] (m<=18)    : A >= 9.55e81, S >= 1.51e82, p >= 2.469e82 (> Eddington number)"
   IO.println s!"  * Profinite (Z/3^kZ)* coherence & shortcut v_2   : proj_81->27(pi_81)==scale(pi_27): {proj81Ok}, v_2(D_6(27))={v2ScD6}"
+  IO.println ""
+  IO.println "Phase 22 Telemetry (2^23 StreamDropTree 98.32%, 2^24 Sieve, Unimodular m<=1037/305/183/61, 768-Bit Googol CF, Tower Iterates):"
+  IO.println s!"  * Streaming DropTree mod 2^22 & 2^23             : 4,114,491 / 4,194,304 (98.10%, 79,813 surv) & 8,247,534 / 8,388,608 (98.32%, 141,074 surv); dropsMod8M(27)={drop8m27}"
+  IO.println "  * 2-step 2^24 Sieve (1 <= n <= 16,777,216)       : oddSteps >= 12,276, evenSteps >= 19,457, p >= 31,733"
+  IO.println "  * Unimodular convergents at 2^24 (16,777,218)    : m<=1037 p>=40,328; m<=305 p>=122,703; m<=183 p>=205,078; m<=61 p>=492,531"
+  IO.println "  * 768-bit CF Super-Convergents c[204] (m<=18)    : A >= 6.385e101, S >= 1.012e102, p >= 1.650e102 (> Googol); m=1 p >= 1.65e102"
+  IO.println s!"  * Iterated (Z/3^kZ)* profinite tower & carries   : projTower(2,2,pi_81) sum preserved={towerMassOk}; >= 3.735e101 runs at m<=18"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

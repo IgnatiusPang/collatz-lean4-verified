@@ -71,6 +71,11 @@ import CollatzLean.UnimodularConvergent518
 import CollatzLean.SuperConvergentEddington
 import CollatzLean.ProfiniteTowerMod3Pow
 import CollatzLean.AdelicShortcutValBridge
+import CollatzLean.StreamDropTree8M
+import CollatzLean.StreamSieve16M
+import CollatzLean.Convergent16M1000
+import CollatzLean.SuperConvergentGoogol
+import CollatzLean.ProfiniteStationarySynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -318,3 +323,26 @@ import CollatzLean.AdelicShortcutValBridge
 #print axioms CollatzLean.cycle_shortcutDrift_val2_and_oddPart
 #print axioms CollatzLean.m_le_18_cycle_runs_and_carries_eddington_floor
 #print axioms CollatzLean.master_phase21_cycle_obstructions
+#print axioms CollatzLean.stopping_time_density_mod_4194304
+#print axioms CollatzLean.stopping_time_density_mod_8388608
+#print axioms CollatzLean.collatz_verified_up_to_16777216
+#print axioms CollatzLean.no_nontrivial_cycle_up_to_16777216
+#print axioms CollatzLean.nontrivial_cycle_all_ge_16777217
+#print axioms CollatzLean.lyapunov_16m_implies_collatz
+#print axioms CollatzLean.uniform_carry_avalanche_16m_implies_collatz
+#print axioms CollatzLean.nontrivial_cycle_min_period_31733
+#print axioms CollatzLean.simons_de_weger_1037_circuits_bound
+#print axioms CollatzLean.simons_de_weger_305_circuits_122k_bound
+#print axioms CollatzLean.simons_de_weger_183_circuits_205k_bound
+#print axioms CollatzLean.simons_de_weger_61_circuits_492k_bound
+#print axioms CollatzLean.m_circuit_bootstrap_18_two_pow_400
+#print axioms CollatzLean.simons_de_weger_18_circuits_googol_bound
+#print axioms CollatzLean.steiner_one_circuit_googol_bound
+#print axioms CollatzLean.x_min_exp_tower_18_circuits
+#print axioms CollatzLean.sumInt_projectMod3Pow
+#print axioms CollatzLean.projectTowerMod3Pow_sumInt
+#print axioms CollatzLean.stationary_eigenvector_projects_down_steps
+#print axioms CollatzLean.projectMod3Pow_intertwines_iterMatVecMul
+#print axioms CollatzLean.syracuse_cycle_runs_and_carries_16m_floor
+#print axioms CollatzLean.m_le_18_cycle_runs_and_carries_googol_floor
+#print axioms CollatzLean.master_phase22_cycle_obstructions

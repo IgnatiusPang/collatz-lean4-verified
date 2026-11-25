@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **73 modules** (Phases 1–21), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **78 modules** (Phases 1–22), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 73 Modules)
+## Module Inventory (All 78 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -88,6 +88,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.SuperConvergentEddington` | `640`-bit CF super-convergent cascade `c[12]..c[171]` + `2^300` bootstrap: **`m ≤ 18 ⇒ A ≥ 9.55 × 10⁸¹`**, **`S ≥ 1.51 × 10⁸²`**, **`p ≥ 2.469 × 10⁸²`** (`> Eddington number`, `simons_de_weger_18_circuits_eddington_bound`), and `steiner_one_circuit_eddington_bound`. |
 | `CollatzLean.ProfiniteTowerMod3Pow` | Universal profinite `(ℤ/3^{k+1}ℤ)ˣ → (ℤ/3^kℤ)ˣ` fiber-sum factorization (`syracForwardWeight_fiber_sum_all_mod_three_pow`), matrix intertwining (`projectMod3Pow_intertwines_syracMatrix`), agreement with `project81To27` (`projectMod3Pow_agrees_81_to_27`), eigenvector projection (`stationary_eigenvector_projects_down_all_mod_three_pow`), and all-`k ≥ 2` uniqueness (`universal_stationary_uniqueness_all_mod_three_pow`). |
 | `CollatzLean.AdelicShortcutValBridge` | Odd shortcut drift coprimality (`odd_shortcutDrift_odd_and_coprime_six`), cycle shortcut-drift `v_2` invariance & coprime-`6` splitting (`cycle_shortcutDrift_val2_and_oddPart`), Eddington `m ≤ 18` runs/carries floor (`≥ 5.58 × 10⁸¹` runs, `≥ 1.91 × 10⁸²` carries), and `master_phase21_cycle_obstructions`. |
+| `CollatzLean.StreamDropTree8M` | Split-depth single-pass streaming binary `DropTree` (`streamDrops`, `streamSurvCount`) certifying **`4,114,491 / 4,194,304` (`98.10%`)** mod `2^22` (`79,813` survivors) and **`8,247,534 / 8,388,608` (`98.32%`)** mod `2^23` (`141,074` survivors). |
+| `CollatzLean.StreamSieve16M` | 2-step-per-tick `fastStreamQ4567` (`Q4..Q7`, `sFuel = 145`) verifying **`1 ≤ n ≤ 16,777,216`** (`collatz_verified_up_to_16777216`), `no_nontrivial_cycle_up_to_16777216`, `p ≥ 31,733` (`o ≥ 12,276`, `e ≥ 19,457`), & `CarryLyapunovAt 16777216`. |
+| `CollatzLean.Convergent16M1000` | Unimodular CF convergents at `M = 16,777,218` (`simons_de_weger_1037_circuits_bound`, `simons_de_weger_305_circuits_122k_bound`, `simons_de_weger_183_circuits_205k_bound`, `simons_de_weger_61_circuits_492k_bound`): **`m ≤ 1,037 ⇒ p ≥ 40,328`**, **`m ≤ 305 ⇒ p ≥ 122,703`**, **`m ≤ 183 ⇒ p ≥ 205,078`**, & **`m ≤ 61 ⇒ p ≥ 492,531`**. |
+| `CollatzLean.SuperConvergentGoogol` | `768`-bit CF super-convergent cascade `c[12]..c[204]` + `2^400` bootstrap (`m_circuit_bootstrap_18_two_pow_400`): **`m ≤ 18 ⇒ A ≥ 6.385 × 10¹⁰¹`**, **`S ≥ 1.012 × 10¹⁰²`**, **`p ≥ 1.650 × 10¹⁰²`** (`> Googol`, `simons_de_weger_18_circuits_googol_bound`), `steiner_one_circuit_googol_bound`, & `x_min_exp_tower_18_circuits` (`2^(9.37 × 10⁹⁷)`). |
+| `CollatzLean.ProfiniteStationarySynthesis` | Multi-step profinite projection `projectTowerMod3Pow`, `t`-step iterated matrix intertwining (`projectMod3Pow_intertwines_iterMatVecMul`), `2^24` / Googol carry floors (`≥ 7,181` runs globally; `≥ 3.735 × 10¹⁰¹` runs at `m ≤ 18`), & `master_phase22_cycle_obstructions`. |
 
 ## Build & Run
 
