@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **118 modules** (Phases 1–30), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **123 modules** (Phases 1–31), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 118 Modules)
+## Module Inventory (All 123 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -133,6 +133,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.SixAdicBorelPower` | Profinite matrix powers `M^r` (`ofBorel_pow`, `pow_true_idempotent_decomposition`: `M^r = d₃^r·E₃ + d₂^r·E₂`), iterated Lorenz eigenvectors (`sixAdic_lorenz_is_pow_eigenvector`, `sixAdic_borel_pow_affine_around_lorenz`), & deterministic `3`-adic memory erasure (`sixAdic_borel_pow_threeAdic_memory_erasure`). |
 | `CollatzLean.CircuitPeakAvalanche` | Dual circuit crest/peak bit-weight identity (`steiner_circuit_peak_popcount_eq`: peak = exit + `1`), exact crest `(b + 1)`-carry avalanche (`steiner_circuit_crest_avalanche_eq`), `peakPopcountSum` conservation (`m_circuit_cycle_peak_popcount_sum_eq`), & `m ≤ 18` single-peak `1.0622 × 10³⁰²` floor. |
 | `CollatzLean.SixtySevenMillionCarrySynthesis` | `67M+` integer **`5*o + 1`** popcount & **`6*o + 1`** carry synthesis (`nontrivial_cycle_five_popcount_six_carry_c38`), **`89,617`** global (`74,681` pop / `8,737` runs), **`1,143,223`** `m ≤ 245` carries (`doubled_circuit_tiers_carry_floors`), `1.1472 × 10³⁰⁴` Centillion `c[38]`/`peak` floor, & `master_phase30_cycle_obstructions`. |
+| `CollatzLean.HigherConvergentC40C45` | `256`-bit binary-squaring CF cascade `c[40]..c[45]` up to `4.937 × 10²²`-scale (`conv_7736332199829210068325_12261796429850908150604`, `conv_31150961018190238869556_49373105075258054570781`, `convergent_c44_c45_bracket`), global `c[44]` slope (`cycle_c44_even_odd_slope`), & `c[44]` Kummer runs/carry-deficit law (`nontrivial_cycle_runs_c44_bound`). |
+| `CollatzLean.SixAdicBorelLucas` | Profinite `B₂(ℤ₆)` trace & determinant homomorphisms (`det_mul`, `det_pow`), universal Cayley–Hamilton identity (`M² + det(M)·I = tr(M)·M`), closed-form profinite Lucas–Binet powers (`SixAdicBorelMat.pow_eq_lucas`, `SixAdicInt.lucasU_binet`), deterministic `2`-adic injectivity (`sixAdic_borel_pow_twoAdic_injective`), & adelic `(2, 3)` asymmetry (`sixAdic_borel_pow_adelic_asymmetry`). |
+| `CollatzLean.CircuitCarryConservation` | Steiner circuit interior `+1` carry law (`steiner_circuit_interior_addOneCarry_eq_one`), exact `v₂`-sum & Kummer `×3`-carry balance (`steiner_circuit_sumSyracuseVal_eq`, `steiner_circuit_mul3_carry_balance`), closed-orbit crest avalanche sum (`m_circuit_cycle_crest_avalanche_sum_eq`), & `m ≤ 18` single-crest **`6.2138 × 10³⁰¹`** `+1`-carry avalanche (`m_le_18_exists_crest_centillion_avalanche`). |
+| `CollatzLean.SyracuseLagAutomaton` | Reflected 7-lag `(11/2)` Syracuse credit-verification automaton (`creditLag` on lags `{1,2,3,5,8,9,11}`, `splitOverlapRem`, `certifySyracuseCredit`, `certifySyracuseCredit_sound`) & kernel-verified `(11/2)` credit-cover theorem above `2^26` (`odd_ge_67m_syracuse_credit_cover`: `11 - 2 * popcount x ≤ sumSyracuseCredits x`). |
+| `CollatzLean.ElevenHalfPopcountThirteenHalfCarry` | Half-integer **`11/2`** (`11*o + 1 ≤ 2*∑s₂`) popcount, **`c[44]`** runs, & **`13/2`** (`13*o + 1 ≤ 2*∑(c_{×3} + v₂)`) carry synthesis (`nontrivial_cycle_eleven_half_popcount_thirteen_half_carry_c44`), **`97,085`** global (`82,149` pop / `8,737` runs), **`1,238,491`** `m ≤ 245` carries, **`1.24285 × 10³⁰⁴`** `m ≤ 18` `(13/2)`-Centillion / crest floor, & `master_phase31_cycle_obstructions`. |
 
 ## Build & Run
 

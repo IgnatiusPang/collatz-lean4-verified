@@ -116,6 +116,11 @@ import CollatzLean.Convergent67M4150
 import CollatzLean.SixAdicBorelPower
 import CollatzLean.CircuitPeakAvalanche
 import CollatzLean.SixtySevenMillionCarrySynthesis
+import CollatzLean.HigherConvergentC40C45
+import CollatzLean.SixAdicBorelLucas
+import CollatzLean.CircuitCarryConservation
+import CollatzLean.SyracuseLagAutomaton
+import CollatzLean.ElevenHalfPopcountThirteenHalfCarry
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -608,3 +613,31 @@ import CollatzLean.SixtySevenMillionCarrySynthesis
 #print axioms CollatzLean.doubled_circuit_tiers_carry_floors
 #print axioms CollatzLean.m_le_18_cycle_c38_centillion_and_peak_floor
 #print axioms CollatzLean.master_phase30_cycle_obstructions
+#print axioms CollatzLean.conv_7736332199829210068325_12261796429850908150604
+#print axioms CollatzLean.conv_31150961018190238869556_49373105075258054570781
+#print axioms CollatzLean.convergent_c44_c45_bracket
+#print axioms CollatzLean.cycle_c44_even_odd_slope
+#print axioms CollatzLean.nontrivial_cycle_runs_c44_bound
+#print axioms CollatzLean.SixAdicBorelMat.det_mul
+#print axioms CollatzLean.SixAdicBorelMat.det_pow
+#print axioms CollatzLean.SixAdicBorelMat.cayley_hamilton
+#print axioms CollatzLean.SixAdicInt.ofNat_lucasU
+#print axioms CollatzLean.SixAdicBorelMat.pow_eq_lucas
+#print axioms CollatzLean.SixAdicInt.lucasU_binet
+#print axioms CollatzLean.odd_mul_mod_two_pow_inj
+#print axioms CollatzLean.sixAdic_borel_pow_twoAdic_injective
+#print axioms CollatzLean.sixAdic_borel_pow_adelic_asymmetry
+#print axioms CollatzLean.steiner_circuit_interior_addOneCarry_eq_one
+#print axioms CollatzLean.steiner_circuit_sumSyracuseVal_eq
+#print axioms CollatzLean.steiner_circuit_mul3_carry_balance
+#print axioms CollatzLean.m_circuit_cycle_crest_avalanche_sum_eq
+#print axioms CollatzLean.m_circuit_exists_crest_avalanche_mul_ge
+#print axioms CollatzLean.m_le_18_exists_crest_centillion_avalanche
+#print axioms CollatzLean.popFast64_eq_popcount
+#print axioms CollatzLean.certifySyracuseCredit_sound
+#print axioms CollatzLean.odd_ge_67m_syracuse_credit_cover
+#print axioms CollatzLean.nontrivial_cycle_eleven_half_popcount_thirteen_half_carry_c44
+#print axioms CollatzLean.syracuse_cycle_runs_and_carries_97k_floor
+#print axioms CollatzLean.circuit_tiers_eleven_half_carry_floors
+#print axioms CollatzLean.m_le_18_cycle_c44_centillion_and_crest_floor
+#print axioms CollatzLean.master_phase31_cycle_obstructions
