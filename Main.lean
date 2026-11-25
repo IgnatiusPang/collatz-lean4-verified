@@ -109,9 +109,13 @@ def main : IO Unit := do
   let row81_1 := rowSumMod81 1
   let dist81_1_2 := l1DistMod81 1 2
   let bl13101 := bitLen 13101
+  let stat9Sum := sumInt stationaryMod9
+  let stat27Sum := sumInt stationaryMod27
+  let crandall5 := invSyracuse 10 1
+  let crandall5Syr := syracuseStep crandall5
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-14 (38 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-15 (43 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -143,6 +147,10 @@ def main : IO Unit := do
   IO.println "  [Phase14] simons_de_weger_68_circuits_m2m_bound     : m<=68 at M=2,097,153 => p>=40,328; Baker m<=6 & EffectiveLaurent23"
   IO.println "  [Phase14] no_nontrivial_cycle_odd_popcount_le_seven : Horner popcount<=7 exclusion (pop>=8), 5n+1 contrast & Z_2 synthesis"
   IO.println "  [Phase14] dobrushin_contraction_mod_81              : algebraic L1 contraction + (Z/81Z)* Markov spectral decay"
+  IO.println "  [Phase15] korec_sublinear_asymptotic_density_one    : Allouche-Korec sublinear T^s(n)^10 < n^9 (n^0.9) at density 1"
+  IO.println "  [Phase15] baker_implies_no_nontrivial_le_nine_circuits : (27/17) circuit telescoping => Baker m<=9 & all-m Laurent bounds"
+  IO.println "  [Phase15] no_nontrivial_cycle_odd_popcount_le_eight : Horner popcount<=8 exclusion => every cycle hits popcount >= 9"
+  IO.println "  [Phase15] stationary_exponential_convergence        : skewed (Z/9Z)* & (Z/27Z)* eigenvectors + 2^21 inverse tree & Lyapunov"
   IO.println "  [Bounded] collatz_verified_up_to_2097152            : all 1 <= n <= 2,097,152 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -199,6 +207,12 @@ def main : IO Unit := do
   IO.println s!"  * Simons-de Weger m<=68 at M=2,097,153            : A >= 15,601, S >= 24,727, p >= 40,328; bitLen(13101)={bl13101}"
   IO.println "  * Popcount <= 7 exclusion & 5n+1 contrast         : every cycle hits popcount >= 8; 5n+1 (13, 17) stays <= 4"
   IO.println s!"  * (Z/81Z)* Dobrushin L1 (rowSum & d(1,2))         : rowSum={row81_1}, d(1,2)={dist81_1_2} (< 2 * rowSum)"
+  IO.println ""
+  IO.println "Phase 15 Telemetry (Korec n^0.9, (3/2) Circuit Telescoping, Popcount-8, Mod-3^k Stationary, Inverse Tree):"
+  IO.println "  * Allouche-Korec sublinear power drop            : tilted 24m MGF (12^24 / 13^13*11^11 < 0.921^m) => T^s(n)^10 < n^9 at density 1"
+  IO.println "  * Sharp (27/17) circuit telescoping              : EffectiveBaker23 excludes m <= 9 circuits; EffectiveLaurent23 bounds all m >= 1"
+  IO.println "  * Popcount <= 8 exclusion (10 Horner sub-trees)  : every nontrivial cycle must visit popcount >= 9"
+  IO.println s!"  * Skewed 3-adic stationary eigenvectors          : pi_9 sum={stat9Sum} (pi_27 sum={stat27Sum}), invSyr(10,1)={crandall5} -> {crandall5Syr}"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

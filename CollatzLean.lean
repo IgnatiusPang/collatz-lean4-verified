@@ -36,6 +36,11 @@ import CollatzLean.Sieve2MB
 import CollatzLean.Mod81Contraction
 import CollatzLean.LaurentSimonsDeWeger
 import CollatzLean.PopcountSeven
+import CollatzLean.KorecSublinear
+import CollatzLean.CircuitTelescoping
+import CollatzLean.PopcountEight
+import CollatzLean.StationaryMod3Pow
+import CollatzLean.InverseTreeLyapunov
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -145,3 +150,26 @@ import CollatzLean.PopcountSeven
 #print axioms CollatzLean.syracuse_cycle_carry_deficit_lower
 #print axioms CollatzLean.baker_cycle_drift_lower_bound
 #print axioms CollatzLean.adelic_cycle_synthesis
+#print axioms CollatzLean.tilted_mgf_24_decay
+#print axioms CollatzLean.sublinear_nine_tenths_contraction
+#print axioms CollatzLean.korec_sublinear_asymptotic_density_one
+#print axioms CollatzLean.one_circuit_linear_three_halves
+#print axioms CollatzLean.one_odd_step_circuit_nonincreasing
+#print axioms CollatzLean.m_circuit_sharp_telescoping
+#print axioms CollatzLean.baker_implies_no_nontrivial_le_nine_circuits
+#print axioms CollatzLean.laurent_implies_finiteness_for_every_m
+#print axioms CollatzLean.odd_popcount_le_eight_escapes_or_reaches_one
+#print axioms CollatzLean.no_nontrivial_cycle_odd_popcount_le_eight
+#print axioms CollatzLean.uniform_not_stationary_mod_9
+#print axioms CollatzLean.stationary_eigenvector_mod_9
+#print axioms CollatzLean.stationary_eigenvector_mod_27
+#print axioms CollatzLean.stationary_projective_compat_27_to_9
+#print axioms CollatzLean.stationary_exponential_convergence
+#print axioms CollatzLean.mod9_converges_to_stationary
+#print axioms CollatzLean.mod27_converges_to_stationary
+#print axioms CollatzLean.invSyracuse_sound
+#print axioms CollatzLean.invSyracuse_injective
+#print axioms CollatzLean.invSyracuse_infinite_branches
+#print axioms CollatzLean.crandall_one_step_family_reaches_one
+#print axioms CollatzLean.lyapunov_2m_implies_collatz
+#print axioms CollatzLean.drift_contraction_above_2m_implies_collatz

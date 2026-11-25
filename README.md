@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **38 modules** (Phases 1–14), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **43 modules** (Phases 1–15), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 38 Modules)
+## Module Inventory (All 43 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -53,6 +53,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.Mod81Contraction` | General algebraic Dobrushin contraction (`dobrushin_exponential_decay`), `two_primitive_root_mod_81` (order `54`), `dobrushin_contraction_mod_81`, and `mod81_exponential_tv_decay` on `(ℤ/81ℤ)ˣ`. |
 | `CollatzLean.LaurentSimonsDeWeger` | Sharpened `simons_de_weger_68_circuits_m2m_bound` (`A ≥ 15,601`, `S ≥ 24,727`, `p ≥ 40,328`), `EffectiveBaker23` `m ≤ 6` exclusion (`baker_implies_no_nontrivial_le_six_circuits`), and Rhin/Laurent–Mignotte–Nesterenko `EffectiveLaurent23` closure (`laurent_implies_no_nontrivial_one_circuit`, `laurent_m_circuit_odd_bound`). |
 | `CollatzLean.PopcountSeven` | Reflected `popcount ≤ 7` cycle exclusion (`no_nontrivial_cycle_odd_popcount_le_seven`, forcing `8 ≤ popcount`), `5n + 1` contrast (`five_n_plus_one_cycles_stay_popcount_le_four`), and `adelic_cycle_synthesis`. |
+| `CollatzLean.KorecSublinear` | Allouche–Korec tilted `(13, 11)` `24m`-step MGF (`tilted_mgf_24_decay`) and strictly sublinear contraction `(iterCollatz s n)^10 < n^9` (`n^0.9`) for asymptotic natural density `1` (`korec_sublinear_asymptotic_density_one`). |
+| `CollatzLean.CircuitTelescoping` | Sharp `(3/2)` & `(27/17)` circuit telescoping (`m_circuit_sharp_telescoping`), `EffectiveBaker23` cycle closure for `1 ≤ m ≤ 9` (`baker_implies_no_nontrivial_le_nine_circuits`), and `EffectiveLaurent23` explicit finiteness for all `m ≥ 1` (`laurent_implies_finiteness_for_every_m`). |
+| `CollatzLean.PopcountEight` | Reflected 10-branch Horner `popcount ≤ 8` cycle exclusion (`no_nontrivial_cycle_odd_popcount_le_eight`, forcing `9 ≤ popcount`). |
+| `CollatzLean.StationaryMod3Pow` | Non-uniformity of Haar measure modulo `9`, exact integer left-eigenvectors `π_9` & `π_27` with projective compatibility (`stationary_projective_compat_27_to_9`), and exponential `ℓ¹` stationary convergence (`stationary_exponential_convergence`). |
+| `CollatzLean.InverseTreeLyapunov` | Crandall–Applegate–Lagarias inverse Syracuse preimages (`invSyracuse_sound`, `invSyracuse_injective`, `invSyracuse_infinite_branches`, `crandall_one_step_family_reaches_one`) and `2^21` core completion (`lyapunov_2m_implies_collatz`, `drift_contraction_above_2m_implies_collatz`). |
 
 ## Build & Run
 

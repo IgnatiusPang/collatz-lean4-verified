@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **38 machine-verified Lean 4 modules** (Phases 1–14, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **43 machine-verified Lean 4 modules** (Phases 1–15, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 38 Modules
+## Verified Status Across All 43 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -49,10 +49,15 @@ This document tracks all **38 machine-verified Lean 4 modules** (Phases 1–14, 
 | [CollatzLean/Mod81Contraction.lean](CollatzLean/Mod81Contraction.lean) | ✅ Verified (Phase 14D) | Algebraic Dobrushin decay (`dobrushin_exponential_decay`), `two_primitive_root_mod_81` (order `54`), and `mod81_exponential_tv_decay` on $(\mathbb{Z}/81\mathbb{Z})^\times$. |
 | [CollatzLean/LaurentSimonsDeWeger.lean](CollatzLean/LaurentSimonsDeWeger.lean) | ✅ Verified (Phase 14B) | `simons_de_weger_68_circuits_m2m_bound` (**`A ≥ 15,601, S ≥ 24,727, p ≥ 40,328`**), `EffectiveBaker23` `m ≤ 6` closure, and `EffectiveLaurent23` (`laurent_implies_no_nontrivial_one_circuit`, `laurent_m_circuit_odd_bound`). |
 | [CollatzLean/PopcountSeven.lean](CollatzLean/PopcountSeven.lean) | ✅ Verified (Phase 14C) | Global `popcount ≤ 7` cycle exclusion (`8 ≤ popcount`), `5n+1` `popcount ≤ 4` cycle contrast, and `adelic_cycle_synthesis`. |
+| [CollatzLean/KorecSublinear.lean](CollatzLean/KorecSublinear.lean) | ✅ Verified (Phase 15A) | Allouche–Korec sublinear contraction `(iterCollatz s n)^10 < n^9` (`n^0.9`) at natural density `1` (`korec_sublinear_asymptotic_density_one`). |
+| [CollatzLean/CircuitTelescoping.lean](CollatzLean/CircuitTelescoping.lean) | ✅ Verified (Phase 15B) | Sharp `(27/17)` circuit telescoping, `EffectiveBaker23` exclusion for **`m ≤ 9`** (`baker_implies_no_nontrivial_le_nine_circuits`), and `EffectiveLaurent23` finiteness for **every `m ≥ 1`**. |
+| [CollatzLean/PopcountEight.lean](CollatzLean/PopcountEight.lean) | ✅ Verified (Phase 15C) | Reflected 10-branch Horner `popcount ≤ 8` cycle exclusion (`no_nontrivial_cycle_odd_popcount_le_eight`, forcing **`9 ≤ popcount`**). |
+| [CollatzLean/StationaryMod3Pow.lean](CollatzLean/StationaryMod3Pow.lean) | ✅ Verified (Phase 15D) | Exact integer stationary eigenvectors `π_9`, `π_27` (`stationary_projective_compat_27_to_9`) & exponential `ℓ¹` stationary convergence (`stationary_exponential_convergence`). |
+| [CollatzLean/InverseTreeLyapunov.lean](CollatzLean/InverseTreeLyapunov.lean) | ✅ Verified (Phase 15E) | Inverse Syracuse preimage tree (`invSyracuse_infinite_branches`, `crandall_one_step_family_reaches_one`) & `CarryLyapunovAt 2097152` global completion (`lyapunov_2m_implies_collatz`). |
 
 ---
 
 ## Remaining Open Problems Over $\mathbb{Z}_{>0}$
 
-1. **`NoNontrivialCycles` (and `EffectiveBaker23` / `EffectiveLaurent23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift`). Phases 11–14 prove any nontrivial cycle must exceed `2,097,152`, visit `popcount ≥ 8`, have period `p ≥ 12,824` (and **`p ≥ 40,328`** whenever `m ≤ 68`), obey `389 * o + 1 ≤ 665 * (∑ s_2(x_i) - ∑ c_{×3}(x_i))`, reach `p ≥ 33,866` (`1`-circuit), and eliminate all `m ≤ 6`-circuit cycles under `EffectiveBaker23` (all `1`-circuit cycles under `EffectiveLaurent23`).
-2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt M` potential preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently (`lyapunov_implies_no_divergent_orbits`, `lyapunov_500k_implies_collatz`).
+1. **`NoNontrivialCycles` (and `EffectiveBaker23` / `EffectiveLaurent23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift`). Phases 11–15 prove any nontrivial cycle must exceed `2,097,152`, visit `popcount ≥ 9`, have period `p ≥ 12,824` (and **`p ≥ 40,328`** whenever `m ≤ 68`), obey `389 * o + 1 ≤ 665 * (∑ s_2(x_i) - ∑ c_{×3}(x_i))`, reach `p ≥ 33,866` (`1`-circuit), eliminate all `m ≤ 9`-circuit cycles under `EffectiveBaker23`, and give explicit finiteness bounds for every `m ≥ 1` under `EffectiveLaurent23`.
+2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt 2097152` potential (or shortcut contraction `drift_contraction_above_2m_implies_collatz`) preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently (`lyapunov_implies_no_divergent_orbits`, `lyapunov_2m_implies_collatz`). While `korec_sublinear_asymptotic_density_one` drops $n$ below $n^{0.9}$ at natural density $1$, extending contraction from density $1$ to every $n > 2{,}097{,}152$ remains open.
