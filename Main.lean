@@ -159,9 +159,19 @@ def main : IO Unit := do
     (SixAdicUnit.ofAdelicPair (SixAdicUnit.toAdelicPair z6U)).approx 2 == z6U.approx 2 &&
       (SixAdicUnit.mul z6U (SixAdicUnit.inv z6U)).approx 2 == 1
   let syrPop3Sep := iterSyracuse 3 (2 ^ 12 + 2 ^ 7 + 1)
+  let z6Idem2Mod := SixAdicInt.idem2.approx 2
+  let z6Idem3Mod := SixAdicInt.idem3.approx 2
+  let z6IdemSum := (SixAdicInt.add SixAdicInt.idem2 SixAdicInt.idem3).approx 2
+  let z6IdemProd := (SixAdicInt.mul SixAdicInt.idem2 SixAdicInt.idem3).approx 2
+  let bm27c := IntBorelMat.ofBorel (wordToBorel [true, false, true])
+  let p3Vec := IntBorelMat.actVec bm27c.proj3 (bm27c.cocycle, bm27c.gap)
+  let p2Vec := IntBorelMat.actVec bm27c.proj2 (bm27c.cocycle, bm27c.gap)
+  let binetCheck := (6 - 3) * borelLucasU 3 6 4 + 3 ^ 4 == 6 ^ 4
+  let railPop2 := iterSyracuse 11 (2 ^ 25 + 1)
+  let railPop3Gap1 := iterSyracuse 11 (2 ^ 25 + 2 ^ 24 + 1)
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-26 (98 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-27 (103 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -245,6 +255,11 @@ def main : IO Unit := do
   IO.println "  [Phase26] SixAdicUnit.ofAdelicPair_toAdelicPair     : constructive Garner CRT (Z_6)* ~= Z_2* x Z_3* + cycle adelic coherence"
   IO.println "  [Phase26] odd_popcount_three_three_step_bounds      : full 11-regime popcount=3 classification (y >= 4097) => 4 <= s_2(S^3(y)) <= 9"
   IO.println "  [Phase26] master_phase26_cycle_obstructions         : 7/2 pop & 9/2 carry laws => 64,226 global / 8.604e303 (m<=18) carries"
+  IO.println "  [Phase27] convergent_c20_c21_bracket                : 128-bit CF c[16]..c[21] (c[20]: 2^9.809e9 < 3^6.189e9; c[21]: 3^6.586e9 < 2^1.043e10)"
+  IO.println "  [Phase27] SixAdicInt.idem_orthogonal_splitting      : complete profinite Z_6 ~= Z_2 x Z_3 ring + e2,e3 idempotents + unit criterion"
+  IO.println "  [Phase27] IntBorelMat.pow_spectral_resolution       : division-free projectors (P3, P2), Binet U_r, & wordToBorel_gap_ne_zero"
+  IO.println "  [Phase27] odd_popcount_three_gap1_or_ge_five        : universal 11-step v2=2 rail => pop=2 -> 14, pop=3 gap=1 -> 11, else 5..9 at 3 steps"
+  IO.println "  [Phase27] master_phase27_cycle_obstructions         : 4o+6 pop & 5o+6 carry laws => 71,361 global / 9.560e303 (m<=18) carries"
   IO.println "  [Bounded] collatz_verified_up_to_33554432           : all 1 <= n <= 33,554,432 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -375,6 +390,13 @@ def main : IO Unit := do
   IO.println s!"  * Garner CRT (Z_6)* ~= Z_2* x Z_3* bijection       : crtLift6Pow(3,5,17)={crt35} (mod 8={crt35 % 8}, mod 27={crt35 % 27}); unitPairOk={z6PairOk}"
   IO.println s!"  * 11-regime popcount=3 3-step bracket (4..9)       : iterSyracuse^3(2^12+2^7+1)={syrPop3Sep} (pop={popcount syrPop3Sep})"
   IO.println "  * Half-int 7/2 pop & 9/2 carry synthesis           : global >= (49,955 pop, 8,348 runs, 64,226 carries); m<=18 >= 8.604e303 carries"
+  IO.println ""
+  IO.println "Phase 27 Telemetry:"
+  IO.println "  * 128-bit CF Cascade c[16]..c[21] (10^10-scale)    : c[20] 2^9809721694 < 3^6189245291; c[21] 3^6586818670 < 2^10439860591"
+  IO.println s!"  * Z_6 ~= Z_2 x Z_3 CRT & idempotents (mod 36)      : e2={z6Idem2Mod}, e3={z6Idem3Mod}, e2+e3={z6IdemSum}, e2*e3={z6IdemProd}"
+  IO.println s!"  * Borel spectral projectors & Binet U_4            : P3*v={p3Vec}, P2*v={p2Vec}, BinetCheck={binetCheck}"
+  IO.println s!"  * 11-step v2=2 Syracuse rails (y >= 33,554,433)    : S^11(2^25+1) pop={popcount railPop2}, S^11(2^25+2^24+1) pop={popcount railPop3Gap1}"
+  IO.println "  * Integer 4o+6 pop & 5o+6 carry synthesis (c[20]) : global >= (57,090 pop, 8,348 runs, 71,361 carries); m<=18 >= 9.560e303 carries"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

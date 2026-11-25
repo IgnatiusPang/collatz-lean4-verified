@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **98 modules** (Phases 1–26), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **103 modules** (Phases 1–27), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 98 Modules)
+## Module Inventory (All 103 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -113,6 +113,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.SixAdicProductCRT` | Constructive Garner CRT (`crtLift6Pow`, `crt_mod_six_pow`, `crt_unique_mod_six_pow`), `TwoAdicUnit` (`ℤ₂ˣ`) & `SixAdicUnit` (`(ℤ₆)ˣ`) groups, explicit isomorphism `(ℤ₆)ˣ ≃* ℤ₂ˣ × ℤ₃ˣ` (`ofAdelicPair_toAdelicPair`, `toAdelicPair_ofAdelicPair`), `ofCoprime6_injective`, & `nontrivial_cycle_unique_sixAdicUnit`. |
 | `CollatzLean.PopcountThreeClassification` | Full 11-regime symbolic 3-step classification of odd `popcount = 3` (`y ≥ 4,097`): `b = 1..6` & `a - b = 1..4` boundary collisions, generic separated **`3 ↦ 9`** (`iterSyracuse_three_popcount_three_generic`), & universal **`4 ≤ s₂(S³(y)) ≤ 9`** (`odd_popcount_three_three_step_bounds`). |
 | `CollatzLean.HalfIntegerCarrySynthesis` | Half-integer **`7/2`** (`7*o + 13 ≤ 2*∑s₂`) popcount & **`9/2`** (`9*o + 13 ≤ 2*∑(c_{×3} + v₂)`) carry laws, **`64,226`** global (`49,955` pop / `8,348` runs) & **`8.604 × 10³⁰³`** `m ≤ 18` Centillion `(9/2)×` carry floors (`m_le_18_cycle_runs_and_carries_centillion_9half_floor`), & `master_phase26_cycle_obstructions`. |
+| `CollatzLean.HigherConvergentC16C21` | `128`-bit binary-squaring CF cascade `c[16]..c[21]` up to `10¹⁰`-scale (`conv_6189245291_9809721694`, `conv_6586818670_10439860591`, `convergent_c20_c21_bracket`), global `c[20]` slope (`cycle_c20_even_odd_slope`), & `c[20]` Kummer runs/carry-deficit law (`nontrivial_cycle_runs_c20_bound`). |
+| `CollatzLean.SixAdicRingBorelAction` | Complete profinite rings `ThreeAdicInt` (`ℤ₃`) & `SixAdicInt` (`ℤ₆`), explicit Garner CRT ring isomorphism `ℤ₆ ≃+* ℤ₂ × ℤ₃` (`ofAdelicRing_toAdelicRing`, `toAdelicRing_ofAdelicRing`), orthogonal idempotent splitting `ℤ₆ = e₂ℤ₆ ⊕ e₃ℤ₆` (`idem_orthogonal_splitting`), unit criterion `sixAdicInt_isUnit_iff_coprime6`, & `sixAdic_lorenz_unique_solution`. |
+| `CollatzLean.BorelIdempotentSpectral` | Division-free scaled Borel spectral projectors `proj3`, `proj2` (`proj_partition_of_unity`, `proj_orthogonality`, `proj_quasi_idempotent`, `spectral_resolution`), closed-form `borelLucasU_binet_identity`, arbitrary-power `IntBorelMat.pow_spectral_resolution`, Lorenz eigenvector duality, & universal semisimplicity `wordToBorel_gap_ne_zero`. |
+| `CollatzLean.SyracuseRailElevenStep` | Universal `k`-step `v₂ = 2` Syracuse rail (`iterSyracuse_two_pow_mul_rail`), `11`-step `popcount = 2 ⇒ 14` (`popcount_two_step11_eq_14`) & `popcount = 3` gap-1 `⇒ 11` (`popcount_three_gap1_step11_eq_11`) theorems, & `odd_popcount_three_gap1_or_ge_five` (`pop3` step-3 `∈ [5, 9]` whenever gap `≠ 1`). |
+| `CollatzLean.FourPopcountFiveCarrySynthesis` | Integer **`4*o + 6`** popcount law & **`5*o + 6`** carry law (`nontrivial_cycle_four_popcount_five_carry_c20`), **`71,361`** global (`57,090` pop / `8,348` runs) & **`9.560 × 10³⁰³`** `m ≤ 18` Centillion `5×` carry floors (`m_le_18_cycle_runs_and_carries_centillion_5x_floor`), & `master_phase27_cycle_obstructions`. |
 
 ## Build & Run
 
