@@ -169,9 +169,14 @@ def main : IO Unit := do
   let binetCheck := (6 - 3) * borelLucasU 3 6 4 + 3 ^ 4 == 6 ^ 4
   let railPop2 := iterSyracuse 11 (2 ^ 25 + 1)
   let railPop3Gap1 := iterSyracuse 11 (2 ^ 25 + 2 ^ 24 + 1)
+  let bm6 := SixAdicBorelMat.ofBorel (wordToBorel [true, false, true])
+  let bm6Idem3Diag := (SixAdicBorelMat.scale SixAdicInt.idem3 bm6).diag3.approx 2
+  let mers5Exit := iterSyracuse 5 (2 ^ 5 - 1)
+  let pop3Step3 := iterSyracuse 3 (2 ^ 25 + 2 ^ 10 + 1)
+  let pop4Step9 := iterSyracuse 9 (2 ^ 25 + 2 ^ 3 + 2 ^ 2 + 1)
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-27 (103 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-28 (108 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -260,6 +265,11 @@ def main : IO Unit := do
   IO.println "  [Phase27] IntBorelMat.pow_spectral_resolution       : division-free projectors (P3, P2), Binet U_r, & wordToBorel_gap_ne_zero"
   IO.println "  [Phase27] odd_popcount_three_gap1_or_ge_five        : universal 11-step v2=2 rail => pop=2 -> 14, pop=3 gap=1 -> 11, else 5..9 at 3 steps"
   IO.println "  [Phase27] master_phase27_cycle_obstructions         : 4o+6 pop & 5o+6 carry laws => 71,361 global / 9.560e303 (m<=18) carries"
+  IO.println "  [Phase28] convergent_c26_c27_bracket                : 128-bit CF c[22]..c[27] (c[26]: 2^9.767e12 < 3^6.162e12; c[27]: 3^1.157e13 < 2^1.834e13)"
+  IO.println "  [Phase28] sixAdicBorel_lorenz_is_eigenvector        : B_2(Z_6) monoid representation, idem2+idem3 splitting, & projective Collatz orbit"
+  IO.println "  [Phase28] m_circuit_cycle_eq_syracuse_orbit         : rising v2=1 Syracuse rail (2^e*w-1), Mersenne exit, & exact m-circuit Syracuse orbit"
+  IO.println "  [Phase28] odd_popcount_four_one_or_nine_step        : upgraded pop=3 (3,11)-dichotomy + first pop=4 (1,9)-step dichotomy (z >= 33,554,433)"
+  IO.println "  [Phase28] master_phase28_cycle_obstructions         : 9/2 pop & 11/2 carry laws (c[26]) => 78,493 global / 1.0516e304 (m<=18) carries"
   IO.println "  [Bounded] collatz_verified_up_to_33554432           : all 1 <= n <= 33,554,432 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -397,6 +407,13 @@ def main : IO Unit := do
   IO.println s!"  * Borel spectral projectors & Binet U_4            : P3*v={p3Vec}, P2*v={p2Vec}, BinetCheck={binetCheck}"
   IO.println s!"  * 11-step v2=2 Syracuse rails (y >= 33,554,433)    : S^11(2^25+1) pop={popcount railPop2}, S^11(2^25+2^24+1) pop={popcount railPop3Gap1}"
   IO.println "  * Integer 4o+6 pop & 5o+6 carry synthesis (c[20]) : global >= (57,090 pop, 8,348 runs, 71,361 carries); m<=18 >= 9.560e303 carries"
+  IO.println ""
+  IO.println "Phase 28 Telemetry:"
+  IO.println "  * 128-bit CF Cascade c[22]..c[27] (10^13-scale)    : c[26] 2^9767196315401 < 3^6162414764360; c[27] 3^11571718688839 < 2^18340740190704"
+  IO.println s!"  * B_2(Z_6) Borel monoid & orthogonal idempotents   : (idem3 * M([T,F,T])).diag3 mod 36 = {bm6Idem3Diag} (annihilates v3 component)"
+  IO.println s!"  * Rising v2=1 Syracuse rail & Mersenne 2^5-1 exit  : S^5(2^5 - 1) = {mers5Exit} (popcount={popcount mers5Exit})"
+  IO.println s!"  * Pop=3 (3,11) & Pop=4 (1,9) dichotomies (33M+)    : S^3(2^25+2^10+1) pop={popcount pop3Step3}; S^9(2^25+2^3+2^2+1) pop={popcount pop4Step9}"
+  IO.println "  * Half-int 9/2 pop & 11/2 carry synthesis (c[26])  : global >= (64,222 pop, 8,348 runs, 78,493 carries); m<=18 >= 1.0516e304 carries"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **103 modules** (Phases 1–27), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **108 modules** (Phases 1–28), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 103 Modules)
+## Module Inventory (All 108 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -118,6 +118,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.BorelIdempotentSpectral` | Division-free scaled Borel spectral projectors `proj3`, `proj2` (`proj_partition_of_unity`, `proj_orthogonality`, `proj_quasi_idempotent`, `spectral_resolution`), closed-form `borelLucasU_binet_identity`, arbitrary-power `IntBorelMat.pow_spectral_resolution`, Lorenz eigenvector duality, & universal semisimplicity `wordToBorel_gap_ne_zero`. |
 | `CollatzLean.SyracuseRailElevenStep` | Universal `k`-step `v₂ = 2` Syracuse rail (`iterSyracuse_two_pow_mul_rail`), `11`-step `popcount = 2 ⇒ 14` (`popcount_two_step11_eq_14`) & `popcount = 3` gap-1 `⇒ 11` (`popcount_three_gap1_step11_eq_11`) theorems, & `odd_popcount_three_gap1_or_ge_five` (`pop3` step-3 `∈ [5, 9]` whenever gap `≠ 1`). |
 | `CollatzLean.FourPopcountFiveCarrySynthesis` | Integer **`4*o + 6`** popcount law & **`5*o + 6`** carry law (`nontrivial_cycle_four_popcount_five_carry_c20`), **`71,361`** global (`57,090` pop / `8,348` runs) & **`9.560 × 10³⁰³`** `m ≤ 18` Centillion `5×` carry floors (`m_le_18_cycle_runs_and_carries_centillion_5x_floor`), & `master_phase27_cycle_obstructions`. |
+| `CollatzLean.HigherConvergentC22C27` | `128`-bit binary-squaring CF cascade `c[22]..c[27]` up to `10¹³`-scale (`conv_6162414764360_9767196315401`, `conv_11571718688839_18340740190704`, `convergent_c26_c27_bracket`), global `c[26]` slope (`cycle_c26_even_odd_slope`), & `c[26]` Kummer runs/carry-deficit law (`nontrivial_cycle_runs_c26_bound`). |
+| `CollatzLean.SixAdicBorelMonoid` | Complete profinite Borel monoid `B₂(ℤ₆)` (`SixAdicBorelMat`, `ofBorel_mul`), projective Collatz orbit lift (`sixAdicBorel_projective_collatz_orbit`), orthogonal idempotent splitting `e₂ + e₃ = 1` (`idem_orthogonal_splitting`, `sixAdicBorel_idem3_annihilates_diag3`), & `sixAdic_lorenz_is_borel_eigenvector`. |
+| `CollatzLean.SyracuseRisingRail` | Universal `e`-step `v₂ = 1` rising Syracuse rail (`syracuseStep_two_pow_mul_sub_one_rail`, `iterSyracuse_two_pow_mul_sub_one_rail`, `iterSyracuse_exit_rising_rail`), Mersenne `2^p - 1` exit law (`mersenne_syracuse_rising_rail`), Steiner `m`-circuit Syracuse correspondence (`steiner_circuit_eq_syracuse_steps`, `m_circuit_cycle_eq_syracuse_orbit`). |
+| `CollatzLean.PopcountFourClassification` | Upgraded `popcount = 3` `(3, 11)` dichotomy (`odd_popcount_three_three_or_eleven_step`: `7 ≤ s₂(S³ z) ∨ 11 ≤ s₂(S¹¹ z)`) & first-ever `popcount = 4` `(1, 9)` dichotomy (`odd_popcount_four_one_or_nine_step`: `5 ≤ s₂(S z) ∨ 9 ≤ s₂(S⁹ z) ≤ 10`) above `2²⁵`. |
+| `CollatzLean.NineHalfPopcountElevenHalfCarry` | Half-integer **`9*o + 5`** popcount & **`11*o + 5`** carry laws (`nontrivial_cycle_nine_half_popcount_eleven_half_carry_c26`), **`78,493`** global (`64,222` pop / `8,348` runs) & **`1.0516 × 10³⁰⁴`** `m ≤ 18` Ten-Centillion `(11/2)×` carry floors (`m_le_18_cycle_runs_and_carries_ten_centillion_floor`), & `master_phase28_cycle_obstructions`. |
 
 ## Build & Run
 

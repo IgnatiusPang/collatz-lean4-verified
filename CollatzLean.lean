@@ -101,6 +101,11 @@ import CollatzLean.SixAdicRingBorelAction
 import CollatzLean.BorelIdempotentSpectral
 import CollatzLean.SyracuseRailElevenStep
 import CollatzLean.FourPopcountFiveCarrySynthesis
+import CollatzLean.HigherConvergentC22C27
+import CollatzLean.SixAdicBorelMonoid
+import CollatzLean.SyracuseRisingRail
+import CollatzLean.PopcountFourClassification
+import CollatzLean.NineHalfPopcountElevenHalfCarry
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -498,3 +503,30 @@ import CollatzLean.FourPopcountFiveCarrySynthesis
 #print axioms CollatzLean.syracuse_cycle_runs_and_carries_71k_floor
 #print axioms CollatzLean.m_le_18_cycle_runs_and_carries_centillion_5x_floor
 #print axioms CollatzLean.master_phase27_cycle_obstructions
+#print axioms CollatzLean.conv_65470613321_103768467013
+#print axioms CollatzLean.conv_137528045312_217976794617
+#print axioms CollatzLean.conv_753110839881_1193652440098
+#print axioms CollatzLean.conv_5409303924479_8573543875303
+#print axioms CollatzLean.conv_6162414764360_9767196315401
+#print axioms CollatzLean.conv_11571718688839_18340740190704
+#print axioms CollatzLean.convergent_c26_c27_bracket
+#print axioms CollatzLean.cycle_c26_even_odd_slope
+#print axioms CollatzLean.nontrivial_cycle_runs_c26_bound
+#print axioms CollatzLean.SixAdicBorelMat.ofBorel_mul
+#print axioms CollatzLean.sixAdicBorel_projective_collatz_orbit
+#print axioms CollatzLean.SixAdicBorelMat.idem_orthogonal_splitting
+#print axioms CollatzLean.SixAdicBorelMat.idem_scale_mul
+#print axioms CollatzLean.sixAdicBorel_idem3_annihilates_diag3
+#print axioms CollatzLean.sixAdic_lorenz_is_borel_eigenvector
+#print axioms CollatzLean.syracuseStep_two_pow_mul_sub_one_rail
+#print axioms CollatzLean.iterSyracuse_two_pow_mul_sub_one_rail
+#print axioms CollatzLean.iterSyracuse_exit_rising_rail
+#print axioms CollatzLean.mersenne_syracuse_rising_rail
+#print axioms CollatzLean.steiner_circuit_eq_syracuse_steps
+#print axioms CollatzLean.m_circuit_cycle_eq_syracuse_orbit
+#print axioms CollatzLean.odd_popcount_three_three_or_eleven_step
+#print axioms CollatzLean.odd_popcount_four_one_or_nine_step
+#print axioms CollatzLean.nontrivial_cycle_nine_half_popcount_eleven_half_carry_c26
+#print axioms CollatzLean.syracuse_cycle_runs_and_carries_78k_floor
+#print axioms CollatzLean.m_le_18_cycle_runs_and_carries_ten_centillion_floor
+#print axioms CollatzLean.master_phase28_cycle_obstructions
