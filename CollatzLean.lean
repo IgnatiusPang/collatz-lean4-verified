@@ -91,6 +91,11 @@ import CollatzLean.AdelicUnitInvertibility
 import CollatzLean.BorelAdjugateRigidity
 import CollatzLean.InverseTreeQuantitativeDensity
 import CollatzLean.CyclePopcountThreeSynthesis
+import CollatzLean.StreamSieve33M
+import CollatzLean.Convergent33M2075
+import CollatzLean.SixAdicProductCRT
+import CollatzLean.PopcountThreeClassification
+import CollatzLean.HalfIntegerCarrySynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -432,3 +437,31 @@ import CollatzLean.CyclePopcountThreeSynthesis
 #print axioms CollatzLean.syracuse_cycle_runs_and_carries_49k_floor
 #print axioms CollatzLean.m_le_18_cycle_runs_and_carries_centillion_4x_floor
 #print axioms CollatzLean.master_phase25_cycle_obstructions
+#print axioms CollatzLean.drops_verified_16m_to_33m
+#print axioms CollatzLean.collatz_verified_up_to_33554432
+#print axioms CollatzLean.nontrivial_cycle_all_ge_33554433
+#print axioms CollatzLean.lyapunov_33m_implies_collatz
+#print axioms CollatzLean.uniform_carry_avalanche_33m_implies_collatz
+#print axioms CollatzLean.syracuse_bitLen_drop_33m_implies_collatz
+#print axioms CollatzLean.nontrivial_cycle_min_period_36890
+#print axioms CollatzLean.simons_de_weger_2075_circuits_bound
+#print axioms CollatzLean.simons_de_weger_610_circuits_122k_bound
+#print axioms CollatzLean.simons_de_weger_366_circuits_205k_bound
+#print axioms CollatzLean.simons_de_weger_122_circuits_492k_bound
+#print axioms CollatzLean.conv_10781274_17087915
+#print axioms CollatzLean.convergent_c14_c15_bracket
+#print axioms CollatzLean.crt_mod_six_pow
+#print axioms CollatzLean.crt_unique_mod_six_pow
+#print axioms CollatzLean.TwoAdicUnit.mul_right_inv
+#print axioms CollatzLean.SixAdicUnit.ofAdelicPair_toAdelicPair
+#print axioms CollatzLean.SixAdicUnit.toAdelicPair_ofAdelicPair
+#print axioms CollatzLean.SixAdicUnit.mul_right_inv
+#print axioms CollatzLean.ofCoprime6_injective
+#print axioms CollatzLean.nontrivial_cycle_unique_sixAdicUnit
+#print axioms CollatzLean.iterSyracuse_three_popcount_three_generic
+#print axioms CollatzLean.iterSyracuse_three_popcount_three_bounds
+#print axioms CollatzLean.odd_popcount_three_three_step_bounds
+#print axioms CollatzLean.nontrivial_cycle_half_int_carry_and_runs_33m
+#print axioms CollatzLean.syracuse_cycle_runs_and_carries_64k_floor
+#print axioms CollatzLean.m_le_18_cycle_runs_and_carries_centillion_9half_floor
+#print axioms CollatzLean.master_phase26_cycle_obstructions

@@ -153,9 +153,15 @@ def main : IO Unit := do
   let lucas4 := borelLucasU 3 4 4
   let crand2 := crandallNode 2
   let syr2Pow7 := iterSyracuse 3 (2 ^ 7 + 1)
+  let crt35 := crtLift6Pow 3 5 17
+  let z6U := SixAdicUnit.ofCoprime6 25 (by decide) (by decide)
+  let z6PairOk :=
+    (SixAdicUnit.ofAdelicPair (SixAdicUnit.toAdelicPair z6U)).approx 2 == z6U.approx 2 &&
+      (SixAdicUnit.mul z6U (SixAdicUnit.inv z6U)).approx 2 == 1
+  let syrPop3Sep := iterSyracuse 3 (2 ^ 12 + 2 ^ 7 + 1)
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-25 (93 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-26 (98 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -234,7 +240,12 @@ def main : IO Unit := do
   IO.println "  [Phase25] IntBorelMat.adj_eigenbasis_conjugates_to_diag : integer adjugate rigidity, borelLucasU_coprime_six, & cocycle val preservation"
   IO.println "  [Phase25] crandall_two_step_family_reaches_one      : Crandall path disjointness, 3|n dead ends, & 16M bitLen-drop avalanche"
   IO.println "  [Phase25] master_phase25_cycle_obstructions         : popcount-2 3-step boost (>=5) => 3o+7 / c[14] / 49,111 & 7.648e303 carries"
-  IO.println "  [Bounded] collatz_verified_up_to_16777216           : all 1 <= n <= 16,777,216 reach 1 (pure kernel decide)"
+  IO.println "  [Phase26] nontrivial_cycle_min_period_36890         : 2^25 (33,554,432) streaming sieve + Eliahou => p >= 36,890 (o >= 14,271)"
+  IO.println "  [Phase26] simons_de_weger_2075_circuits_bound       : M=33,554,434 tiers (m<=2075/610/366/122) & 128-bit c[15] (3^10781274 < 2^17087915)"
+  IO.println "  [Phase26] SixAdicUnit.ofAdelicPair_toAdelicPair     : constructive Garner CRT (Z_6)* ~= Z_2* x Z_3* + cycle adelic coherence"
+  IO.println "  [Phase26] odd_popcount_three_three_step_bounds      : full 11-regime popcount=3 classification (y >= 4097) => 4 <= s_2(S^3(y)) <= 9"
+  IO.println "  [Phase26] master_phase26_cycle_obstructions         : 7/2 pop & 9/2 carry laws => 64,226 global / 8.604e303 (m<=18) carries"
+  IO.println "  [Bounded] collatz_verified_up_to_33554432           : all 1 <= n <= 33,554,432 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
   IO.println s!"  * n = 27  -> {s27} steps (even={e27}, odd={o27}), peak = {p27}"
@@ -357,6 +368,13 @@ def main : IO Unit := do
   IO.println s!"  * Adjugate eigenbasis & Borel Lucas U_4            : U_4(3,4) = {lucas4}; repeat-word cocycle preserves (v2, v3)"
   IO.println s!"  * Crandall inverse tree & uniform bitLen drop      : crandallNode(2) = {crand2} -> 1; 16M avalanche implies Collatz"
   IO.println s!"  * Popcount-3 (3o+7), c[14], & 4o+7 carry upgrade   : iterSyracuse^3(2^7+1) = {syr2Pow7} (pop={popcount syr2Pow7}); global >= 49,111, m<=18 >= 7.648e303 carries"
+  IO.println ""
+  IO.println "Phase 26 Telemetry:"
+  IO.println "  * Single-pass 2^25 Sieve (1 <= n <= 33,554,432)    : oddSteps >= 14,271, evenSteps >= 22,619, p >= 36,890"
+  IO.println "  * Doubled 33M CF tiers & c[15] upper convergent    : m<=2075 p>=40,328; m<=610 p>=122,703; m<=366 p>=205,078; m<=122 p>=492,531"
+  IO.println s!"  * Garner CRT (Z_6)* ~= Z_2* x Z_3* bijection       : crtLift6Pow(3,5,17)={crt35} (mod 8={crt35 % 8}, mod 27={crt35 % 27}); unitPairOk={z6PairOk}"
+  IO.println s!"  * 11-regime popcount=3 3-step bracket (4..9)       : iterSyracuse^3(2^12+2^7+1)={syrPop3Sep} (pop={popcount syrPop3Sep})"
+  IO.println "  * Half-int 7/2 pop & 9/2 carry synthesis           : global >= (49,955 pop, 8,348 runs, 64,226 carries); m<=18 >= 8.604e303 carries"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

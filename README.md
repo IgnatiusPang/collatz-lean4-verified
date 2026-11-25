@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **93 modules** (Phases 1–25), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **98 modules** (Phases 1–26), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 93 Modules)
+## Module Inventory (All 98 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -108,6 +108,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.BorelAdjugateRigidity` | Exact integer Borel adjugate rigidity (`IntBorelMat.adj_antihom`, `IntBorelMat.adj_eigenbasis_conjugates_to_diag`), Lucas powers `BorelMat.pow_eq_lucas` with `borelLucasU_coprime_six`, & repeat-word `(v_2, v_3)` cocycle invariance (`repeatWord_cocycle_preserves_val2_val3`). |
 | `CollatzLean.InverseTreeQuantitativeDensity` | Inverse Syracuse path disjointness (`invSyracusePath_disjoint_of_ne`), Crandall `3 | n` dead-end & `2`-step trunk (`crandall_three_mul_dead_end`, `crandall_two_step_family_reaches_one`), & `UniformSyracuseBitLenDropAbove` `16M` convergence (`syracuse_bitLen_drop_16m_implies_collatz`). |
 | `CollatzLean.CyclePopcountThreeSynthesis` | Exact commutation `oddPart_iterCollatz_eq_iterSyracuse`, popcount-2 3-step boost (`iterSyracuse_three_two_pow_add_one`), amortized cycle popcount **`3o + 7`** & **`4o + 7`** carry law, `128`-bit `c[14]` (`2^16785921 < 3^10590737`), **`49,111`** global / **`7.648 × 10³⁰³`** `m ≤ 18` carry floors, & `master_phase25_cycle_obstructions`. |
+| `CollatzLean.StreamSieve33M` | Single-pass quotient-`{8..15}` `2^25 = 33,554,432` streaming `DropTree` verification (`drops_verified_16m_to_33m`, `collatz_verified_up_to_33554432`), **`33,554,433 ≤ T^j(n)`**, `33M` Lyapunov/avalanche/bitLen reductions, & global minimum cycle period **`36,890 ≤ p`** (`14,271 ≤ oddSteps`, `nontrivial_cycle_min_period_36890`). |
+| `CollatzLean.Convergent33M2075` | Doubled Simons–de Weger `2^25` tiers (`simons_de_weger_2075_circuits_bound`: `m ≤ 2,075 ⇒ p ≥ 40,328`; `m ≤ 610 ⇒ p ≥ 122,703`; `m ≤ 366 ⇒ p ≥ 205,078`; `m ≤ 122 ⇒ p ≥ 492,531`) & `128`-bit `c[15]` upper convergent **`3^10781274 < 2^17087915`** (`conv_10781274_17087915`, `convergent_c14_c15_bracket`). |
+| `CollatzLean.SixAdicProductCRT` | Constructive Garner CRT (`crtLift6Pow`, `crt_mod_six_pow`, `crt_unique_mod_six_pow`), `TwoAdicUnit` (`ℤ₂ˣ`) & `SixAdicUnit` (`(ℤ₆)ˣ`) groups, explicit isomorphism `(ℤ₆)ˣ ≃* ℤ₂ˣ × ℤ₃ˣ` (`ofAdelicPair_toAdelicPair`, `toAdelicPair_ofAdelicPair`), `ofCoprime6_injective`, & `nontrivial_cycle_unique_sixAdicUnit`. |
+| `CollatzLean.PopcountThreeClassification` | Full 11-regime symbolic 3-step classification of odd `popcount = 3` (`y ≥ 4,097`): `b = 1..6` & `a - b = 1..4` boundary collisions, generic separated **`3 ↦ 9`** (`iterSyracuse_three_popcount_three_generic`), & universal **`4 ≤ s₂(S³(y)) ≤ 9`** (`odd_popcount_three_three_step_bounds`). |
+| `CollatzLean.HalfIntegerCarrySynthesis` | Half-integer **`7/2`** (`7*o + 13 ≤ 2*∑s₂`) popcount & **`9/2`** (`9*o + 13 ≤ 2*∑(c_{×3} + v₂)`) carry laws, **`64,226`** global (`49,955` pop / `8,348` runs) & **`8.604 × 10³⁰³`** `m ≤ 18` Centillion `(9/2)×` carry floors (`m_le_18_cycle_runs_and_carries_centillion_9half_floor`), & `master_phase26_cycle_obstructions`. |
 
 ## Build & Run
 
