@@ -106,9 +106,12 @@ def main : IO Unit := do
   let scD6 := shortcutDrift 6 27
   let scLHS := (mulNat2Adic (2 ^ 6) (iterShortcut2Adic 6 (TwoAdicInt.ofNat 27))).approx 10
   let scRHS := (add2Adic (mulNat2Adic (3 ^ scO6) (TwoAdicInt.ofNat 27)) (TwoAdicInt.ofNat scD6)).approx 10
+  let row81_1 := rowSumMod81 1
+  let dist81_1_2 := l1DistMod81 1 2
+  let bl13101 := bitLen 13101
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-13 (33 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-14 (38 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -136,7 +139,11 @@ def main : IO Unit := do
   IO.println "  [Phase13] no_nontrivial_cycle_odd_popcount_le_six   : Horner bit-cluster automaton => every cycle hits popcount >= 7"
   IO.println "  [Phase13] dobrushin_contraction_mod_27              : 3^m order lift + (Z/27Z)* Markov contraction 28985 / 29127 < 1"
   IO.println "  [Phase13] no_nontrivial_cycles_iff_two_adic_shift   : Z_2 Bohm-Sontacchi & NoNontrivialCycles <-> Z_2 shift periodicity"
-  IO.println "  [Bounded] collatz_verified_up_to_500000             : all 1 <= n <= 500,000 reach 1 (pure kernel decide)"
+  IO.println "  [Phase14] nontrivial_cycle_min_period_12824         : DropTree Mod-65536 2M+ sieve (<= 2,097,152) => p >= 12,824"
+  IO.println "  [Phase14] simons_de_weger_68_circuits_m2m_bound     : m<=68 at M=2,097,153 => p>=40,328; Baker m<=6 & EffectiveLaurent23"
+  IO.println "  [Phase14] no_nontrivial_cycle_odd_popcount_le_seven : Horner popcount<=7 exclusion (pop>=8), 5n+1 contrast & Z_2 synthesis"
+  IO.println "  [Phase14] dobrushin_contraction_mod_81              : algebraic L1 contraction + (Z/81Z)* Markov spectral decay"
+  IO.println "  [Bounded] collatz_verified_up_to_2097152            : all 1 <= n <= 2,097,152 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
   IO.println s!"  * n = 27  -> {s27} steps (even={e27}, odd={o27}), peak = {p27}"
@@ -186,6 +193,12 @@ def main : IO Unit := do
   IO.println "  * Symbolic Horner cluster automaton (pop<=6)     : global popcount <= 5 & <= 6 cycles unconditionally excluded (pop >= 7)"
   IO.println s!"  * (Z/27Z)* Dobrushin L1 (rowSum & d(1,2))        : rowSum={row27_1}, d(1,2)={dist27_1_2} (max <= 521730 / 524286)"
   IO.println s!"  * Z_2 shortcut Bohm-Sontacchi (t=6, n=27, 2^10)  : odd={scO6}, drift={scD6}, match={scLHS == scRHS}"
+  IO.println ""
+  IO.println "Phase 14 Telemetry (2^21 DropTree Sieve, Laurent Simons-de Weger, Popcount-7, (Z/81Z)*):"
+  IO.println "  * Mod-65536 DropTree sieve (1 <= n <= 2,097,152)  : oddSteps >= 4,961, evenSteps >= 7,863, p >= 12,824"
+  IO.println s!"  * Simons-de Weger m<=68 at M=2,097,153            : A >= 15,601, S >= 24,727, p >= 40,328; bitLen(13101)={bl13101}"
+  IO.println "  * Popcount <= 7 exclusion & 5n+1 contrast         : every cycle hits popcount >= 8; 5n+1 (13, 17) stays <= 4"
+  IO.println s!"  * (Z/81Z)* Dobrushin L1 (rowSum & d(1,2))         : rowSum={row81_1}, d(1,2)={dist81_1_2} (< 2 * rowSum)"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

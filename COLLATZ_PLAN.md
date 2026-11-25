@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **33 machine-verified Lean 4 modules** (Phases 1–13, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **38 machine-verified Lean 4 modules** (Phases 1–14, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 33 Modules
+## Verified Status Across All 38 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -44,10 +44,15 @@ This document tracks all **33 machine-verified Lean 4 modules** (Phases 1–13, 
 | [CollatzLean/ClusterAutomaton.lean](CollatzLean/ClusterAutomaton.lean) | ✅ Verified (Phase 13B) | Reflected Horner symbolic bit-cluster automaton (`certifyCluster_sound`) excluding all nontrivial cycles staying within `popcount ≤ 5` or `popcount ≤ 6` (`no_nontrivial_cycle_odd_popcount_le_six`). |
 | [CollatzLean/Mod27Contraction.lean](CollatzLean/Mod27Contraction.lean) | ✅ Verified (Phase 13C) | Symbolic $3$-adic Lifting-the-Exponent theorem (`two_order_three_pow_lift`) and Dobrushin contraction `28,985 / 29,127 < 1` on $(\mathbb{Z}/27\mathbb{Z})^\times$. |
 | [CollatzLean/AdelicCycleBridge.lean](CollatzLean/AdelicCycleBridge.lean) | ✅ Verified (Phase 13D) | Continuous $\mathbb{Z}_2$ shortcut Bohm–Sontacchi equation (`two_adic_shortcut_bohm_sontacchi`), `bernstein_lagarias_periodic_iff`, and `no_nontrivial_cycles_iff_two_adic_shift`. |
+| [CollatzLean/Sieve2MA.lean](CollatzLean/Sieve2MA.lean) | ✅ Verified (Phase 14A-1) | Pruned binary `DropTree` Mod-65,536 quotient-range certifier covering `16k+7`, `16k+11`, `32k+15` up to `2^21`. |
+| [CollatzLean/Sieve2MB.lean](CollatzLean/Sieve2MB.lean) | ✅ Verified (Phase 14A-2) | `collatz_verified_up_to_2097152` (`2^21`) and global period **`p ≥ 12,824`** (`o ≥ 4,961, e ≥ 7,863`). |
+| [CollatzLean/Mod81Contraction.lean](CollatzLean/Mod81Contraction.lean) | ✅ Verified (Phase 14D) | Algebraic Dobrushin decay (`dobrushin_exponential_decay`), `two_primitive_root_mod_81` (order `54`), and `mod81_exponential_tv_decay` on $(\mathbb{Z}/81\mathbb{Z})^\times$. |
+| [CollatzLean/LaurentSimonsDeWeger.lean](CollatzLean/LaurentSimonsDeWeger.lean) | ✅ Verified (Phase 14B) | `simons_de_weger_68_circuits_m2m_bound` (**`A ≥ 15,601, S ≥ 24,727, p ≥ 40,328`**), `EffectiveBaker23` `m ≤ 6` closure, and `EffectiveLaurent23` (`laurent_implies_no_nontrivial_one_circuit`, `laurent_m_circuit_odd_bound`). |
+| [CollatzLean/PopcountSeven.lean](CollatzLean/PopcountSeven.lean) | ✅ Verified (Phase 14C) | Global `popcount ≤ 7` cycle exclusion (`8 ≤ popcount`), `5n+1` `popcount ≤ 4` cycle contrast, and `adelic_cycle_synthesis`. |
 
 ---
 
 ## Remaining Open Problems Over $\mathbb{Z}_{>0}$
 
-1. **`NoNontrivialCycles` (and `EffectiveBaker23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift`). Phases 11–13 prove any nontrivial cycle must exceed `500,000`, visit `popcount ≥ 7`, have period `p ≥ 4,229` (and **`p ≥ 30,506`** whenever `m ≤ 68`), satisfy `389 * o + 1 ≤ 665 * ∑ onesRuns(x_i)`, reach `p ≥ 33,866` (`1`-circuit), and bound any Baker `m`-circuit rise by `2^B ≤ m(A^10 + 1)`.
+1. **`NoNontrivialCycles` (and `EffectiveBaker23` / `EffectiveLaurent23`):** Show $(2^{e_p} - 3^{o_p}) \nmid C_p(w)$ for all non-repeating parity words (equivalently, rule out periodic `shift2Adic` points in $\mathbb{N} \setminus \{1, 2\}$ via `no_nontrivial_cycles_iff_two_adic_shift`). Phases 11–14 prove any nontrivial cycle must exceed `2,097,152`, visit `popcount ≥ 8`, have period `p ≥ 12,824` (and **`p ≥ 40,328`** whenever `m ≤ 68`), obey `389 * o + 1 ≤ 665 * (∑ s_2(x_i) - ∑ c_{×3}(x_i))`, reach `p ≥ 33,866` (`1`-circuit), and eliminate all `m ≤ 6`-circuit cycles under `EffectiveBaker23` (all `1`-circuit cycles under `EffectiveLaurent23`).
 2. **`NoDivergentOrbits` (and `CarryLyapunovAt`):** Exhibit a deterministic `CarryLyapunovAt M` potential preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently (`lyapunov_implies_no_divergent_orbits`, `lyapunov_500k_implies_collatz`).

@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **33 modules** (Phases 1–13), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **38 modules** (Phases 1–14), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 33 Modules)
+## Module Inventory (All 38 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -48,6 +48,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.ClusterAutomaton` | Reflected Horner symbolic bit-cluster automaton (`certifyCluster`, `certifyCluster_sound`) proving global `popcount ≤ 5` and `popcount ≤ 6` cycle obstructions (`no_nontrivial_cycle_odd_popcount_le_five`, `no_nontrivial_cycle_odd_popcount_le_six`: every nontrivial cycle must hit `7 ≤ popcount`). |
 | `CollatzLean.Mod27Contraction` | Infinite `3`-adic Lifting-the-Exponent theorem (`two_order_three_pow_lift`), `two_primitive_root_mod_27`, and exact Dobrushin `ℓ¹` Markov contraction `521,730 / 524,286 = 28,985 / 29,127 < 1` on `(ℤ/27ℤ)ˣ` (`dobrushin_contraction_mod_27`). |
 | `CollatzLean.AdelicCycleBridge` | Continuous `2`-adic shortcut Bohm–Sontacchi equation (`two_adic_shortcut_bohm_sontacchi`), periodic-point bijection (`bernstein_lagarias_periodic_iff`), and exact `2`-adic shift reformulation (`no_nontrivial_cycles_iff_two_adic_shift`). |
+| `CollatzLean.Sieve2MA` | Pruned binary `DropTree` Mod-65,536 quotient-range certifier (`checkSubtreeQRange_sound`) proving `16k+7`, `16k+11`, `32k+15` branches up to `2,097,152`. |
+| `CollatzLean.Sieve2MB` | Depth-6 Mod-65,536 `DropTree` completion proving `collatz_verified_up_to_2097152` (`2^21`), `nontrivial_cycle_all_ge_2097153`, and `nontrivial_cycle_min_period_12824` (`o ≥ 4,961`, `e ≥ 7,863`, `p ≥ 12,824`). |
+| `CollatzLean.Mod81Contraction` | General algebraic Dobrushin contraction (`dobrushin_exponential_decay`), `two_primitive_root_mod_81` (order `54`), `dobrushin_contraction_mod_81`, and `mod81_exponential_tv_decay` on `(ℤ/81ℤ)ˣ`. |
+| `CollatzLean.LaurentSimonsDeWeger` | Sharpened `simons_de_weger_68_circuits_m2m_bound` (`A ≥ 15,601`, `S ≥ 24,727`, `p ≥ 40,328`), `EffectiveBaker23` `m ≤ 6` exclusion (`baker_implies_no_nontrivial_le_six_circuits`), and Rhin/Laurent–Mignotte–Nesterenko `EffectiveLaurent23` closure (`laurent_implies_no_nontrivial_one_circuit`, `laurent_m_circuit_odd_bound`). |
+| `CollatzLean.PopcountSeven` | Reflected `popcount ≤ 7` cycle exclusion (`no_nontrivial_cycle_odd_popcount_le_seven`, forcing `8 ≤ popcount`), `5n + 1` contrast (`five_n_plus_one_cycles_stay_popcount_le_four`), and `adelic_cycle_synthesis`. |
 
 ## Build & Run
 

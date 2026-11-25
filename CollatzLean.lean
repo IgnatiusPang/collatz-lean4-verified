@@ -31,6 +31,11 @@ import CollatzLean.SimonsDeWeger
 import CollatzLean.ClusterAutomaton
 import CollatzLean.Mod27Contraction
 import CollatzLean.AdelicCycleBridge
+import CollatzLean.Sieve2MA
+import CollatzLean.Sieve2MB
+import CollatzLean.Mod81Contraction
+import CollatzLean.LaurentSimonsDeWeger
+import CollatzLean.PopcountSeven
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -121,3 +126,22 @@ import CollatzLean.AdelicCycleBridge
 #print axioms CollatzLean.two_adic_shortcut_bohm_sontacchi
 #print axioms CollatzLean.bernstein_lagarias_periodic_iff
 #print axioms CollatzLean.no_nontrivial_cycles_iff_two_adic_shift
+#print axioms CollatzLean.collatz_verified_up_to_2097152
+#print axioms CollatzLean.nontrivial_cycle_all_ge_2097153
+#print axioms CollatzLean.nontrivial_cycle_min_period_12824
+#print axioms CollatzLean.dobrushin_exponential_decay
+#print axioms CollatzLean.two_primitive_root_mod_81
+#print axioms CollatzLean.dobrushin_contraction_mod_81
+#print axioms CollatzLean.mod81_exponential_tv_decay
+#print axioms CollatzLean.simons_de_weger_68_circuits_m2m_bound
+#print axioms CollatzLean.m_circuit_odd_sum_bound
+#print axioms CollatzLean.rotate_circuits_to_min_vertex
+#print axioms CollatzLean.baker_implies_no_nontrivial_le_six_circuits
+#print axioms CollatzLean.laurent_implies_no_nontrivial_one_circuit
+#print axioms CollatzLean.laurent_m_circuit_odd_bound
+#print axioms CollatzLean.odd_popcount_le_seven_escapes_or_reaches_one
+#print axioms CollatzLean.no_nontrivial_cycle_odd_popcount_le_seven
+#print axioms CollatzLean.five_n_plus_one_cycles_stay_popcount_le_four
+#print axioms CollatzLean.syracuse_cycle_carry_deficit_lower
+#print axioms CollatzLean.baker_cycle_drift_lower_bound
+#print axioms CollatzLean.adelic_cycle_synthesis
