@@ -128,9 +128,11 @@ def main : IO Unit := do
   let cDrift27 := collatzDrift s27 27
   let v2Drift27 := val2 cDrift27
   let oddDrift27Mod3 := oddPart cDrift27 % 3
+  let proj81Ok := projectMod3Pow 3 stationaryMod81 == scaleVecNat 68719738881 stationaryMod27
+  let v2ScD6 := val2 scD6
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-20 (68 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-21 (73 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -186,6 +188,10 @@ def main : IO Unit := do
   IO.println "  [Phase20] x_min_floor_525m_at_18_circuits           : affine (485/306) telescoping => 525,000,000 <= x_min + 1"
   IO.println "  [Phase20] simons_de_weger_18_circuits_octillion_bound : 256-bit CF c[51] => m<=18 p >= 2.249e27; Baker & Laurent m<=18"
   IO.println "  [Phase20] universal_mod3pow_exponential_tv_decay    : universal (Z/3^kZ)* Dobrushin contraction & mixing (all k >= 2)"
+  IO.println "  [Phase21] x_min_floor_860m_at_18_circuits           : vertex-floored (485/306) telescoping => 860,000,000 <= x_min + 1"
+  IO.println "  [Phase21] simons_de_weger_518_circuits_bound        : unimodular c[8]/c[9] & 2^300 bootstrap => m<=518 p>=40,328, m<=152 p>=122,703"
+  IO.println "  [Phase21] simons_de_weger_18_circuits_eddington_bound : 640-bit CF c[171] => m<=18 p >= 2.469e82 (> Eddington number)"
+  IO.println "  [Phase21] universal_stationary_uniqueness_all_mod_three_pow : profinite (Z/3^kZ)* projective coherence + shortcutDrift v_2 bridge"
   IO.println "  [Bounded] collatz_verified_up_to_8388608            : all 1 <= n <= 8,388,608 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -277,6 +283,12 @@ def main : IO Unit := do
   IO.println "  * Affine (485/306) telescoping & 2^145 bootstrap : 525,000,000 <= x_min+1 => 2^145 <= x_min+1 at m<=18"
   IO.println "  * 256-bit CF Super-Convergents c[51] (m <= 18)   : A >= 870,121,826,425,948,596,728,844,073, p >= 2,249,232,292,370,079,883,216,574,725"
   IO.println s!"  * Universal (Z/3^kZ)* mixing & v_2(C_p) bridge   : all k>=2 Dobrushin contraction; v_2(C_{s27}(27))={v2Drift27}, oddPart%3={oddDrift27Mod3}"
+  IO.println ""
+  IO.println "Phase 21 Telemetry (860M Vertex Floor, Unimodular m<=518/152 & 2^300, 640-Bit Eddington c[171], Profinite 3^k Tower):"
+  IO.println "  * Vertex-floored (485/306) telescoping (m<=18)   : 860,000,000 <= x_min + 1 (> 102x above 2^23)"
+  IO.println "  * Unimodular convergents & 2^300 bootstrap       : m<=518 p>=40,328; m<=152 p>=122,703; 2^300 <= x_min + 1 at m<=18"
+  IO.println "  * 640-bit CF Super-Convergents c[171] (m<=18)    : A >= 9.55e81, S >= 1.51e82, p >= 2.469e82 (> Eddington number)"
+  IO.println s!"  * Profinite (Z/3^kZ)* coherence & shortcut v_2   : proj_81->27(pi_81)==scale(pi_27): {proj81Ok}, v_2(D_6(27))={v2ScD6}"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **68 modules** (Phases 1–20), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **73 modules** (Phases 1–21), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 68 Modules)
+## Module Inventory (All 73 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -83,6 +83,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.SuperConvergentOctillion` | `256`-bit CF cascade `c[12]..c[51]` + `2^145` bootstrap (`m_circuit_bootstrap_18_two_pow_145`): **`m ≤ 18 ⇒ A ≥ 870,121,826,425,948,596,728,844,073`**, **`p ≥ 2,249,232,292,370,079,883,216,574,725`** (`> 2.249` octillion!), `steiner_one_circuit_octillion_bound`, and both Baker & Laurent **`m ≤ 18`** closures. |
 | `CollatzLean.UniversalMod3PowMixing` | Universal `(ℤ/3^kℤ)ˣ` mixing for **all `k ≥ 2`**: primitive generator `two_pow_generates_units_mod_three_pow`, positivity `syracForwardWeight_pos_all_mod_three_pow`, Dobrushin contraction `universal_dobrushin_contraction_all_mod_three_pow`, and exponential TV decay (`universal_mod3pow_exponential_tv_decay`). |
 | `CollatzLean.AdelicValuationBridge` | Cycle `2`-adic drift invariance **`val2 (collatzDrift p x) = val2 x`** & coprime-`6` splitting (`cycle_collatzDrift_val2_and_oddPart`), octillion `m ≤ 18` runs/carries floor (`≥ 5.08 × 10²⁶` runs, `≥ 1.74 × 10²⁷` carries), and `master_phase20_cycle_obstructions`. |
+| `CollatzLean.VertexTelescoping860M` | Vertex-floored `(2^(a+1)/3^a)` circuit exit law (`one_circuit_vertex_three_halves`, `one_circuit_vertex_485_306`), `m`-circuit vertex telescoping (`m_circuit_vertex_telescoping_485`), and **`860,000,000 ≤ x_min + 1`** at `m ≤ 18` (`x_min_floor_860m_at_18_circuits`). |
+| `CollatzLean.UnimodularConvergent518` | Polymorphic unimodular CF convergent advance at `M = 8,388,610` (`simons_de_weger_518_circuits_bound`: **`m ≤ 518 ⇒ p ≥ 40,328`**, `simons_de_weger_152_circuits_122k_bound`: **`m ≤ 152 ⇒ p ≥ 122,703`**) and **`2 ^ 300 ≤ x_min + 1`** bootstrap at `m ≤ 18` (`m_circuit_bootstrap_18_two_pow_300`). |
+| `CollatzLean.SuperConvergentEddington` | `640`-bit CF super-convergent cascade `c[12]..c[171]` + `2^300` bootstrap: **`m ≤ 18 ⇒ A ≥ 9.55 × 10⁸¹`**, **`S ≥ 1.51 × 10⁸²`**, **`p ≥ 2.469 × 10⁸²`** (`> Eddington number`, `simons_de_weger_18_circuits_eddington_bound`), and `steiner_one_circuit_eddington_bound`. |
+| `CollatzLean.ProfiniteTowerMod3Pow` | Universal profinite `(ℤ/3^{k+1}ℤ)ˣ → (ℤ/3^kℤ)ˣ` fiber-sum factorization (`syracForwardWeight_fiber_sum_all_mod_three_pow`), matrix intertwining (`projectMod3Pow_intertwines_syracMatrix`), agreement with `project81To27` (`projectMod3Pow_agrees_81_to_27`), eigenvector projection (`stationary_eigenvector_projects_down_all_mod_three_pow`), and all-`k ≥ 2` uniqueness (`universal_stationary_uniqueness_all_mod_three_pow`). |
+| `CollatzLean.AdelicShortcutValBridge` | Odd shortcut drift coprimality (`odd_shortcutDrift_odd_and_coprime_six`), cycle shortcut-drift `v_2` invariance & coprime-`6` splitting (`cycle_shortcutDrift_val2_and_oddPart`), Eddington `m ≤ 18` runs/carries floor (`≥ 5.58 × 10⁸¹` runs, `≥ 1.91 × 10⁸²` carries), and `master_phase21_cycle_obstructions`. |
 
 ## Build & Run
 

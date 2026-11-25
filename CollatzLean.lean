@@ -66,6 +66,11 @@ import CollatzLean.AffineTelescoping485
 import CollatzLean.SuperConvergentOctillion
 import CollatzLean.UniversalMod3PowMixing
 import CollatzLean.AdelicValuationBridge
+import CollatzLean.VertexTelescoping860M
+import CollatzLean.UnimodularConvergent518
+import CollatzLean.SuperConvergentEddington
+import CollatzLean.ProfiniteTowerMod3Pow
+import CollatzLean.AdelicShortcutValBridge
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -295,3 +300,21 @@ import CollatzLean.AdelicValuationBridge
 #print axioms CollatzLean.cycle_collatzDrift_val2_and_oddPart
 #print axioms CollatzLean.m_le_18_cycle_runs_and_carries_octillion_floor
 #print axioms CollatzLean.master_phase20_cycle_obstructions
+#print axioms CollatzLean.one_circuit_vertex_three_halves
+#print axioms CollatzLean.one_circuit_vertex_485_306
+#print axioms CollatzLean.m_circuit_vertex_telescoping_485
+#print axioms CollatzLean.x_min_floor_860m_at_18_circuits
+#print axioms CollatzLean.simons_de_weger_518_circuits_bound
+#print axioms CollatzLean.simons_de_weger_152_circuits_122k_bound
+#print axioms CollatzLean.m_circuit_bootstrap_18_two_pow_300
+#print axioms CollatzLean.simons_de_weger_18_circuits_eddington_bound
+#print axioms CollatzLean.steiner_one_circuit_eddington_bound
+#print axioms CollatzLean.projectMod3Pow_agrees_81_to_27
+#print axioms CollatzLean.syracForwardWeight_fiber_sum_all_mod_three_pow
+#print axioms CollatzLean.projectMod3Pow_intertwines_syracMatrix
+#print axioms CollatzLean.stationary_eigenvector_projects_down_all_mod_three_pow
+#print axioms CollatzLean.universal_stationary_uniqueness_all_mod_three_pow
+#print axioms CollatzLean.odd_shortcutDrift_odd_and_coprime_six
+#print axioms CollatzLean.cycle_shortcutDrift_val2_and_oddPart
+#print axioms CollatzLean.m_le_18_cycle_runs_and_carries_eddington_floor
+#print axioms CollatzLean.master_phase21_cycle_obstructions
