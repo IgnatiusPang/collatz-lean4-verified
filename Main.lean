@@ -189,9 +189,13 @@ def main : IO Unit := do
   let crestAvalEx := addCarries (3 * (2 * 3 ^ 4 - 1)) 1
   let peakExPop := popcount (3 ^ 5)
   let exitExPop := popcount 121
+  let eigGInv := shrinkingGapInv 6 3 (by decide) (by decide) (by decide)
+  let eigM := SixAdicBorelMat.ofBorel (wordToBorel [true, true, true, false, false, false, false, false, false])
+  let eigConjOk := (SixAdicBorelMat.mul (SixAdicBorelMat.mul (eigM.eigenbasisInv eigGInv) eigM) eigM.eigenbasis).cocycle.approx 2 == 0
+  let mul3Ex1 := sumMul3Carries 5 31
   IO.println "=== CollatzLean: Multi-Disciplinary Formalization (Lean 4.36.0) ==="
   IO.println "Open global hypotheses : NoDivergentOrbits, NoNontrivialCycles (not claimed proved)"
-  IO.println "Kernel-verified theorems across Phases 1-31 (123 modules, zero sorrys, zero custom axioms):"
+  IO.println "Kernel-verified theorems across Phases 1-32 (128 modules, zero sorrys, zero custom axioms):"
   IO.println "  [Phase 1] collatz_iff_dichotomy             : CollatzConjecture <-> NoDivergentOrbits /\\ NoNontrivialCycles"
   IO.println "  [Phase 2] bohm_sontacchi_identity           : 2^e_k * T^k(n) = 3^o_k * n + C_k"
   IO.println "  [Phase 3] steiner_one_circuit_eq            : exact 1-circuit equation + infinite b=1, a=1 exclusions"
@@ -300,6 +304,11 @@ def main : IO Unit := do
   IO.println "  [Phase31] m_le_18_exists_crest_centillion_avalanche : circuit v2=a+b conservation & single-crest +1 carry >= 6.2138e301"
   IO.println "  [Phase31] odd_ge_67m_syracuse_credit_cover          : 7-lag reflected credit automaton (11/2) certified for >= 67M"
   IO.println "  [Phase31] master_phase31_cycle_obstructions         : 11/2 pop & 13/2 carries => 97,085 global / 1.238M (m<=245) / 1.2428e304 (m<=18)"
+  IO.println "  [Phase32] convergent_c50_c51_bracket                : 256-bit CF c[46]..c[51] (5.505e26-scale) & c[50] Kummer runs law"
+  IO.println "  [Phase32] sixAdic_shrinking_word_eigenbasis_diagonalizable : B_2(Z_6) adjugate & unscaled P^-1*M*P = diag(3^o, 2^e) similarity"
+  IO.println "  [Phase32] nontrivial_cycle_upper_even_odd_slope     : global upper slope 306*e+1 <= 485*o & closed-circuit pure x3-carry law"
+  IO.println "  [Phase32] odd_ge_67m_syracuse_35_6_credit_cover     : 9-lag reflected credit automaton (35/6) certified for >= 67M"
+  IO.println "  [Phase32] syracuse_cycle_over_100k_carries_and_pure_mul3_floor : >102k total & >78k pure x3 globally; >1.30M & >1.00M at m<=245"
   IO.println "  [Bounded] collatz_verified_up_to_67108864           : all 1 <= n <= 67,108,864 reach 1 (pure kernel decide)"
   IO.println ""
   IO.println "Bohm-Sontacchi & Terras telemetry on n = 27:"
@@ -465,6 +474,13 @@ def main : IO Unit := do
   IO.println "  * Circuit Carry Conservation & Crest Avalanche     : sumSyracuseVal=a+b, crest sum = evenFall + m; m<=18 single-crest +1 >= 6.2138e301"
   IO.println "  * Reflected 7-Lag (11/2) Syracuse Automaton (67M+) : lags {1,2,3,5,8,9,11} certified via kernel decide for odd popcount <= 5"
   IO.println "  * Half-Int 11/2 pop & 13/2 carry synthesis (c[44]) : global >= (82,149 pop, 8,737 runs, 97,085 carries); m<=245 >= 1.238M; m<=18 >= 1.2428e304"
+  IO.println ""
+  IO.println "Phase 32 Telemetry:"
+  IO.println "  * 256-bit CF Cascade c[46]..c[51] (5.505e26-scale) : c[50] 2^278.02e24 < 3^175.41e24; c[51] 3^347.35e24 < 2^550.54e24"
+  IO.println s!"  * B_2(Z_6)* Eigenbasis & Adjugate Rigidity         : P^-1*M*P diagonalized mod 36 (zero cocycle={eigConjOk}); M*adj=det*I"
+  IO.println s!"  * Upper Slope (306,485) & Pure x3 Carry Sum        : 306*e+1 <= 485*o globally; sumMul3Carries(5, 31)={mul3Ex1}; crest >= 6.2138e301"
+  IO.println "  * Reflected 9-Lag (35/6) Automaton (67M+)          : lags (1,3,5,6,7,8,9,10,11) certified via kernel decide for pop <= 5"
+  IO.println "  * 35/6 Pop, 41/6 Carries & Pure x3 Floor (c[50])   : global >= (87,127 pop, 8,737 runs, 102,063 carries, 78,390 pure x3); m<=245 >= (1.302M, 1.000M x3); m<=18 >= (1.3065e304, 1.0035e304 x3)"
   IO.println ""
   IO.println "Range telemetry:"
   IO.println s!"  * n = 871 -> {s871} steps, peak = {p871}"

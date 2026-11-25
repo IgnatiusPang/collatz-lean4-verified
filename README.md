@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **123 modules** (Phases 1–31), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **128 modules** (Phases 1–32), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 123 Modules)
+## Module Inventory (All 128 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -138,6 +138,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.CircuitCarryConservation` | Steiner circuit interior `+1` carry law (`steiner_circuit_interior_addOneCarry_eq_one`), exact `v₂`-sum & Kummer `×3`-carry balance (`steiner_circuit_sumSyracuseVal_eq`, `steiner_circuit_mul3_carry_balance`), closed-orbit crest avalanche sum (`m_circuit_cycle_crest_avalanche_sum_eq`), & `m ≤ 18` single-crest **`6.2138 × 10³⁰¹`** `+1`-carry avalanche (`m_le_18_exists_crest_centillion_avalanche`). |
 | `CollatzLean.SyracuseLagAutomaton` | Reflected 7-lag `(11/2)` Syracuse credit-verification automaton (`creditLag` on lags `{1,2,3,5,8,9,11}`, `splitOverlapRem`, `certifySyracuseCredit`, `certifySyracuseCredit_sound`) & kernel-verified `(11/2)` credit-cover theorem above `2^26` (`odd_ge_67m_syracuse_credit_cover`: `11 - 2 * popcount x ≤ sumSyracuseCredits x`). |
 | `CollatzLean.ElevenHalfPopcountThirteenHalfCarry` | Half-integer **`11/2`** (`11*o + 1 ≤ 2*∑s₂`) popcount, **`c[44]`** runs, & **`13/2`** (`13*o + 1 ≤ 2*∑(c_{×3} + v₂)`) carry synthesis (`nontrivial_cycle_eleven_half_popcount_thirteen_half_carry_c44`), **`97,085`** global (`82,149` pop / `8,737` runs), **`1,238,491`** `m ≤ 245` carries, **`1.24285 × 10³⁰⁴`** `m ≤ 18` `(13/2)`-Centillion / crest floor, & `master_phase31_cycle_obstructions`. |
+| `CollatzLean.HigherConvergentC46C51` | `256`-bit binary-squaring CF cascade `c[46]..c[51]` up to `5.505 × 10²⁶` half-octillion scale (`conv_175413657020157229319631761_278024068491311595647009290`, `conv_347354084702895683704606156_550543198726409845420360681`, `convergent_c50_c51_bracket`), global `c[50]` slope (`cycle_c50_even_odd_slope`), & `c[50]` Kummer runs law (`nontrivial_cycle_runs_c50_bound`). |
+| `CollatzLean.SixAdicBorelEigenbasis` | Profinite `B₂(ℤ₆)` adjugate (`SixAdicBorelMat.adj`, `mul_adj_eq_det`, `adj_antihom`), unit-det inverses (`invOfUnitDet`, `mul_invOfUnitDet`), & true unscaled `B₂(ℤ₆)ˣ` eigenbasis diagonalization (`eigenbasis_conj_diag`: `P⁻¹·M·P = diag(3^o, 2^e)`, `pow_eq_eigenbasis_conj_diag_pow`, `sixAdic_shrinking_word_eigenbasis_diagonalizable`). |
+| `CollatzLean.CircuitInternalCarries` | First unconditional global upper halving slope (`nontrivial_cycle_upper_even_odd_slope`: `306*e + 1 ≤ 485*o`), closed-orbit `m`-circuit pure `×3`-carry conservation (`m_circuit_cycle_mul3_carry_sum_eq`: `circuitMul3CarriesSum cs n + evenFallSumCircuits cs = circuitPopcountSum cs n`), & `c[50]` single-crest **`6.2138 × 10³⁰¹`** avalanche (`m_le_18_exists_crest_c50_centillion_avalanche`). |
+| `CollatzLean.SyracuseThirtyFiveSixthAutomaton` | Reflected 9-lag `(35/6)` Syracuse credit-verification automaton (`creditLag35_6` on lags `{1,3,5,6,7,8,9,10,11}`, `certifySyracuse35_6_sound`) & kernel-verified `(35/6)` credit-cover theorem above `2^26` (`odd_ge_67m_syracuse_35_6_credit_cover`: `35 - 6 * popcount x ≤ sumSyracuseCredits35_6 x`). |
+| `CollatzLean.ThirtyFiveSixthPopcountSynthesis` | Rational **`35/6`** (`35*o + 1 ≤ 6*∑s₂`) popcount, **`c[50]`** runs, **`41/6`** combined carry, & **`803/153`** pure internal `×3`-carry laws (**`102,063`** total & **`78,390`** pure `×3` carries globally; **`1,302,003`** total & **`1,000,009`** pure `×3` at `m ≤ 245`; **`1.306587 × 10³⁰⁴`** total & **`1.003529 × 10³⁰⁴`** pure `×3` at `m ≤ 18`), & `master_phase32_cycle_obstructions`. |
 
 ## Build & Run
 

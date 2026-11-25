@@ -121,6 +121,11 @@ import CollatzLean.SixAdicBorelLucas
 import CollatzLean.CircuitCarryConservation
 import CollatzLean.SyracuseLagAutomaton
 import CollatzLean.ElevenHalfPopcountThirteenHalfCarry
+import CollatzLean.HigherConvergentC46C51
+import CollatzLean.SixAdicBorelEigenbasis
+import CollatzLean.CircuitInternalCarries
+import CollatzLean.SyracuseThirtyFiveSixthAutomaton
+import CollatzLean.ThirtyFiveSixthPopcountSynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -641,3 +646,33 @@ import CollatzLean.ElevenHalfPopcountThirteenHalfCarry
 #print axioms CollatzLean.circuit_tiers_eleven_half_carry_floors
 #print axioms CollatzLean.m_le_18_cycle_c44_centillion_and_crest_floor
 #print axioms CollatzLean.master_phase31_cycle_obstructions
+#print axioms CollatzLean.conv_1721039188200292347893905_2727782575569043909543559
+#print axioms CollatzLean.conv_1752190149218482586763461_2777155680644301964114340
+#print axioms CollatzLean.conv_3473229337418774934657366_5504938256213345873657899
+#print axioms CollatzLean.conv_171940427682738454384974395_272519130235098249773351391
+#print axioms CollatzLean.conv_175413657020157229319631761_278024068491311595647009290
+#print axioms CollatzLean.conv_347354084702895683704606156_550543198726409845420360681
+#print axioms CollatzLean.convergent_c50_c51_bracket
+#print axioms CollatzLean.cycle_c50_even_odd_slope
+#print axioms CollatzLean.nontrivial_cycle_runs_c50_bound
+#print axioms CollatzLean.SixAdicBorelMat.diag_mul
+#print axioms CollatzLean.SixAdicBorelMat.diag_pow
+#print axioms CollatzLean.SixAdicBorelMat.mul_adj_eq_det
+#print axioms CollatzLean.SixAdicBorelMat.adj_mul_eq_det
+#print axioms CollatzLean.SixAdicBorelMat.adj_antihom
+#print axioms CollatzLean.SixAdicBorelMat.mul_invOfUnitDet
+#print axioms CollatzLean.SixAdicBorelMat.eigenbasis_mul_inv
+#print axioms CollatzLean.SixAdicBorelMat.eigenbasis_conj_diag
+#print axioms CollatzLean.SixAdicBorelMat.pow_eq_eigenbasis_conj_diag_pow
+#print axioms CollatzLean.sixAdic_shrinking_word_eigenbasis_diagonalizable
+#print axioms CollatzLean.nontrivial_cycle_upper_even_odd_slope
+#print axioms CollatzLean.m_circuit_mul3_carry_telescope
+#print axioms CollatzLean.m_circuit_cycle_mul3_carry_sum_eq
+#print axioms CollatzLean.m_le_18_exists_crest_c50_centillion_avalanche
+#print axioms CollatzLean.certifySyracuse35_6_sound
+#print axioms CollatzLean.odd_ge_67m_syracuse_35_6_credit_cover
+#print axioms CollatzLean.nontrivial_cycle_35_6_popcount_41_6_carry_c50
+#print axioms CollatzLean.syracuse_cycle_over_100k_carries_and_pure_mul3_floor
+#print axioms CollatzLean.circuit_tiers_35_6_carry_and_pure_mul3_floors
+#print axioms CollatzLean.m_le_18_cycle_c50_centillion_and_pure_mul3_floor
+#print axioms CollatzLean.master_phase32_cycle_obstructions
