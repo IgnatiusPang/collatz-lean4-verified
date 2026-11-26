@@ -14,6 +14,8 @@ External sources cited by this project. Cite these entries by key; do not hardco
 | `hmyz2008` | K. Hicks, G. Mullen, J. Yucas, R. Zavislak, "A polynomial analogue of the 3n+1 problem", American Mathematical Monthly 115 (2008), 615–622 | (cited from memory; not fetched) |
 | `bernstein-lagarias1996` | D. Bernstein and J. Lagarias, "The 3x+1 conjugacy map", Canadian Journal of Mathematics 48 (1996), 1154–1169 | (cited from memory; not fetched) |
 | `tao2019` | T. Tao, "Almost all orbits of the Collatz map attain almost bounded values" | https://arxiv.org/abs/1909.03562 |
+| `alladi-robinson1980` | K. Alladi and M. L. Robinson, "Legendre polynomials and irrationality", J. reine angew. Math. 318 (1980), 137–155 (Zbl 0425.10039) | https://eudml.org/doc/152271 |
+| `crandall1978` | R. E. Crandall, "On the '3x+1' problem", Mathematics of Computation 32 (1978), 1281–1292 (at least `x^c` integers below `x` reach 1, for some `c > 0`) | (cited from memory; not fetched) |
 
 ## What was checked on 2026-11-26
 
@@ -25,5 +27,7 @@ External sources cited by this project. Cite these entries by key; do not hardco
   to `K`.
 - **Not found**: any published effective bound supporting exponent `10` as in
   `EffectiveBaker23`. The primary 1987 paper was not read.
+- **`alladi-robinson1980`** (checked 2026-11-27): authors, title, journal, volume, year and
+  pages confirmed against the EuDML record; the full text was not read.
 - **Phase 37 sources** (`hmyz2008`, `bernstein-lagarias1996`, `tao2019`) were cited from memory
   and not re-read; the Lean statements are self-contained and do not depend on them.

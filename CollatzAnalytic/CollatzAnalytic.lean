@@ -3,3 +3,7 @@ import CollatzAnalytic.LinearFormBridge
 import CollatzAnalytic.RhinBridge
 import CollatzAnalytic.SyracuseMeasure
 import CollatzAnalytic.PadeCriterion
+import CollatzAnalytic.LcmBound
+import CollatzAnalytic.IrrationalityCriterion
+import CollatzAnalytic.LogTwoIntegral
+import CollatzAnalytic.LogTwoMeasure
