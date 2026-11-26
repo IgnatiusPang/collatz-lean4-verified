@@ -11,6 +11,9 @@ External sources cited by this project. Cite these entries by key; do not hardco
 | `hercher2022` | C. Hercher, "There are no Collatz m-Cycles with m ≤ 91" | https://arxiv.org/abs/2201.00406 |
 | `alick-lean` | Lean 4 formalization of an m-cycle bound that assumes Rhin's bound on `log₂ 3` | https://github.com/justinalick/collatz-m-cycles-101-lean |
 | `log-irrationality-essay` | "An essay on irrationality measures of pi and other logarithms" (irrationality exponent `< 8.616` for nonzero elements of `ℚ log 2 + ℚ log 3`) | https://arxiv.org/pdf/math/0404523 |
+| `hmyz2008` | K. Hicks, G. Mullen, J. Yucas, R. Zavislak, "A polynomial analogue of the 3n+1 problem", American Mathematical Monthly 115 (2008), 615–622 | (cited from memory; not fetched) |
+| `bernstein-lagarias1996` | D. Bernstein and J. Lagarias, "The 3x+1 conjugacy map", Canadian Journal of Mathematics 48 (1996), 1154–1169 | (cited from memory; not fetched) |
+| `tao2019` | T. Tao, "Almost all orbits of the Collatz map attain almost bounded values" | https://arxiv.org/abs/1909.03562 |
 
 ## What was checked on 2026-11-26
 
@@ -22,3 +25,5 @@ External sources cited by this project. Cite these entries by key; do not hardco
   to `K`.
 - **Not found**: any published effective bound supporting exponent `10` as in
   `EffectiveBaker23`. The primary 1987 paper was not read.
+- **Phase 37 sources** (`hmyz2008`, `bernstein-lagarias1996`, `tao2019`) were cited from memory
+  and not re-read; the Lean statements are self-contained and do not depend on them.

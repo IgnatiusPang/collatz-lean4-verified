@@ -143,6 +143,8 @@ import CollatzLean.TagSystem
 import CollatzLean.WangTileDuality
 import CollatzLean.EffectiveMeasureHierarchy
 import CollatzLean.CircuitSignLaw
+import CollatzLean.CarrylessCollatz
+import CollatzLean.TwoAdicRationality
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -779,3 +781,14 @@ import CollatzLean.CircuitSignLaw
 #print axioms CollatzLean.nontrivial_cycle_has_long_rise
 #print axioms CollatzLean.rhinForm_implies_no_nontrivial_le_eighteen_circuits
 #print axioms CollatzLean.forever_repeated_circuits_force_cycle
+#print axioms CollatzLean.carryless_descent
+#print axioms CollatzLean.carryless_collatz
+#print axioms CollatzLean.three_mul_add_one_eq_carryless_add_carries
+#print axioms CollatzLean.twoAdicDigit_collatzPhi
+#print axioms CollatzLean.eq_of_all_shortcut_parities
+#print axioms CollatzLean.noDivergentOrbits_iff_phi_eventually_periodic
+#print axioms CollatzLean.collatz_iff_phi_eventually_two_periodic
+#print axioms CollatzLean.digits_two_periodic_iff_three_mul_integer
+#print axioms CollatzLean.collatz_iff_three_phi_is_integer
+#print axioms CollatzLean.f2Add_eq_xor
+#print axioms CollatzLean.poly_shortcut_reaches_one

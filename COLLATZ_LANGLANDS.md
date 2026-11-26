@@ -105,3 +105,16 @@ Through `collatz_iff_dichotomy` in [CollatzLean/Blueprint.lean](CollatzLean/Blue
 2. **Global Boundedness (`NoDivergentOrbits`) $\Longleftrightarrow$ Deterministic Adelic-Archimedean Rigidity:**
    - At $p=2$, `terras_parity_injective` & `chernoff_terras_exponential_decay` show almost every $2$-adic cylinder contracts; at $p=3$, `borel_mod_three_eigenvalue_annihilation` & `dobrushin_contraction_mod_nine` erase initial residues modulo $3^m$; over $\mathbb{F}_2[t]$, `poly_collatz_conjecture` closes unconditionally.
    - **What is missing:** A deterministic **Arakelov / carry-rigidity Lyapunov functional** over $\mathbb{Z}$ preventing measure-zero $2$-adic outliers from decoupling $p=2$ and $p=3$ permanently.
+
+## Phase 37 Note: The Function-Field Side of the Analogy
+
+Langlands-type programmes are usually settled over function fields before number fields. For
+Collatz the function-field case is elementary and has been in the library since the early
+phases: [CollatzLean/FunctionField.lean](CollatzLean/FunctionField.lean) proves that the `F₂[x]`
+analogue (binary `3n+1` without carries) sends every `P ≥ 1` to `1` (`poly_collatz_conjecture`), by
+a degree argument. Phase 37A ([CollatzLean/CarrylessCollatz.lean](CollatzLean/CarrylessCollatz.lean))
+identifies that map with core XOR and proves
+`three_mul_add_one_eq_carryless_add_carries`: the integer map is that map
+plus the carry term `2((n &&& 2n) + 1)`. The degree argument does not transfer: carries are
+exactly what it cannot control, which is the same wall described above. This is an analogy, not a
+reduction.

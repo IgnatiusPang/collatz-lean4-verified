@@ -1,8 +1,28 @@
 # Phase 35–36 Handover (updated 2026-11-26, late evening)
 
 Worktree: `/Users/ignatiuspang/Workings/2026/collatz_lean/.worktrees/phase-35`, branch `phase-35`.
-**Nothing is committed.** The remote had no new commits when fetched this evening
-(`origin/main` at `d7ebbd1`, Phase 34).
+Phases 35–36 are committed and pushed (`87cf13f` on `origin/phase-35`). **Phase 37 (below) is
+not committed.**
+
+## Phase 37 (2026-11-26, uncommitted)
+
+| File | Content |
+| :--- | :--- |
+| `CollatzLean/CarrylessCollatz.lean` (37A) | **Not a new theorem**: `FunctionField.lean` already proves the `F₂[x]` result. 37A adds `f2Add_eq_xor`, `clStep_eq_polyShortcut`, a public shortcut form (`poly_shortcut_reaches_one`, with a second XOR-form proof) and the carry identity `3n+1 = (n ^^^ 2n ^^^ 1) + 2((n &&& 2n) + 1)`. |
+| `CollatzLean/TwoAdicRationality.lean` (37B) | Restatements through the existing conjugacy `Φ`: no divergence ⇔ digits of `Φ(n)` eventually periodic; Collatz ⇔ eventually 2-periodic ⇔ `3Φ(n) ∈ ℤ`. Equivalences only. |
+| `CollatzAnalytic/CollatzAnalytic/SyracuseMeasure.lean` (37C, Mathlib) | Tao's offset map `F_n`: two recursions, compatibility with reduction, never divisible by `3`, level-1 law and `χ₁(ω)χ₁(ω²) = 1/3`. Tao's decay estimate is not attempted. |
+
+Verified: `lake build` passes (450 jobs, 147 modules); all 643 `#print axioms` lines show only
+the three standard axioms; `CollatzAnalytic` builds (4160 jobs). The Bernstein–Lagarias
+conjugacy and Terras' density theorem were already in the library before this phase.
+
+Not on this branch: another session built `perfectoid_bridge/` (Mathlib; Breuil–Kisin lift,
+Witt-vector carry law, Fontaine `A_inf` defect) in the main checkout, uncommitted there, and
+edited `COLLATZ_PLAN.md` and `.gitignore` on `main`. Expect a `COLLATZ_PLAN.md` merge conflict.
+Its Stage 2 gives `TwoAdicInt ≃+* ℤ_[2]`, which would let 37B's `3Φ(n) ∈ ℤ` be stated in `ℤ_[2]`.
+
+Next candidates: Tao's decay estimate for `Syrac(ℤ/3^n)` (hard, the core of his paper); the
+analytic proof of Rhin's bound.
 
 ## Where things stand
 
@@ -47,7 +67,7 @@ Additions 36D and 36E (in existing Phase 35 files): `rhinForm_implies_no_nontriv
 `forever_repeated_circuits_force_cycle` (a circuit pattern repeated forever forces a cycle).
 
 Also edited: `CollatzLean.lean`, `COLLATZ_PLAN.md`, `README.md`, `COLLATZ_LANGLANDS.md`; new
-`references.md` (module count now 145, Phases 1–36).
+`references.md` (module count now 147, Phases 1–37).
 
 ## Literature check (36C)
 
@@ -61,7 +81,7 @@ Sources are listed in `references.md`. From secondary sources only (the 1987 pap
 
 ## What needs to be completed
 
-1. **Commit**: the build passes; awaiting your go-ahead. Decide whether
+1. **Commit Phase 37** on your go-ahead. (Phases 35–36 are committed.) Earlier note:
    `CollatzAnalytic/` is committed (its 7.3 GB `.lake` is git-ignored).
 4. **Re-derive the Baker-conditional results** from the Rhin/Laurent route, or read Rhin's paper
    to confirm the constants.

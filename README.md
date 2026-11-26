@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **145 modules** (Phases 1–36), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **147 modules** (Phases 1–37), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 145 Modules)
+## Module Inventory (All 147 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -160,6 +160,8 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.WangTileDuality` | Six-tile rule `3r + d = 2q + r'`: rows divide by `2` in base `3` (`rowPass_spec`), columns multiply by `3` in base `2` (`colPass_spec`), `gridCols_eq_gridRows`, mixed-radix `grid_boundary`, `grid_base_conversion`, `odd_shortcut_is_tile_column`, & carry-free base-6 cellular automaton (`mul3Base6_local`, `collatz_base6_cellular`). |
 | `CollatzLean.EffectiveMeasureHierarchy` | Hypothesis weakening (nothing proved unconditionally): `EffectivePoly23 κ` (`3^A ≤ (2^S - 3^A) * A^κ`), `effectivePoly23_implies_laurent` (any `κ ≤ 420` gives `EffectiveLaurent23`), `rhinForm_implies_poly17`, `rhinForm_implies_laurent`, `rhinForm_implies_finiteness_for_every_m`, & `rhinForm_implies_no_nontrivial_le_eighteen_circuits` (Phase 36D: no nontrivial cycle with `≤ 18` circuits from the Rhin form alone). |
 | `CollatzLean.CircuitSignLaw` | Sign laws for circuit words of any length `m`: `all_expanding_no_cycle` (a word of circuits with `2^(a+b) ≤ 3^a` strictly increases), `closing_word_has_contracting_circuit`, `all_rise_one_cycle_trivial` (all `a_i = 1`, any `b_i`, forces the trivial cycle), & `nontrivial_cycle_has_long_rise` (every cycle through `x > 1` has a circuit with `a ≥ 2`). |
+| `CollatzLean.CarrylessCollatz` | Built on `FunctionField` (which already proves the `F₂[x]` theorem): `f2Add_eq_xor`, `clStep_eq_polyShortcut`, public shortcut form `poly_shortcut_reaches_one` (second XOR-form proof `carryless_collatz`), and the carry identity `three_mul_add_one_eq_carryless_add_carries`. |
+| `CollatzLean.TwoAdicRationality` | Rationality restatements via the Bernstein–Lagarias conjugacy `Φ`: `noDivergentOrbits_iff_phi_eventually_periodic`, `collatz_iff_phi_eventually_two_periodic`, `digits_two_periodic_iff_three_mul_integer`, **`collatz_iff_three_phi_is_integer`** (Collatz ⇔ `3Φ(n) ∈ ℤ` for all `n ≥ 1`). Equivalences only. |
 
 ## Build & Run
 

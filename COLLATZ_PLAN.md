@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **145 machine-verified Lean 4 modules** (Phases 1–36, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **147 machine-verified Lean 4 modules** (Phases 1–37, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 145 Modules
+## Verified Status Across All 147 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -158,6 +158,8 @@ This document tracks all **145 machine-verified Lean 4 modules** (Phases 1–36,
 | [CollatzLean/WangTileDuality.lean](CollatzLean/WangTileDuality.lean) | ✅ Verified (Phase 35E) | Six-tile rule `3r + d = 2q + r'`: rows divide by `2` in base `3` (`rowPass_spec`), columns multiply by `3` in base `2` (`colPass_spec`), `gridCols_eq_gridRows`, mixed-radix `grid_boundary`, `grid_base_conversion`, `odd_shortcut_is_tile_column`, & carry-free base-6 cellular automaton (`mul3Base6_local`, `collatz_base6_cellular`). |
 | [CollatzLean/EffectiveMeasureHierarchy.lean](CollatzLean/EffectiveMeasureHierarchy.lean) | ✅ Verified (Phase 35F) | Hypothesis weakening (nothing proved unconditionally): `EffectivePoly23 κ` (`3^A ≤ (2^S - 3^A) * A^κ`), `effectivePoly23_implies_laurent` (any `κ ≤ 420` gives `EffectiveLaurent23`), `rhinForm_implies_poly17`, `rhinForm_implies_laurent`, `rhinForm_implies_finiteness_for_every_m`, & `rhinForm_implies_no_nontrivial_le_eighteen_circuits` (Phase 36D: no nontrivial cycle with `≤ 18` circuits from the Rhin form alone). |
 | [CollatzLean/CircuitSignLaw.lean](CollatzLean/CircuitSignLaw.lean) | ✅ Verified (Phase 36A) | Sign laws for circuit words of any length `m`: `all_expanding_no_cycle` (a word of circuits with `2^(a+b) ≤ 3^a` strictly increases), `closing_word_has_contracting_circuit`, `all_rise_one_cycle_trivial` (all `a_i = 1`, any `b_i`, forces the trivial cycle), & `nontrivial_cycle_has_long_rise` (every cycle through `x > 1` has a circuit with `a ≥ 2`). |
+| [CollatzLean/CarrylessCollatz.lean](CollatzLean/CarrylessCollatz.lean) | ✅ Verified (Phase 37A) | Built on `FunctionField.lean`, which already proves the `F₂[x]` theorem (`poly_collatz_conjecture`). New here: `f2Add_eq_xor` (the library's carry-free addition is core `^^^`), `clStep_eq_polyShortcut`, a public shortcut-form statement `poly_shortcut_reaches_one` with a second XOR-form proof (`carryless_collatz`), and the carry identity `three_mul_add_one_eq_carryless_add_carries`: `3n+1 = (n ^^^ 2n ^^^ 1) + 2((n &&& 2n) + 1)` for odd `n`. |
+| [CollatzLean/TwoAdicRationality.lean](CollatzLean/TwoAdicRationality.lean) | ✅ Verified (Phase 37B) | Restatements through the existing Bernstein–Lagarias conjugacy `Φ` (Phase `TwoAdicConjugacy`): digit `k` of `Φ(n)` is the parity of `T^k(n)`; `noDivergentOrbits_iff_phi_eventually_periodic`; `collatz_iff_phi_eventually_two_periodic`; `digits_two_periodic_iff_three_mul_integer`; **`collatz_iff_three_phi_is_integer`: Collatz ⇔ `3Φ(n) ∈ ℤ` for all `n ≥ 1`**. Equivalences only. |
 
 ## Phase 35 Direction Change: Uniform Statements Instead of Larger Constants
 
@@ -197,6 +199,17 @@ states Rhin's bound as quoted (`RhinStatement`, real exponent `-13.3`) and prove
 `effectiveRhinForm23_of_rhin : RhinStatement → EffectiveRhinForm23`. So the only unproved input
 to Steiner's theorem, finiteness for every `m` and the `m ≤ 18` exclusion is now that one
 published real-analytic statement.
+
+**Phase 37 (function-field analogue, 2-adic rationality, Syracuse offsets).** The `F₂[x]`
+theorem was already in the library (`FunctionField.lean`, `poly_collatz_conjecture`); 37A only
+connects it to core XOR, gives the shortcut form publicly, and adds the comparison identity
+showing the integer map differs from the carry-less one exactly by carries. The Bernstein–Lagarias
+conjugacy was already in the library; 37B adds the rationality restatements, ending with
+Collatz ⇔ `Φ(ℕ₊) ⊆ (1/3)ℤ`. `CollatzAnalytic/CollatzAnalytic/SyracuseMeasure.lean` (37C, Mathlib)
+defines Tao's offset map `F_n`, proves its two recursions, compatibility with reduction maps,
+that `F_n` is never divisible by `3`, and the level-1 law (`1/3`, `2/3`) with
+`χ₁(ω) χ₁(ω²) = 1/3`. Tao's decay estimate for general `n` is not attempted. Sources:
+`hmyz2008`, `bernstein-lagarias1996`, `tao2019` in [references.md](references.md).
 
 **Lag-credit automata.** The `11/2`, `35/6`, `19/3` modules remain separate; merging them into
 one table-parametric soundness theorem is the natural next refactor, but it does not by itself
