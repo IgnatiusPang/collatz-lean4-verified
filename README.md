@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **138 modules** (Phases 1–34), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **145 modules** (Phases 1–36), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 138 Modules)
+## Module Inventory (All 145 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -153,6 +153,13 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.CircuitSlopePinch30537` | **`1,647×`** global upper slope mediant pinch **`30,537 * e + 1 ≤ 48,400 * o`** (`nontrivial_cycle_30537_48400_upper_slope`, width `< 3.782 × 10⁻⁹`), closed-orbit `m`-circuit `onesRuns` conservation (`m_circuit_cycle_evenFall_le_onesRuns_sum`), & `c[62]` crest `6.2138 × 10³⁰¹` avalanche (`m_le_18_exists_crest_c62_centillion_avalanche`). |
 | `CollatzLean.SyracuseNineteenThirdAutomaton` | Reflected 12-lag `(19/3 = 76/12)` Syracuse credit-verification automaton (`creditLag76_12` across lags `1..12`, `certifySyracuse76_12_sound`) & kernel-verified `(19/3)` credit-cover theorem above `2^27` (`odd_ge_134m_syracuse_76_12_credit_cover`: `76 - 12 * popcount x ≤ sumSyracuseCredits76_12 x`). |
 | `CollatzLean.NineteenThirdPopcountSynthesis` | Breaks **`6 * o + 1`** popcount & **`7 * o + 1`** carry barriers via **`19/3`** (`19*o+1 ≤ 3*∑s₂`), **`c[62]`** runs, **`22/3`** total carries, & **`175538/30537`** pure `×3` carries (**`98,807`** pop / **`9,126`** runs / **`114,408`** total / **`89,681`** pure `×3` globally; **`1,206,735`** pop / **`1,397,272`** total / **`1,095,278`** pure `×3` at `m ≤ 491`; **`1.402191 × 10³⁰⁴`** total & **`1.099134 × 10³⁰⁴`** pure `×3` at `m ≤ 18`), & `master_phase34_cycle_obstructions`. |
+| `CollatzLean.ParityAperiodicity` | Parity-sequence rigidity for all `n` and all periods: `parity_block_repetition_dvd` (`2^(e*r) ∣ |T^p(x) - x|` when a parity block repeats `r` more times), `parity_period_forces_cycle`, `noDivergentOrbits_iff_parity_eventually_periodic` (Periodicity Conjecture equivalence), `unbounded_orbit_parity_aperiodic`, & `collatz_iff_parity_eventually_three_periodic`. |
+| `CollatzLean.RecordTailSlope` | Slope laws beyond cycles: `floor_orbit_potential`, `floor_orbit_slope`, `floor_134m_slope_306_485` (`306*e ≤ 485*o` on every non-descending segment above `2^27`), `unbounded_orbit_tends_to_infinity`, `unbounded_orbit_record_tail`, & `divergent_orbit_tail_structure`. |
+| `CollatzLean.CircuitWordPrimitivity` | 2-adic locking of repeated circuit blocks on arbitrary orbits, built on Phase 25A's `m_circuit_affine_shift_eq` / `repeatCircuits_collapses`: `repeated_circuits_two_adic_lock` (`2^(S*r) ∣ |T^S(x) - x|` when `cs` occurs `r + 1` times in a row, no cycle assumed), `repeated_circuits_size_bound`, `forever_repeated_circuits_force_cycle` (Phase 36E: a circuit pattern repeated forever forces a cycle), & unconditional exclusion of the infinite families `(a,1)^r`, `(1,b)^r` (`constant_shape_b_eq_one_trivial`, `constant_shape_a_eq_one_trivial`). |
+| `CollatzLean.TagSystem` | De Mol 2-tag system `a→bc, b→a, c→aaa`: `tag_simulates_shortcut` (`a^n ⟶ a^{T(n)}`) & `collatz_iff_tag_system_halts`. |
+| `CollatzLean.WangTileDuality` | Six-tile rule `3r + d = 2q + r'`: rows divide by `2` in base `3` (`rowPass_spec`), columns multiply by `3` in base `2` (`colPass_spec`), `gridCols_eq_gridRows`, mixed-radix `grid_boundary`, `grid_base_conversion`, `odd_shortcut_is_tile_column`, & carry-free base-6 cellular automaton (`mul3Base6_local`, `collatz_base6_cellular`). |
+| `CollatzLean.EffectiveMeasureHierarchy` | Hypothesis weakening (nothing proved unconditionally): `EffectivePoly23 κ` (`3^A ≤ (2^S - 3^A) * A^κ`), `effectivePoly23_implies_laurent` (any `κ ≤ 420` gives `EffectiveLaurent23`), `rhinForm_implies_poly17`, `rhinForm_implies_laurent`, `rhinForm_implies_finiteness_for_every_m`, & `rhinForm_implies_no_nontrivial_le_eighteen_circuits` (Phase 36D: no nontrivial cycle with `≤ 18` circuits from the Rhin form alone). |
+| `CollatzLean.CircuitSignLaw` | Sign laws for circuit words of any length `m`: `all_expanding_no_cycle` (a word of circuits with `2^(a+b) ≤ 3^a` strictly increases), `closing_word_has_contracting_circuit`, `all_rise_one_cycle_trivial` (all `a_i = 1`, any `b_i`, forces the trivial cycle), & `nontrivial_cycle_has_long_rise` (every cycle through `x > 1` has a circuit with `a ≥ 2`). |
 
 ## Build & Run
 

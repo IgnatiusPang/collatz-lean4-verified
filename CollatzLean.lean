@@ -136,6 +136,13 @@ import CollatzLean.SixAdicBorelAffineAction
 import CollatzLean.CircuitSlopePinch30537
 import CollatzLean.SyracuseNineteenThirdAutomaton
 import CollatzLean.NineteenThirdPopcountSynthesis
+import CollatzLean.ParityAperiodicity
+import CollatzLean.RecordTailSlope
+import CollatzLean.CircuitWordPrimitivity
+import CollatzLean.TagSystem
+import CollatzLean.WangTileDuality
+import CollatzLean.EffectiveMeasureHierarchy
+import CollatzLean.CircuitSignLaw
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -734,3 +741,41 @@ import CollatzLean.NineteenThirdPopcountSynthesis
 #print axioms CollatzLean.circuit_tiers_19_3_carry_and_pure_mul3_floors
 #print axioms CollatzLean.m_le_18_cycle_c62_centillion_and_pure_mul3_floor
 #print axioms CollatzLean.master_phase34_cycle_obstructions
+#print axioms CollatzLean.parity_block_repetition_dvd
+#print axioms CollatzLean.parity_block_repetition_bound
+#print axioms CollatzLean.parity_period_forces_cycle
+#print axioms CollatzLean.noDivergentOrbits_iff_parity_eventually_periodic
+#print axioms CollatzLean.unbounded_orbit_parity_aperiodic
+#print axioms CollatzLean.collatz_iff_parity_eventually_three_periodic
+#print axioms CollatzLean.floor_orbit_potential
+#print axioms CollatzLean.floor_orbit_slope
+#print axioms CollatzLean.floor_32_slope_five_eight
+#print axioms CollatzLean.floor_134m_slope_306_485
+#print axioms CollatzLean.unbounded_orbit_tends_to_infinity
+#print axioms CollatzLean.unbounded_orbit_record_tail
+#print axioms CollatzLean.divergent_orbit_tail_structure
+#print axioms CollatzLean.repeated_circuits_two_adic_lock
+#print axioms CollatzLean.repeated_circuits_size_bound
+#print axioms CollatzLean.constant_shape_b_eq_one_trivial
+#print axioms CollatzLean.constant_shape_a_eq_one_trivial
+#print axioms CollatzLean.tag_simulates_shortcut
+#print axioms CollatzLean.collatz_iff_tag_system_halts
+#print axioms CollatzLean.rowPass_spec
+#print axioms CollatzLean.colPass_spec
+#print axioms CollatzLean.grid_boundary
+#print axioms CollatzLean.gridCols_eq_gridRows
+#print axioms CollatzLean.grid_base_conversion
+#print axioms CollatzLean.odd_shortcut_is_tile_column
+#print axioms CollatzLean.mul3Base6_local
+#print axioms CollatzLean.collatz_base6_cellular
+#print axioms CollatzLean.effectivePoly23_implies_laurent
+#print axioms CollatzLean.rhinForm_implies_poly17
+#print axioms CollatzLean.rhinForm_implies_laurent
+#print axioms CollatzLean.rhinForm_implies_finiteness_for_every_m
+#print axioms CollatzLean.expanding_circuit_increases
+#print axioms CollatzLean.all_expanding_no_cycle
+#print axioms CollatzLean.closing_word_has_contracting_circuit
+#print axioms CollatzLean.all_rise_one_cycle_trivial
+#print axioms CollatzLean.nontrivial_cycle_has_long_rise
+#print axioms CollatzLean.rhinForm_implies_no_nontrivial_le_eighteen_circuits
+#print axioms CollatzLean.forever_repeated_circuits_force_cycle

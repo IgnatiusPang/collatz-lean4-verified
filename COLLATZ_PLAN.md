@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **138 machine-verified Lean 4 modules** (Phases 1–34, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **145 machine-verified Lean 4 modules** (Phases 1–36, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 138 Modules
+## Verified Status Across All 145 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -151,6 +151,60 @@ This document tracks all **138 machine-verified Lean 4 modules** (Phases 1–34,
 | [CollatzLean/CircuitSlopePinch30537.lean](CollatzLean/CircuitSlopePinch30537.lean) | ✅ Verified (Phase 34C) | `1,647×` upper pinch `(30537, 48400)` (`width < 3.782e-9`), closed-orbit `evenFallSumCircuits ≤ circuitOnesRunsSum`, & `c[62]` crest `6.2138e301` avalanche |
 | [CollatzLean/SyracuseNineteenThirdAutomaton.lean](CollatzLean/SyracuseNineteenThirdAutomaton.lean) | ✅ Verified (Phase 34D) | Reflected 12-lag `(19/3 = 76/12)` Syracuse credit automaton (`odd_ge_134m_syracuse_76_12_credit_cover`) verified via kernel `decide` (`q = 2..6`) |
 | [CollatzLean/NineteenThirdPopcountSynthesis.lean](CollatzLean/NineteenThirdPopcountSynthesis.lean) | ✅ Verified (Phase 34E) | Breaks `6*o+1` pop & `7*o+1` carry barriers (`19/3`, `22/3`, `175538/30537`), `98.8k/114.4k/89.6k` global, `1.206M/1.397M/1.095M` (`m≤491`), `1.402e304/1.099e304` (`m≤18`), & `master_phase34_cycle_obstructions` |
+| [CollatzLean/ParityAperiodicity.lean](CollatzLean/ParityAperiodicity.lean) | ✅ Verified (Phase 35A) | Parity-sequence rigidity for all `n` and all periods: `parity_block_repetition_dvd` (`2^(e*r) ∣ |T^p(x) - x|` when a parity block repeats `r` more times), `parity_period_forces_cycle`, `noDivergentOrbits_iff_parity_eventually_periodic` (Periodicity Conjecture equivalence), `unbounded_orbit_parity_aperiodic`, & `collatz_iff_parity_eventually_three_periodic`. |
+| [CollatzLean/RecordTailSlope.lean](CollatzLean/RecordTailSlope.lean) | ✅ Verified (Phase 35B) | Slope laws beyond cycles: `floor_orbit_potential`, `floor_orbit_slope`, `floor_134m_slope_306_485` (`306*e ≤ 485*o` on every non-descending segment above `2^27`), `unbounded_orbit_tends_to_infinity`, `unbounded_orbit_record_tail`, & `divergent_orbit_tail_structure`. |
+| [CollatzLean/CircuitWordPrimitivity.lean](CollatzLean/CircuitWordPrimitivity.lean) | ✅ Verified (Phase 35C) | 2-adic locking of repeated circuit blocks on arbitrary orbits, built on Phase 25A's `m_circuit_affine_shift_eq` / `repeatCircuits_collapses`: `repeated_circuits_two_adic_lock` (`2^(S*r) ∣ |T^S(x) - x|` when `cs` occurs `r + 1` times in a row, no cycle assumed), `repeated_circuits_size_bound`, `forever_repeated_circuits_force_cycle` (Phase 36E: a circuit pattern repeated forever forces a cycle), & unconditional exclusion of the infinite families `(a,1)^r`, `(1,b)^r` (`constant_shape_b_eq_one_trivial`, `constant_shape_a_eq_one_trivial`). |
+| [CollatzLean/TagSystem.lean](CollatzLean/TagSystem.lean) | ✅ Verified (Phase 35D) | De Mol 2-tag system `a→bc, b→a, c→aaa`: `tag_simulates_shortcut` (`a^n ⟶ a^{T(n)}`) & `collatz_iff_tag_system_halts`. |
+| [CollatzLean/WangTileDuality.lean](CollatzLean/WangTileDuality.lean) | ✅ Verified (Phase 35E) | Six-tile rule `3r + d = 2q + r'`: rows divide by `2` in base `3` (`rowPass_spec`), columns multiply by `3` in base `2` (`colPass_spec`), `gridCols_eq_gridRows`, mixed-radix `grid_boundary`, `grid_base_conversion`, `odd_shortcut_is_tile_column`, & carry-free base-6 cellular automaton (`mul3Base6_local`, `collatz_base6_cellular`). |
+| [CollatzLean/EffectiveMeasureHierarchy.lean](CollatzLean/EffectiveMeasureHierarchy.lean) | ✅ Verified (Phase 35F) | Hypothesis weakening (nothing proved unconditionally): `EffectivePoly23 κ` (`3^A ≤ (2^S - 3^A) * A^κ`), `effectivePoly23_implies_laurent` (any `κ ≤ 420` gives `EffectiveLaurent23`), `rhinForm_implies_poly17`, `rhinForm_implies_laurent`, `rhinForm_implies_finiteness_for_every_m`, & `rhinForm_implies_no_nontrivial_le_eighteen_circuits` (Phase 36D: no nontrivial cycle with `≤ 18` circuits from the Rhin form alone). |
+| [CollatzLean/CircuitSignLaw.lean](CollatzLean/CircuitSignLaw.lean) | ✅ Verified (Phase 36A) | Sign laws for circuit words of any length `m`: `all_expanding_no_cycle` (a word of circuits with `2^(a+b) ≤ 3^a` strictly increases), `closing_word_has_contracting_circuit`, `all_rise_one_cycle_trivial` (all `a_i = 1`, any `b_i`, forces the trivial cycle), & `nontrivial_cycle_has_long_rise` (every cycle through `x > 1` has a circuit with `a ≥ 2`). |
+
+## Phase 35 Direction Change: Uniform Statements Instead of Larger Constants
+
+Phase 35 adds no sieve, convergent, or lag-table escalation. Every new theorem is quantified over
+all `n`, all periods, and all circuit counts `m`:
+
+- **Parity rigidity (35A).** A parity block repeated `r` extra times forces `2^(e*r) ∣ |T^p(x) - x|`.
+  Consequences: periodic parity forces a cycle, `NoDivergentOrbits` is equivalent to eventual
+  periodicity of every parity sequence, and Collatz is equivalent to eventual `3`-periodicity.
+- **Divergent tails (35B).** The cycle slope `306*e ≤ 485*o` holds on every non-descending segment
+  above `2^27`, so it constrains hypothetical divergent orbits, which also tend to infinity and
+  have aperiodic parity.
+- **Repeated circuit blocks (35C).** Phase 25A already shows a cycle with circuit word `cs^r`
+  closes after one `cs`. 35C adds the statement without a cycle: `r + 1` consecutive copies of
+  `cs` on any orbit force `2^(S*r) ∣ |T^S(x) - x|`. With Steiner's exclusions, the families
+  `(a,1)^r` and `(1,b)^r` are trivial for all `r`.
+- **Reformulations in other models (35D, 35E).** Halting of a three-symbol tag system; a six-tile
+  Wang set carrying both `÷2` (base 3) and `×3` (base 2); a radius-one cellular automaton in base 6.
+
+**Baker / Laurent status (35F).** `EffectiveBaker23` and `EffectiveLaurent23` are still
+hypotheses. Phase 35F shows the Laurent hypothesis follows from any polynomial-loss bound
+`3^A ≤ (2^S - 3^A) * A^κ` with `κ ≤ 420`, and from a bound of Rhin's published shape
+(`S^14`). So an unconditional proof only has to deliver an effective irrationality measure
+for `log 3 / log 2` with some exponent up to `420`; crude constants are acceptable. That proof
+needs real analysis (Padé or interpolation-determinant estimates) and therefore Mathlib, which is
+now installed for the separate `CollatzAnalytic/` sub-package (the main library stays
+Mathlib-free); the proof itself is not started and is a multi-week formalization, not a phase.
+Literature check (sources in [references.md](references.md), secondary sources only): Rhin's
+bound is `|u₀ + u₁ log 2 + u₂ log 3| ≥ H^(-13.3)` with `H = max(|u₁|, |u₂|) ≥ 2`, and Simons'
+`exp(-13.3 (0.46057 + log K))` is the same bound with `H = K + L`. `EffectiveRhinForm23`
+(`3^A ≤ (2^S - 3^A) * S^14`) is its integer consequence. No published effective bound was found
+supporting exponent `10` in `EffectiveBaker23`, which is therefore stronger than the cited
+literature; results that need a literature-backed hypothesis should use the Rhin/Laurent route
+(`rhinForm_implies_laurent`). `CollatzAnalytic/CollatzAnalytic/LinearFormBridge.lean` (Mathlib)
+proves that a real bound `1 ≤ (S log 2 - A log 3) * A^κ` implies `EffectivePoly23 κ`. `CollatzAnalytic/CollatzAnalytic/RhinBridge.lean` (36F, Mathlib)
+states Rhin's bound as quoted (`RhinStatement`, real exponent `-13.3`) and proves
+`effectiveRhinForm23_of_rhin : RhinStatement → EffectiveRhinForm23`. So the only unproved input
+to Steiner's theorem, finiteness for every `m` and the `m ≤ 18` exclusion is now that one
+published real-analytic statement.
+
+**Lag-credit automata.** The `11/2`, `35/6`, `19/3` modules remain separate; merging them into
+one table-parametric soundness theorem is the natural next refactor, but it does not by itself
+make the popcount floor grow with the lag.
+
+**Open after Phase 35.** Nothing here closes `NoDivergentOrbits` or `NoNontrivialCycles`. The new
+constraints say what a counterexample's parity or circuit word cannot look like (periodic,
+a proper power, long block repetitions at small height); they do not exclude aperiodic words.
 
 ## Remaining Open Problems Over $\mathbb{Z}_{>0}$
 
