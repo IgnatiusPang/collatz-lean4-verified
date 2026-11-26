@@ -269,6 +269,8 @@ circuits and divergent orbits are untouched.
 
 **Phase 41 (Crandall $X^{1/6}$ Power Law, `CrandallSixtyFourPowerLaw.lean`).** Formalizes an elementary deterministic inverse-tree power-law lower bound for integers reaching `1`: `cramNode_injective_of_same_length`, `cramLevel_power_law_list`, `reaches_one_count_sixty_four_pow` (at least `2^k` distinct integers `1 ≤ n ≤ 64^k` reach `1`), and `power_law_reaches_one_count` (`X ≤ 64 * (reachesOneCount X)^6` for every `X ≥ 1`). Mathlib-free in the root library; weaker than Krasikov–Lagarias `X^{0.84}` (`InverseTreeQuantitativeDensity.lean` remains the density framing), and leaves full-integer coverage open.
 
+**Phase 42 (Loop-Free Generalized Collatz / FRACTRAN & Shift Barrier, `LoopFreeFractran.lean`).** Proves that generalized Collatz / FRACTRAN rules admit non-trivial loop-free instances (`terminating_fractran_no_loops`, `ranked_minsky_no_loops_on_encoded`), plus the explicit surging globally terminating & loop-free rule `surgeFractran := [(45, 10), (7, 5), (7, 21), (1, 7)]` (`surgeFractran_no_loops`, `surgeFractran_trajectory` taking `5 * 2^r` up to `7 * 9^r` before draining to `1`). Also formalizes the structural barrier explaining why this does **not** solve classical `3n + 1`: FRACTRAN preserves coprime cofactors (`fractranStep_mul_coprime`), whereas `collatzStep` breaks homogeneity via `+1` (`collatz_not_coprime_homogeneous`), leaving cycles with `> 18` circuits and divergent orbits above `2^27` open.
+
 **Lag-credit automata.** The `11/2`, `35/6`, `19/3` modules remain separate; merging them into
 one table-parametric soundness theorem is the natural next refactor, but it does not by itself
 make the popcount floor grow with the lag.

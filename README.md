@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **148 modules** (Phases 1–41), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **149 modules** (Phases 1–42), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -33,7 +33,7 @@ The main library `CollatzLean` stays Mathlib-free and keeps these as conditional
 `CollatzAnalytic` depends on it by path and discharges the hypothesis. The Collatz conjecture
 itself remains open.
 
-## Module Inventory (All 148 Modules)
+## Module Inventory (All 149 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -185,6 +185,7 @@ itself remains open.
 | `CollatzLean.CarrylessCollatz` | Built on `FunctionField` (which already proves the `F₂[x]` theorem): `f2Add_eq_xor`, `clStep_eq_polyShortcut`, public shortcut form `poly_shortcut_reaches_one` (second XOR-form proof `carryless_collatz`), and the carry identity `three_mul_add_one_eq_carryless_add_carries`. |
 | `CollatzLean.TwoAdicRationality` | Rationality restatements via the Bernstein–Lagarias conjugacy `Φ`: `noDivergentOrbits_iff_phi_eventually_periodic`, `collatz_iff_phi_eventually_two_periodic`, `digits_two_periodic_iff_three_mul_integer`, **`collatz_iff_three_phi_is_integer`** (Collatz ⇔ `3Φ(n) ∈ ℤ` for all `n ≥ 1`). Equivalences only. |
 | `CollatzLean.CrandallSixtyFourPowerLaw` | Phase 41: elementary Crandall-type deterministic power law via an explicit binary inverse tree (`cramBranch`, `cramNode`, `cramNode_injective_of_same_length`, `cramLevel_power_law_list`, **`reaches_one_count_sixty_four_pow`** proving at least `2^k` distinct positive integers `n ≤ 64^k` reach `1`, and **`power_law_reaches_one_count`** giving `X ≤ 64 * (reachesOneCount X)^6` for every `X ≥ 1`). |
+| `CollatzLean.LoopFreeFractran` | Phase 42: loop-free generalized Collatz / FRACTRAN maps from Turing completeness: `terminating_fractran_no_loops`, `ranked_minsky_no_loops_on_encoded`, explicit surging non-monotone globally loop-free map **`surgeFractran`** (`[(45, 10), (7, 5), (7, 21), (1, 7)]`: `surgeFractran_no_loops`, `surgeFractran_trajectory` surging `5·2^r ↦ 7·9^r ↦ 1`), and the `+1`-shift barrier (`fractranStep_mul_coprime` vs. `collatz_not_coprime_homogeneous`). |
 
 ## Build & Run
 

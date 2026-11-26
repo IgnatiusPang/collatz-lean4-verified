@@ -146,6 +146,7 @@ import CollatzLean.EffectiveMeasureHierarchy
 import CollatzLean.CircuitSignLaw
 import CollatzLean.CarrylessCollatz
 import CollatzLean.TwoAdicRationality
+import CollatzLean.LoopFreeFractran
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -799,3 +800,9 @@ import CollatzLean.TwoAdicRationality
 #print axioms CollatzLean.poly_shortcut_reaches_one
 #print axioms CollatzLean.scaledRhinForm_implies_laurent
 #print axioms CollatzLean.scaledRhinForm_implies_no_nontrivial_le_eighteen_circuits
+#print axioms CollatzLean.terminating_fractran_no_loops
+#print axioms CollatzLean.ranked_minsky_no_loops_on_encoded
+#print axioms CollatzLean.surgeFractran_no_loops
+#print axioms CollatzLean.surgeFractran_trajectory
+#print axioms CollatzLean.fractranStep_mul_coprime
+#print axioms CollatzLean.collatz_not_coprime_homogeneous
