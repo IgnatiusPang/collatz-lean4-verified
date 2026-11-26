@@ -10,6 +10,10 @@ name = "collatz_lean"
 path = ".."
 
 [[require]]
+name = "collatz_analytic"
+path = "../CollatzAnalytic"
+
+[[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"

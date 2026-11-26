@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **147 modules** (Phases 1–37), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **148 modules** (Phases 1–41), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -33,7 +33,7 @@ The main library `CollatzLean` stays Mathlib-free and keeps these as conditional
 `CollatzAnalytic` depends on it by path and discharges the hypothesis. The Collatz conjecture
 itself remains open.
 
-## Module Inventory (All 147 Modules)
+## Module Inventory (All 148 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -184,6 +184,7 @@ itself remains open.
 | `CollatzLean.CircuitSignLaw` | Sign laws for circuit words of any length `m`: `all_expanding_no_cycle` (a word of circuits with `2^(a+b) ≤ 3^a` strictly increases), `closing_word_has_contracting_circuit`, `all_rise_one_cycle_trivial` (all `a_i = 1`, any `b_i`, forces the trivial cycle), & `nontrivial_cycle_has_long_rise` (every cycle through `x > 1` has a circuit with `a ≥ 2`). |
 | `CollatzLean.CarrylessCollatz` | Built on `FunctionField` (which already proves the `F₂[x]` theorem): `f2Add_eq_xor`, `clStep_eq_polyShortcut`, public shortcut form `poly_shortcut_reaches_one` (second XOR-form proof `carryless_collatz`), and the carry identity `three_mul_add_one_eq_carryless_add_carries`. |
 | `CollatzLean.TwoAdicRationality` | Rationality restatements via the Bernstein–Lagarias conjugacy `Φ`: `noDivergentOrbits_iff_phi_eventually_periodic`, `collatz_iff_phi_eventually_two_periodic`, `digits_two_periodic_iff_three_mul_integer`, **`collatz_iff_three_phi_is_integer`** (Collatz ⇔ `3Φ(n) ∈ ℤ` for all `n ≥ 1`). Equivalences only. |
+| `CollatzLean.CrandallSixtyFourPowerLaw` | Phase 41: elementary Crandall-type deterministic power law via an explicit binary inverse tree (`cramBranch`, `cramNode`, `cramNode_injective_of_same_length`, `cramLevel_power_law_list`, **`reaches_one_count_sixty_four_pow`** proving at least `2^k` distinct positive integers `n ≤ 64^k` reach `1`, and **`power_law_reaches_one_count`** giving `X ≤ 64 * (reachesOneCount X)^6` for every `X ≥ 1`). |
 
 ## Build & Run
 

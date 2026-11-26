@@ -136,6 +136,7 @@ import CollatzLean.SixAdicBorelAffineAction
 import CollatzLean.CircuitSlopePinch30537
 import CollatzLean.SyracuseNineteenThirdAutomaton
 import CollatzLean.NineteenThirdPopcountSynthesis
+import CollatzLean.CrandallSixtyFourPowerLaw
 import CollatzLean.ParityAperiodicity
 import CollatzLean.RecordTailSlope
 import CollatzLean.CircuitWordPrimitivity
@@ -743,6 +744,10 @@ import CollatzLean.TwoAdicRationality
 #print axioms CollatzLean.circuit_tiers_19_3_carry_and_pure_mul3_floors
 #print axioms CollatzLean.m_le_18_cycle_c62_centillion_and_pure_mul3_floor
 #print axioms CollatzLean.master_phase34_cycle_obstructions
+#print axioms CollatzLean.cramNode_injective_of_same_length
+#print axioms CollatzLean.cramLevel_power_law_list
+#print axioms CollatzLean.reaches_one_count_sixty_four_pow
+#print axioms CollatzLean.power_law_reaches_one_count
 #print axioms CollatzLean.parity_block_repetition_dvd
 #print axioms CollatzLean.parity_block_repetition_bound
 #print axioms CollatzLean.parity_period_forces_cycle

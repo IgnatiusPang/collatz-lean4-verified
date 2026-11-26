@@ -1,4 +1,5 @@
 import PerfectoidBridge.LaurentSchwarzVandermonde
+import CollatzAnalytic.UnconditionalCycles
 import Mathlib.LinearAlgebra.Vandermonde
 
 namespace PerfectoidBridge
@@ -11,28 +12,26 @@ noncomputable section
 /-!
 # Stage 6C: Quartic Two-Logarithm Closure for `1 ≤ m ≤ 18` Cycles (`LaurentQuarticClosure`)
 
-Advances Track 1 (`SiegelLemmaInt` → `LaurentDeterminant` → `LaurentAnalyticBound` →
-`LaurentSchwarzVandermonde`) to an **unconditional analytic + continued-fraction reduction** of
-all `1 ≤ m ≤ 18`-circuit Collatz cycles down to the single algebraic 2D zero estimate
-`LaurentQuartic2DZeroEstimate` on `laurentConfluentMatrix`:
+Combines Track 1 (`SiegelLemmaInt` → `LaurentDeterminant` → `LaurentAnalyticBound` →
+`LaurentSchwarzVandermonde`) with Phase 40 (`CollatzAnalytic.UnconditionalCycles`) and documents
+the exact mathematical status of `LaurentQuartic2DZeroEstimate`:
 
 1. **Global Pure-Exponential Vandermonde Non-Vanishing (Unconditional):**
    Uses multiplicative independence of `2` and `3` (`zpow_two_mul_zpow_three_eq_one_iff`) and
-   `Matrix.det_vandermonde_ne_zero_iff` to prove that the pure-exponential rows `rows i = (0, i.val)`
+   `Matrix.det_vandermonde_ne_zero_iff` to prove that pure-exponential rows `rows i = (0, i.val)`
    have non-zero integer determinant in **both** `laurentConfluentMatrix` and `laurentMatrix` for
    arbitrary injective `cols : Fin L → ℕ × ℕ` without any coprimality or `v < A` assumptions.
 2. **Quartic Two-Logarithm `m ≤ 18` Closure (`EffectiveQuarticLaurent23`):**
    Proves `6810 * (5 + 6000000000 * b^4) < 2^(b - 1)` for all `90 ≤ b` (`A ≥ 8.701 × 10^26` from
-   `simons_de_weger_18_circuits_octillion_bound`), showing that even a quartic `2^(6×10^9 * (bitLen A)^4)`
-   bound unconditionally excludes every nontrivial `1 ≤ m ≤ 18`-circuit Collatz cycle.
-3. **100% Unconditional Discharge of Analytic Schwarz & Perturbation Bounds:**
-   Instantiates the explicit power-of-2 interpolation grid `T₀ = b - 1`, `R₀ = 65536 * b - 1`,
-   `U = 256 * b`, `L = U^2 = 65536 * b^2`, circle radius `R = 16`, proving via pure power-of-2
-   bounds (zero `Real.log` approximations):
-   - `laurent_quartic_schwarz_lt_half`: `|(laurentConfluentIdealMatrix A S L rows cols).det| < 1 / 2`
-   - `laurent_quartic_perturbation_le_half`: Stage 6A perturbation remainder `≤ 1 / 2`
-   - `laurent_quartic_zero_estimate_closes_eighteen_circuits`: reduces `m ≤ 18` cycle closure
-     purely to `LaurentQuartic2DZeroEstimate` (`c ∈ ker M(ℚ) ⇒ c = 0`).
+   `simons_de_weger_18_circuits_octillion_bound`) and discharges `EffectiveQuarticLaurent23 6000000000`
+   and `quartic_closes_eighteen_circuit_cycles_unconditional` **with zero unproven hypotheses**
+   via `CollatzAnalytic.effectiveLaurent23_unconditional`.
+3. **Analytic Schwarz & Perturbation Bounds (`laurent_quartic_schwarz_lt_half`,
+   `laurent_quartic_perturbation_le_half`) and Retiring `LaurentQuartic2DZeroEstimate`:**
+   Records the explicit counterexample (`A = 3g, S = 5g, g = 10^27`) showing
+   `LaurentQuartic2DZeroEstimate` is **false as stated** (without `Nat.Coprime A S` and box
+   oversampling), making the theorems assuming `LaurentQuartic2DZeroEstimate` vacuous historical
+   remnants now superseded by `effectiveQuarticLaurent23_unconditional`.
 -/
 
 /-! ### 1. Global Pure-Exponential Vandermonde Non-Vanishing -/
@@ -320,9 +319,19 @@ theorem int_matrix_det_ne_zero_iff_rat_mulVec_trivial {L : ℕ} (M : Matrix (Fin
 def laurentQuarticCols (U L : ℕ) : Fin L → ℕ × ℕ :=
   fun j => (j.val % U, j.val / U)
 
-/-- Residual purely algebraic 2D zero-estimate hypothesis on `laurentConfluentMatrix` over `ℚ`:
-    at `b = bitLen A ≥ 90`, `T₀ = b - 1`, `U = 256 * b`, `R₀ = 65536 * b - 1`, `L = (R₀ + 1) * (T₀ + 1)`,
-    the confluent integer grid `(laurentRectRows R₀ T₀) × (laurentQuarticCols U L)` is non-singular. -/
+/-- **HISTORICAL / FALSE AS STATED — RETIRED IN FAVOR OF `effectiveQuarticLaurent23_unconditional`:**
+    Confluent 2D zero-estimate predicate on `(laurentRectRows R₀ T₀) × (laurentQuarticCols U L)`.
+
+    **Explicit Counterexample (`LaurentQuartic2DZeroEstimate` is FALSE):**
+    Take `g = 10^27`, `A = 3g`, `S = 5g`. Then `870121826425948596728844073 ≤ A`,
+    `3^A = 27^g < 32^g = 2^S`, `S ≤ 2 * A`, `b = bitLen A = 92`, `T₀ + 1 = 92`, and `U = 23552`.
+    All `4001` columns `(u_k, v_k) = (3k, 5(4000 - k))` (`0 ≤ k ≤ 4000`) lie inside `[0, U) × [0, U)`
+    and evaluate to the identical confluent node `u_k * S + v_k * A = 60000g`, causing their
+    column vectors `C(60000g, r) * 2^(20000t) * (27/32)^(tk)` to lie inside a `(T₀ + 1) = 92`-dimensional
+    subspace over `ℚ`, so they are linearly dependent (`det = 0`, nontrivial kernel `c ≠ 0`).
+    Any theorem below that takes `(hz : LaurentQuartic2DZeroEstimate)` as an assumption is therefore
+    vacuous; see `effectiveQuarticLaurent23_unconditional` and
+    `quartic_closes_eighteen_circuit_cycles_unconditional` for the unconditional Phase-40 discharge. -/
 def LaurentQuartic2DZeroEstimate : Prop :=
   ∀ A S : ℕ, 870121826425948596728844073 ≤ A → 3 ^ A < 2 ^ S → S ≤ 2 * A →
     let b := bitLen A
@@ -892,9 +901,9 @@ theorem laurent_quartic_zero_estimate_implies_effectiveQuarticLaurent23
     ht_bd hv_bd hB
   linarith
 
-/-- **Unconditional `m ≤ 18` Closure Reduction:**
-    Combines the verified Schwarz + perturbation + `m ≤ 18` octillion cascade into a purely
-    algebraic implication `LaurentQuartic2DZeroEstimate → No Nontrivial (m ≤ 18)-Circuit Cycles`. -/
+/-- **Vacuous Historical Conditional Reduction (see `LaurentQuartic2DZeroEstimate` counterexample):**
+    because `LaurentQuartic2DZeroEstimate` is false as stated, use
+    `quartic_closes_eighteen_circuit_cycles_unconditional` instead. -/
 theorem laurent_quartic_zero_estimate_closes_eighteen_circuits
     (hz : LaurentQuartic2DZeroEstimate) :
     ∀ (cs : List (ℕ × ℕ)) (n : ℕ),
@@ -902,6 +911,34 @@ theorem laurent_quartic_zero_estimate_closes_eighteen_circuits
       iterShortcut (totalStepsCircuits cs) n = n → n = 1 ∨ n = 2 ∨ n = 4 :=
   quartic_laurent_closes_eighteen_circuit_cycles
     (laurent_quartic_zero_estimate_implies_effectiveQuarticLaurent23 hz)
+
+/-! ### 5. Unconditional Discharge from Phase 40 (`CollatzAnalytic.UnconditionalCycles`) -/
+
+/-- **Unconditional Quartic Two-Logarithm Bound (`EffectiveQuarticLaurent23 6000000000`):**
+    discharged with zero hypotheses from Phase 40 (`CollatzAnalytic.effectiveLaurent23_unconditional`),
+    and directly from `CollatzAnalytic.scaledRhinForm23_main` (`11801^28 * S^85`), superseding the
+    retired `LaurentQuartic2DZeroEstimate` route. -/
+theorem effectiveQuarticLaurent23_unconditional : EffectiveQuarticLaurent23 6000000000 := by
+  intro A S hA hratio
+  have h11801 : 11801 ≤ A := by omega
+  have hlaurent := CollatzAnalytic.effectiveLaurent23_unconditional A S h11801 hratio
+  have hb90 : 90 ≤ bitLen A := bitLen_ge_90_of_octillion hA
+  have hexp_le : 30 * (bitLen A) ^ 2 ≤ 6000000000 * (bitLen A) ^ 4 := by
+    have hbpos : 1 ≤ (bitLen A) ^ 2 := Nat.pow_pos (by omega)
+    nlinarith
+  have hpow_le : (2 : ℕ) ^ (30 * (bitLen A) ^ 2) ≤ 2 ^ (6000000000 * (bitLen A) ^ 4) :=
+    Nat.pow_le_pow_right (by decide) hexp_le
+  exact Nat.le_trans hlaurent (Nat.mul_le_mul_left _ hpow_le)
+
+/-- **Unconditional Quartic `m ≤ 18` Cycle Exclusion:**
+    applies `quartic_laurent_closes_eighteen_circuit_cycles` with zero unproven hypotheses. -/
+theorem quartic_closes_eighteen_circuit_cycles_unconditional
+    (cs : List (ℕ × ℕ)) (n : ℕ)
+    (hne : cs ≠ []) (hlen : cs.length ≤ 18) (hn : 1 ≤ n) (hv : ValidCircuits cs n)
+    (hcyc : iterShortcut (totalStepsCircuits cs) n = n) :
+    n = 1 ∨ n = 2 ∨ n = 4 :=
+  quartic_laurent_closes_eighteen_circuit_cycles effectiveQuarticLaurent23_unconditional
+    cs n hne hlen hn hv hcyc
 
 end
 

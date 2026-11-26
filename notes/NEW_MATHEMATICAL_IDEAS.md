@@ -100,9 +100,8 @@
 Before chasing open-ended heuristics, three well-defined theorems in the current codebase represent the highest-leverage immediate milestones:
 
 1. **Frontier A — Complete `LaurentSmallDetContradiction` (`LaurentAnalyticBound.lean` $\to$ `LaurentDeterminant.lean`):**
-   - *Current state:* `laurentConfluentMatrix_det_triangle_split` bounds $|\det P| \le |\det Q| + L!\,L\,\delta\,B^L$, and `laurent_confluent_small_det_implies_certificate` reduces `EffectiveLaurent23` to producing one non-singular `(L, rows, cols)` with $|\det P| < 1$.
-   - *Next step:* Prove (i) the complex Schwarz/Cauchy interpolation upper bound on $|\det Q|$ for `laurentConfluentIdealMatrix` at clustered nodes $Y_j = u_j S + v_j A$, and (ii) the Tijdeman–Laurent zero-multiplicity non-vanishing lemma (`laurentConfluentMatrix.det ≠ 0`) using `laurent_node_injective_of_coprime`.
-   - *Payoff:* Unconditionally discharges `EffectiveLaurent23`, closing **all $1 \le m \le 18$-circuit non-trivial cycles** and proving **finiteness of cycles for every fixed $m$** in Lean with zero unproven assumptions.
+   - *Resolved (Phase 40):* `CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean` proved `scaledRhinForm23_unconditional : ScaledRhinForm23 (11801^28) 85` and `effectiveLaurent23_unconditional` via explicit integral approximants at points `8, 9, 12`, unconditionally excluding Steiner `1`-circuit cycles and all $1 \le m \le 18$ cycles with zero unproven hypotheses (`2κ + j = 198`).
+   - *Retired Sub-Route:* `LaurentQuarticClosure.lean` proves `effectiveQuarticLaurent23_unconditional` directly from Phase 40; its earlier algebraic hypothesis `LaurentQuartic2DZeroEstimate` is **false as stated** (counterexample `A = 3g, S = 5g, g = 10^27` where non-coprime columns share node `60000g` and collapse determinant rank) and is formally retired.
 2. **Frontier B — 3-Adic Fourier-Renewal Coupling (`SyracuseCharacterBridge.lean` $\to$ `LogarithmicDensity.lean`):**
    - *Current state:* Complex character orthogonality on $(\mathbb{Z}/3^k\mathbb{Z})^\times$ and Abel-summation dyadic shell bounds are formalized.
    - *Next step:* Formalize the renewal-process skew convolution step showing that, conditioned on 2-adic valuation tuples $(v_1, \dots, v_k)$, $n \mapsto 3^k n + C(v) \bmod 3^m$ equidistributes with high logarithmic probability, advancing `TaoAlmostBoundedOrbits`.
