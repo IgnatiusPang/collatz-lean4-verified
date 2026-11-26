@@ -11,6 +11,28 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
+## Unconditional analytic result (Mathlib sub-package `CollatzAnalytic/`)
+
+`CollatzAnalytic.log_two_irrationality_measure`: for all integers `M ≥ 1`, `N`,
+`1 ≤ |M log 2 - N| * (1000000 * M^9)`; hence `CollatzAnalytic.irrational_log_two`. Proved from
+`lcm(1..n) ≤ 4^n` and the integrals `∫₁² (u-1)ⁿ(2-u)ⁿ/uⁿ⁺¹ du`. 
+
+## Unconditional cycle results (Phase 40, `CollatzAnalytic/`)
+
+`CollatzAnalytic.scaledRhinForm23_unconditional`: for `A ≥ 11801` and `3^A < 2^S`,
+`3^A ≤ (2^S - 3^A) * (11801^28 * S^85)`. It is proved from the integrals
+`∫ (t+8)^(2ν)(t+9)^(3ν)(t+12)^(6ν)/t^(6ν+1) dt` and `lcm(1..6T) ≤ (18/5)^(6T)`, with no
+hypothesis. Consequences in `CollatzAnalytic.UnconditionalCycles`, also with no hypothesis:
+
+- `no_nontrivial_one_circuit_cycles` (Steiner's theorem),
+- `no_nontrivial_cycles_le_eighteen_circuits`,
+- `cycle_bounds_for_every_m` (explicit bounds on any nontrivial cycle with `m` circuits),
+- `effectiveLaurent23_unconditional`.
+
+The main library `CollatzLean` stays Mathlib-free and keeps these as conditional statements;
+`CollatzAnalytic` depends on it by path and discharges the hypothesis. The Collatz conjecture
+itself remains open.
+
 ## Module Inventory (All 147 Modules)
 
 | Module | Verified Highlights |

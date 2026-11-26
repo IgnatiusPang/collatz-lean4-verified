@@ -1,10 +1,54 @@
 # Phase 35–36 Handover (updated 2026-11-26, late evening)
 
 Worktree: `/Users/ignatiuspang/Workings/2026/collatz_lean/.worktrees/phase-35`, branch `phase-35`.
-Phases 35–37 are committed and pushed (`068c024` on `origin/phase-35`). **Phase 38 (below) is
+Phases 35–38 are committed and pushed (`5bacbf5` on `origin/phase-35`). **Phase 39 (below) is
 not committed.**
 
-## Phase 38 (2026-11-27, uncommitted)
+## Phase 39 (2026-11-27, uncommitted): `log 2` irrationality measure, unconditional
+
+All in `CollatzAnalytic/CollatzAnalytic/` (Mathlib), no hypotheses:
+
+- `LcmBound.lean`: `lcmUpTo_le : lcmUpTo n ≤ 4^n`.
+- `LogTwoIntegral.lean`: `logInt n = ∫₁² (u-1)ⁿ(2-u)ⁿ/uⁿ⁺¹ du`; `logInt_pos`, `logInt_le`
+  (`≤ (11/64)ⁿ`), `logCentral_le_real` (`≤ (841/144)ⁿ`), `logInt_succ_lt`, and `logInt_arithmetic` (`lcm(1..n)·logInt n ∈ ℤ log 2 + ℤ`).
+- `IrrationalityCriterion.lean`: `Approximants1.measure`.
+- `LogTwoMeasure.lean`: `log_two_irrationality_measure`
+  (`1 ≤ |M log 2 - N| * (1000000 * M^9)` for `M ≥ 1`) and `irrational_log_two`.
+
+Follow-up done the same day (uncommitted with the rest of Phase 39):
+
+- Exponent sharpened from 16 to 9 (kernel `11/64`, central coefficient `(29/12)^(2n)`, lcm
+  still `4^n`). Exponent 5 needs Hanson's `lcm(1..n) < 3^n`; exponent 4 needs PNT-strength.
+- Root `lake build` re-run after Phase 39: 450 jobs, axioms standard. Sub-package: 5792 jobs.
+- `alladi-robinson1980` bibliographic details confirmed against the EuDML record (full text
+  not read).
+- Two-log bound: a first numeric search suggested it was out of reach. That was wrong (the
+  model assumed no cancellation in the denominators); see Phase 40 below.
+
+## Phase 40 (2026-11-27, uncommitted): unconditional two-logarithm bound
+
+New files in `CollatzAnalytic/CollatzAnalytic/`: `LcmBoundSharp.lean`, `TwoLogIntegral.lean`,
+`TwoLogBounds.lean`, `TwoLogMeasure.lean`, `UnconditionalCycles.lean`. Changed:
+`CollatzAnalytic/lakefile.toml` and `lake-manifest.json` (path dependency on the root package
+`collatz_lean`), `CollatzAnalytic/CollatzAnalytic.lean`.
+
+- `scaledRhinForm23_unconditional : ScaledRhinForm23 (11801^28) 85` (no hypothesis).
+- `UnconditionalCycles.lean`: `effectiveLaurent23_unconditional`,
+  `no_nontrivial_one_circuit_cycles`, `no_nontrivial_cycles_le_eighteen_circuits`,
+  `cycle_bounds_for_every_m`.
+- Construction: points `8, 9, 12`, exponents `(2ν, 3ν, 6ν)`, power `t^(6ν+1)`, odd `ν`;
+  `lcm(1..6T) ≤ (18/5)^(6T)`; kernel bound `1/3000`; details in `COLLATZ_PLAN.md`.
+- Verified: `lake build` in `CollatzAnalytic/` (5885 jobs) and at the root (450 jobs);
+  `#print axioms` on the five headline theorems gives `propext`, `Classical.choice`,
+  `Quot.sound`; no `sorry`, custom `axiom` or `native_decide`.
+- Not done: `RhinStatement` (exponent `13.3`) is still unproved; nothing here addresses
+  cycles with more than 18 circuits or divergent orbits. Building `CollatzAnalytic` now also
+  builds the root library.
+
+Possible follow-ups: Hanson's `3^n` bound; offer `lcmUpTo_le` and `irrational_log_two` to
+Mathlib.
+
+## Phase 38 (2026-11-27, committed)
 
 - `CollatzAnalytic/CollatzAnalytic/PadeCriterion.lean` (Mathlib): `Approximants C c Q σ`
   (integer sequences approximating `log 2`, `log 3` with a common denominator) imply
@@ -95,7 +139,7 @@ Sources are listed in `references.md`. From secondary sources only (the 1987 pap
 
 ## What needs to be completed
 
-1. **Commit Phase 38** on your go-ahead. (Phases 35–37 are committed.) Earlier note:
+1. **Commit Phase 39** on your go-ahead. (Phases 35–38 are committed.) Earlier note:
    `CollatzAnalytic/` is committed (its 7.3 GB `.lake` is git-ignored).
 4. **Re-derive the Baker-conditional results** from the Rhin/Laurent route, or read Rhin's paper
    to confirm the constants.

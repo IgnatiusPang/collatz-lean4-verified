@@ -7,5 +7,9 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
+[[require]]
+name = "collatz_lean"
+path = ".."
+
 [[lean_lib]]
 name = "CollatzAnalytic"
