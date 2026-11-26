@@ -131,6 +131,11 @@ import CollatzLean.StreamSieve134MB
 import CollatzLean.Convergent134M2442
 import CollatzLean.SixAdicBorelGroup
 import CollatzLean.HundredThirtyFourMillionSynthesis
+import CollatzLean.HigherConvergentC58C63
+import CollatzLean.SixAdicBorelAffineAction
+import CollatzLean.CircuitSlopePinch30537
+import CollatzLean.SyracuseNineteenThirdAutomaton
+import CollatzLean.NineteenThirdPopcountSynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -708,3 +713,24 @@ import CollatzLean.HundredThirtyFourMillionSynthesis
 #print axioms CollatzLean.doubled_134m_circuit_tiers_carry_and_pure_mul3_floors
 #print axioms CollatzLean.m_le_18_cycle_c56_centillion_and_pure_mul3_floor
 #print axioms CollatzLean.master_phase33_cycle_obstructions
+#print axioms CollatzLean.conv_72722580972698292428980549124384_115262563797384656113699516516573
+#print axioms CollatzLean.conv_253438635377865553122983825848491_401690733307859070263635245069941
+#print axioms CollatzLean.convergent_c62_c63_bracket
+#print axioms CollatzLean.cycle_c62_even_odd_slope
+#print axioms CollatzLean.nontrivial_cycle_runs_c62_bound
+#print axioms CollatzLean.SixAdicBorelUnit.affineAct_mul
+#print axioms CollatzLean.SixAdicBorelUnit.conj_unipotent_eq_torusPart_iff_fixed
+#print axioms CollatzLean.SixAdicBorelUnit.unique_fixed_point_of_gap_unit
+#print axioms CollatzLean.sixAdic_eigenbasis_unit_maps_zero_to_lorenz
+#print axioms CollatzLean.nontrivial_cycle_30537_48400_upper_slope
+#print axioms CollatzLean.steiner_circuit_evenFall_le_onesRuns_balance
+#print axioms CollatzLean.m_circuit_cycle_evenFall_le_onesRuns_sum
+#print axioms CollatzLean.m_le_18_exists_crest_c62_centillion_avalanche
+#print axioms CollatzLean.certifySyracuse76_12_sound
+#print axioms CollatzLean.odd_ge_134m_syracuse_76_12_credit_cover
+#print axioms CollatzLean.nontrivial_cycle_six_popcount_seven_carry
+#print axioms CollatzLean.nontrivial_cycle_19_3_popcount_22_3_carry_c62
+#print axioms CollatzLean.syracuse_cycle_19_3_global_carry_and_pure_mul3_floors
+#print axioms CollatzLean.circuit_tiers_19_3_carry_and_pure_mul3_floors
+#print axioms CollatzLean.m_le_18_cycle_c62_centillion_and_pure_mul3_floor
+#print axioms CollatzLean.master_phase34_cycle_obstructions

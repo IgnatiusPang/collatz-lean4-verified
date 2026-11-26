@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **Mathematical Reality Check:** Nobody—human or AI—knows how to prove the full, unconditional Collatz conjecture over $\mathbb{Z}_{>0}$ today. Even Conway (1972) proved that slightly generalized Collatz-style piecewise linear maps are **Turing-complete and algorithmically undecidable**, meaning any complete proof *must* exploit special arithmetic properties of $3n + 1$ and $n / 2$ that mathematics has not yet discovered.
 
-This document tracks all **128 machine-verified Lean 4 modules** (Phases 1–32, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
+This document tracks all **138 machine-verified Lean 4 modules** (Phases 1–34, compiled with zero `sorry`s, zero custom `axiom`s, and zero `native_decide`) alongside the **Langlands-style Rosetta Stone** in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and the two open global frontier problems (`NoDivergentOrbits` and `NoNontrivialCycles`).
 
 ---
 
-## Verified Status Across All 128 Modules
+## Verified Status Across All 138 Modules
 
 | Phase & Module | Status | Verified Results |
 | :--- | :--- | :--- |
@@ -146,6 +146,11 @@ This document tracks all **128 machine-verified Lean 4 modules** (Phases 1–32,
 | [CollatzLean/HundredThirtyFourMillionSynthesis.lean](CollatzLean/HundredThirtyFourMillionSynthesis.lean) | ✅ Verified (Phase 33E) | **`806×`**-tighter global upper slope (`14936 * e + 1 ≤ 23673 * o`, width `< 5.98 × 10⁻⁹`), rational **`35/6` / `c[56]` / `41/6` / `235169/44808`** global & tiered floors (**`91,006`** pop / **`9,126`** runs / **`106,607`** carries / **`81,880`** pure `×3` globally; **`1,000,009`** pure `×3` at `m ≤ 491`; **`1.306587 × 10³⁰⁴`** total & **`1.003529 × 10³⁰⁴`** pure `×3` at `m ≤ 18`), & `master_phase33_cycle_obstructions`. |
 
 ---
+| [CollatzLean/HigherConvergentC58C63.lean](CollatzLean/HigherConvergentC58C63.lean) | ✅ Verified (Phase 34A) | `384`-bit CF `c[58]..c[63]` (`4.0169e32`), `convergent_c62_c63_bracket`, `cycle_c62_even_odd_slope`, & `nontrivial_cycle_runs_c62_bound` |
+| [CollatzLean/SixAdicBorelAffineAction.lean](CollatzLean/SixAdicBorelAffineAction.lean) | ✅ Verified (Phase 34B) | Profinite `B₂(ℤ₆)ˣ ↷ ℤ₆` affine action (`affineAct_mul`), `conj_unipotent_eq_torusPart_iff_fixed`, & `sixAdic_eigenbasis_unit_maps_zero_to_lorenz` (`P • 0 = sixAdicLorenz`) |
+| [CollatzLean/CircuitSlopePinch30537.lean](CollatzLean/CircuitSlopePinch30537.lean) | ✅ Verified (Phase 34C) | `1,647×` upper pinch `(30537, 48400)` (`width < 3.782e-9`), closed-orbit `evenFallSumCircuits ≤ circuitOnesRunsSum`, & `c[62]` crest `6.2138e301` avalanche |
+| [CollatzLean/SyracuseNineteenThirdAutomaton.lean](CollatzLean/SyracuseNineteenThirdAutomaton.lean) | ✅ Verified (Phase 34D) | Reflected 12-lag `(19/3 = 76/12)` Syracuse credit automaton (`odd_ge_134m_syracuse_76_12_credit_cover`) verified via kernel `decide` (`q = 2..6`) |
+| [CollatzLean/NineteenThirdPopcountSynthesis.lean](CollatzLean/NineteenThirdPopcountSynthesis.lean) | ✅ Verified (Phase 34E) | Breaks `6*o+1` pop & `7*o+1` carry barriers (`19/3`, `22/3`, `175538/30537`), `98.8k/114.4k/89.6k` global, `1.206M/1.397M/1.095M` (`m≤491`), `1.402e304/1.099e304` (`m≤18`), & `master_phase34_cycle_obstructions` |
 
 ## Remaining Open Problems Over $\mathbb{Z}_{>0}$
 
