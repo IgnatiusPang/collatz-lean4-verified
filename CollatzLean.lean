@@ -126,6 +126,11 @@ import CollatzLean.SixAdicBorelEigenbasis
 import CollatzLean.CircuitInternalCarries
 import CollatzLean.SyracuseThirtyFiveSixthAutomaton
 import CollatzLean.ThirtyFiveSixthPopcountSynthesis
+import CollatzLean.StreamSieve134MA
+import CollatzLean.StreamSieve134MB
+import CollatzLean.Convergent134M2442
+import CollatzLean.SixAdicBorelGroup
+import CollatzLean.HundredThirtyFourMillionSynthesis
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -676,3 +681,30 @@ import CollatzLean.ThirtyFiveSixthPopcountSynthesis
 #print axioms CollatzLean.circuit_tiers_35_6_carry_and_pure_mul3_floors
 #print axioms CollatzLean.m_le_18_cycle_c50_centillion_and_pure_mul3_floor
 #print axioms CollatzLean.master_phase32_cycle_obstructions
+#print axioms CollatzLean.collatz_verified_up_to_134217728
+#print axioms CollatzLean.nontrivial_cycle_all_ge_134217729
+#print axioms CollatzLean.lyapunov_134m_implies_collatz
+#print axioms CollatzLean.uniform_carry_avalanche_134m_implies_collatz
+#print axioms CollatzLean.syracuse_bitLen_drop_134m_implies_collatz
+#print axioms CollatzLean.nontrivial_cycle_min_period_40328
+#print axioms CollatzLean.simons_de_weger_8300_circuits_bound
+#print axioms CollatzLean.simons_de_weger_2442_circuits_122k_bound
+#print axioms CollatzLean.simons_de_weger_1466_circuits_205k_bound
+#print axioms CollatzLean.simons_de_weger_491_circuits_492k_bound
+#print axioms CollatzLean.convergent_c56_c57_bracket
+#print axioms CollatzLean.cycle_c56_even_odd_slope
+#print axioms CollatzLean.nontrivial_cycle_runs_c56_bound
+#print axioms CollatzLean.SixAdicBorelUnit.mul_assoc
+#print axioms CollatzLean.SixAdicBorelUnit.mul_right_inv
+#print axioms CollatzLean.SixAdicBorelUnit.mul_left_inv
+#print axioms CollatzLean.SixAdicBorelUnit.conj_unipotent
+#print axioms CollatzLean.SixAdicBorelUnit.semidirect_factorization
+#print axioms CollatzLean.SixAdicBorelUnit.commutator_eq_unipotent
+#print axioms CollatzLean.SixAdicBorelUnit.second_commutator_eq_id
+#print axioms CollatzLean.shrinking_eigenbasis_unit
+#print axioms CollatzLean.nontrivial_cycle_134m_upper_even_odd_slope
+#print axioms CollatzLean.nontrivial_cycle_134m_35_6_popcount_41_6_carry_c56
+#print axioms CollatzLean.syracuse_cycle_134m_global_carry_and_pure_mul3_floors
+#print axioms CollatzLean.doubled_134m_circuit_tiers_carry_and_pure_mul3_floors
+#print axioms CollatzLean.m_le_18_cycle_c56_centillion_and_pure_mul3_floor
+#print axioms CollatzLean.master_phase33_cycle_obstructions

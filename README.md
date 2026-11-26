@@ -1,6 +1,6 @@
 # CollatzLean
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **128 modules** (Phases 1–32), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **133 modules** (Phases 1–33), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
 
 ## Mathematical Honesty
 
@@ -11,7 +11,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero custom `axiom`s**
 - **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
 
-## Module Inventory (All 128 Modules)
+## Module Inventory (All 133 Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -143,6 +143,11 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 | `CollatzLean.CircuitInternalCarries` | First unconditional global upper halving slope (`nontrivial_cycle_upper_even_odd_slope`: `306*e + 1 ≤ 485*o`), closed-orbit `m`-circuit pure `×3`-carry conservation (`m_circuit_cycle_mul3_carry_sum_eq`: `circuitMul3CarriesSum cs n + evenFallSumCircuits cs = circuitPopcountSum cs n`), & `c[50]` single-crest **`6.2138 × 10³⁰¹`** avalanche (`m_le_18_exists_crest_c50_centillion_avalanche`). |
 | `CollatzLean.SyracuseThirtyFiveSixthAutomaton` | Reflected 9-lag `(35/6)` Syracuse credit-verification automaton (`creditLag35_6` on lags `{1,3,5,6,7,8,9,10,11}`, `certifySyracuse35_6_sound`) & kernel-verified `(35/6)` credit-cover theorem above `2^26` (`odd_ge_67m_syracuse_35_6_credit_cover`: `35 - 6 * popcount x ≤ sumSyracuseCredits35_6 x`). |
 | `CollatzLean.ThirtyFiveSixthPopcountSynthesis` | Rational **`35/6`** (`35*o + 1 ≤ 6*∑s₂`) popcount, **`c[50]`** runs, **`41/6`** combined carry, & **`803/153`** pure internal `×3`-carry laws (**`102,063`** total & **`78,390`** pure `×3` carries globally; **`1,302,003`** total & **`1,000,009`** pure `×3` at `m ≤ 245`; **`1.306587 × 10³⁰⁴`** total & **`1.003529 × 10³⁰⁴`** pure `×3` at `m ≤ 18`), & `master_phase32_cycle_obstructions`. |
+| `CollatzLean.StreamSieve134MA` | First half of single-pass streaming binary `DropTree` verification across `[67,108,865, 134,217,728]` (`q ∈ {8..15}` mod `2²³`, `sFuel = 190`), certifying the first six top branches (`64_27`, `64_59`, `64_7`, `64_39`, `64_15`, `64_47`: `91,455` leaves) via pure kernel `rfl`. |
+| `CollatzLean.StreamSieve134MB` | Completes the remaining `77,352` DropTree leaves (`64_31`, `128_63`, `128_127`), proves **`collatz_verified_up_to_134217728`** (`2^27 = 134,217,728 > 100M`), `nontrivial_cycle_all_ge_134217729`, `lyapunov_134m_implies_collatz`, `uniform_carry_avalanche_134m_implies_collatz`, `syracuse_bitLen_drop_134m_implies_collatz`, & global **`nontrivial_cycle_min_period_40328`** (`15,601 ≤ oddSteps`, `24,727 ≤ evenSteps`, `40,328 ≤ p`). |
+| `CollatzLean.Convergent134M2442` | Doubles Simons–de Weger `2^27` tiers (`m ≤ 8,300 / 2,442 / 1,466 / 491` ⇒ `p ≥ 40,328 / 122,703 / 205,078 / 492,531`) & propagates the `320`-bit CF cascade `c[52]..c[57]` (`1.3969 × 10²⁹`-scale), proving `convergent_c56_c57_bracket`, `cycle_c56_even_odd_slope`, & `nontrivial_cycle_runs_c56_bound`. |
+| `CollatzLean.SixAdicBorelGroup` | Full profinite Borel unit group **`SixAdicBorelUnit`** (`B₂(ℤ₆) ≅ U₂(ℤ₆) ⋊ (ℤ₆ˣ)²`) with exact group inverses (`mul_right_inv`, `mul_left_inv`), unipotent conjugation (`conj_unipotent`), semidirect factorization (`semidirect_factorization`), solvable 2-step derived series (`commutator_eq_unipotent`, `second_commutator_eq_id`), & eigenbasis group unit (`shrinking_eigenbasis_unit`). |
+| `CollatzLean.HundredThirtyFourMillionSynthesis` | **`806×`**-tighter global upper slope (`14936 * e + 1 ≤ 23673 * o`, width `< 5.98 × 10⁻⁹`), rational **`35/6` / `c[56]` / `41/6` / `235169/44808`** global cycle floors (**`91,006`** pop / **`9,126`** runs / **`106,607`** carries / **`81,880`** pure `×3` globally; **`1,000,009`** pure `×3` at `m ≤ 491`; **`1.306587 × 10³⁰⁴`** total & **`1.003529 × 10³⁰⁴`** pure `×3` at `m ≤ 18`), & `master_phase33_cycle_obstructions`. |
 
 ## Build & Run
 
