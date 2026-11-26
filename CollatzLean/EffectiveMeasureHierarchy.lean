@@ -119,4 +119,50 @@ theorem rhinForm_implies_no_nontrivial_le_eighteen_circuits (hr : EffectiveRhinF
       iterShortcut (totalStepsCircuits cs) n = n → n = 1 ∨ n = 2 ∨ n = 4 :=
   laurent_implies_no_nontrivial_le_eighteen_circuits (rhinForm_implies_laurent hr)
 
+/-- Rhin-shaped bound with an explicit constant `K` and exponent `κ` (Phase 38). This is the
+    integer statement produced by the Padé criterion in `CollatzAnalytic/PadeCriterion.lean`. -/
+def ScaledRhinForm23 (K κ : Nat) : Prop :=
+  ∀ A S : Nat, 11801 ≤ A → 3 ^ A < 2 ^ S → 3 ^ A ≤ (2 ^ S - 3 ^ A) * (K * S ^ κ)
+
+/-- A scaled Rhin form with `K ≤ 11801 ^ j` gives polynomial loss with exponent `2 κ + j`. -/
+theorem scaledRhinForm_implies_poly (K κ j : Nat) (hK : K ≤ 11801 ^ j)
+    (hs : ScaledRhinForm23 K κ) : EffectivePoly23 (2 * κ + j) := by
+  intro A S hA hlt
+  have hApos : 1 ≤ A ^ (2 * κ + j) := Nat.pow_pos (by omega)
+  rcases Nat.lt_or_ge (2 ^ S) (2 * 3 ^ A) with hsmall | hbig
+  · have h1 := hs A S hA hlt
+    have h34 : 3 ^ A ≤ 4 ^ A := Nat.pow_le_pow_left (by omega) A
+    have h4 : (4 : Nat) ^ A = 2 ^ (2 * A) := by
+      rw [Nat.pow_mul]
+    have hS : S ≤ 2 * A := by
+      have h5 : 2 ^ S < 2 ^ (2 * A + 1) := by rw [Nat.pow_succ]; omega
+      have := (Nat.pow_lt_pow_iff_right (by omega : 1 < 2)).mp h5
+      omega
+    have h2A : 2 * A ≤ A * A := Nat.mul_le_mul_right A (by omega)
+    have h6 : S ^ κ ≤ (A * A) ^ κ := Nat.pow_le_pow_left (Nat.le_trans hS h2A) κ
+    have h8 : (A * A) ^ κ = A ^ (2 * κ) := by
+      rw [← Nat.pow_two, ← Nat.pow_mul]
+    have h9 : K ≤ A ^ j := Nat.le_trans hK (Nat.pow_le_pow_left hA j)
+    have h10 : K * S ^ κ ≤ A ^ (2 * κ + j) := by
+      calc K * S ^ κ ≤ A ^ j * A ^ (2 * κ) := Nat.mul_le_mul h9 (h8 ▸ h6)
+        _ = A ^ (2 * κ + j) := by rw [← Nat.pow_add, Nat.add_comm]
+    exact Nat.le_trans h1 (Nat.mul_le_mul_left _ h10)
+  · have h1 : 3 ^ A ≤ 2 ^ S - 3 ^ A := by omega
+    have h2 := Nat.mul_le_mul h1 hApos
+    omega
+
+/-- **Scaled Rhin form implies the Laurent hypothesis** when `2 κ + j ≤ 420`. -/
+theorem scaledRhinForm_implies_laurent (K κ j : Nat) (hK : K ≤ 11801 ^ j)
+    (hκ : 2 * κ + j ≤ 420) (hs : ScaledRhinForm23 K κ) : EffectiveLaurent23 :=
+  effectivePoly23_implies_laurent (2 * κ + j) hκ (scaledRhinForm_implies_poly K κ j hK hs)
+
+/-- Scaled Rhin form excludes nontrivial cycles with at most `18` circuits. -/
+theorem scaledRhinForm_implies_no_nontrivial_le_eighteen_circuits (K κ j : Nat)
+    (hK : K ≤ 11801 ^ j) (hκ : 2 * κ + j ≤ 420) (hs : ScaledRhinForm23 K κ) :
+    ∀ (cs : List (Nat × Nat)) (n : Nat),
+      cs ≠ [] → cs.length ≤ 18 → 1 ≤ n → ValidCircuits cs n →
+      iterShortcut (totalStepsCircuits cs) n = n → n = 1 ∨ n = 2 ∨ n = 4 :=
+  laurent_implies_no_nontrivial_le_eighteen_circuits
+    (scaledRhinForm_implies_laurent K κ j hK hκ hs)
+
 end CollatzLean

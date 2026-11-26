@@ -156,7 +156,7 @@ This document tracks all **147 machine-verified Lean 4 modules** (Phases 1–37,
 | [CollatzLean/CircuitWordPrimitivity.lean](CollatzLean/CircuitWordPrimitivity.lean) | ✅ Verified (Phase 35C) | 2-adic locking of repeated circuit blocks on arbitrary orbits, built on Phase 25A's `m_circuit_affine_shift_eq` / `repeatCircuits_collapses`: `repeated_circuits_two_adic_lock` (`2^(S*r) ∣ |T^S(x) - x|` when `cs` occurs `r + 1` times in a row, no cycle assumed), `repeated_circuits_size_bound`, `forever_repeated_circuits_force_cycle` (Phase 36E: a circuit pattern repeated forever forces a cycle), & unconditional exclusion of the infinite families `(a,1)^r`, `(1,b)^r` (`constant_shape_b_eq_one_trivial`, `constant_shape_a_eq_one_trivial`). |
 | [CollatzLean/TagSystem.lean](CollatzLean/TagSystem.lean) | ✅ Verified (Phase 35D) | De Mol 2-tag system `a→bc, b→a, c→aaa`: `tag_simulates_shortcut` (`a^n ⟶ a^{T(n)}`) & `collatz_iff_tag_system_halts`. |
 | [CollatzLean/WangTileDuality.lean](CollatzLean/WangTileDuality.lean) | ✅ Verified (Phase 35E) | Six-tile rule `3r + d = 2q + r'`: rows divide by `2` in base `3` (`rowPass_spec`), columns multiply by `3` in base `2` (`colPass_spec`), `gridCols_eq_gridRows`, mixed-radix `grid_boundary`, `grid_base_conversion`, `odd_shortcut_is_tile_column`, & carry-free base-6 cellular automaton (`mul3Base6_local`, `collatz_base6_cellular`). |
-| [CollatzLean/EffectiveMeasureHierarchy.lean](CollatzLean/EffectiveMeasureHierarchy.lean) | ✅ Verified (Phase 35F) | Hypothesis weakening (nothing proved unconditionally): `EffectivePoly23 κ` (`3^A ≤ (2^S - 3^A) * A^κ`), `effectivePoly23_implies_laurent` (any `κ ≤ 420` gives `EffectiveLaurent23`), `rhinForm_implies_poly17`, `rhinForm_implies_laurent`, `rhinForm_implies_finiteness_for_every_m`, & `rhinForm_implies_no_nontrivial_le_eighteen_circuits` (Phase 36D: no nontrivial cycle with `≤ 18` circuits from the Rhin form alone). |
+| [CollatzLean/EffectiveMeasureHierarchy.lean](CollatzLean/EffectiveMeasureHierarchy.lean) | ✅ Verified (Phase 35F) | Hypothesis weakening (nothing proved unconditionally): `EffectivePoly23 κ` (`3^A ≤ (2^S - 3^A) * A^κ`), `effectivePoly23_implies_laurent` (any `κ ≤ 420` gives `EffectiveLaurent23`), `rhinForm_implies_poly17`, `rhinForm_implies_laurent`, `rhinForm_implies_finiteness_for_every_m`, & `rhinForm_implies_no_nontrivial_le_eighteen_circuits` (Phase 36D: no nontrivial cycle with `≤ 18` circuits from the Rhin form alone). Phase 38: `ScaledRhinForm23 K κ` and `scaledRhinForm_implies_laurent` (`K ≤ 11801^j`, `2κ + j ≤ 420`), the target of the Padé criterion in `CollatzAnalytic/PadeCriterion.lean`. |
 | [CollatzLean/CircuitSignLaw.lean](CollatzLean/CircuitSignLaw.lean) | ✅ Verified (Phase 36A) | Sign laws for circuit words of any length `m`: `all_expanding_no_cycle` (a word of circuits with `2^(a+b) ≤ 3^a` strictly increases), `closing_word_has_contracting_circuit`, `all_rise_one_cycle_trivial` (all `a_i = 1`, any `b_i`, forces the trivial cycle), & `nontrivial_cycle_has_long_rise` (every cycle through `x > 1` has a circuit with `a ≥ 2`). |
 | [CollatzLean/CarrylessCollatz.lean](CollatzLean/CarrylessCollatz.lean) | ✅ Verified (Phase 37A) | Built on `FunctionField.lean`, which already proves the `F₂[x]` theorem (`poly_collatz_conjecture`). New here: `f2Add_eq_xor` (the library's carry-free addition is core `^^^`), `clStep_eq_polyShortcut`, a public shortcut-form statement `poly_shortcut_reaches_one` with a second XOR-form proof (`carryless_collatz`), and the carry identity `three_mul_add_one_eq_carryless_add_carries`: `3n+1 = (n ^^^ 2n ^^^ 1) + 2((n &&& 2n) + 1)` for odd `n`. |
 | [CollatzLean/TwoAdicRationality.lean](CollatzLean/TwoAdicRationality.lean) | ✅ Verified (Phase 37B) | Restatements through the existing Bernstein–Lagarias conjugacy `Φ` (Phase `TwoAdicConjugacy`): digit `k` of `Φ(n)` is the parity of `T^k(n)`; `noDivergentOrbits_iff_phi_eventually_periodic`; `collatz_iff_phi_eventually_two_periodic`; `digits_two_periodic_iff_three_mul_integer`; **`collatz_iff_three_phi_is_integer`: Collatz ⇔ `3Φ(n) ∈ ℤ` for all `n ≥ 1`**. Equivalences only. |
@@ -210,6 +210,21 @@ defines Tao's offset map `F_n`, proves its two recursions, compatibility with re
 that `F_n` is never divisible by `3`, and the level-1 law (`1/3`, `2/3`) with
 `χ₁(ω) χ₁(ω²) = 1/3`. Tao's decay estimate for general `n` is not attempted. Sources:
 `hmyz2008`, `bernstein-lagarias1996`, `tao2019` in [references.md](references.md).
+
+**Phase 38 (Padé criterion).** `CollatzAnalytic/CollatzAnalytic/PadeCriterion.lean` (Mathlib)
+formalizes the general half of every known proof of a two-logarithm bound. Given integer
+sequences `q, p, r` with `|q n| ≤ C Q^n`, `|q n log 2 - p n| ≤ c/σ^n`, `|q n log 3 - r n| ≤ c/σ^n`
+and `p n r (n+1) ≠ p (n+1) r n`, it proves `1 ≤ |S log 2 - A log 3| * (2 C Q^(n+1))` whenever
+`4 c S ≤ σ^n` (`linear_form_ge_of_approximants`), the polynomial form with `Q ≤ σ^κ`
+(`linear_form_poly_bound`), and the integer statement `ScaledRhinForm23 K κ`
+(`scaledRhinForm_of_approximants`). The Mathlib-free `scaledRhinForm_implies_laurent`
+(`EffectiveMeasureHierarchy.lean`) turns that into `EffectiveLaurent23` when `K ≤ 11801^j` and
+`2κ + j ≤ 420`. **Remaining obligation:** construct such sequences (not done; the classical
+candidates are the integrals `∫₀¹ xⁿ(1-x)ⁿ/(1+ax)^(n+1) dx`). The simplest such construction does not
+meet the criterion: with points `2, 3, 4` the errors shrink by `0.160` per step while
+`lcm(1..2n)` grows by `e² ≈ 7.39`, a product of `1.185 > 1`; Rhin's proof needs a refined
+analysis of the denominators. For `log 2` alone the construction works (`0.172 × e ≈ 0.47`). The Tao decay track is paused: the finite side is already in
+the library and the next step is the cancellation argument itself.
 
 **Lag-credit automata.** The `11/2`, `35/6`, `19/3` modules remain separate; merging them into
 one table-parametric soundness theorem is the natural next refactor, but it does not by itself

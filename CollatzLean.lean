@@ -792,3 +792,5 @@ import CollatzLean.TwoAdicRationality
 #print axioms CollatzLean.collatz_iff_three_phi_is_integer
 #print axioms CollatzLean.f2Add_eq_xor
 #print axioms CollatzLean.poly_shortcut_reaches_one
+#print axioms CollatzLean.scaledRhinForm_implies_laurent
+#print axioms CollatzLean.scaledRhinForm_implies_no_nontrivial_le_eighteen_circuits

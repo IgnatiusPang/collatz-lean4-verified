@@ -1,10 +1,24 @@
 # Phase 35–36 Handover (updated 2026-11-26, late evening)
 
 Worktree: `/Users/ignatiuspang/Workings/2026/collatz_lean/.worktrees/phase-35`, branch `phase-35`.
-Phases 35–36 are committed and pushed (`87cf13f` on `origin/phase-35`). **Phase 37 (below) is
+Phases 35–37 are committed and pushed (`068c024` on `origin/phase-35`). **Phase 38 (below) is
 not committed.**
 
-## Phase 37 (2026-11-26, uncommitted)
+## Phase 38 (2026-11-27, uncommitted)
+
+- `CollatzAnalytic/CollatzAnalytic/PadeCriterion.lean` (Mathlib): `Approximants C c Q σ`
+  (integer sequences approximating `log 2`, `log 3` with a common denominator) imply
+  `1 ≤ |S log 2 - A log 3| * (2 C (4cσ²)^κ S^κ)` when `Q ≤ σ^κ`, and the integer statement
+  `ScaledRhinForm23 K κ`.
+- `CollatzLean/EffectiveMeasureHierarchy.lean`: `ScaledRhinForm23`,
+  `scaledRhinForm_implies_laurent` (`K ≤ 11801^j`, `2κ + j ≤ 420`) and the `m ≤ 18` corollary.
+- **Still a hypothesis:** the approximant sequences themselves. A numerical check shows the
+  classical integrals do not meet the criterion for `log 2` and `log 3` together (points
+  `2, 3, 4`: `0.160 × e² = 1.185 > 1`); Rhin's proof needs refined denominators. For `log 2`
+  alone they do (`0.172 × e ≈ 0.47`), which is Phase 39.
+- Tao decay track: paused, no real first step found short of his cancellation argument.
+
+## Phase 37 (2026-11-26, committed)
 
 | File | Content |
 | :--- | :--- |
@@ -81,7 +95,7 @@ Sources are listed in `references.md`. From secondary sources only (the 1987 pap
 
 ## What needs to be completed
 
-1. **Commit Phase 37** on your go-ahead. (Phases 35–36 are committed.) Earlier note:
+1. **Commit Phase 38** on your go-ahead. (Phases 35–37 are committed.) Earlier note:
    `CollatzAnalytic/` is committed (its 7.3 GB `.lake` is git-ignored).
 4. **Re-derive the Baker-conditional results** from the Rhin/Laurent route, or read Rhin's paper
    to confirm the constants.
