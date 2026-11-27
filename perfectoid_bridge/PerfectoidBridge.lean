@@ -13,6 +13,9 @@ import PerfectoidBridge.LaurentAnalyticBound
 import PerfectoidBridge.LaurentSchwarzVandermonde
 import PerfectoidBridge.LaurentQuarticClosure
 import PerfectoidBridge.Stage7Gen2Validation
+import PerfectoidBridge.AdelicLieCrossRatio
+import PerfectoidBridge.PerfectoidFractalDim
+import PerfectoidBridge.AdelicProductRigidity
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms PerfectoidBridge.eval_two_binPoly
@@ -152,3 +155,41 @@ import PerfectoidBridge.Stage7Gen2Validation
 #print axioms PerfectoidBridge.syracuseStep_binPoly_eval_neg_one_not_dvd_three
 #print axioms PerfectoidBridge.ghost_plus_one_loop_breaks_eval_neg_one
 #print axioms PerfectoidBridge.ghost_minus_one_loop_breaks_eval_neg_one
+#print axioms PerfectoidBridge.dist_cantorBranch0
+#print axioms PerfectoidBridge.dist_cantorBranch1
+#print axioms PerfectoidBridge.padicInt_cantor_self_similar
+#print axioms PerfectoidBridge.isometry_padicParityMap
+#print axioms PerfectoidBridge.sierpinski_tilt_support_card
+#print axioms PerfectoidBridge.sierpinski_dyadic_mass_eq_three_pow
+#print axioms PerfectoidBridge.iterate_tiltOddCollatz_decomp
+#print axioms PerfectoidBridge.dimH_collatzNonShrinkingSet_le
+#print axioms PerfectoidBridge.dimH_collatzNonShrinkingSet_lt_one
+#print axioms PerfectoidBridge.fractal_dimension_barrier
+#print axioms PerfectoidBridge.aff1Bracket_jacobi
+#print axioms PerfectoidBridge.aff1Bracket_derived_zero
+#print axioms PerfectoidBridge.s_unit_adelic_product_formula
+#print axioms PerfectoidBridge.norm_iwasawaLog2
+#print axioms PerfectoidBridge.norm_three_pow_two_mul_sub_one
+#print axioms PerfectoidBridge.aff1_preserves_crossRatio
+#print axioms PerfectoidBridge.inv_preserves_crossRatio
+#print axioms PerfectoidBridge.padic_crossRatio_clustered_norm_eq_one
+#print axioms PerfectoidBridge.shortcutStep_breaks_crossRatio
+#print axioms PerfectoidBridge.adelic_parity_mod3_collision_archimedean_floor
+#print axioms PerfectoidBridge.shortcutStep_same_parity_norm2_double
+#print axioms PerfectoidBridge.two_pow_dvd_diff_iff_parityVec_eq
+#print axioms PerfectoidBridge.exact_two_adic_lcp_norm
+#print axioms PerfectoidBridge.s_int_inv_six_cycle_iff_integer_cycle
+#print axioms PerfectoidBridge.non_integer_lorenz_cycle_prime_ge_five_pole
+#print axioms PerfectoidBridge.denseRange_nat_padicInt2
+#print axioms PerfectoidBridge.padic_ghost_cycle_five_sevenths
+#print axioms PerfectoidBridge.adelic_23_product_eq_coprime23Part
+#print axioms PerfectoidBridge.adelic_23_product_ge_one
+#print axioms PerfectoidBridge.adelic_23_product_eq_one_iff_s_unit
+#print axioms PerfectoidBridge.adelic_23_discreteness_gap
+#print axioms PerfectoidBridge.adelic_23_cycle_denominator_product
+#print axioms PerfectoidBridge.padicInt_digits_periodic_iff_mersenne_mul_int
+#print axioms PerfectoidBridge.noDivergentOrbits_iff_padicParityMap_odd_rational
+#print axioms PerfectoidBridge.collatz_iff_three_mul_padicParityMap_mem_int
+#print axioms PerfectoidBridge.collatz_iff_carryLyapunovAt_134m
+#print axioms PerfectoidBridge.collatz_iff_syracuseControlLyapunovAbove_134m
+#print axioms PerfectoidBridge.three_mechanisms_crossing_fractal_wall
