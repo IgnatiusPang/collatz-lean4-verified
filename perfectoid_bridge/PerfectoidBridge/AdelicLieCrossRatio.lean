@@ -1,5 +1,6 @@
 import PerfectoidBridge.PerfectoidFractalDim
 import Mathlib.NumberTheory.Padics.PadicNumbers
+import CollatzLean.ChristoffelCycles
 
 /-!
 # Phase 45: `S`-Arithmetic Lie Synthesis, `2`-Adic Iwasawa Logarithm, & Rational-Cycle Obstructions
@@ -853,6 +854,67 @@ theorem non_integer_lorenz_cycle_prime_ge_five_pole {S A : ℕ} (hS : 1 ≤ S) (
     have hle := Nat.le_of_dvd hg_pos hgpg
     nlinarith [hp.two_le]
   exact ⟨p, hp, hp5, hpd, hnotM⟩
+
+/-- Every primitive Christoffel shrinking Lorenz cycle (`1 ≤ A' < S'`, `3 ≤ S'`,
+    `3 ^ A' < 2 ^ S'`, `Nat.Coprime A' S'`) has `D = 2 ^ S' - 3 ^ A' > 1`, and every prime
+    divisor `p ∣ D` satisfies `5 ≤ p` and `¬ p ∣ C(w)` (every prime factor of `D` is a genuine
+    reduced rational pole). -/
+theorem christoffel_lorenz_cycle_all_prime_factors_are_poles
+    (A' S' rho : Nat) (hA : 1 ≤ A') (hAS : A' < S') (hS3 : 3 ≤ S')
+    (hcop : Nat.Coprime A' S') (hlt : 3 ^ A' < 2 ^ S') :
+    let D := CollatzLean.natDist (2 ^ S') (3 ^ A')
+    1 < D ∧ ∀ p : Nat, Nat.Prime p → p ∣ D →
+      5 ≤ p ∧ ¬ p ∣ CollatzLean.shortcutWordDrift (CollatzLean.mechanicalWord A' S' rho) := by
+  intro D
+  have hS1 : 1 ≤ S' := by omega
+  have hD_eq : D = 2 ^ S' - 3 ^ A' := by
+    unfold D CollatzLean.natDist
+    omega
+  have hcop23 := CollatzLean.coprime_23_of_natDist_pow hA hS1
+  have hcop_CD := CollatzLean.christoffel_drift_coprime_denom hA hAS hcop rho
+  have hD_ne1 : D ≠ 1 := by
+    intro hD1
+    have hsub : 2 ^ S' - 3 ^ A' = 1 := hD_eq ▸ hD1
+    have ⟨_, hS2⟩ := CollatzLean.two_pow_sub_three_pow_eq_one hA hlt hsub
+    omega
+  refine ⟨by omega, ?_⟩
+  intro p hp hpd
+  have hp2 : p ≠ 2 := by
+    intro hp_eq
+    subst hp_eq
+    have hg : 2 ∣ Nat.gcd D 2 := Nat.dvd_gcd hpd (dvd_refl 2)
+    rw [hcop23.1] at hg
+    omega
+  have hp3 : p ≠ 3 := by
+    intro hp_eq
+    subst hp_eq
+    have hg : 3 ∣ Nat.gcd D 3 := Nat.dvd_gcd hpd (dvd_refl 3)
+    rw [hcop23.2] at hg
+    omega
+  have hp5 : 5 ≤ p := by
+    have hp_ge2 : 2 ≤ p := hp.two_le
+    rcases hp.eq_two_or_odd with rfl | hodd
+    · exact False.elim (hp2 rfl)
+    · have : p = 3 ∨ 5 ≤ p := by omega
+      rcases this with rfl | h5
+      · exact False.elim (hp3 rfl)
+      · exact h5
+  refine ⟨hp5, ?_⟩
+  intro hpc
+  have hg : p ∣ Nat.gcd (CollatzLean.shortcutWordDrift (CollatzLean.mechanicalWord A' S' rho)) D :=
+    Nat.dvd_gcd hpc hpd
+  rw [hcop_CD] at hg
+  have hp1 : p ≤ 1 := Nat.le_of_dvd (by decide) hg
+  have := hp.two_le
+  omega
+
+/-- Forwarding the Phase 48 Mathlib-free Christoffel cycle exclusion theorem into `PerfectoidBridge`. -/
+theorem no_nontrivial_christoffel_collatz_cycles (S x A rho : Nat)
+    (hS : 1 ≤ S) (hx : 1 ≤ x) (hAS : A ≤ S)
+    (hcyc : CollatzLean.iterShortcut S x = x)
+    (hpv : CollatzLean.parityVec S x = CollatzLean.mechanicalWord A S rho) :
+    x = 1 ∨ x = 2 :=
+  CollatzLean.no_nontrivial_christoffel_collatz_cycles S x A rho hS hx hAS hcyc hpv
 
 end RationalCyclePrimeObstructionAndParityLCP
 

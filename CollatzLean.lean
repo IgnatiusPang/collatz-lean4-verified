@@ -148,6 +148,7 @@ import CollatzLean.CarrylessCollatz
 import CollatzLean.TwoAdicRationality
 import CollatzLean.LoopFreeFractran
 import CollatzLean.ExcursionCascade26
+import CollatzLean.ChristoffelCycles
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -815,3 +816,8 @@ import CollatzLean.ExcursionCascade26
 #print axioms CollatzLean.highExcursionCapK_superadd
 #print axioms CollatzLean.sumHighOddK_le_highExcursionCapK
 #print axioms CollatzLean.cycle_odd_sum_le_highExcursionCapK
+#print axioms CollatzLean.christoffel_drift_coprime_denom
+#print axioms CollatzLean.two_pow_sub_three_pow_eq_one
+#print axioms CollatzLean.three_pow_sub_two_pow_eq_one
+#print axioms CollatzLean.no_nontrivial_christoffel_collatz_cycles
+#print axioms CollatzLean.christoffel_minus_cycles_classification

@@ -16,6 +16,7 @@ import PerfectoidBridge.Stage7Gen2Validation
 import PerfectoidBridge.AdelicLieCrossRatio
 import PerfectoidBridge.PerfectoidFractalDim
 import PerfectoidBridge.AdelicProductRigidity
+import CollatzAnalytic.NoChristoffelCycles
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms PerfectoidBridge.eval_two_binPoly
@@ -194,3 +195,8 @@ import PerfectoidBridge.AdelicProductRigidity
 #print axioms PerfectoidBridge.collatz_iff_syracuseControlLyapunovAbove_134m
 #print axioms PerfectoidBridge.three_mechanisms_crossing_fractal_wall
 #print axioms PerfectoidBridge.unconditional_no_nontrivial_cycles_le_26
+#print axioms PerfectoidBridge.christoffel_lorenz_cycle_all_prime_factors_are_poles
+#print axioms PerfectoidBridge.no_nontrivial_christoffel_collatz_cycles
+#print axioms CollatzAnalytic.NoChristoffelCycles.no_nontrivial_primitive_christoffel_cycle
+#print axioms CollatzAnalytic.NoChristoffelCycles.no_nontrivial_balanced_cycle
+#print axioms CollatzAnalytic.NoChristoffelCycles.christoffelC_eq_shortcutWordDrift
