@@ -147,6 +147,7 @@ import CollatzLean.CircuitSignLaw
 import CollatzLean.CarrylessCollatz
 import CollatzLean.TwoAdicRationality
 import CollatzLean.LoopFreeFractran
+import CollatzLean.ExcursionCascade26
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -806,3 +807,11 @@ import CollatzLean.LoopFreeFractran
 #print axioms CollatzLean.surgeFractran_trajectory
 #print axioms CollatzLean.fractranStep_mul_coprime
 #print axioms CollatzLean.collatz_not_coprime_homogeneous
+#print axioms CollatzLean.x_min_pow2_floor_26
+#print axioms CollatzLean.m_le_26_three_tier_squeeze
+#print axioms CollatzLean.simons_de_weger_26_circuits_29t_bound
+#print axioms CollatzLean.laurent_implies_no_nontrivial_le_twenty_six_circuits
+#print axioms CollatzLean.scaledRhinForm_implies_no_nontrivial_le_twenty_six_circuits
+#print axioms CollatzLean.highExcursionCapK_superadd
+#print axioms CollatzLean.sumHighOddK_le_highExcursionCapK
+#print axioms CollatzLean.cycle_odd_sum_le_highExcursionCapK

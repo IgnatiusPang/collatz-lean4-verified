@@ -984,6 +984,16 @@ theorem three_mechanisms_crossing_fractal_wall :
     collatz_iff_three_mul_padicParityMap_mem_int⟩,
    collatz_iff_syracuseControlLyapunovAbove_134m⟩
 
+/-- **Unconditional exclusion of all nontrivial Collatz cycles with `1 ≤ m ≤ 26` circuits:**
+    combines the Phase-40 unconditional two-logarithm Padé form (`CollatzAnalytic`) with the
+    Phase-47 two-tier excursion staircase & three-tier `2^27` sieve cascade (`ExcursionCascade26`)
+    with zero unproved hypotheses, zero `sorry`, and zero `native_decide`. -/
+theorem unconditional_no_nontrivial_cycles_le_26 (cs : List (ℕ × ℕ)) (n : ℕ)
+    (hne : cs ≠ []) (hlen : cs.length ≤ 26) (hn : 1 ≤ n)
+    (hv : ValidCircuits cs n) (hcyc : iterShortcut (totalStepsCircuits cs) n = n) :
+    n = 1 ∨ n = 2 ∨ n = 4 :=
+  CollatzAnalytic.no_nontrivial_cycles_le_twenty_six_circuits cs n hne hlen hn hv hcyc
+
 end ControlLyapunovAndSynthesis
 
 end

@@ -193,3 +193,4 @@ import PerfectoidBridge.AdelicProductRigidity
 #print axioms PerfectoidBridge.collatz_iff_carryLyapunovAt_134m
 #print axioms PerfectoidBridge.collatz_iff_syracuseControlLyapunovAbove_134m
 #print axioms PerfectoidBridge.three_mechanisms_crossing_fractal_wall
+#print axioms PerfectoidBridge.unconditional_no_nontrivial_cycles_le_26

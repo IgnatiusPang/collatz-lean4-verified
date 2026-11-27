@@ -13,3 +13,4 @@ import CollatzAnalytic.TwoLogIntegral
 import CollatzAnalytic.TwoLogBounds
 import CollatzAnalytic.TwoLogMeasure
 import CollatzAnalytic.UnconditionalCycles
+import CollatzAnalytic.CircuitRatioLogBridge
