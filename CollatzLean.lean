@@ -161,6 +161,8 @@ import CollatzLean.Base3KummerBorrow
 import CollatzLean.TropicalTwoBodyControl
 import CollatzLean.WangTileCylinderDischarging
 import CollatzLean.TropicalV2Control
+import CollatzLean.WideTightGapPartition
+import CollatzLean.TropicalV3Cert10
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -895,3 +897,11 @@ import CollatzLean.TropicalV2Control
 #print axioms CollatzLean.tropicalTwoBodyPot_fails_on_268436223_and_v2_drops
 #print axioms CollatzLean.certifyV2Drop_sound
 #print axioms CollatzLean.odd_gt_134m_popcount_le_nine_tropicalV2_drop
+#print axioms CollatzLean.four_mul_wideGapCount_le_wideGapSpan
+#print axioms CollatzLean.all_popcount_gap_count_partition
+#print axioms CollatzLean.all_popcount_bitLen_span_partition
+#print axioms CollatzLean.zero_tight_motifs_mod_sixteen_eq_one
+#print axioms CollatzLean.zero_tight_motifs_implies_syracuse_strict_drop
+#print axioms CollatzLean.tropicalV2Pot_fails_on_247464027_and_v3_drops
+#print axioms CollatzLean.certifyV3Drop_sound
+#print axioms CollatzLean.odd_gt_134m_popcount_le_ten_tropicalV3_drop

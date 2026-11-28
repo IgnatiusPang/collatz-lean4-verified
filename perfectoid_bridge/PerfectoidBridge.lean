@@ -40,6 +40,8 @@ import CollatzAnalytic.CubicShiftHornerResultant
 import PerfectoidBridge.EisensteinWangPrism
 import PerfectoidBridge.WangEisensteinDeformation
 import PerfectoidBridge.EisensteinWangPrismV2
+import PerfectoidBridge.MultiScale23Renormalization
+import PerfectoidBridge.CarryWangSystemV3
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms PerfectoidBridge.eval_two_binPoly
@@ -368,6 +370,16 @@ import PerfectoidBridge.EisensteinWangPrismV2
 #print axioms PerfectoidBridge.wang_and_bkCarryPoly_coeff_bounds
 #print axioms PerfectoidBridge.popcount_sub_eval_one_nafPoly_eq_nafCarry
 #print axioms PerfectoidBridge.wang_exponential_torus_obstruction
+#print axioms PerfectoidBridge.iterShortcut_binPoly_carry_renormalization
+#print axioms PerfectoidBridge.iterShortcut_base3_kummer_renormalization
+#print axioms PerfectoidBridge.multiscale_mixed_radix_rigidity
+#print axioms PerfectoidBridge.no_one_step_unclamped_wide_tight_gap_lyapunov_above_134m
+#print axioms PerfectoidBridge.toCarryWangState_six_fiber_recovery
+#print axioms PerfectoidBridge.collatz_iff_tropicalV3Pot_lyapunov
+#print axioms PerfectoidBridge.collatz_iff_carryWangSystem_lyapunov
+#print axioms PerfectoidBridge.global_tight_wide_dichotomy_above_134m
+#print axioms PerfectoidBridge.siegel_two_adic_cancellation_cycle_exclusion
+#print axioms PerfectoidBridge.carry_wang_system_v3_synthesis
 #print axioms PerfectoidBridge.alternating_binPoly_three_mul_add_one_mod_three
 #print axioms PerfectoidBridge.toEisensteinWangPrismV2_cross_fiber_entanglement
 #print axioms PerfectoidBridge.collatz_iff_tropicalV2Pot_lyapunov

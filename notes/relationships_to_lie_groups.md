@@ -7839,6 +7839,115 @@ Upgraded `EisensteinWangPrism` from Prototype v1 to the non-redundant, cross-fib
 
 ----
 
+Analyzed SparseFamilyEscape.lean:L1-160
+Analyzed SiegelLemmaInt.lean:L1-110
+Ran verify exact all-popcount gap partition identity
+
+### Strategy for v3 (`CarryWangSystem` + Companion Objects #2 & #3)
+- **Plain Classical Naming (`CarryWangSystemV3`):** Retire "Perfectoid / Breuil–Kisin Prism" terminology in v3 modules and public docs ([README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md), [COLLATZ_PLAN.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/COLLATZ_PLAN.md)) in favor of transparent classical names (*`CarryWangSystem`: `(2 - X)` carry generating polynomials, `(2, 3)` Wang-tile transducers, tropical ranking functions, and Lax–Hankel cycle resultants*), keeping a lossless equivalence bridge to [EisensteinWangPrismV2.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/EisensteinWangPrismV2.lean).
+- **3-Mode Inhomogeneous Escape from `$D^r$ Cancellation`:** Build `InhomogeneousCycleElimination.lean` supporting **all three** non-cancelling modes side-by-side on [LaxHankelCycleOperator.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzAnalytic/CollatzAnalytic/LaxHankelCycleOperator.lean): (A) word-difference + [SiegelLemmaInt.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/SiegelLemmaInt.lean) + `κ = 14`, (B) `2`-adic trough valuation locking $D \cdot (2^{a_i} - 1) \le C_{m_i}$ via [SteinerGeneralCircuitVal.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/SteinerGeneralCircuitVal.lean), and (C) flipped $1 \le |\det M|$ analytic remainder bounds via [LaurentQuarticClosure.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/LaurentQuarticClosure.lean).
+- **Escape Finite-Motif Whack-a-Mole via All-Popcount Gap Partition:** Prove the exact all-`popcount` partition `adj11 + adj101 + adj1001 + wideGapCount + 1 = popcount`, bridging [TropicalV2Control.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/TropicalV2Control.lean) (tight gaps $1, 2, 3$) directly to [SparseFamilyEscape.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/SparseFamilyEscape.lean) (wide gaps $\ge 4$, `syracuseStep n < n` at **unbounded** `popcount`) while testing unclamped / `popcount ≤ 10` tropical control.
+- **Seed Companion Object #2 (Multi-Scale `(2, 3)` Renormalizer):** Build an arbitrary-horizon $H$-step (`H = O(bitLen n)`) spacetime renormalization operator coupling [WangTileDuality.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/WangTileDuality.lean) and [Base3KummerBorrow.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/Base3KummerBorrow.lean) to attack dense `popcount ≈ bitLen / 2` trajectories across scales.
+- **Seed Companion Object #3 (Multi-Term $S$-Unit Cluster GCD Engine):** Group `wordC` into $m$ contiguous circuit clusters $\sum_{j=1}^m 3^{A_j} 2^{B_j}(3^{a_j} - 2^{a_j})$ to prove prime-$p \ge 5$ cyclotomic/order obstructions on $\gcd(\text{wordC}, 2^S - 3^A)$ for high-swap cycles.
+
+````text
+/plan Build **Phase 61: `CarryWangSystem` v3 + Multi-Scale `(2, 3)` Renormalizer & Multi-Term `S`-Unit Cluster Engine**, governed strictly by `AGENTS.md`, `BARRIER_LEDGER.md` (`B-01..B-22`), and all four repository skills (`collatz-kill-switches`, `collatz-sympy-simulation`, `farkas-lean-discovery`, `collatz-lean4-standards`).
+
+### Mandatory Naming, Honesty & Quality Rules
+1. **Classical Mathematical Terminology (Fix Over-Naming):**
+   - Name the unified v3 object **`CarryWangSystem`** / **`CarryWangState`** (`perfectoid_bridge/PerfectoidBridge/CarryWangSystemV3.lean` — *"$(2 - X)$ Carry Generating Polynomial & $(2, 3)$ Wang-Tile System"*), providing an exact lossless equivalence bridge to `EisensteinWangPrismV2` so existing builds stay untouched.
+   - Update `README.md` and `COLLATZ_PLAN.md` descriptions of Phases 59–61 to present these results in plain, respected number-theoretic language (`(2 - X)` carry generating polynomials, signed NAF, `(2, 3)` Wang-tile transducers, piecewise-linear tropical ranking functions, and Lax–Hankel cycle resultants) rather than pitching them as arithmetic-geometric "perfectoid/prism" foundations.
+2. **Strict Kernel & Simulation Standards:** Zero `sorryAx`, zero `ofReduceBool`, zero `lake clean`, loop-free `notes/*.py` (`ast.For`/`ast.While`/comprehensions count = 0), explicit Non-Vacuity Witnesses (`example : ∃ n > 134217728, H n`), 4-foil verification on every new invariant, and zero hardcoded URLs outside `references.md`.
+
+---
+
+### Phase 0: Loop-Free v3 Discovery, Unbounded-Gap & `S`-Unit Lab (`notes/carry_wang_v3_lab.py`)
+Build a loop-free Python/SymPy/HiGHS verification script (`ast.For`/`ast.While`/comprehensions count = 0) testing all five v3 tracks before Lean formalization:
+1. Verify the **All-Popcount Gap Partition Identities**:
+   - `adj11(n) + adj101(n) + adj1001(n) + wideGapCount(n) + 1 == popcount(n)` for all odd `n >= 1`,
+   - `1*adj11(n) + 2*adj101(n) + 3*adj1001(n) + wideGapSpan(n) + 1 == bitLen(n)` with `wideGapSpan(n) >= 4 * wideGapCount(n)`,
+   - Confirm `adj11 + adj101 + adj1001 == 0` implies `4 * syracuseStep(n) == 3 * n + 1 < 4 * n` for arbitrary `popcount`.
+2. Test **unclamped** gap-partition tropical potentials and `popcount = 10` (`268,436,223` and beyond) across 64–256 bit fuzzed seeds above `2^27`; run `ℕ`-realizability triage on any HiGHS LP dual ray.
+3. Verify the **3 Inhomogeneous Cycle-Elimination Modes** (word-difference cancellation vs. `D`, trough lock `D * (2^a - 1) <= wordC`, and flipped `1 <= |det|` remainder bounds) on 1-/2-/3-swap, high-swap, `ghostWord57` (`5/7`), and `minusCycle5Word` (`-5`).
+4. Verify **`H`-Step Multi-Scale `(2, 3)` Spacetime Conservation** and **`m`-Cluster `S`-Unit `wordC` Compression** + prime `p >= 5` GCD obstructions.
+
+---
+
+### Milestone 1 (Fix Bottleneck #1 — Flexible 3-Mode Escape from `$D^r$ Cancellation`)
+**Target Module:** `CollatzAnalytic/CollatzAnalytic/InhomogeneousCycleElimination.lean`
+Build a unified, pluggable 3-mode cycle-elimination toolkit on `LaxHankelCycleOperator` where **every mode breaks `$D^r$ homogeneity** (`D := 2^S - 3^A` has strictly different exponents on LHS vs. RHS):
+
+1. **Mode A — Word-Difference & Siegel Prefix Cancellation (`PrefixDiffSiegelMode`):**
+   - Define integer shift-combinations `shiftCombo S w (c : Fin r → ℤ) (idx : Fin r → ℕ) : ℤ` and `r × r` difference-shift matrices `diffHankelMatrix` without substituting `C_m = D * x_m` on the upper side.
+   - Prove `integer_cycle_dvd_shiftCombo` (`D ∣ shiftCombo`) + **`2`-adic Non-Vanishing Criterion** (`shiftCombo % (2^K) ≠ 0 ⇒ |shiftCombo| ≥ D` on cycles): whenever `|shiftCombo| < D` (via prefix agreement or `PerfectoidBridge.siegel_pigeonhole_general` paired with `TwoLogMeasureSharp.scaledRhinForm23_kappa14_main`), **no positive integer cycle with word `w` exists**!
+2. **Mode B — `2`-Adic Trough Valuation Locking (`TroughValLockMode`):**
+   - Couple `SteinerGeneralCircuitVal` (`AllOddSteps a (x m) ⇒ 2^a ∣ x m + 1 ⇒ 2^a - 1 ≤ x m`) directly with `D * x m = wordC S (rotateWord m w)`:
+   - Prove **`integer_cycle_inhomogeneous_trough_bound`**: `D * (2^a - 1) ≤ wordC S (rotateWord m w)` and its multi-trough `r × r` product version `(∏ u, (2^(a u) - 1)) * D^r ≤ ...`, strictly false on rational ghost cycles (`ghostWord57` at `5/7` fails `2^2 - 1 ≤ 5/7`) and bounding rising-run lengths `a` unconditionally in terms of `wordC / D`!
+3. **Mode C — Flipped Analytic Determinant Interface (`AnalyticFlipMode`):**
+   - Package the degree-`0`-on-LHS (`1 ≤ |det M|`) vs. `(D / 2^S)`-power-on-RHS pattern from `LaurentQuarticClosure` / `TwoLogMeasureSharp` into a uniform `CycleEliminationWitness S w` sum/record type unifying Modes A, B, and C, with explicit non-vacuity examples showing concrete cycle words killed by each mode.
+
+---
+
+### Milestone 2 (Fix Bottleneck #2 — Escape Finite-Motif Whack-a-Mole via Wide + Tight Gap Partition)
+**Target Modules:** `CollatzLean/WideTightGapPartition.lean` + bridge in `perfectoid_bridge/`
+Bridge `TropicalV2Control` (tight motifs `11₂, 101₂, 1001₂`) with `SparseFamilyEscape` (wide gaps `≥ 4`) across **arbitrary, unbounded `popcount`**:
+
+1. **Exact All-Popcount Gap Partition Theorems (`CollatzLean/WideTightGapPartition.lean`):**
+   - Define `wideGapCount : Nat → Nat` (counting consecutive `1`-bit pairs separated by `≥ 3` zeros, i.e., exponent gap `d_i ≥ 4`) and `wideGapSpan : Nat → Nat` (sum of all such exponent gaps `d_i ≥ 4`).
+   - Prove for **all odd `n ≥ 1` (arbitrary unbounded `popcount`!)**:
+     - `all_popcount_gap_count_partition : adj11Count n + adj101Count n + adj1001Count n + wideGapCount n + 1 = popcount n`,
+     - `all_popcount_bitLen_span_partition : adj11Count n + 2 * adj101Count n + 3 * adj1001Count n + wideGapSpan n + 1 = bitLen n`,
+     - `four_mul_wideGapCount_le_wideGapSpan : 4 * wideGapCount n ≤ wideGapSpan n`.
+2. **Unbounded-Popcount Zero-Tight-Motif Escape & Tight-Wide Dichotomy (`perfectoid_bridge/`):**
+   - Prove **`zero_tight_motifs_implies_syracuse_strict_drop`**: for **every** odd `n ≥ 9` of **arbitrary unbounded `popcount`**, if `adj11Count n + adj101Count n + adj1001Count n = 0`, then `syracuseVal n = 2` and **`syracuseStep n < n` in 1 step** (connecting directly to `SparseFamilyEscape`)!
+   - Prove the **Global Arbitrary-Popcount Tight-vs-Wide Dichotomy** above `2^27`: every odd `n > 134,217,728` satisfies at least one of:
+     (i) `popcount n ≤ 9` (discharged in `1 ≤ k ≤ 8` steps by `tropicalV2Pot`),
+     (ii) `adj11Count n + adj101Count n + adj1001Count n = 0` (discharged in `k = 1` step at **arbitrary `popcount`**!), or
+     (iii) `1 ≤ tightMotifSum n` with explicit linear bit-compression constraint `bitLen n + 3 ≤ 4 * popcount n - ...` / push reflected tropical control to **`popcount ≤ 10`** if kernel fuel stays crisp (or prove `B-23` if an `ℕ`-realized Farkas ray obstructs unclamped 4-bit motifs at fixed horizon!).
+
+---
+
+### Milestone 3 (Companion Object #2 Prototype — Multi-Scale `(2, 3)` Renormalizer for Dense Orbits)
+**Target Module:** `perfectoid_bridge/PerfectoidBridge/MultiScale23Renormalization.lean`
+Build the v1 foundation for **Missing Object #2** targeting multi-step `O(bitLen n)` trajectories beyond fixed `k ≤ 8`:
+
+1. Define the **`H`-Step `(2, 3)` Spacetime Renormalization Block** (`MultiScaleWangBlock H n`) over arbitrary horizon `H ≥ 1` combining `WangTileDuality.gridRows` / `iterShortcut H n`, `WangEisensteinDeformation`, and `Base3KummerBorrow`:
+2. Prove the **All-Horizon `H`-Step Joint `(2, 3)` Carry–Borrow Renormalization Identity**:
+   - Relate `bitLen (iterShortcut H n) - bitLen n`, cumulative `(2 - X)` Eisenstein carries across `H` steps, and base-3 Kummer doubling carries across arbitrary scale `H ≥ 1` (including `H = bitLen n`!).
+3. **Individual-Orbit Multi-Scale Rigidity Law:**
+   - Prove an explicit multi-scale incompatibility bound showing that an orbit cannot sustain rising bias (`e_H` halvings below `(log₂ 3) · o_H`) across scale `H` unless its trailing `2`-adic carry structure and base-3 carry deficit satisfy simultaneous rigid congruences (plus formalize any discovered multi-scale quasi-orbit obstruction in `BARRIER_LEDGER.md`).
+4. Give a good name to this object that is most likely to be accepted by the community. Need an accurate name.
+
+---
+
+### Milestone 4 (Companion Object #3 Prototype — Multi-Term `S`-Unit Cluster GCD Engine for High-Swap Cycles)
+**Target Module:** `CollatzAnalytic/CollatzAnalytic/MultiTermSUnitCluster.lean`
+Build the v1 foundation for **Missing Object #3** targeting high-swap cycles where `wordC` has `m` circuits:
+
+1. **Exact `m`-Cluster Geometric Compression of `wordC` (`wordC_eq_run_cluster_sum`):**
+   - Prove that for any parity word `w` decomposing into `m` maximal `1`-runs of lengths `(a_1, ..., a_m)`, the `A`-term sum `wordC S w` compresses identically into an **`m`-term geometric `{2, 3}`-difference sum** `∑_{j=1}^m 3^(A_above j) * 2^(pos j) * (3^(a_j) - 2^(a_j))`.
+2. **Prime-`p ≥ 5` Multiplicative Order & `S`-Unit Cluster GCD Obstructions:**
+   - For any prime `p ≥ 5` dividing `D = 2^S - 3^A`, prove the exact mod-`p` `S`-unit relation `2^S ≡ 3^A (mod p)` + multiplicative-order constraint on `(3/2 mod p)` and characterize when `p ∣ gcd(wordC S w, 2^S - 3^A)` (isolating genuine `ℕ` cycle candidates from `ℤ[1/6]` ghosts and proving concrete exclusions/bounds on multi-cluster families + any `S`-unit vanishing-subsum barrier `B-24` if uncovered in Phase 0!).
+3. Give a good name to this object that is most likely to be accepted by the community. Need an accurate name.
+
+
+---
+
+### Milestone 5: Unified `CarryWangSystemV3` Synthesis, Docs Cleanup & Full Verification
+**Target Module:** `perfectoid_bridge/PerfectoidBridge/CarryWangSystemV3.lean`
+1. Assemble `CarryWangSystem` / `CarryWangState` combining:
+   - Exact lossless bridge `CarryWangState ≃ EisensteinWangPrismV2`,
+   - Pluggable 3-mode `CycleEliminationWitness` (Milestone 1),
+   - All-`popcount` Tight-Wide Gap Partition & unbounded sparse/tropical drop synthesis (Milestone 2),
+   - Multi-Scale `(2, 3)` Renormalization Block (Milestone 3), and
+   - `m`-Cluster `S`-Unit GCD Engine (Milestone 4),
+   with `CollatzConjecture ↔ ...` equivalence and explicit Non-Vacuity Witnesses above `134,217,728`.
+2. Update `README.md`, `COLLATZ_PLAN.md`, and `BARRIER_LEDGER.md` using clean, classical mathematical names (`CarryWangSystem`, `(2 - X)` carry polynomials, `(2, 3)` Wang-tile transducers) and preserving APAF watermarks.
+3. Run `python3 notes/carry_wang_v3_lab.py` (exit `0`, zero loops/comprehensions), run incremental builds across all three packages (`lake build`, `(cd CollatzAnalytic && lake build)`, `(cd perfectoid_bridge && lake build)` — never `lake clean`), and verify `#print axioms` shows zero `sorryAx` and zero `ofReduceBool`.
+````
+
+-----
+
 
 
 
