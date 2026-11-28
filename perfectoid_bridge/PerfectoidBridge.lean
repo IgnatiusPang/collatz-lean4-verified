@@ -25,6 +25,7 @@ import CollatzAnalytic.KrasikovPowerLawReal
 import CollatzAnalytic.UnconditionalTwoSwapCycles
 import CollatzAnalytic.QuasiBalancedRhinGap
 import CollatzAnalytic.NoThreeSwapDefect2Cycles
+import CollatzAnalytic.UnifiedKSwapClosure
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms PerfectoidBridge.eval_two_binPoly
@@ -261,3 +262,10 @@ import CollatzAnalytic.NoThreeSwapDefect2Cycles
 #print axioms CollatzAnalytic.NoThreeSwapDefect2Cycles.periodic_four_swap_defect1_classification
 #print axioms CollatzAnalytic.NoThreeSwapDefect2Cycles.periodic_five_swap_balanced_classification
 #print axioms CollatzAnalytic.NoThreeSwapDefect2Cycles.trivial_six_step_three_swap_witness
+#print axioms CollatzAnalytic.UnifiedKSwapClosure.ceil_add_floor_pred_mul_div
+#print axioms CollatzAnalytic.UnifiedKSwapClosure.wedge_admissible_regimes
+#print axioms CollatzAnalytic.UnifiedKSwapClosure.unconditional_admissible_regimes
+#print axioms CollatzAnalytic.UnifiedKSwapClosure.admissible_k_swap_gap_ge_53
+#print axioms CollatzAnalytic.UnifiedKSwapClosure.unconditional_admissible_k_swap_gap_ge_53
+#print axioms CollatzAnalytic.UnifiedKSwapClosure.k_swap_all_S_closed
+#print axioms CollatzAnalytic.UnifiedKSwapClosure.k_swap_all_S_closed_unconditional
