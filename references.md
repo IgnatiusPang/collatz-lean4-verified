@@ -16,6 +16,13 @@ External sources cited by this project. Cite these entries by key; do not hardco
 | `tao2019` | T. Tao, "Almost all orbits of the Collatz map attain almost bounded values" | https://arxiv.org/abs/1909.03562 |
 | `alladi-robinson1980` | K. Alladi and M. L. Robinson, "Legendre polynomials and irrationality", J. reine angew. Math. 318 (1980), 137–155 (Zbl 0425.10039) | https://eudml.org/doc/152271 |
 | `crandall1978` | R. E. Crandall, "On the '3x+1' problem", Mathematics of Computation 32 (1978), 1281–1292 (at least `x^c` integers below `x` reach 1, for some `c > 0`) | (cited from memory; not fetched) |
+| `applegate-lagarias1995` | D. Applegate and J. C. Lagarias, "Density bounds for the 3x+1 problem. II. Krasikov inequalities", *Mathematics of Computation* 64 (1995), 427–438 | https://doi.org/10.2307/2153346 |
+| `krasikov-lagarias2003` | I. Krasikov and J. C. Lagarias, "Bounds for the 3x+1 problem using difference inequalities", *Acta Arithmetica* 109 (2003), 237–258 | https://arxiv.org/abs/math/0205002 |
+| `sharpe-collatz` | M. Sharpe, "Machine-verified results on the 3x+1 problem (Lean 4)" (MIT License; `Grid50.lean` / `Krasikov50` `X^{0.8676}` density exponent, `NoGo.lean`, `Sturmian.lean`) | https://github.com/msharpe248/collatz |
+| `marshall-m-cycles` | L. Marshall, Lean 4 formalization of Collatz $m$-cycle bounds extending Hercher's chain-of-minima method (`m ≤ 111`) | https://github.com/LeeMarshall1113/collatz-m-cycles |
+| `barina2021` | D. Barina, "Convergence verification of the Collatz problem", *The Journal of Supercomputing* 77 (2021), 2681–2688 | https://doi.org/10.1007/s11227-020-03368-x |
+| `mazur-terras` | L. Mazur, Lean 4 formalization of Terras's finite-stopping-time density-one theorem | https://github.com/lechmazur/terras_density_one |
+| `borgatta-shadowing` | P. Borgatta, Lean 4 + Mathlib formalization of Collatz phantom-shadowing core (`sorry`-free) | https://github.com/PieroBorgatta/CollatzShadowing |
 
 ## What was checked on 2026-11-26
 

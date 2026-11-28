@@ -994,6 +994,27 @@ theorem unconditional_no_nontrivial_cycles_le_26 (cs : List (ℕ × ℕ)) (n : �
     n = 1 ∨ n = 2 ∨ n = 4 :=
   CollatzAnalytic.no_nontrivial_cycles_le_twenty_six_circuits cs n hne hlen hn hv hcyc
 
+/-- Unconditional Result A (Phase 49): no nontrivial periodic shortcut cycle of any period
+    `S ≥ 1` and any balance profile admits a circular two-swap cyclic shift. -/
+theorem unconditional_no_two_swap_cycles (S x r : ℕ)
+    (hS : 1 ≤ S) (hx : 1 ≤ x) (hcyc : CollatzLean.iterShortcut S x = x)
+    (hswap : CollatzLean.CircularTwoSwap (CollatzLean.parityVec S x)
+      (CollatzLean.rotateWordLeft r (CollatzLean.parityVec S x))) :
+    x = 1 ∨ x = 2 :=
+  CollatzAnalytic.no_nontrivial_two_swap_cycles S x r hS hx hcyc hswap
+
+/-- Unconditional Result B (Phase 49): no nontrivial periodic shortcut cycle with circular
+    discrepancy `≤ D₀` admits a circular `k`-swap cyclic shift once `86 * bitLen S + 2 * D₀ + 393 ≤ S / k`. -/
+theorem unconditional_no_quasi_balanced_k_swap_cycles (S x r k D₀ : ℕ)
+    (hS : 1 ≤ S) (hx : 1 ≤ x) (hk : 1 ≤ k)
+    (hcyc : CollatzLean.iterShortcut S x = x)
+    (hdisc : CollatzLean.HasWordDiscrepancy D₀ (CollatzLean.parityVec S x))
+    (hswap : CollatzLean.CircularKSwapBlocks k (CollatzLean.parityVec S x)
+      (CollatzLean.rotateWordLeft r (CollatzLean.parityVec S x)))
+    (hgap : 86 * CollatzLean.bitLen S + 2 * D₀ + 393 ≤ S / k) :
+    x = 1 ∨ x = 2 :=
+  CollatzAnalytic.no_nontrivial_quasi_balanced_k_swap_cycles S x r k D₀ hS hx hk hcyc hdisc hswap hgap
+
 end ControlLyapunovAndSynthesis
 
 end

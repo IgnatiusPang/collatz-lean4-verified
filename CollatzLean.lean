@@ -149,6 +149,11 @@ import CollatzLean.TwoAdicRationality
 import CollatzLean.LoopFreeFractran
 import CollatzLean.ExcursionCascade26
 import CollatzLean.ChristoffelCycles
+import CollatzLean.TwoSwapCycles
+import CollatzLean.KrasikovLagariasPowerLaw
+import CollatzLean.HercherAllPairsCert
+import CollatzLean.HercherAllPairsCert71
+import CollatzLean.ChainOfMinimaHercher
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -821,3 +826,17 @@ import CollatzLean.ChristoffelCycles
 #print axioms CollatzLean.three_pow_sub_two_pow_eq_one
 #print axioms CollatzLean.no_nontrivial_christoffel_collatz_cycles
 #print axioms CollatzLean.christoffel_minus_cycles_classification
+#print axioms CollatzLean.shortcutWordDrift_mod_two_pow_inj
+#print axioms CollatzLean.two_swap_drift_pillai
+#print axioms CollatzLean.shortcut_cycle_min_period_24727
+#print axioms CollatzLean.scaledRhinForm_implies_no_two_swap_cycles
+#print axioms CollatzLean.scaledRhinForm_implies_no_quasi_balanced_k_swap_cycles
+#print axioms CollatzLean.krasikov_cert_all_valid
+#print axioms CollatzLean.krasikov_root_induction
+#print axioms CollatzLean.krasikov_lagarias_power_law_17_20
+#print axioms CollatzLean.sieve2_68_laurent_no_nontrivial_cycles_le_68
+#print axioms CollatzLean.sieve2_68_laurent_no_nontrivial_cycles_le_91
+#print axioms CollatzLean.sieve2_68_laurent_no_nontrivial_cycles_le_92
+#print axioms CollatzLean.sieve2_71_laurent_no_nontrivial_cycles_le_95
+#print axioms CollatzLean.sieve2_71_allPairs101_laurent_no_nontrivial_cycles_le_101
+#print axioms CollatzLean.sieve2_71_allPairs111_laurent_no_nontrivial_cycles_le_111

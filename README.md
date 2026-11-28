@@ -1,6 +1,18 @@
-# CollatzLean
+# collatz-lean4-verified (`CollatzLean`)
 
-A standalone Lean 4 (`v4.36.0`, no Mathlib) multi-disciplinary formalization of the Collatz conjecture across **149 modules** (Phases 1–42), unified under a Langlands-style $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked against [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+> **Note:** This is a personal hobby project (also used as a fun way to put unused AI tokens to good use) and does **not** prove the Collatz conjecture. It is a machine-checked Lean 4 (`v4.36.0`) formalization of unconditional partial results (no nontrivial cycles with `1 ≤ m ≤ 26` circuits, no nontrivial Christoffel/balanced cycles for arbitrary `m → ∞`, `2^27` kernel verification, the $\mathbb{F}_2[t]$ analogue) and formal barriers isolating why the full conjecture remains open.
+
+A multi-package Lean 4 (`v4.36.0`) formalization across **163 verified Mathlib-free modules** in `CollatzLean` (Phases 1–51), plus two Mathlib4 companion packages (`CollatzAnalytic/` and `perfectoid_bridge/`), unified under a $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked in [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+
+## 5-Pillar Architecture Map
+
+| Pillar | Flagship Modules | Key Machine-Checked Results |
+| :--- | :--- | :--- |
+| **1. Unconditional & Conditional Cycle Exclusion** | `ExcursionCascade26`, `ChristoffelCycles`, `TwoSwapCycles`, `HercherAllPairsCert*`, `ChainOfMinimaHercher`, `CollatzAnalytic.UnconditionalCycles`, `CollatzAnalytic.UnconditionalTwoSwapCycles`, `CollatzAnalytic.CircularKSwapPigeonhole` | Zero nontrivial cycles for `1 ≤ m ≤ 26`, all balanced/Christoffel words (`m → ∞`), all circular 2-swaps (including small periods `S ≤ 44` via `extract_circuits_of_periodic_trajectory`, uniquely `[1, 2, 1, 2]` at `S = 4`), and periodic circular `k`-swaps; conditional `m ≤ 68, 91, 92` (`2^68` sieve) & `m ≤ 95, 101, 111` (`2^71` sieve) with `EffectiveLaurent23` discharged unconditionally. |
+| **2. Density & Power Laws** | `TerrasDensity`, `ArbitrarySublinear`, `KrasikovGrid65Base`, `KrasikovLagariasPowerLaw`, `CollatzAnalytic.KrasikovPowerLawReal` | Terras density-1 stopping time, Korec `n^{0.793}` density-1 sublinear contraction, and Krasikov–Lagarias `Grid65` LP power law `reachesOneCount X ≥ C · X^0.85 > X^0.84`. |
+| **3. Function-Field & FRACTRAN Contrasts** | `FunctionField`, `CarrylessCollatz`, `NegativeCycles`, `MultiplierBarrier`, `LoopFreeFractran` | Full unconditional Global Collatz theorem in `𝔽₂[t]` (`poly_collatz_conjecture`), `3n - 1` / `5n + 1` counter-cycles, and surging loop-free FRACTRAN maps. |
+| **4. 2-Adic / 3-Adic & Profinite Borel Structure** | `UniversalMod3PowMixing`, `ProfiniteTowerMod3Pow`, `SixAdicBorelGroup`, `perfectoid_bridge` | Universal Dobrushin `(ℤ/3^kℤ)ˣ` contraction, `B₂(ℤ₆)ˣ` solvable Borel spectral theory, Bernstein–Lagarias conjugacy, and Breuil–Kisin / Witt $\delta_2$ / Fontaine $A_{\text{inf}}$ lifts. |
+| **5. Formal Barriers** | `ConwayFractran`, `UniversalHaarShift`, `PerfectoidFractalDim`, `Stage5BarriersAndControl` | Conway undecidability reduction, universal $8 : 1$ Haar skew, Hausdorff fractal-dimension barrier (`dimH < 1` vs `dimH ℕ = 0`), and density-1 vs pointwise blindness. |
 
 ## Mathematical Honesty
 
@@ -9,31 +21,33 @@ The global **Collatz Conjecture** (`∀ n ≥ 1, ∃ k, iterCollatz k n = 1`) ov
 Every theorem proved in this repository passes Lean 4's kernel with:
 - **Zero `sorry`s**
 - **Zero custom `axiom`s**
-- **Zero `native_decide`** (all finite verification goes through pure kernel `decide`)
+- **Zero `native_decide`** (all finite verification goes through pure kernel `decide` / `rfl`)
 
 ## Unconditional analytic result (Mathlib sub-package `CollatzAnalytic/`)
 
 `CollatzAnalytic.log_two_irrationality_measure`: for all integers `M ≥ 1`, `N`,
 `1 ≤ |M log 2 - N| * (1000000 * M^9)`; hence `CollatzAnalytic.irrational_log_two`. Proved from
-`lcm(1..n) ≤ 4^n` and the integrals `∫₁² (u-1)ⁿ(2-u)ⁿ/uⁿ⁺¹ du`. 
+`lcm(1..n) ≤ 4^n` and the integrals `∫₁² (u-1)ⁿ(2-u)ⁿ/uⁿ⁺¹ du`.
 
-## Unconditional cycle results (Phase 40, `CollatzAnalytic/`)
+## Unconditional cycle results (Phases 40, 47–48, `CollatzLean/` & `CollatzAnalytic/`)
 
 `CollatzAnalytic.scaledRhinForm23_unconditional`: for `A ≥ 11801` and `3^A < 2^S`,
 `3^A ≤ (2^S - 3^A) * (11801^28 * S^85)`. It is proved from the integrals
 `∫ (t+8)^(2ν)(t+9)^(3ν)(t+12)^(6ν)/t^(6ν+1) dt` and `lcm(1..6T) ≤ (18/5)^(6T)`, with no
-hypothesis. Consequences in `CollatzAnalytic.UnconditionalCycles`, also with no hypothesis:
+hypothesis. Unconditional consequences (zero unproved hypotheses):
 
-- `no_nontrivial_one_circuit_cycles` (Steiner's theorem),
-- `no_nontrivial_cycles_le_eighteen_circuits`,
-- `cycle_bounds_for_every_m` (explicit bounds on any nontrivial cycle with `m` circuits),
-- `effectiveLaurent23_unconditional`.
+- `CollatzAnalytic.no_nontrivial_one_circuit_cycles` (Steiner's theorem),
+- `CollatzAnalytic.no_nontrivial_cycles_le_eighteen_circuits` (`1 ≤ m ≤ 18`, Phase 40),
+- `CollatzAnalytic.no_nontrivial_cycles_le_twenty_six_circuits` (`1 ≤ m ≤ 26`, Phase 47, via `CollatzLean.ExcursionCascade26` + `2^27` kernel sieve),
+- `CollatzAnalytic.sieve2_68_no_nontrivial_cycles_le_68` / `_le_91` / `_le_92` and `sieve2_71_no_nontrivial_cycles_le_95` / `_allPairs101_no_nontrivial_cycles_le_101` / `_allPairs111_no_nontrivial_cycles_le_111` (Phase 51B Simons–de Weger & Hercher chain-of-minima / two-rise `AllPairs` bounds under external `2^68` / `2^71` sieve floors, with `EffectiveLaurent23` discharged unconditionally),
+- `CollatzLean.no_nontrivial_christoffel_collatz_cycles`, `CollatzAnalytic.NoChristoffelCycles.no_nontrivial_balanced_cycle`, `CollatzAnalytic.UnconditionalTwoSwapCycles.no_nontrivial_periodic_two_swap_cycle_unconditional`, and `CollatzAnalytic.CircularKSwapPigeonhole.no_periodic_circular_k_swap_cycle_unconditional` (balanced/Christoffel `m → ∞`, all-period circular 2-swap, and periodic circular `k`-swap exclusions, Phases 48–49),
+- `CollatzAnalytic.cycle_bounds_for_every_m` (explicit bounds on any nontrivial cycle with `m` circuits),
+- `CollatzAnalytic.effectiveLaurent23_unconditional` & `CollatzAnalytic.CircuitRatioLogBridge` (`cycle_ratio_eq_prod`, `cycle_linear_form_lt_sum_inv`),
+- `CollatzLean.krasikov_lagarias_power_law_17_20` & `CollatzAnalytic.KrasikovPowerLawReal.reachesOneCount_rpow_85` (Krasikov–Lagarias difference-inequality power law `reachesOneCount X ≥ C · X^0.85 > X^0.84` via a clean-room `Grid65` LP certificate adapted from `sharpe-collatz`, Phase 50).
 
-The main library `CollatzLean` stays Mathlib-free and keeps these as conditional statements;
-`CollatzAnalytic` depends on it by path and discharges the hypothesis. The Collatz conjecture
-itself remains open.
+The main library `CollatzLean` stays Mathlib-free and keeps the two-logarithm bound as an explicit hypothesis; `CollatzAnalytic` depends on it by path and discharges the hypothesis unconditionally. Unconditional exclusion of arbitrary-shape cycles with `m ≥ 27` circuits (without external `2^68`/`2^71` sieve assumptions) and divergent orbits remain open.
 
-## Module Inventory (All 149 Modules)
+## Module Inventory (`CollatzLean`, 163 Verified Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -186,11 +200,35 @@ itself remains open.
 | `CollatzLean.TwoAdicRationality` | Rationality restatements via the Bernstein–Lagarias conjugacy `Φ`: `noDivergentOrbits_iff_phi_eventually_periodic`, `collatz_iff_phi_eventually_two_periodic`, `digits_two_periodic_iff_three_mul_integer`, **`collatz_iff_three_phi_is_integer`** (Collatz ⇔ `3Φ(n) ∈ ℤ` for all `n ≥ 1`). Equivalences only. |
 | `CollatzLean.CrandallSixtyFourPowerLaw` | Phase 41: elementary Crandall-type deterministic power law via an explicit binary inverse tree (`cramBranch`, `cramNode`, `cramNode_injective_of_same_length`, `cramLevel_power_law_list`, **`reaches_one_count_sixty_four_pow`** proving at least `2^k` distinct positive integers `n ≤ 64^k` reach `1`, and **`power_law_reaches_one_count`** giving `X ≤ 64 * (reachesOneCount X)^6` for every `X ≥ 1`). |
 | `CollatzLean.LoopFreeFractran` | Phase 42: loop-free generalized Collatz / FRACTRAN maps from Turing completeness: `terminating_fractran_no_loops`, `ranked_minsky_no_loops_on_encoded`, explicit surging non-monotone globally loop-free map **`surgeFractran`** (`[(45, 10), (7, 5), (7, 21), (1, 7)]`: `surgeFractran_no_loops`, `surgeFractran_trajectory` surging `5·2^r ↦ 7·9^r ↦ 1`), and the `+1`-shift barrier (`fractranStep_mul_coprime` vs. `collatz_not_coprime_homogeneous`). |
+| `CollatzLean.ExcursionCascade26` | Phase 47: dual pure-`Nat` `(485/306)` excursion staircases (`m_le_26_low28_le_8`, `m_le_26_nonHigh35_le_9`), three-tier squeeze `Meff_26 = 2,147,483,664` (`m_le_26_three_tier_squeeze`), CF `c[13]..c[25]` cascade (`simons_de_weger_26_circuits_29t_bound`), `ScaledRhinForm23`/`EffectiveLaurent23` **`1 ≤ m ≤ 26`** closure (`scaledRhinForm_implies_no_nontrivial_le_twenty_six_circuits`), & reusable parameterized `highExcursionCapK` / `highExcursionCapK_superadd` / `cycle_odd_sum_le_highExcursionCapK` engine. |
+| `CollatzLean.ChristoffelCycles` | Phase 48: unconditional Mathlib-free exclusion of all nontrivial Christoffel / balanced / periodic-Sturmian Collatz cycles for arbitrary `m → ∞` (`christoffel_drift_swap_diff`, `christoffel_drift_coprime_denom`, `no_nontrivial_christoffel_collatz_cycles`, & `christoffel_minus_cycles_classification`). |
+| `CollatzLean.TwoSwapCycles` | Phase 49: 2-adic `C(w) mod 2^S` injectivity (`shortcutWordDrift_mod_two_pow_inj`), circular two-swap exclusion (`scaledRhinForm_implies_no_two_swap_cycles`), & quasi-balanced discrepancy-`D₀` `k`-swap exclusion (`scaledRhinForm_implies_no_quasi_balanced_k_swap_cycles`). |
+| `CollatzLean.KrasikovGrid65Base` | Phase 50: shared Mathlib-free `Grid65` (`μ = 332/329`, `3^12 = 531,441`) ternary block-tree (`T3`), block-cached verifier `checkOneBlkFast`, & soundness (`checkOneBlkFast_sound`, `checkPow3_sound`). |
+| `CollatzLean.KrasikovCertTree0`–`2` | Phase 50: three depth-7 ternary `T3` certificate trees (`6,561` packed `54`-slot blocks covering all `354,294 = 2 * 3^11` unit classes mod `3^12`). |
+| `CollatzLean.KrasikovCertCheck0`–`2` | Phase 50: three parallel pure-kernel `rfl` verification modules (`cert_blocks_0_2187`, `cert_blocks_2187_4374`, `cert_blocks_4374_6561`) certifying all `354,294` unit classes without `native_decide`. |
+| `CollatzLean.KrasikovLagariasPowerLaw` | Phase 50: Krasikov–Lagarias (`krasikov-lagarias2003`, `applegate-lagarias1995`, clean-room MIT-inspired LP certificate adapted from `sharpe-collatz`) `X^17 ≤ krasikovConst * (reachesOneCount X)^20` (`krasikov_root_induction`, `krasikov_lagarias_power_law_17_20`), bridged to `Real.rpow` `0.85 > 0.84` in `CollatzAnalytic.KrasikovPowerLawReal`. |
+| `CollatzLean.HercherAllPairsCert` | Phase 51A: Mathlib-free Hensel / residue-class kernel certificates (`allPairs69`, `allPairs70`, `allPairs110`, `allPairs176`, `allPairs282`, `allPairs80`, `allPairs128`, `allPairs205`, `allPairs326`) via pure-kernel `decide` (`checkAllPairsCuts`). |
+| `CollatzLean.HercherAllPairsCert71` | Phase 51B: Mathlib-free extended two-rise `AllPairs` kernel certificates (`allPairs72`, `allPairs120`, `allPairs192`, `allPairs306`, `allPairs488`, `allPairs85`, `allPairs137`, `allPairs219`, `allPairs348`, `allPairs555`) via `checkAllPairsCuts`. |
+| `CollatzLean.ChainOfMinimaHercher` | Phase 51B: Simons–de Weger (`simons-deweger2005`, `m ≤ 68`) and Hercher chain-of-minima / two-rise `AllPairs` exclusions (`hercher2022`, `barina2021`, `alick-lean`, `marshall-m-cycles`) proving `sieve2_68_laurent_no_nontrivial_cycles_le_68` / `_le_91` / `_le_92` and `sieve2_71_*_le_95` / `_le_101` / `_le_111`, discharged unconditionally in `CollatzAnalytic.UnconditionalCycles`. |
 
-## Build & Run
+## Build & Verify
 
-```powershell
-cd collatz_lean
+```bash
+# 1. Root Mathlib-free package (CollatzLean) + axiom audit
 lake build
-lake exe collatzlean
+lake env lean CollatzLean.lean | grep -E "sorryAx|ofReduceBool"   # empty = clean
+
+# 2. Analytic Mathlib4 package (CollatzAnalytic: unconditional m ≤ 26, Christoffel, Circular k-swaps, Hercher m ≤ 111)
+cd CollatzAnalytic
+lake build
+lake env lean CollatzAnalytic.lean | grep -E "sorryAx|ofReduceBool"   # empty = clean
+
+# 3. Companion p-adic / barrier package (perfectoid_bridge)
+cd ../perfectoid_bridge
+lake build
+lake env lean PerfectoidBridge.lean | grep -E "sorryAx|ofReduceBool"  # empty = clean
 ```
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).

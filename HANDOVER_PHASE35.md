@@ -1,6 +1,6 @@
 # Phase 35–36 Handover (updated 2026-11-26, late evening)
 
-Worktree: `/Users/ignatiuspang/Workings/2026/collatz_lean/.worktrees/phase-35`, branch `phase-35`.
+Branch: `phase-35`.
 Phases 35–38 are committed and pushed (`5bacbf5` on `origin/phase-35`). **Phase 39 (below) is
 not committed.**
 
