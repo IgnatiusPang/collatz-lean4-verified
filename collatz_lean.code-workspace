@@ -1,8 +1,21 @@
 {
 	"folders": [
 		{
+			"name": "CollatzLean (Core)",
 			"path": "."
+		},
+		{
+			"name": "CollatzAnalytic",
+			"path": "CollatzAnalytic"
+		},
+		{
+			"name": "CollatzSynthesis",
+			"path": "CollatzSynthesis"
 		}
 	],
-	"settings": {}
+	"settings": {
+		"terminal.integrated.env.osx": {
+			"PATH": "${env:HOME}/.elan/bin:${env:PATH}"
+		}
+	}
 }

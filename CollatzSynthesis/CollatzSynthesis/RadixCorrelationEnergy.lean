@@ -66,8 +66,7 @@ private theorem base3DoubleCarriesFuel_eq :
     · have hc1 : c = 1 := by omega
       subst hc1
       rw [base3DoubleCarriesFuel]
-      have hne : ¬ (0 = 0 ∧ 1 = 0) := by omega
-      simp only [hne, ↓reduceIte, Nat.zero_mod, Nat.mul_zero, Nat.zero_add, Nat.zero_div]
+      simp only [Nat.zero_mod, Nat.mul_zero, Nat.zero_add, Nat.zero_div]
       rw [base3DoubleCarriesFuel]
       simp [base3DoubleCarriesAux_zero_one]
   | fuel + 1, k, c, hk, hc => by
@@ -77,8 +76,7 @@ private theorem base3DoubleCarriesFuel_eq :
       · have hc1 : c = 1 := by omega
         subst hc1
         rw [base3DoubleCarriesFuel]
-        have hne : ¬ (0 = 0 ∧ 1 = 0) := by omega
-        simp only [hne, ↓reduceIte, Nat.zero_mod, Nat.mul_zero, Nat.zero_add, Nat.zero_div]
+        simp only [Nat.zero_mod, Nat.mul_zero, Nat.zero_add, Nat.zero_div]
         rw [base3DoubleCarriesFuel]
         simp [base3DoubleCarriesAux_zero_one]
     · have hne : ¬ (k = 0 ∧ c = 0) := by omega
