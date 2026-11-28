@@ -36,6 +36,8 @@ import PerfectoidBridge.BreuilKisinGoldenSpectral
 import CollatzAnalytic.CoarseQuasiOrbitBarrier
 import PerfectoidBridge.UnitCircleMahlerBarrier
 import PerfectoidBridge.Base3DeBruijnBarrier
+import CollatzAnalytic.CubicShiftHornerResultant
+import PerfectoidBridge.EisensteinWangPrism
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms PerfectoidBridge.eval_two_binPoly
@@ -348,3 +350,14 @@ import PerfectoidBridge.Base3DeBruijnBarrier
 #print axioms CollatzAnalytic.CoarseQuasiOrbitBarrier.wordRem_odd_sub_even_reciprocity
 #print axioms CollatzAnalytic.CoarseQuasiOrbitBarrier.ghostWord57_rem_sum_pos
 #print axioms CollatzAnalytic.CoarseQuasiOrbitBarrier.c19_coarse_integer_quasi_cycle_barrier
+#print axioms CollatzLean.odd_gt_134m_popcount_le_eight_tropical_drop
+#print axioms CollatzLean.twoBodyPot_fails_on_805306399_and_tropical_drops
+#print axioms CollatzLean.wangTorus_int_edge_coboundary_eq_zero
+#print axioms CollatzLean.odd_shortcut_six_tile_balance
+#print axioms CollatzAnalytic.CubicShiftHornerResultant.integer_cycle_circShift3_dichotomy
+#print axioms CollatzAnalytic.CubicShiftHornerResultant.minus17Word_circShift3_nonvacuity
+#print axioms PerfectoidBridge.eisensteinWangState_fibers
+#print axioms PerfectoidBridge.no_doubly_periodic_wang_real_edge_discharging_barrier
+#print axioms PerfectoidBridge.collatz_iff_tropicalTwoBodyPot_lyapunov
+#print axioms PerfectoidBridge.collatz_iff_eisensteinWang_tropical_lyapunov
+#print axioms PerfectoidBridge.eisenstein_wang_tropical_prototype_v1

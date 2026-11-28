@@ -158,6 +158,8 @@ import CollatzLean.SyracuseTwoBodyControl
 import CollatzLean.Base6ChannelConservation
 import CollatzLean.EisensteinUnitaryScattering
 import CollatzLean.Base3KummerBorrow
+import CollatzLean.TropicalTwoBodyControl
+import CollatzLean.WangTileCylinderDischarging
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -873,3 +875,16 @@ import CollatzLean.Base3KummerBorrow
 #print axioms CollatzLean.base3_breaks_five_thirteen
 #print axioms CollatzLean.syracuseStep_base3AnagramSeed
 #print axioms CollatzLean.base3AnagramSeed_digit_count_eq
+#print axioms CollatzLean.adj11Fast64_eq_adj11Count
+#print axioms CollatzLean.adj101_add_adj11_add_one_le_popcount
+#print axioms CollatzLean.twoBodyPot_fails_on_805306399_and_tropical_drops
+#print axioms CollatzLean.certifyTropicalDrop_sound
+#print axioms CollatzLean.odd_gt_134m_popcount_le_eight_tropical_drop
+#print axioms CollatzLean.periodic_wang_torus_equation
+#print axioms CollatzLean.zero_west_periodic_cylinder_trivial
+#print axioms CollatzLean.wangTorus_is_doubly_periodic
+#print axioms CollatzLean.wangTorus_active_interior_tiles
+#print axioms CollatzLean.wangTorus_int_edge_coboundary_eq_zero
+#print axioms CollatzLean.colPass_six_tile_popcount_balance
+#print axioms CollatzLean.odd_shortcut_six_tile_balance
+#print axioms CollatzLean.wang_column_breaks_minus_five
