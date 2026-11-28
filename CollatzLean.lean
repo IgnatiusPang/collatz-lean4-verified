@@ -156,6 +156,8 @@ import CollatzLean.HercherAllPairsCert71
 import CollatzLean.ChainOfMinimaHercher
 import CollatzLean.SyracuseTwoBodyControl
 import CollatzLean.Base6ChannelConservation
+import CollatzLean.EisensteinUnitaryScattering
+import CollatzLean.Base3KummerBorrow
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -857,3 +859,17 @@ import CollatzLean.Base6ChannelConservation
 #print axioms CollatzLean.base6_channel_breaks_five_cycle_13
 #print axioms CollatzLean.syracuseStep_base6AnagramSeed
 #print axioms CollatzLean.base6AnagramSeed_digit_count_eq
+#print axioms CollatzLean.EisensteinInt.dvdTwoSubOmega_iff_mod7
+#print axioms CollatzLean.syracuse_eisenstein_scattering_dvd
+#print axioms CollatzLean.eisenstein_scattering_breaks_minus_five
+#print axioms CollatzLean.eisenstein_scattering_breaks_five_thirteen
+#print axioms CollatzLean.syracuseStep_bitRevSeed
+#print axioms CollatzLean.binDigits_syracuseStep_bitRevSeed
+#print axioms CollatzLean.base3Sum_two_mul
+#print axioms CollatzLean.odd_shortcut_base3_kummer_balance
+#print axioms CollatzLean.syracuse_base3Sum_pow_bound
+#print axioms CollatzLean.base3Sum_three_mul_sub_one_of_mod3_ne_zero
+#print axioms CollatzLean.base3Count2_breaks_minus_seven
+#print axioms CollatzLean.base3_breaks_five_thirteen
+#print axioms CollatzLean.syracuseStep_base3AnagramSeed
+#print axioms CollatzLean.base3AnagramSeed_digit_count_eq

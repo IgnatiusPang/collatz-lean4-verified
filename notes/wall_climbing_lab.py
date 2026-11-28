@@ -668,12 +668,167 @@ def verify_phase57_inventions() -> None:
     print("  [B-18] Koopman quadratic syzygy, 4-foil breaks, and 23/895 odd variance bound PASSED.")
 
 
+B20_SEEDS = (
+    150031739, 157801031, 166812611, 447500555,
+    504982019, 507702071, 512577095,
+)
+
+B20_WEIGHTS = (236, 346, 193, 6, 206, 218, 543)
+
+
+def base3_digits_int(n: int) -> tuple[int, ...]:
+    if n == 0:
+        return ()
+    return (n % 3,) + base3_digits_int(n // 3)
+
+
+def base3_sum_int(n: int) -> int:
+    return sum(base3_digits_int(n))
+
+
+def base3_count2_int(n: int) -> int:
+    return sum(filter(lambda d: d == 2, base3_digits_int(n))) // 2
+
+
+def base3_double_carries(k: int, carry: int = 0) -> int:
+    if k == 0 and carry == 0:
+        return 0
+    nc = (2 * (k % 3) + carry) // 3
+    return nc + base3_double_carries(k // 3, nc)
+
+
+def base3_de_bruijn_18_vec(n: int) -> np.ndarray:
+    ds = base3_digits_int(n)
+    arr = np.zeros(18, dtype=np.int64)
+
+    def add_digit(a: np.ndarray, d: int) -> np.ndarray:
+        a[d] += 1
+        return a
+
+    def add_pair(a: np.ndarray, idx: int) -> np.ndarray:
+        a[3 + ds[idx] * 3 + ds[idx + 1]] += 1
+        return a
+
+    reduce(add_digit, ds, arr)
+    reduce(add_pair, range(max(0, len(ds) - 1)), arr)
+    if ds:
+        arr[12 + ds[0]] += 1
+        arr[15 + ds[-1]] += 1
+    return arr
+
+
+def eisenstein_mul(a: tuple[int, int], b: tuple[int, int]) -> tuple[int, int]:
+    return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0] - a[1] * b[1])
+
+
+def omega_pow(k: int) -> tuple[int, int]:
+    r = k % 3
+    return (1, 0) if r == 0 else ((0, 1) if r == 1 else (-1, -1))
+
+
+def bin_eisen(n: int) -> tuple[int, int]:
+    if n == 0:
+        return (0, 0)
+    rec = eisenstein_mul((0, 1), bin_eisen(n // 2))
+    return ((n % 2) + rec[0], rec[1])
+
+
+def verify_phase58_inventions() -> None:
+    print("\n=== Phase 58: Eisenstein Scattering/Unit-Circle (B-19), Base-3 Kummer/Ising (B-20), & Coarse Quasi-Orbits (B-21) ===")
+
+    # 1. Frontier 1 (B-19): Eisenstein (2 - omega) divisibility, 4-foil breaks, & bit-reversal infinite family
+    def check_eisen_step(n: int) -> None:
+        sn, v = gen_syracuse_int(3, 1, n)
+        p_in = bin_eisen(n)
+        p_out = bin_eisen(sn)
+        t1 = eisenstein_mul((1, 1), p_in)
+        t2 = eisenstein_mul(omega_pow(v), p_out)
+        lhs = (t1[0] + 1 - t2[0], t1[1] - t2[1])
+        assert (lhs[0] + 2 * lhs[1]) % 7 == 0 and (3 * lhs[0] - lhs[1]) % 7 == 0
+
+    tuple(map(check_eisen_step, range(1, 200, 2)))
+
+    def eisen_lhs_pair(n: int, sn: int, v: int) -> tuple[int, int]:
+        t1 = eisenstein_mul((1, 1), bin_eisen(n))
+        t2 = eisenstein_mul(omega_pow(v), bin_eisen(sn))
+        return (t1[0] + 1 - t2[0], t1[1] - t2[1])
+
+    minus_5 = eisen_lhs_pair(5, 7, 1)
+    five_13 = eisen_lhs_pair(13, 33, 1)
+    assert (minus_5[0] + 2 * minus_5[1]) % 7 != 0
+    assert (five_13[0] + 2 * five_13[1]) % 7 != 0
+
+    def check_bitrev(k: int) -> None:
+        assert (44 * (16 ** (k + 1)) - 9) % 5 == 0
+        nk = (44 * (16 ** (k + 1)) - 9) // 5
+        sn, v = gen_syracuse_int(3, 1, nk)
+        assert v == 1 and sn == (66 * (16 ** (k + 1)) - 11) // 5 and sn > nk
+        assert bin(sn)[2:] == bin(nk)[2:][::-1]
+
+    tuple(map(check_bitrev, range(7)))
+    assert (44 * (16 ** 7) - 9) // 5 == 2_362_232_011 > CUTOFF_134M
+    print("  [B-19] Eisenstein (2-omega) scattering, 4-foil breaks, & bitRevSeed family PASSED.")
+
+    # 2. Frontier 2 (B-20): Base-3 Kummer doubling-carry, B-20a 3n-1 trap, count2 foil breaks, anagram & 7-seed Ising ray
+    def check_base3_step(n: int) -> None:
+        sn, v = gen_syracuse_int(3, 1, n)
+        tn = (3 * n + 1) // 2
+        assert base3_sum_int(3 * n + 1) == base3_sum_int(n) + 1
+        assert base3_count2_int(3 * n + 1) == base3_count2_int(n)
+        assert 2 * base3_sum_int(tn) == base3_sum_int(n) + 1 + 2 * base3_double_carries(tn)
+        assert base3_sum_int(n) + 1 <= (1 << v) * base3_sum_int(sn)
+        if n % 3 != 0:
+            assert base3_sum_int(3 * n - 1) == base3_sum_int(n) + 1
+
+    tuple(map(check_base3_step, range(1, 300, 2)))
+    assert base3_count2_int(3 * 7 - 1) != base3_count2_int(7)
+    assert base3_count2_int(5 * 13 + 1) != base3_count2_int(13)
+    assert base3_sum_int(5 * 83 + 1) != base3_sum_int(83) + 1
+
+    def check_base3_anagram(k: int) -> None:
+        assert (1404 * (81 ** k) + 71) % 5 == 0
+        nk = (1404 * (81 ** k) + 71) // 5
+        sn, v = gen_syracuse_int(3, 1, nk)
+        assert v == 1 and sn == (2106 * (81 ** k) + 109) // 5 and sn > nk
+        assert sorted(base3_digits_int(nk)) == sorted(base3_digits_int(sn))
+
+    tuple(map(check_base3_anagram, range(7)))
+    assert (1404 * (81 ** 6) + 71) // 5 > CUTOFF_134M
+
+    def check_b20_seed(pair: tuple[int, int]) -> np.ndarray:
+        s, w = pair
+        sn, v = gen_syracuse_int(3, 1, s)
+        assert s > CUTOFF_134M and s % 2 == 1 and v == 1 and sn > s and sn < 3 ** 22 and w > 0
+        return w * (base3_de_bruijn_18_vec(sn) - base3_de_bruijn_18_vec(s))
+
+    b20_sum = reduce(operator.add, map(check_b20_seed, zip(B20_SEEDS, B20_WEIGHTS)))
+    assert np.all(b20_sum == 0), f"B-20 Farkas failure: {b20_sum}"
+    print("  [B-20] Base-3 Kummer identity, B-20a 3n-1 trap, count2 breaks, anagram, & 7-seed Farkas ray PASSED.")
+
+    # 3. Frontier 3 (B-21): Dedekind-Euclidean remainder reciprocity on ghostWord57
+    w_ghost = (1, 1, 0, 0)
+    d_ghost = 7
+    cs_ghost = tuple(map(lambda r: word_c(4, rotate_word(r, w_ghost)), range(4)))
+    q_ghost = tuple(map(lambda c: c // d_ghost, cs_ghost))
+    r_ghost = tuple(map(lambda c: c % d_ghost, cs_ghost))
+    lhs_rec = sum(map(lambda k: r_ghost[k], filter(lambda k: w_ghost[k] == 1, range(4)))) - sum(
+        map(lambda k: r_ghost[k], filter(lambda k: w_ghost[k] == 0, range(4)))
+    )
+    rhs_rec = d_ghost * (
+        sum(map(lambda k: q_ghost[k], filter(lambda k: w_ghost[k] == 0, range(4))))
+        - sum(map(lambda k: q_ghost[k] + 1, filter(lambda k: w_ghost[k] == 1, range(4))))
+    )
+    assert lhs_rec == rhs_rec and sum(r_ghost) == 18 > 0
+    print("  [B-21] Dedekind-Euclidean remainder reciprocity & ghostWord57 residue sum=18 PASSED.")
+
+
 def main() -> None:
     verify_4_foils_and_witnesses()
     verify_track_b()
     verify_track_a()
     verify_track_c()
     verify_phase57_inventions()
+    verify_phase58_inventions()
     print("\nWALL_CLIMBING_LAB_ALL_PASSED")
 
 

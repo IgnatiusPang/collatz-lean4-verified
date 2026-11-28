@@ -33,6 +33,9 @@ import PerfectoidBridge.SmoothContinuationBarrier
 import CollatzAnalytic.KoopmanMomentBarrier
 import PerfectoidBridge.Base6DeBruijnBarrier
 import PerfectoidBridge.BreuilKisinGoldenSpectral
+import CollatzAnalytic.CoarseQuasiOrbitBarrier
+import PerfectoidBridge.UnitCircleMahlerBarrier
+import PerfectoidBridge.Base3DeBruijnBarrier
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms PerfectoidBridge.eval_two_binPoly
@@ -323,3 +326,25 @@ import PerfectoidBridge.BreuilKisinGoldenSpectral
 #print axioms CollatzAnalytic.KoopmanMomentBarrier.cycle_odd_second_moment_variance_bound
 #print axioms CollatzAnalytic.KoopmanMomentBarrier.nontrivial_collatz_cycle_odd_variance_premise
 #print axioms CollatzAnalytic.KoopmanMomentBarrier.c19_rational_koopman_ghost_barrier
+#print axioms CollatzLean.EisensteinInt.dvdTwoSubOmega_iff_mod7
+#print axioms CollatzLean.syracuse_eisenstein_scattering_dvd
+#print axioms CollatzLean.eisenstein_scattering_breaks_minus_five
+#print axioms CollatzLean.eisenstein_scattering_breaks_five_thirteen
+#print axioms CollatzLean.binDigits_syracuseStep_bitRevSeed
+#print axioms PerfectoidBridge.syracuseStep_binPolyComplex_unitary_norm
+#print axioms PerfectoidBridge.binPolyComplex_bitRevSeed_norm_eq
+#print axioms PerfectoidBridge.no_unit_circle_modulus_lyapunov_above_threshold
+#print axioms CollatzLean.base3Sum_two_mul
+#print axioms CollatzLean.odd_shortcut_base3_kummer_balance
+#print axioms CollatzLean.syracuse_base3Sum_pow_bound
+#print axioms CollatzLean.base3Sum_three_mul_sub_one_of_mod3_ne_zero
+#print axioms CollatzLean.base3Count2_breaks_minus_seven
+#print axioms CollatzLean.base3_breaks_five_thirteen
+#print axioms CollatzLean.base3AnagramSeed_digit_count_eq
+#print axioms PerfectoidBridge.no_symmetric_base3_lyapunov_above_threshold
+#print axioms PerfectoidBridge.no_one_step_base3_deBruijn_ising_lyapunov_above_134m
+#print axioms CollatzAnalytic.CoarseQuasiOrbitBarrier.wordQuot_step_even_bounds
+#print axioms CollatzAnalytic.CoarseQuasiOrbitBarrier.wordQuot_step_odd_bounds
+#print axioms CollatzAnalytic.CoarseQuasiOrbitBarrier.wordRem_odd_sub_even_reciprocity
+#print axioms CollatzAnalytic.CoarseQuasiOrbitBarrier.ghostWord57_rem_sum_pos
+#print axioms CollatzAnalytic.CoarseQuasiOrbitBarrier.c19_coarse_integer_quasi_cycle_barrier
