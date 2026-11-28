@@ -155,6 +155,7 @@ import CollatzLean.HercherAllPairsCert
 import CollatzLean.HercherAllPairsCert71
 import CollatzLean.ChainOfMinimaHercher
 import CollatzLean.SyracuseTwoBodyControl
+import CollatzLean.Base6ChannelConservation
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -847,3 +848,12 @@ import CollatzLean.SyracuseTwoBodyControl
 #print axioms CollatzLean.twoBodyPot_drops_on_134238503
 #print axioms CollatzLean.certifyTwoBodyDrop_sound
 #print axioms CollatzLean.odd_gt_134m_popcount_le_six_twoBody_drop
+#print axioms CollatzLean.sixVal_base6Digits
+#print axioms CollatzLean.two_mul_base6Sum_three_mul_add
+#print axioms CollatzLean.two_mul_base6Sum_half
+#print axioms CollatzLean.four_mul_base6Sum_odd_shortcut
+#print axioms CollatzLean.shortcut_orbit_base6_channel_balance
+#print axioms CollatzLean.base6_channel_breaks_minus_cycle_5
+#print axioms CollatzLean.base6_channel_breaks_five_cycle_13
+#print axioms CollatzLean.syracuseStep_base6AnagramSeed
+#print axioms CollatzLean.base6AnagramSeed_digit_count_eq

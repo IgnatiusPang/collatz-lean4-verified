@@ -514,11 +514,166 @@ def verify_track_c() -> None:
     print("  Track C NAF (2-X) quotients, +1 collapse, and -1 rising chain PASSED.")
 
 
+B16_SEEDS = (
+    383722127, 470147015, 2210554775, 2216946551, 2221423859, 2283403463,
+    2290405703, 2387546471, 2411281415, 2415524867, 2453579255, 2504283419,
+    2521911791, 2581254779, 2594858783, 2667998087, 2687611967, 2692672871,
+    2693216411, 2695261151, 2706035219, 2717158403, 2743628639, 2750198507,
+    2759807963, 2843224271, 2853237395, 2858237435, 2867313011, 2871900443,
+    2884109783,
+)
+
+B16_WEIGHTS = (
+    8729216, 4768502, 2144181, 2804094, 22575957, 79901007,
+    27279595, 11083787, 8188501, 18680073, 16060676, 7591599,
+    85927488, 17534667, 2385349, 32185599, 10003746, 38241107,
+    137108687, 17682200, 54214396, 42415645, 17691732, 57484276,
+    1897102, 72190035, 55672077, 33162763, 24983797, 97996883,
+    14618414,
+)
+
+
+def base6_digits_int(n: int) -> tuple[int, ...]:
+    if n == 0:
+        return ()
+    return (n % 6,) + base6_digits_int(n // 6)
+
+
+def base6_p2_q3_s6(n: int) -> tuple[int, int, int]:
+    ds = base6_digits_int(n)
+    p2 = sum(map(lambda d: d % 2, ds))
+    q3 = sum(map(lambda d: d // 2, ds))
+    s6 = sum(ds)
+    assert s6 == p2 + 2 * q3
+    return p2, q3, s6
+
+
+def base6_de_bruijn_54_vec(n: int) -> np.ndarray:
+    ds = base6_digits_int(n)
+    arr = np.zeros(54, dtype=np.int64)
+
+    def add_digit(a: np.ndarray, d: int) -> np.ndarray:
+        a[d] += 1
+        return a
+
+    def add_pair(a: np.ndarray, idx: int) -> np.ndarray:
+        a[6 + ds[idx] * 6 + ds[idx + 1]] += 1
+        return a
+
+    reduce(add_digit, ds, arr)
+    reduce(add_pair, range(max(0, len(ds) - 1)), arr)
+    if ds:
+        arr[42 + ds[0]] += 1
+        arr[48 + ds[-1]] += 1
+    return arr
+
+
+def verify_phase57_inventions() -> None:
+    print("\n=== Phase 57: Base-6 CRT/De Bruijn (B-16), Golden-Ratio BK (B-17), & Koopman Moments (B-18) ===")
+
+    # 1. Frontier 1: Base-6 CRT channels + 3n-1/5n+1 foil breaks + anagram s_8 + 31-seed B-16 Farkas ray
+    def check_b6_step(n: int) -> None:
+        p2_n, _, s6_n = base6_p2_q3_s6(n)
+        if n % 2 == 0:
+            _, _, s6_h = base6_p2_q3_s6(n // 2)
+            assert 2 * s6_h == s6_n + 5 * p2_n
+        _, _, s6_31 = base6_p2_q3_s6(3 * n + 1)
+        assert 2 * s6_31 == s6_n + 5 * p2_n + 2
+
+    tuple(map(check_b6_step, range(1, 200)))
+
+    def cycle_b6_balance(xs: tuple[int, ...], ws: tuple[int, ...]) -> tuple[int, int]:
+        even_items = tuple(filter(lambda p: p[1] == 0, zip(xs, ws)))
+        odd_items = tuple(filter(lambda p: p[1] == 1, zip(xs, ws)))
+        lhs = 2 * sum(map(lambda p: base6_p2_q3_s6(p[0])[1], even_items)) + 3 * sum(
+            map(lambda p: base6_p2_q3_s6(p[0])[1], odd_items)
+        )
+        rhs = (
+            4 * sum(map(lambda p: base6_p2_q3_s6(p[0])[0], even_items))
+            + sum(map(lambda p: base6_p2_q3_s6(p[0])[0], odd_items))
+            + 5 * sum(map(lambda p: base6_p2_q3_s6(3 * p[0] + 1)[0], odd_items))
+            + sum(ws)
+        )
+        return lhs, rhs
+
+    assert operator.eq(*cycle_b6_balance((1, 2), (1, 0)))
+    assert not operator.eq(*cycle_b6_balance((5, 7, 10), (1, 1, 0)))
+    assert not operator.eq(*cycle_b6_balance((13, 33, 83, 208, 104, 52, 26), (1, 1, 1, 0, 0, 0, 0)))
+
+    s8 = 2 * (6 ** 11) - 113
+    s8_next, v8 = gen_syracuse_int(3, 1, s8)
+    assert s8 == 725_593_999 > CUTOFF_134M and v8 == 1 and s8_next == 1_088_390_999 > s8
+    assert sorted(base6_digits_int(s8)) == sorted(base6_digits_int(s8_next))
+
+    def check_b16_seed(pair: tuple[int, int]) -> np.ndarray:
+        s, w = pair
+        sn, v = gen_syracuse_int(3, 1, s)
+        assert s > CUTOFF_134M and s % 2 == 1 and v == 1 and sn > s and sn < 6 ** 16 and w > 0
+        return w * (base6_de_bruijn_54_vec(sn) - base6_de_bruijn_54_vec(s))
+
+    b16_sum = reduce(operator.add, map(check_b16_seed, zip(B16_SEEDS, B16_WEIGHTS)))
+    assert np.all(b16_sum == 0), f"B-16 Farkas failure: {b16_sum}"
+    print("  [B-16] Base-6 CRT laws, 4-foil breaks, s_8 anagram, and 31-seed 54-dim Farkas ray PASSED.")
+
+    # 2. Frontier 2: Breuil-Kisin Golden-Ratio Contraction & B-17 Spectrum Check
+    phi = (1 + sp.sqrt(5)) / 2
+    x_sym = sp.Symbol("x")
+
+    def bin_poly_sp(n: int):
+        if n == 0:
+            return sp.Integer(0)
+        return sp.Integer(n % 2) + x_sym * bin_poly_sp(n // 2)
+
+    def check_golden(n: int, expect_sign: int) -> None:
+        sn, _ = gen_syracuse_int(3, 1, n)
+        diff = sp.simplify(bin_poly_sp(sn).subs(x_sym, phi) - bin_poly_sp(n).subs(x_sym, phi))
+        val = complex(diff.evalf(50)).real
+        if expect_sign < 0:
+            assert val < -1e-9
+        elif expect_sign == 0:
+            assert abs(val) < 1e-30
+
+    check_golden(5, -1)
+    check_golden(13, -1)
+    check_golden((1 << 28) + 5, -1)
+    check_golden((1 << 28) + 25, -1)
+    check_golden((1 << 28) + 1, 0)
+    assert sp.simplify((1 + x_sym) * bin_poly_sp(5) - 1 - x_sym * bin_poly_sp(7)) == 0
+    print("  [B-17] Golden-Ratio Breuil-Kisin contractions (v>=3 & high-carry v=2) & 2^B+1 tie PASSED.")
+
+    # 3. Frontier 3: Koopman quadratic syzygy, foil breaks, and 23/895 variance bound
+    def check_koopman_word(label: str, w: tuple[int, ...]) -> None:
+        s_len = len(w)
+        a_cnt = sum(w)
+        d_val = (2 ** s_len) - (3 ** a_cnt)
+        cs = tuple(map(lambda r: word_c(s_len, rotate_word(r, w)), range(s_len)))
+        e_idx = tuple(filter(lambda k: w[k] == 0, range(s_len)))
+        o_idx = tuple(filter(lambda k: w[k] == 1, range(s_len)))
+        lhs2 = 3 * sum(map(lambda k: cs[k] ** 2, e_idx)) - 5 * sum(map(lambda k: cs[k] ** 2, o_idx))
+        rhs2 = 6 * d_val * sum(map(lambda k: cs[k], o_idx)) + a_cnt * (d_val ** 2)
+        assert lhs2 == rhs2
+        if label == "ghost-5/7":
+            assert lhs2 % (d_val ** 2) != 0
+        elif label == "3n-1-cycle5":
+            assert lhs2 % (d_val ** 2) != 0
+        elif label == "christoffel-27-17":
+            m1_o = sum(map(lambda k: sp.Rational(cs[k], d_val), o_idx))
+            m2_o = sum(map(lambda k: sp.Rational(cs[k], d_val) ** 2, o_idx))
+            assert 895 * a_cnt * m2_o > 918 * (m1_o ** 2)
+
+    check_koopman_word("ghost-5/7", (1, 1, 0, 0))
+    check_koopman_word("3n-1-cycle5", (1, 0, 1, 1, 0))
+    w27 = tuple(map(lambda k: ((k + 1) * 17) // 27 - (k * 17) // 27, range(27)))
+    check_koopman_word("christoffel-27-17", w27)
+    print("  [B-18] Koopman quadratic syzygy, 4-foil breaks, and 23/895 odd variance bound PASSED.")
+
+
 def main() -> None:
     verify_4_foils_and_witnesses()
     verify_track_b()
     verify_track_a()
     verify_track_c()
+    verify_phase57_inventions()
     print("\nWALL_CLIMBING_LAB_ALL_PASSED")
 
 
