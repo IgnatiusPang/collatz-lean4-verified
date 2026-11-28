@@ -27,9 +27,9 @@ Standardizes how Python (`sympy`, `mpmath`, `fractions`, `decimal`, `numpy`, `sc
 * **Fast bitwise Collatz primitives (`int`):**
   * Exact $v_2(m)$: `(m & -m).bit_length() - 1` (`m > 0`).
   * Hamming weight: `n.bit_count()`.
-  * Exact $2$-adic Hensel inverse mod $2^k$: `pow(3 ** a, -1, 1 << k)` (pattern in [`hercher_chain_of_minima.py`](../../../notes/hercher_chain_of_minima.py)).
-* **Loop-free `notes/*.py` standard (plus scratch discipline):**
-  * Persistent scripts in `notes/` **must contain zero `for` / `async for` loops and zero list/set/dict/generator comprehensions**. Write `map`, `filter`, `functools.reduce`, vectorized `numpy`, or bounded `while` state machines (see [`krasikov_lagarias_lp_cert.py`](../../../notes/krasikov_lagarias_lp_cert.py)).
+  * Exact $2$-adic Hensel inverse mod $2^k$: `pow(3 ** a, -1, 1 << k)` (pattern in [`hercher_chain_of_minima.py`](../../../simulations/certificates/hercher_chain_of_minima.py)).
+* **Loop-free `simulations/` standard (plus scratch discipline):**
+  * Persistent scripts in `simulations/certificates/` and `simulations/discovery/` **must contain zero `for` / `async for` loops and zero list/set/dict/generator comprehensions**. Write `map`, `filter`, `functools.reduce`, vectorized `numpy`, or bounded `while` state machines (see [`krasikov_lagarias_lp_cert.py`](../../../simulations/certificates/krasikov_lagarias_lp_cert.py)). (Archived Phase 36–37 baseline scripts live separately in `simulations/barriers/`.)
   * Keep ephemeral probes in the session scratch directory; never scatter temporary scripts in the repository root.
 
 ---
@@ -37,7 +37,7 @@ Standardizes how Python (`sympy`, `mpmath`, `fractions`, `decimal`, `numpy`, `sc
 ## 2. SymPy Patterns for Hypothesis Discovery & Lean 4 Witness Synthesis
 
 ### A. Polynomial & Cyclotomic `linear_combination` Witnesses
-When proving identities modulo a cyclotomic or Eisenstein polynomial (e.g., $\Phi_9(\zeta) = \zeta^6 + \zeta^3 + 1$ in [`SyracuseFourierRecurrence.lean`](../../../CollatzAnalytic/CollatzAnalytic/SyracuseFourierRecurrence.lean) or $(X - 2)$ quotients in [`Stage1BreuilKisin.lean`](../../../perfectoid_bridge/PerfectoidBridge/Stage1BreuilKisin.lean)), compute the exact cofactor polynomial with `sympy.div` / `sympy.rem` so Lean 4 closes the goal in one line:
+When proving identities modulo a cyclotomic or Eisenstein polynomial (e.g., $\Phi_9(\zeta) = \zeta^6 + \zeta^3 + 1$ in [`SyracuseFourierRecurrence.lean`](../../../CollatzAnalytic/CollatzAnalytic/SyracuseFourierRecurrence.lean) or $(X - 2)$ quotients in [`Stage1BreuilKisin.lean`](../../../CollatzSynthesis/CollatzSynthesis/Stage1BreuilKisin.lean)), compute the exact cofactor polynomial with `sympy.div` / `sympy.rem` so Lean 4 closes the goal in one line:
 ```python
 import sympy as sp
 
@@ -74,17 +74,17 @@ Pair simulations directly with [`collatz-kill-switches`](../collatz-kill-switche
    * **$\mathbb{Z}_2 \cap \mathbb{Q}$ foil:** Rational cycle `-5/7` (verify why $V$ separates $\mathbb{N}$ from $\mathbb{Z}[1/6]$).
 2. **LP Primal vs. Farkas Dual Discovery (`scipy.optimize.linprog(..., method="highs")`):**
    * **Feasible Primal $\to$ Lean 4 Kernel Certificate:** Quantize LP solution to exact integers (`D_DEN`, `UInt16`), polish strictly by integer arithmetic (`rhs // D_DEN`), emit Lean 4 `*Cert*.lean` / `T3` / `DropTree` files, and follow [`collatz-lean4-standards`](../collatz-lean4-standards/SKILL.md) for pure-kernel `rfl` / `decide`.
-   * **Infeasible Primal $\to$ Farkas Barrier Theorem:** Extract the active dual ray from HiGHS, verify exact non-negative Farkas combination with `sympy.Rational`, reduce support to a minimal adversarial cycle of bit/residue transitions, and formalize the impossibility as a Lean 4 Barrier Theorem (cf. `no_eight_step_linear_popcount_runs_lyapunov_above_134m` in [`Stage6ExperimentalValidation.lean`](../../../perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean)).
+   * **Infeasible Primal $\to$ Farkas Barrier Theorem:** Extract the active dual ray from HiGHS, verify exact non-negative Farkas combination with `sympy.Rational`, reduce support to a minimal adversarial cycle of bit/residue transitions, and formalize the impossibility as a Lean 4 Barrier Theorem (cf. `no_eight_step_linear_popcount_runs_lyapunov_above_134m` in [`Stage6ExperimentalValidation.lean`](../../../CollatzSynthesis/CollatzSynthesis/Stage6ExperimentalValidation.lean)).
 
 ---
 
-## 4. Verification Gate for Python Scripts (`notes/*.py`)
+## 4. Verification Gate for Python Scripts (`simulations/`)
 
-Before committing any script under `notes/`, verify both execution assertions and loop-free AST compliance in one command:
+Before committing any script under `simulations/certificates/` or `simulations/discovery/`, verify both execution assertions and loop-free AST compliance in one command:
 ```zsh
-python3 notes/<script>.py && python3 -c '
+python3 simulations/<subdir>/<script>.py && python3 -c '
 import ast, pathlib
-tree = ast.parse(pathlib.Path("notes/<script>.py").read_text())
+tree = ast.parse(pathlib.Path("simulations/<subdir>/<script>.py").read_text())
 banned = (ast.For, ast.AsyncFor, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
 hits = list(filter(lambda n: isinstance(n, banned), ast.walk(tree)))
 assert not hits, f"Loop/comprehension violation: {hits}"

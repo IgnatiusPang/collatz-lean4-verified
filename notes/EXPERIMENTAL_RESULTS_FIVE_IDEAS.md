@@ -1,6 +1,6 @@
 # Experimental Results: Five Candidate Collatz Ideas (`test_five_ideas.py`)
 
-All five experiments from `NEW_MATHEMATICAL_IDEAS.md` were executed sequentially via `python3 notes/test_five_ideas.py` (`Command exited with code 0`). Below are the verified measurements, exact counterexamples/witnesses, and mathematical verdicts carried forward into `perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean`.
+All five experiments from `NEW_MATHEMATICAL_IDEAS.md` were executed sequentially via `python3 simulations/barriers/test_five_ideas.py` (`Command exited with code 0`). Below are the verified measurements, exact counterexamples/witnesses, and mathematical verdicts carried forward into `CollatzSynthesis/CollatzSynthesis/Stage6ExperimentalValidation.lean`.
 
 ---
 

@@ -26,15 +26,15 @@ Before investing effort into any new invariant, cohomology, Lyapunov potential, 
 ## 1. The Four Mandatory Kill Switches
 
 1. **The $+1$ vs. $-1$ Carry Foil ([`CollatzLean/NegativeCycles.lean`](../../../CollatzLean/NegativeCycles.lean)):**
-   $3n - 1$ has the exact same archimedean drift ($\frac{3}{4}$), $2$-adic Haar measure, and $(\mathbb{Z}/3^N\mathbb{Z})^\times$ Markov mixing as $3n + 1$, yet loops at $5$ and $17$. Your mechanism **must** use the asymmetry between $+1$ trailing-$1$ carry avalanches and $-1$ stalls (or evaluations like $X = -1$ in [`perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean`](../../../perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean)).
+   $3n - 1$ has the exact same archimedean drift ($\frac{3}{4}$), $2$-adic Haar measure, and $(\mathbb{Z}/3^N\mathbb{Z})^\times$ Markov mixing as $3n + 1$, yet loops at $5$ and $17$. Your mechanism **must** use the asymmetry between $+1$ trailing-$1$ carry avalanches and $-1$ stalls (or evaluations like $X = -1$ in [`CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean`](../../../CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean)).
 
-2. **The $\mathbb{N}$ vs. $\mathbb{Z}[1/6]$ Ghost-Cycle Foil ([`perfectoid_bridge/PerfectoidBridge/AdelicLieCrossRatio.lean`](../../../perfectoid_bridge/PerfectoidBridge/AdelicLieCrossRatio.lean), [`perfectoid_bridge/PerfectoidBridge/PerfectoidFractalDim.lean`](../../../perfectoid_bridge/PerfectoidBridge/PerfectoidFractalDim.lean)):**
+2. **The $\mathbb{N}$ vs. $\mathbb{Z}[1/6]$ Ghost-Cycle Foil ([`CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean`](../../../CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean), [`CollatzSynthesis/CollatzSynthesis/PerfectoidFractalDim.lean`](../../../CollatzSynthesis/CollatzSynthesis/PerfectoidFractalDim.lean)):**
    Purely $2$-adic, $3$-adic, or smooth/ergodic completions cannot isolate $\mathbb{N}$ ($\dim_H(\mathbb{N}) = 0$ in $\mathbb{Z}_2$) from rational cycles like $-5/7$ whose reduced denominators carry primes $p \ge 5$. Your mechanism **must** break on non-integer $\mathbb{Z}_2 \cap \mathbb{Q}$ periodic orbits.
 
 3. **The $3n + 1$ vs. $5n + 1$ Slope Foil ([`CollatzLean/MultiplierBarrier.lean`](../../../CollatzLean/MultiplierBarrier.lean)):**
    $5n + 1$ preserves $+1$ carry avalanches yet cycles at $13, 17$ and diverges on density $1$; your construction **must** break when $\log_2 3 < 2$ becomes $\log_2 5 > 2$.
 
-4. **The Density-$1$ Blindness Foil ([`perfectoid_bridge/PerfectoidBridge/Stage5BarriersAndControl.lean`](../../../perfectoid_bridge/PerfectoidBridge/Stage5BarriersAndControl.lean)):**
+4. **The Density-$1$ Blindness Foil ([`CollatzSynthesis/CollatzSynthesis/Stage5BarriersAndControl.lean`](../../../CollatzSynthesis/CollatzSynthesis/Stage5BarriersAndControl.lean)):**
    Bulk measure-theoretic contraction is provably blind to finite cycles and zero-density exceptional orbits; any claim targeting `NoNontrivialCycles` or pointwise `NoDivergentOrbits` **must** constrain every individual trajectory rather than hold only almost everywhere.
 
 ---

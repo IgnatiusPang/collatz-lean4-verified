@@ -1,6 +1,6 @@
 # Candidate Mathematical Ideas for Attacking the Remaining Collatz Walls
 
-> **Scope & Context:** Across the standalone `CollatzLean` library (138 modules, verified up to $2^{27} = 134{,}217{,}728$ in `CollatzLean/StreamSieve134MB.lean`) and the `perfectoid_bridge/` Mathlib4 subproject (`Stage1BreuilKisin.lean` through `Stage6ExperimentalValidation.lean`), we have isolated both the exact mathematical barriers and the two open walls over $\mathbb{Z}_{>0}$. Sections 1–3 record the Generation-1 hypotheses and their experimental validation (`notes/EXPERIMENTAL_RESULTS_FIVE_IDEAS.md`); Sections 4–6 record the immediate known-mathematics frontier and the four surviving Generation-2 hypotheses designed to be **tested computationally first** before any Lean 4 formalization.
+> **Scope & Context:** Across the standalone `CollatzLean` library (138 modules, verified up to $2^{27} = 134{,}217{,}728$ in `CollatzLean/StreamSieve134MB.lean`) and the `CollatzSynthesis/` Mathlib4 subproject (`Stage1BreuilKisin.lean` through `Stage6ExperimentalValidation.lean`), we have isolated both the exact mathematical barriers and the two open walls over $\mathbb{Z}_{>0}$. Sections 1–3 record the Generation-1 hypotheses and their experimental validation (`notes/EXPERIMENTAL_RESULTS_FIVE_IDEAS.md`); Sections 4–6 record the immediate known-mathematics frontier and the four surviving Generation-2 hypotheses designed to be **tested computationally first** before any Lean 4 formalization.
 
 ---
 
@@ -57,7 +57,7 @@
 - **Fast Falsification Test:**
   1. Collect adversarial glide trajectories ($n = 27$, Mersenne chains $2^a - 1$, and record stopping-time champions up to $10^8$).
   2. Solve a small linear program / convex feasibility check over $(\alpha, \beta, c_{\text{res}})$ for fixed $\theta \in (1, 2)$ and window $K \in \{4, 8, 16\}$ to check if any uniform strict descent $V(S^K(n)) < V(n)$ exists or exhibits immediate counterexamples.
-- **Lean 4 Formalization Target:** Explicit discrete `CarryLyapunovAt 134217728` certificate instance in `perfectoid_bridge/` if a strictly contracting witness survives.
+- **Lean 4 Formalization Target:** Explicit discrete `CarryLyapunovAt 134217728` certificate instance in `CollatzSynthesis/` if a strictly contracting witness survives.
 
 ---
 
@@ -68,7 +68,7 @@
 - **Fast Falsification Test:**
   1. Sweep adversarial inputs $n = 2^{a_1} q - 1$ for $a_1 \in [4, 40]$ and small/adversarial odd $q$, measuring the worst-case burn-off ratio $\frac{b_1 + b_2}{a_1 + a_2}$ over 2 and 3 consecutive Steiner circuits.
   2. Identify the exact $2$-adic congruence classes of $q$ achieving minimal $(b_1 + b_2)/(a_1 + a_2)$ to test whether a deterministic multi-circuit drop inequality holds above small $(a_1, a_2)$ thresholds.
-- **Lean 4 Formalization Target:** Multi-circuit Steiner bit-burn lemmas extending `CollatzLean/SteinerTwoCircuitObstruction.lean` and `perfectoid_bridge/PerfectoidBridge/SparseFamilyEscape.lean`.
+- **Lean 4 Formalization Target:** Multi-circuit Steiner bit-burn lemmas extending `CollatzLean/SteinerTwoCircuitObstruction.lean` and `CollatzSynthesis/CollatzSynthesis/SparseFamilyEscape.lean`.
 
 ---
 
@@ -95,7 +95,7 @@
 
 ---
 
-## 4. Immediate High-Leverage Known-Mathematics Frontier (`perfectoid_bridge/` & `CollatzLean/`)
+## 4. Immediate High-Leverage Known-Mathematics Frontier (`CollatzSynthesis/` & `CollatzLean/`)
 
 Before chasing open-ended heuristics, three well-defined theorems in the current codebase represent the highest-leverage immediate milestones:
 
@@ -129,7 +129,7 @@ Generation-1 experiments in `notes/EXPERIMENTAL_RESULTS_FIVE_IDEAS.md` (formaliz
 - **Fast Falsification Test:**
   1. Collect stopping-time champions and long rising chains ($a \ge 8$) above $2^{27}$.
   2. Solve an LP over $(\alpha, \beta, c_{\text{res}})$ for strict contraction across single-circuit horizons $K(n) = a(n) + b(n)$ (and 2-circuit horizons) to check whether the variable stopping time eliminates the `134,238,503` obstruction.
-- **Lean 4 Formalization Target:** Circuit-horizon `CarryLyapunovAt 134217728` certificate theorem in `perfectoid_bridge/`.
+- **Lean 4 Formalization Target:** Circuit-horizon `CarryLyapunovAt 134217728` certificate theorem in `CollatzSynthesis/`.
 
 ---
 

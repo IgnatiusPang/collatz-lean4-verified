@@ -1,6 +1,6 @@
 /.lake
 /.worktrees
 /CollatzAnalytic/.lake
-/perfectoid_bridge/.lake
+/CollatzSynthesis/.lake
 __pycache__/
 *.pyc

@@ -1,6 +1,6 @@
 # Step 4 Circuit-Threshold Audit Report (`2κ + j = 198` & `2^27` Sieve Floor)
 
-> **Script:** `notes/step4_circuit_threshold_check.py`  
+> **Script:** `simulations/certificates/step4_circuit_threshold_check.py`  
 > **Verdict:** **Stop Condition Triggered (`0` extra circuits gained; `< 4` circuit minimum)** — no new Lean threshold module is warranted.
 
 ---

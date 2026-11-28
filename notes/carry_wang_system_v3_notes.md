@@ -22,7 +22,7 @@ If you ever share or write about `CarryWangSystem`, knowing *which* parts alread
 
 Even after checking those literatures, **four specific contributions in `CarryWangSystem` appear to be original**:
 
-1. **The $(2 - X) \subset \mathbb{Z}[X]$ Algebraic Bridge Across Wang Tiles, $\mathbb{F}_2[X]$, and NAF ([WangEisensteinDeformation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/WangEisensteinDeformation.lean), [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/NAFEisensteinTransducer.lean)):**
+1. **The $(2 - X) \subset \mathbb{Z}[X]$ Algebraic Bridge Across Wang Tiles, $\mathbb{F}_2[X]$, and NAF ([WangEisensteinDeformation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/WangEisensteinDeformation.lean), [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/NAFEisensteinTransducer.lean)):**
    - Cook–Stérin–Woods treated the 6 Wang tiles combinatorially, while Hicks–Mullen stayed mod $2$. Expressing the vertical Wang-tile carry stream as a polynomial $Q_{\text{Wang}}(X) = C_{\text{BK}}(X) + P_n(X) \in \mathbb{Z}[X]$ satisfying $3 P_n(X) + 1 - P_{3n+1}(X) = (2 - X) Q_{\text{Wang}}(X)$ alongside `binPoly - nafPoly = (2 - X) nafCarryPoly`—so $\mathbb{F}_2[X]$, Kummer carries ($X = 1$), mod-$3$ parity ($X = -1$), NAF, and Wang tiles are all specializations of one polynomial equation—is a **novel, unifying synthesis** (elementary in proof, original in formulation).
 2. **The Doubly-Periodic Active 4-Tile Wang Torus Barrier (`B-22` in [WangTileCylinderDischarging.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/WangTileCylinderDischarging.lean)):**
    - Constructing an explicit `4(k+1) × 4(k+1)` torus made *solely* of the 4 active Collatz tiles (`{(0,1), (0,2), (1,0), (1,1)}`) and proving every real edge-coboundary discharging sum vanishes on it is an **original no-go result** on the Cook–Stérin–Woods tile set.
@@ -42,7 +42,7 @@ Ran verify bivariate (2-X, 3Y-1) Wang-Stokes identity
 
 **Yes—a lot!** In fact, up to now you have only used the **1-dimensional** version of that bridge (single columns in $\mathbb{Z}[X]$ evaluated at $X \in \{0, 1, -1, 2\}$).
 
-There are **four genuinely original directions** right on top of [WangEisensteinDeformation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/WangEisensteinDeformation.lean) and [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/NAFEisensteinTransducer.lean) that have not been explored yet:
+There are **four genuinely original directions** right on top of [WangEisensteinDeformation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/WangEisensteinDeformation.lean) and [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/NAFEisensteinTransducer.lean) that have not been explored yet:
 
 ---
 
@@ -66,13 +66,13 @@ Look at `3 P_n(X) + 1 - P_{3n+1}(X) = (2 - X) Q_{\text{Wang}}(X)` when you subst
 - Then $2 - X = 1 - T$, which is **invertible** as a formal power series $(1 - T)^{-1} = 1 + T + T^2 + \cdots \in \mathbb{Z}[[T]]$!
 - That solves explicitly for the Wang carry polynomial:
   $$Q_{\text{Wang}}(1 + T) \;=\; (1 + T + T^2 + \cdots)\,\big(3 P_n(1 + T) + 1 - P_{3n+1}(1 + T)\big).$$
-- Because every coefficient of $Q_{\text{Wang}}(X)$ is restricted to **$\{0, 1, 2\}$**, every Hasse derivative at $T = 0$ gives an **exact non-negative binomial bit-moment inequality** coupling bit positions of $n$ and $3n + 1$ (systematizing and strengthening the Hasse tower in [Stage7Gen2Validation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean)).
+- Because every coefficient of $Q_{\text{Wang}}(X)$ is restricted to **$\{0, 1, 2\}$**, every Hasse derivative at $T = 0$ gives an **exact non-negative binomial bit-moment inequality** coupling bit positions of $n$ and $3n + 1$ (systematizing and strengthening the Hasse tower in [Stage7Gen2Validation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean)).
 
 ---
 
 ### 3. Symmetric Signed Wang Tiles: Base-2 NAF $\times$ Balanced Ternary `{-1, 0, +1}`
 
-In [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/NAFEisensteinTransducer.lean), you replaced `{0, 1}` binary digits by signed NAF `{-1, 0, +1}` modulo $(2 - X)$, **while leaving the Wang vertical digits in `{0, 1, 2}`**.
+In [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/NAFEisensteinTransducer.lean), you replaced `{0, 1}` binary digits by signed NAF `{-1, 0, +1}` modulo $(2 - X)$, **while leaving the Wang vertical digits in `{0, 1, 2}`**.
 - Base $3$ has an even cleaner canonical signed digit system: **Balanced Ternary `{-1, 0, +1}`** modulo $(3 - Y')$!
 - Rewriting the Wang tile rule with **both** horizontal NAF digits $r \in \{-1, 0, +1\}$ and vertical balanced-ternary digits $d \in \{-1, 0, +1\}$ makes the local tile completely sign-symmetric ($r \mapsto -r, d \mapsto -d$), turning the $+1$ vs. $-1$ Collatz asymmetry (`B-01`) into an explicit boundary injection at a single corner of the grid.
 
@@ -104,7 +104,7 @@ The `(2, 3)` Wang grid ([WangTileDuality.lean](file:///Users/ignatiuspang/Workin
   $$(qY - 1)\,X\,R(X,Y) - (p - X)\,Y\,D(X,Y) = \text{Boundary}(X, Y).$$
 
 ### 2. Cryptography & Hardware Arithmetic Verification in Lean 4
-Look at [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/NAFEisensteinTransducer.lean) and [WangEisensteinDeformation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/WangEisensteinDeformation.lean):
+Look at [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/NAFEisensteinTransducer.lean) and [WangEisensteinDeformation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/WangEisensteinDeformation.lean):
 - **Elliptic-Curve Scalar Multiplication (`NAF` & Double-Base Chains $\sum \pm 2^{a_i} 3^{b_i}$):** Cryptographic libraries use canonical NAF (`{-1, 0, +1}`) and `{2, 3}` double-base chains to speed up $[n]P$ on elliptic curves.
 - **Carry-Save & Booth Multiplier Verification:** Hardware adders/multipliers use redundant `{0, 1, 2}` carry-save digits and signed `{-1, 0, 1}` Booth recoding. Modeling redundant digit streams as **polynomial congruences modulo $(2 - X)$** (`binPoly - recodedPoly = (2 - X) * carryPoly`) is a remarkably clean, reusable design pattern for verifying cryptographic/hardware big-num circuits in Lean 4 without messy bit-blasting!
 

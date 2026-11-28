@@ -163,6 +163,8 @@ import CollatzLean.WangTileCylinderDischarging
 import CollatzLean.TropicalV2Control
 import CollatzLean.WideTightGapPartition
 import CollatzLean.TropicalV3Cert10
+import CollatzLean.WindowLocalizedDrop
+import CollatzLean.ClusterCollisionCalculus
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -905,3 +907,9 @@ import CollatzLean.TropicalV3Cert10
 #print axioms CollatzLean.tropicalV2Pot_fails_on_247464027_and_v3_drops
 #print axioms CollatzLean.certifyV3Drop_sound
 #print axioms CollatzLean.odd_gt_134m_popcount_le_ten_tropicalV3_drop
+#print axioms CollatzLean.lsb_window_isolated_syracuse_drop
+#print axioms CollatzLean.lsb_window_halving_excess_drop
+#print axioms CollatzLean.window_localized_breaks_foils
+#print axioms CollatzLean.clusterTape_isolated_step
+#print axioms CollatzLean.clusterTape_iter_isolated
+#print axioms CollatzLean.cluster_gap_shrinks_and_collides

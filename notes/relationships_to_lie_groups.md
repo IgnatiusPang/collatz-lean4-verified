@@ -131,7 +131,7 @@ If you'd like, we can unpack how the $\mathbb{Z}[1/6]$ rational-cycle obstructio
 ---
 Used tool: enter_plan_mode
 Analyzed AdelicLieCrossRatio.lean:L540-800
-Analyzed PerfectoidBridge.lean:L1-195
+Analyzed CollatzSynthesis.lean:L1-195
 Analyzed README.md:L1-37
 Ran verify git status and build of the three target files
 Analyzed AdelicLieCrossRatio.lean:L801-861
@@ -139,7 +139,7 @@ Ran check build log for AdelicLieCrossRatio warnings
 
 All three files have been inspected and verified clean against `lake build` (`7774/7774` jobs succeeded):
 
-1. **[AdelicLieCrossRatio.lean](perfectoid_bridge/PerfectoidBridge/AdelicLieCrossRatio.lean) (`861` lines):**
+1. **[AdelicLieCrossRatio.lean](CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean) (`861` lines):**
    - Compiles with zero errors, zero tactic/unused-variable warnings, zero `sorry`, zero `native_decide`, and zero custom `axiom`.
    - Verifies all five Phase 45 sections cleanly:
      - Solvable $\mathfrak{aff}_1$ Lie bracket & $\{ \infty, 2, 3 \}$ product formula (`aff1Bracket_jacobi`, `aff1Bracket_derived_zero`, `s_unit_adelic_product_formula`),
@@ -148,12 +148,12 @@ All three files have been inspected and verified clean against `lake build` (`77
      - Adelic parity + $\bmod\,3^r$ collision floor (`adelic_parity_mod3_collision_archimedean_floor`),
      - Stepwise $2$-adic unwinding, exact `parityVec` LCP valuation law, and $\mathbb{Z}[1/6]$ / $p \ge 5$ rational-cycle pole obstruction (`shortcutStep_same_parity_norm2_double`, `two_pow_dvd_diff_iff_parityVec_eq`, `parityVec_eq_iff_padic_norm_le`, `exact_two_adic_lcp_norm`, `s_int_inv_six_cycle_iff_integer_cycle`, `non_integer_lorenz_cycle_prime_ge_five_pole`).
 
-2. **[PerfectoidBridge.lean](perfectoid_bridge/PerfectoidBridge.lean#L1-L195) (`195` lines):**
-   - Imports all `18` `PerfectoidBridge` modules and audits all `15` Phase 45 theorems on lines [168–182](perfectoid_bridge/PerfectoidBridge.lean#L168-L182) via `#print axioms`.
+2. **[CollatzSynthesis.lean](CollatzSynthesis/CollatzSynthesis.lean#L1-L195) (`195` lines):**
+   - Imports all `18` `CollatzSynthesis` modules and audits all `15` Phase 45 theorems on lines [168–182](CollatzSynthesis/CollatzSynthesis.lean#L168-L182) via `#print axioms`.
    - Every audited theorem depends solely on standard Lean axioms (`[propext]`, `[propext, Quot.sound]`, or `[propext, Classical.choice, Quot.sound]`), with zero `sorryAx` and zero `Lean.ofReduceBool`.
 
-3. **[README.md](perfectoid_bridge/README.md#L1-L37) (`37` lines):**
-   - Architecture table lists all `18` modules in stage/phase order (matching `PerfectoidBridge` on [line 29](perfectoid_bridge/README.md#L29)), accurately documents the updated Phase 45 highlights on [line 27](perfectoid_bridge/README.md#L27), and contains zero hardcoded URLs.
+3. **[README.md](CollatzSynthesis/README.md#L1-L37) (`37` lines):**
+   - Architecture table lists all `18` modules in stage/phase order (matching `CollatzSynthesis` on [line 29](CollatzSynthesis/README.md#L29)), accurately documents the updated Phase 45 highlights on [line 27](CollatzSynthesis/README.md#L27), and contains zero hardcoded URLs.
 ---
 
 New mathematics almost never comes **top-down** from bolting grand theories together ("apply perfectoids + Lie groups to Collatz"). That usually just translates a hard problem into fancier words.
@@ -162,8 +162,8 @@ Historically—and especially with a Lean 4 + compute setup like yours—new mat
 
 ### 1. Shrink the Problem Until It Almost Breaks ("Find the Toy Model")
 When a flagship problem is too hard, strip away complications until you hit the **simplest version nobody knows how to prove**:
-- Instead of *all* cycles of arbitrary circuit count $m$, restrict to a concrete structured class—e.g., **Christoffel / balanced Sturmian parity words** (which minimize $C(w)$ mod $(2^S - 3^A)$), or pushing unconditional cycle exclusion from $m \le 18$ ([LaurentQuarticClosure.lean](perfectoid_bridge/PerfectoidBridge/LaurentQuarticClosure.lean)) to larger $m$ by coupling higher-rank interpolation determinants with modular sieve constraints.
-- Instead of all integers, test an analogue in $\mathbb{F}_2[t]$ ([Stage1BreuilKisin.lean](perfectoid_bridge/PerfectoidBridge/Stage1BreuilKisin.lean)) or restricted carry automata where one piece of the obstruction disappears.
+- Instead of *all* cycles of arbitrary circuit count $m$, restrict to a concrete structured class—e.g., **Christoffel / balanced Sturmian parity words** (which minimize $C(w)$ mod $(2^S - 3^A)$), or pushing unconditional cycle exclusion from $m \le 18$ ([LaurentQuarticClosure.lean](CollatzSynthesis/CollatzSynthesis/LaurentQuarticClosure.lean)) to larger $m$ by coupling higher-rank interpolation determinants with modular sieve constraints.
+- Instead of all integers, test an analogue in $\mathbb{F}_2[t]$ ([Stage1BreuilKisin.lean](CollatzSynthesis/CollatzSynthesis/Stage1BreuilKisin.lean)) or restricted carry automata where one piece of the obstruction disappears.
 - If a toy model is trivial, put one ingredient back; if it is still impossible, simplify further. **New tools are born right on the boundary between solvable and unsolvable toy models.**
 
 ### 2. Run Experiments to Find "Unexplained Miracles"
@@ -174,16 +174,16 @@ Almost every number-theoretic breakthrough starts as an empirical surprise on a 
 
 
 ### 3. Run the "Lakatos Loop" (Bold Guess $\to$ Counterexample $\to$ Salvage)
-What just happened in [AdelicLieCrossRatio.lean](perfectoid_bridge/PerfectoidBridge/AdelicLieCrossRatio.lean) is how working mathematicians actually think:
+What just happened in [AdelicLieCrossRatio.lean](CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean) is how working mathematicians actually think:
 1. Propose a strong, falsifiable lemma (e.g., "cross-ratios stay invariant").
 2. Attack your own lemma mercilessly with small scripts to find the smallest counterexample (`(1, 2, 5, 8)` or `-5/7`).
 3. Ask *precisely why* the counterexample worked—and extract the true theorem hiding underneath (`exact_two_adic_lcp_norm` and `non_integer_lorenz_cycle_prime_ge_five_pole`).
 With scripts hunting counterexamples and Lean 4 policing hidden assumptions, you can run this loop without ever fooling yourself.
 
 ### 4. Introduce Free Parameters ("The Auxiliary Function Trick")
-Direct algebra on $x_0(2^S - 3^A) = C(w)$ only rearranges tautologies. Deep proofs introduce **tunable auxiliary objects**—like the interpolation matrix in [LaurentDeterminant.lean](perfectoid_bridge/PerfectoidBridge/LaurentDeterminant.lean) or Tao's deformed Syracuse probability weights—and play two rigid worlds against each other:
+Direct algebra on $x_0(2^S - 3^A) = C(w)$ only rearranges tautologies. Deep proofs introduce **tunable auxiliary objects**—like the interpolation matrix in [LaurentDeterminant.lean](CollatzSynthesis/CollatzSynthesis/LaurentDeterminant.lean) or Tao's deformed Syracuse probability weights—and play two rigid worlds against each other:
 - **Analytic smallness** (Archimedean Cauchy/Schwarz or Fourier decay says $|D| < 1$), versus
-- **Arithmetic integrality** (global product formula in [AdelicProductRigidity.lean](perfectoid_bridge/PerfectoidBridge/AdelicProductRigidity.lean) says any nonzero integer satisfies $|D| \ge 1$, forcing $D = 0$).
+- **Arithmetic integrality** (global product formula in [AdelicProductRigidity.lean](CollatzSynthesis/CollatzSynthesis/AdelicProductRigidity.lean) says any nonzero integer satisfies $|D| \ge 1$, forcing $D = 0$).
 
 ### 5. Aim Where Formalization + Compute Gives You an Unfair Advantage
 Even without deep graduate training in pure theory, you have a real edge on **finite-obstruction, extremal-combinatorics, and effective-bound problems**: tightening explicit constants in linear forms in two logarithms, formalizing computer-assisted sieve certificates that push unconditional cycle bounds further, or discovering exact combinatorial identities on parity prefix trees. Every verified improvement on a concrete bound or restricted family is genuine new mathematics.
@@ -206,7 +206,7 @@ Here are three concrete next projects that apply that bottom-up workflow directl
 ---
 
 ### Option 1 (Best "Toy Model" for $m \to \infty$): Rule Out All Balanced / Christoffel Parity Cycles for Arbitrary $S$
-- **Why it generates genuinely new territory for your repo:** Your unconditional Baker/Laurent theorems ([UnconditionalCycles.lean](CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean)) handle **bounded circuit count** ($m \le 18$, $S \to \infty$), where `1`s clump into huge circuits. The exact opposite extremal toy model is **balanced (Christoffel / Sturmian) parity words**, where `0`s and `1`s are maximally evenly spread ($b_i = 1$ on every fall, $a_i \in \{1, 2\}$, and $m = S - A \approx 0.369 S$ grows *linearly* with $S$), realizing the most rigid $2$-adic LCP tree in [AdelicLieCrossRatio.lean](perfectoid_bridge/PerfectoidBridge/AdelicLieCrossRatio.lean).
+- **Why it generates genuinely new territory for your repo:** Your unconditional Baker/Laurent theorems ([UnconditionalCycles.lean](CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean)) handle **bounded circuit count** ($m \le 18$, $S \to \infty$), where `1`s clump into huge circuits. The exact opposite extremal toy model is **balanced (Christoffel / Sturmian) parity words**, where `0`s and `1`s are maximally evenly spread ($b_i = 1$ on every fall, $a_i \in \{1, 2\}$, and $m = S - A \approx 0.369 S$ grows *linearly* with $S$), realizing the most rigid $2$-adic LCP tree in [AdelicLieCrossRatio.lean](CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean).
 - **Experiment $\to$ Proof loop:**
   1. Write a scratch Python script testing all Christoffel words with $3^A < 2^S$ up to $S \le 1000$, inspecting $C(w) / (2^S - 3^A)$ and the min/max ratio around cyclic shifts.
   2. In balanced words, every shift stays trapped inside a narrow Archimedean band around a fixed rational point—forcing $x_{\min}$ to be tiny ($x_{\min} < 2^{27}$), which collides directly with your $2^{27}$ sieve floor!
@@ -217,13 +217,13 @@ Here are three concrete next projects that apply that bottom-up workflow directl
 ### Option 2 (Best Concrete Frontier Push): Cross the $a_{14} = 55$ Cliff ($m \le 18 \to m \le 22+$)
 - **Why $m = 18$ stopped:** Inspecting [AffineTelescoping485.lean](CollatzLean/AffineTelescoping485.lean) and [SuperConvergentOctillion.lean](CollatzLean/SuperConvergentOctillion.lean) shows the exact bottleneck: convergent `c[13] = (190537, 301994)` has partial quotient $a_{14} = 55$, which requires $x_{\min} \gtrsim 4.53 \times 10^8$ at $m = 19$, versus your current global zero-`native_decide` sieve floor $x_{\min} > 2^{27} \approx 1.34 \times 10^8$—**less than $2$ bits ($3.4\times$) away**.
 - **Experiment $\to$ Proof loop:**
-  1. Prototype a $2$-bit deeper modular sieve ($2^{27} \to 2^{29}$) *or* sharpen the $m$-circuit telescoping inequality using extra-halving conservation (`nontrivial_cycle_exists_multi_halving_fall_le_9125` in [Stage7Gen2Validation.lean](perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean)).
+  1. Prototype a $2$-bit deeper modular sieve ($2^{27} \to 2^{29}$) *or* sharpen the $m$-circuit telescoping inequality using extra-halving conservation (`nontrivial_cycle_exists_multi_halving_fall_le_9125` in [Stage7Gen2Validation.lean](CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean)).
   2. Once $x_{\min}$ clears $c[13]$, $A$ jumps $56\times$ (`190,537 → 10,781,274`), and `scaledRhinForm23_main` in [UnconditionalCycles.lean](CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean) closes $m = 19, 20, \dots$ unconditionally.
 
 ---
 
 ### Option 3 (Best Experimental Number-Theory Hunt): $\gcd(2^S - 3^A,\, C(w))$ & Small-$p \ge 5$ Pole Obstructions
-- **Why it builds on Phase 45:** `non_integer_lorenz_cycle_prime_ge_five_pole` ([AdelicLieCrossRatio.lean](perfectoid_bridge/PerfectoidBridge/AdelicLieCrossRatio.lean)) proves every non-integer rational cycle fails via a prime pole $p \ge 5$ dividing $2^S - 3^A$.
+- **Why it builds on Phase 45:** `non_integer_lorenz_cycle_prime_ge_five_pole` ([AdelicLieCrossRatio.lean](CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean)) proves every non-integer rational cycle fails via a prime pole $p \ge 5$ dividing $2^S - 3^A$.
 - **Experiment $\to$ Proof loop:**
   1. Run a script over primitive parity words up to $S \le 32$, measuring $\gcd(2^S - 3^A,\, C(w))$ and testing residue distributions of $C(w) \bmod p$ for small primes $p \in \{5, 7, 13, 19, 37\}$.
   2. Look for rigid structural families where $p \mid (2^S - 3^A)$ is guaranteed while $C(w) \not\equiv 0 \pmod p$, then prove the surviving theorem in Lean.
@@ -5473,7 +5473,7 @@ Here is the updated prompt with the full references and attribution block built 
 3. **Wiring, Attribution & Verification:**
    - Export and `#print axioms`-audit the main theorem(s) in `CollatzLean.lean` and/or `CollatzAnalytic.lean`.
    - Update `references.md`, `COLLATZ_PLAN.md`, and `README.md` with full citations to `krasikov-lagarias2003` and `sharpe-collatz`.
-   - Run `lake build` across `collatz_lean`, `CollatzAnalytic`, and `perfectoid_bridge`, confirming zero `sorryAx` and zero `Lean.ofReduceBool`.
+   - Run `lake build` across `collatz_lean`, `CollatzAnalytic`, and `CollatzSynthesis`, confirming zero `sorryAx` and zero `Lean.ofReduceBool`.
 ```
 ---
 
@@ -5518,7 +5518,7 @@ Here is the **verbatim MIT attribution notice** to add to the Krasikov–Lagaria
 2. **Lean 4 Formalization (zero `sorry`, zero `native_decide`, Mathlib-free in `CollatzLean/`):**
    - Reuse `CollatzLean.highExcursionCapK`, `CollatzLean.ExcursionCascade26`, and existing `c[12]..c[63]` CF tables (`SuperConvergentOctillion.lean`, `HigherConvergentC58C63.lean`) to prove `SieveFloor (2^68) → EffectiveLaurent23 → NoNontrivialCycles (m ≤ 68)` (and higher if `AllPairs` stays kernel-fast).
    - Discharge `EffectiveLaurent23` unconditionally in `CollatzAnalytic/UnconditionalCycles.lean` via `effectiveLaurent23_unconditional`, leaving **only** `SieveFloor (2^68)` as an explicit hypothesis.
-3. **Verification:** Build all three packages (`collatz_lean`, `CollatzAnalytic`, `perfectoid_bridge`), run `#print axioms` (zero `sorryAx`, zero `Lean.ofReduceBool`), and update `COLLATZ_PLAN.md` and `README.md`.
+3. **Verification:** Build all three packages (`collatz_lean`, `CollatzAnalytic`, `CollatzSynthesis`), run `#print axioms` (zero `sorryAx`, zero `Lean.ofReduceBool`), and update `COLLATZ_PLAN.md` and `README.md`.
 ```
 ----
 
@@ -5566,7 +5566,7 @@ Here is a dedicated, copy-paste-ready `/plan` prompt specifically targeting **He
 3. **Verification & Docs:**
    - Export and `#print axioms`-audit the theorems in `CollatzLean.lean` and `CollatzAnalytic`.
    - Update `references.md` (add `barina2021`), `COLLATZ_PLAN.md`, and `README.md`.
-   - Run `lake build` across `collatz_lean`, `CollatzAnalytic`, and `perfectoid_bridge`, confirming zero `sorryAx` and zero `Lean.ofReduceBool`.
+   - Run `lake build` across `collatz_lean`, `CollatzAnalytic`, and `CollatzSynthesis`, confirming zero `sorryAx` and zero `Lean.ofReduceBool`.
 ----
 
 Before formalizing the circular pigeonhole lemma for `k` disjoint adjacent swaps on $\mathbb{Z}/S\mathbb{Z}$, catch one subtle **`S = 2 * k` boundary trap** in the prompt's `W + 1 < S` condition!
@@ -7364,7 +7364,7 @@ Build a loop-free Python/SymPy/HiGHS testbench (`sympy.Rational`, `int`, `scipy.
 ---
 
 ### Track B (Priority 1): Variable-Horizon 2-Body Run-Gap Control-Lyapunov Potentials
-**Target:** `PerfectoidBridge.collatz_iff_syracuseControlLyapunovAbove_134m` (`CollatzConjecture ↔ ∃ V : ℕ → ℕ, SyracuseControlLyapunovAbove 134217728 V` in `perfectoid_bridge/PerfectoidBridge/AdelicProductRigidity.lean`).
+**Target:** `CollatzSynthesis.collatz_iff_syracuseControlLyapunovAbove_134m` (`CollatzConjecture ↔ ∃ V : ℕ → ℕ, SyracuseControlLyapunovAbove 134217728 V` in `CollatzSynthesis/CollatzSynthesis/AdelicProductRigidity.lean`).
 **Escaping `B-07` & `B-08`:** `no_eight_step_linear_popcount_runs_lyapunov_above_134m` only kills fixed `k = 8` 1-body linear `g(n) + α·popcount(n) + β·onesRuns(n)`. Use `SyracuseControlLyapunovAbove`'s state-dependent stopping horizon `τ(n) ≥ 1` (`1 ≤ τ(n) ≤ K_max`) and adjacent cluster-gap features from `CollatzLean/SyracuseLagAutomaton.lean` (`splitOverlapRem`, `sumGaps`).
 **Tasks:**
 1. Parameterize homogeneous 2-body run-gap potentials `V_w(n) = bitLen(n) + ∑_i ψ(l_i) + ∑_i K(g_i, l_i, l_{i+1})` with variable horizon `1 ≤ τ(n) ≤ K_max` (`K_max ∈ {8, 12, 16}`), passing Phase 0 4-foil and `134238503` checks.
@@ -7376,7 +7376,7 @@ Build a loop-free Python/SymPy/HiGHS testbench (`sympy.Rational`, `int`, `scipy.
 ---
 
 ### Track A (Priority 2): Simultaneous Cyclic-Shift Horner Resultants for `NoNontrivialCycles`
-**Target:** Algebraic / `p`-adic cycle obstructions extending `PerfectoidBridge.laurentMatrix` (`perfectoid_bridge/PerfectoidBridge/LaurentDeterminant.lean`) and `TwoSwapCutRotation.wordC` (`CollatzLean/TwoSwapCutRotation.lean`).
+**Target:** Algebraic / `p`-adic cycle obstructions extending `CollatzSynthesis.laurentMatrix` (`CollatzSynthesis/CollatzSynthesis/LaurentDeterminant.lean`) and `TwoSwapCutRotation.wordC` (`CollatzLean/TwoSwapCutRotation.lean`).
 **Tasks:**
 1. Using `sympy.Matrix` over `ZZ`, test cyclic-shift + Horner-prefix resultant matrices built from `wordC S (rotate r w)` and `2^S` vs `3^m` elimination relations across 1-swap, 2-swap, 3-swap, and `ℤ[1/6]` ghost words.
 2. Check two-sided validity: if a submatrix has non-vanishing determinant on non-constant words and `(2^S - 3^m)^r` divisibility on integer cycles (while failing on `3n-1` / `5n+1` / `-5/7`), formalize the **Multi-Shift Resultant Obstruction** + non-vacuity witness; if `det ≡ 0 mod (2^S - 3^m)` identically, formalize the exact polynomial syzygy as a **Circulant Rank-Deficiency Barrier** in `BARRIER_LEDGER.md`.
@@ -7393,12 +7393,12 @@ Build a loop-free Python/SymPy/HiGHS testbench (`sympy.Rational`, `int`, `scipy.
 
 ### Final Verification & Integration
 1. Run `python3 notes/wall_climbing_lab.py` (exit `0`) and verify zero imperative loops via `ast.walk`.
-2. Build all modified Lean packages incrementally (`lake build`, `(cd CollatzAnalytic && lake build)`, `(cd perfectoid_bridge && lake build)` — never `lake clean`).
-3. Wire new modules into package roots (`CollatzLean.lean`, `CollatzAnalytic.lean`, `PerfectoidBridge.lean`), verify `#print axioms` shows only `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `ofReduceBool`), and update `BARRIER_LEDGER.md` and `COLLATZ_PLAN.md` accurately.
+2. Build all modified Lean packages incrementally (`lake build`, `(cd CollatzAnalytic && lake build)`, `(cd CollatzSynthesis && lake build)` — never `lake clean`).
+3. Wire new modules into package roots (`CollatzLean.lean`, `CollatzAnalytic.lean`, `CollatzSynthesis.lean`), verify `#print axioms` shows only `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `ofReduceBool`), and update `BARRIER_LEDGER.md` and `COLLATZ_PLAN.md` accurately.
 
 ---- 
 Analyzed README.md:L141-234
-Analyzed PerfectoidBridge.lean:L1-200
+Analyzed CollatzSynthesis.lean:L1-200
 Analyzed Stage7Gen2Validation.lean:L1-120
 Analyzed Stage6ExperimentalValidation.lean:L1-120
 Analyzed Stage6ExperimentalValidation.lean:L311-549
@@ -7406,32 +7406,32 @@ Analyzed UniversalHaarShift.lean:L1-90
 Ran check k-step popcount/runs invariance witnesses
 
 ### Audit Summary & Strategy
-- **Missing Exposition & Ledger Entries:** Four already-proved barriers—mod-$2^L$ ghost loops in [Stage6ExperimentalValidation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean), circuit-trough witnesses in [Stage7Gen2Validation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean), all-level $8:1$ $3$-adic Haar skew in [UniversalHaarShift.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/UniversalHaarShift.lean), and multiplicative inhomogeneity in [LoopFreeFractran.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/LoopFreeFractran.lean)—are missing from [BARRIER_LEDGER.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/BARRIER_LEDGER.md) and invisible in [README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md).
-- **Half-Finished Lean Barrier Theorems (`Stage6` & `Stage7`):** `two_circuit_trough_134224735_witness` in [Stage7Gen2Validation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean#L84-L89) and `mod_two_pow_ghost_plus_one_loop` in [Stage6ExperimentalValidation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean) were proved only as raw step witnesses, never wrapped into universally quantified `∀`-impossibility theorems.
+- **Missing Exposition & Ledger Entries:** Four already-proved barriers—mod-$2^L$ ghost loops in [Stage6ExperimentalValidation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/Stage6ExperimentalValidation.lean), circuit-trough witnesses in [Stage7Gen2Validation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean), all-level $8:1$ $3$-adic Haar skew in [UniversalHaarShift.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/UniversalHaarShift.lean), and multiplicative inhomogeneity in [LoopFreeFractran.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/LoopFreeFractran.lean)—are missing from [BARRIER_LEDGER.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/BARRIER_LEDGER.md) and invisible in [README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md).
+- **Half-Finished Lean Barrier Theorems (`Stage6` & `Stage7`):** `two_circuit_trough_134224735_witness` in [Stage7Gen2Validation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean#L84-L89) and `mod_two_pow_ghost_plus_one_loop` in [Stage6ExperimentalValidation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/Stage6ExperimentalValidation.lean) were proved only as raw step witnesses, never wrapped into universally quantified `∀`-impossibility theorems.
 - **Horizon Gap in `B-07`:** `Stage6` only kills fixed `k = 8` linear `(g, popcount, onesRuns)` potentials (`134238503`); extending to a multi-horizon witness table (`k ∈ {1..10, 12, 16}`, starting at `k = 1 : 134217739 → 201326609`) closes the loophole that another fixed step count might work.
-- **Unformalized Smooth / Physics / Complex Interpolation Barrier:** Formalizing a new `PerfectoidBridge/SmoothContinuationBarrier.lean` proves via the Intermediate Value Theorem that **every** continuous interpolation of `collatzStep`, `shortcutStep`, or `syracuseStep` (including Chamberland's cosine map) creates spurious positive real fixed points $x_* \in (1, 2)$ or $(3, 5)$, ruling out smooth/Riemannian/PDE global-attractor proofs on $(0, \infty)$.
-- **Front-Page Visibility Upgrade:** Add a prominent **Atlas of Machine-Checked Barriers** section and `perfectoid_bridge/` summary table to [README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md) linking directly to [BARRIER_LEDGER.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/BARRIER_LEDGER.md).
+- **Unformalized Smooth / Physics / Complex Interpolation Barrier:** Formalizing a new `CollatzSynthesis/SmoothContinuationBarrier.lean` proves via the Intermediate Value Theorem that **every** continuous interpolation of `collatzStep`, `shortcutStep`, or `syracuseStep` (including Chamberland's cosine map) creates spurious positive real fixed points $x_* \in (1, 2)$ or $(3, 5)$, ruling out smooth/Riemannian/PDE global-attractor proofs on $(0, \infty)$.
+- **Front-Page Visibility Upgrade:** Add a prominent **Atlas of Machine-Checked Barriers** section and `CollatzSynthesis/` summary table to [README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md) linking directly to [BARRIER_LEDGER.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/BARRIER_LEDGER.md).
 
 ````text
-/plan Upgrade the repository's formal dead-end proofs and public exposition across `perfectoid_bridge/`, `BARRIER_LEDGER.md`, `README.md`, and `COLLATZ_PLAN.md`, adhering strictly to `AGENTS.md` and `collatz-lean4-standards` (zero `sorryAx`, zero `ofReduceBool`, zero `lake clean`, zero hardcoded URLs outside `references.md`).
+/plan Upgrade the repository's formal dead-end proofs and public exposition across `CollatzSynthesis/`, `BARRIER_LEDGER.md`, `README.md`, and `COLLATZ_PLAN.md`, adhering strictly to `AGENTS.md` and `collatz-lean4-standards` (zero `sorryAx`, zero `ofReduceBool`, zero `lake clean`, zero hardcoded URLs outside `references.md`).
 
 ---
 
 ### Step 1: Complete Half-Finished Lean Barrier Theorems (`Stage6` & `Stage7`)
 
-1. **Wrap the 2-Circuit Trough Witness (`perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean`):**
+1. **Wrap the 2-Circuit Trough Witness (`CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean`):**
    - `two_circuit_trough_134224735_witness` (`134224735 → 272112007` across `[(5, 5), (7, 1)]` with unchanged `popcount = 11`, `onesRuns = 5`) is already proved as a raw witness without a quantified barrier theorem.
    - Add `no_two_circuit_trough_linear_lyapunov_above_134m` proving:
      `∀ (g : ℕ → ℝ), StrictMono g → ∀ α β : ℝ, ∃ n a₁ b₁ a₂ b₂ : ℕ, 134217728 < n ∧ ValidCircuits [(a₁, b₁), (a₂, b₂)] n ∧ g n + α * popcount n + β * onesRuns n < g (iterShortcut (a₁ + b₁ + a₂ + b₂) n) + ...`
-   - Wire `#print axioms PerfectoidBridge.no_two_circuit_trough_linear_lyapunov_above_134m` into `perfectoid_bridge/PerfectoidBridge.lean`.
+   - Wire `#print axioms CollatzSynthesis.no_two_circuit_trough_linear_lyapunov_above_134m` into `CollatzSynthesis/CollatzSynthesis.lean`.
 
-2. **Prove the Universal Finite-Window `mod 2^L` Potential Barrier (`perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean`):**
+2. **Prove the Universal Finite-Window `mod 2^L` Potential Barrier (`CollatzSynthesis/CollatzSynthesis/Stage6ExperimentalValidation.lean`):**
    - `mod_two_pow_ghost_plus_one_loop` (`2^(L+2) + 1`) and `mod_two_pow_ghost_minus_one_loop` (`2^(L+1) - 1`) currently show residue self-loops mod `2^L` without stating the universal ranking impossibility.
    - Add `no_mod_two_pow_lyapunov_above_threshold`:
      for every window depth `L ≥ 1`, every threshold `M : ℕ`, and every state function `V : ZMod (2 ^ L) → ℝ`, there exists an odd `n > M` (`n = 2 ^ (L + K + 2) + 1` for large `K`) such that `(syracuseStep n : ZMod (2 ^ L)) = (n : ZMod (2 ^ L))`, hence `V (syracuseStep n) = V n` (no strict decrease is possible on any purely `2`-adic finite suffix state space).
-   - Wire `#print axioms` into `perfectoid_bridge/PerfectoidBridge.lean`.
+   - Wire `#print axioms` into `CollatzSynthesis/CollatzSynthesis.lean`.
 
-3. **Close Fixed-Horizon Loopholes Around `k = 8` (`perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean`):**
+3. **Close Fixed-Horizon Loopholes Around `k = 8` (`CollatzSynthesis/CollatzSynthesis/Stage6ExperimentalValidation.lean`):**
    - Generalize `no_eight_step_linear_popcount_runs_lyapunov_above_134m` from `k = 8` alone to a verified multi-horizon barrier `no_fixed_horizon_linear_popcount_runs_lyapunov_above_134m` covering `k ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16}` above `134,217,728` using exact pure-kernel `decide` witnesses:
      - `k = 1`: `134217739 → 201326609` (`pop = 4, runs = 3`)
      - `k = 2`: `134217771 → 150994993` (`pop = 5, runs = 4`)
@@ -7448,7 +7448,7 @@ Ran check k-step popcount/runs invariance witnesses
 
 ---
 
-### Step 2: New Lean Module for Smooth, Topological & Real-Analytic Barriers (`perfectoid_bridge/PerfectoidBridge/SmoothContinuationBarrier.lean`)
+### Step 2: New Lean Module for Smooth, Topological & Real-Analytic Barriers (`CollatzSynthesis/CollatzSynthesis/SmoothContinuationBarrier.lean`)
 
 Formalize why smooth dynamics, Riemannian gradient/geodesic contraction, PDE flows, and cosine-interpolated extensions on `ℝ` cannot globally contract `(0, ∞)` to `1`:
 
@@ -7464,7 +7464,7 @@ Formalize why smooth dynamics, Riemannian gradient/geodesic contraction, PDE flo
      - `chamberlandStep_continuous : Continuous chamberlandStep`,
      - `chamberlandStep_nat (n : ℕ) : chamberlandStep n = shortcutStep n` (non-vacuity witness showing the universal `Continuous F` hypothesis in (1) is inhabited!),
      - `chamberlandStep_has_spurious_real_fixed_point : ∃ x ∈ Set.Ioo 1 2, (¬ ∃ m : ℤ, (m : ℝ) = x) ∧ ∀ k : ℕ, chamberlandStep^[k] x = x`.
-   - Import `PerfectoidBridge.SmoothContinuationBarrier` in `perfectoid_bridge/PerfectoidBridge.lean` and add `#print axioms` checks.
+   - Import `CollatzSynthesis.SmoothContinuationBarrier` in `CollatzSynthesis/CollatzSynthesis.lean` and add `#print axioms` checks.
 
 ---
 
@@ -7480,13 +7480,13 @@ Formalize why smooth dynamics, Riemannian gradient/geodesic contraction, PDE flo
 
 2. **Surface Barriers Prominently in `README.md` & `COLLATZ_PLAN.md`:**
    - Link `[BARRIER_LEDGER.md](BARRIER_LEDGER.md)` directly in Pillar 5 of `README.md`.
-   - Add a dedicated **"Machine-Checked No-Go & Barrier Highlights (`perfectoid_bridge/` & `CollatzLean/`)"** section in `README.md` summarizing the 12 barriers and why each rules out a classic Collatz folklore approach, plus update `COLLATZ_PLAN.md` to link `BARRIER_LEDGER.md`.
+   - Add a dedicated **"Machine-Checked No-Go & Barrier Highlights (`CollatzSynthesis/` & `CollatzLean/`)"** section in `README.md` summarizing the 12 barriers and why each rules out a classic Collatz folklore approach, plus update `COLLATZ_PLAN.md` to link `BARRIER_LEDGER.md`.
 
 ---
 
 ### Step 4: Verification Gates
-1. Build incrementally (`(cd perfectoid_bridge && lake build)` — never `lake clean`).
-2. Run `cd perfectoid_bridge && lake env lean PerfectoidBridge.lean | grep -E "sorryAx|ofReduceBool"` and verify empty output.
+1. Build incrementally (`(cd CollatzSynthesis && lake build)` — never `lake clean`).
+2. Run `cd CollatzSynthesis && lake env lean CollatzSynthesis.lean | grep -E "sorryAx|ofReduceBool"` and verify empty output.
 3. Verify APAF footer watermarks on `BARRIER_LEDGER.md` and zero hardcoded external URLs outside `references.md`.
 ````
 ---
@@ -7496,7 +7496,7 @@ Analyzed CyclicShiftHornerResultant.lean:L400-514
 Analyzed SyracuseTwoBodyControl.lean:L1030-1107
 
 ### Strategy
-- **Unify Three Proven Engines:** Package the $(2 - X)$ Eisenstein polynomial deformation ([Stage4ConditionalClosure.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage4ConditionalClosure.lean), [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/NAFEisensteinTransducer.lean)), the 6-tile $(2, 3)$ spacetime grid ([WangTileDuality.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/WangTileDuality.lean)), and multi-shift cycle resultants ([CyclicShiftHornerResultant.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzAnalytic/CollatzAnalytic/CyclicShiftHornerResultant.lean)) into one `EisensteinWangState` carrying an exact `↔` equivalence to `CollatzConjecture` / `SyracuseControlLyapunovAbove 134217728`.
+- **Unify Three Proven Engines:** Package the $(2 - X)$ Eisenstein polynomial deformation ([Stage4ConditionalClosure.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/Stage4ConditionalClosure.lean), [NAFEisensteinTransducer.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/NAFEisensteinTransducer.lean)), the 6-tile $(2, 3)$ spacetime grid ([WangTileDuality.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/WangTileDuality.lean)), and multi-shift cycle resultants ([CyclicShiftHornerResultant.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzAnalytic/CollatzAnalytic/CyclicShiftHornerResultant.lean)) into one `EisensteinWangState` carrying an exact `↔` equivalence to `CollatzConjecture` / `SyracuseControlLyapunovAbove 134217728`.
 - **Enforce "Pay Rent on `ℕ`" at Every Step:** Forbid pure-definition files; every module must either push concrete `ℕ` records forward or deposit a new `ℕ`-realized universal barrier (`B-16+`) into [BARRIER_LEDGER.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/BARRIER_LEDGER.md).
 - **Rent Milestone 1 (100-Bit Fuzzer + Tropical `popcount ≤ 8` Control):** Use $\ell_1$-sparse feature synthesis + piecewise-maximum (`max`) tropical potentials over $(2 - X)$ carry/transducer features to push [SyracuseTwoBodyControl.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/SyracuseTwoBodyControl.lean) past `popcount ≤ 6` up to `popcount ≤ 7, 8` above $2^{27}$.
 - **Rent Milestone 2 ($3 \times 3$ Resultant & 6-Tile Cylinder Discharging):** Push `(2^S - 3^A)^2 ∣ det` to $3 \times 3$ `(2^S - 3^A)^3` multi-shift resultants and run LP discharging over the 6 Wang tiles `3r + d = 2q + r'` on periodic spacetime cylinders.
@@ -7540,14 +7540,14 @@ Build a loop-free Python/SymPy/HiGHS discovery suite implementing:
 1. **$3 \times 3$ Multi-Shift Resultant (`CollatzAnalytic/`):**
    - Test `3 × 3` un-eliminated shift/step matrices `circShift3 S w a b c` on periodic trajectories:
    - Formalize either a **Cubic Divisibility Obstruction Theorem** (`(2^S - 3^A)^3 ∣ det` with explicit sign/non-vanishing conditions + 4-foil break proofs on `ghostWord57` and `minusCycle5Word` + non-vacuity witness) OR the exact universal $3 \times 3$ syzygy (`det = 0` or linear dependence) as a Barrier Theorem in `BARRIER_LEDGER.md`.
-2. **6-Tile `(2, 3)` Spacetime Discharging (`CollatzLean/` or `perfectoid_bridge/`):**
+2. **6-Tile `(2, 3)` Spacetime Discharging (`CollatzLean/` or `CollatzSynthesis/`):**
    - Formalize the exact periodic-orbit spacetime boundary identity + edge-potential conservation/discharging law on the 6 tiles `3*r + d = 2*q + r'` from `WangTileDuality.lean`: prove either a new quantitative tile-count / carry-density obstruction on closed cycles or the exact dual periodic-torus tile configuration (`B-17`) showing why purely local 1-ring edge charges sum to zero without global boundary injection.
 
 ---
 
-### Milestone 3 (Unified Object Packaging): `PerfectoidBridge/EisensteinWangPrism.lean`
+### Milestone 3 (Unified Object Packaging): `CollatzSynthesis/EisensteinWangPrism.lean`
 **Tasks:**
-1. Only **after** Milestones 1 & 2 compile, package the surviving components into `EisensteinWangState` in `perfectoid_bridge/PerfectoidBridge/EisensteinWangPrism.lean`, bundling:
+1. Only **after** Milestones 1 & 2 compile, package the surviving components into `EisensteinWangState` in `CollatzSynthesis/CollatzSynthesis/EisensteinWangPrism.lean`, bundling:
    - Finite `{0, 1}` polynomial lift `binPoly n` + `(2 - X)` Eisenstein carry step (`syracuseStep_binPoly_eisenstein`) + NAF equivalence (`binPoly_sub_nafPoly_eq_eisenstein`),
    - Multi-fiber specialization map (`X mod 2` $\to \mathbb{F}_2[X]$, `X = 1` Hasse jets, `X = -1` mod-3 parity, `X = 2` integer height),
    - Exact Wang-tile column morphism (`WangTileDuality.colPass_spec`),
@@ -7557,13 +7557,13 @@ Build a loop-free Python/SymPy/HiGHS discovery suite implementing:
 
 ### Final Verification & Integration
 1. Run `python3 notes/eisenstein_wang_lab.py` (exit `0`) and verify zero imperative loops/comprehensions via `ast.walk`.
-2. Build all touched Lean packages incrementally (`lake build`, `(cd CollatzAnalytic && lake build)`, `(cd perfectoid_bridge && lake build)` — never `lake clean`).
-3. Wire all new modules and `#print axioms` checks into `CollatzLean.lean`, `CollatzAnalytic.lean`, and `perfectoid_bridge/PerfectoidBridge.lean`, confirming zero `sorryAx` and zero `ofReduceBool`.
+2. Build all touched Lean packages incrementally (`lake build`, `(cd CollatzAnalytic && lake build)`, `(cd CollatzSynthesis && lake build)` — never `lake clean`).
+3. Wire all new modules and `#print axioms` checks into `CollatzLean.lean`, `CollatzAnalytic.lean`, and `CollatzSynthesis/CollatzSynthesis.lean`, confirming zero `sorryAx` and zero `ofReduceBool`.
 4. Update `BARRIER_LEDGER.md`, `README.md`, and `COLLATZ_PLAN.md` (preserving APAF watermarks and zero hardcoded URLs).
 ````
 ---
 
-/plan Upgrade `EisensteinWangPrism` from Prototype v1 (a side-by-side fiber bundle in `PerfectoidBridge/EisensteinWangPrism.lean`) into **v2: a Cross-Fiber Entangled Mathematical Object** (`Phase 60`), governed strictly by `AGENTS.md`, `BARRIER_LEDGER.md` (`B-01..B-22`), and all four skills (`collatz-kill-switches`, `collatz-sympy-simulation`, `farkas-lean-discovery`, `collatz-lean4-standards`).
+/plan Upgrade `EisensteinWangPrism` from Prototype v1 (a side-by-side fiber bundle in `CollatzSynthesis/EisensteinWangPrism.lean`) into **v2: a Cross-Fiber Entangled Mathematical Object** (`Phase 60`), governed strictly by `AGENTS.md`, `BARRIER_LEDGER.md` (`B-01..B-22`), and all four skills (`collatz-kill-switches`, `collatz-sympy-simulation`, `farkas-lean-discovery`, `collatz-lean4-standards`).
 
 ### Core Design Mandate: Why v2 Replaces v1's "Bundle" Pattern
 In Prototype v1, the four fibers (`binPoly`/`nafPoly`, Wang 6-tile grid, `circShift3`, and `tropicalTwoBodyPot`) lived inside one `structure` without interacting inside proofs. **Every module in v2 MUST prove a genuine Cross-Fiber Theorem coupling at least two fibers AND pay concrete rent on raw `ℕ`** (zero `sorryAx`, zero `ofReduceBool`, zero `lake clean`, loop-free `notes/*.py`, explicit Non-Vacuity Witnesses, and zero hardcoded URLs outside `references.md`).
@@ -7585,7 +7585,7 @@ Build a loop-free Python/SymPy/HiGHS script (`ast.For`/`ast.While`/comprehension
 ---
 
 ### Milestone 1 (Cross-Fiber Bridge 1: Wang Grid ↔ Breuil–Kisin `(2 - X)` Deformation & Torus Breaking)
-**Target Module:** `perfectoid_bridge/PerfectoidBridge/WangEisensteinDeformation.lean`
+**Target Module:** `CollatzSynthesis/CollatzSynthesis/WangEisensteinDeformation.lean`
 **Tasks:**
 1. Define `wangCarryList (d : ℕ) (bits : List ℕ) : List ℕ` (including carry-flush steps) and `wangCarryPoly (n : ℕ) : Polynomial ℤ` directly from `CollatzLean.tile` (`3*r + d = 2*q + r'`).
 2. **Fundamental Wang–Eisenstein Isomorphism:** Prove for all odd `n ≥ 1`:
@@ -7597,10 +7597,10 @@ Build a loop-free Python/SymPy/HiGHS script (`ast.For`/`ast.While`/comprehension
 ---
 
 ### Milestone 2 (Cross-Fiber Bridge 2: Euler–NAF Motif Bridge & Tropical Control Past `popcount ≤ 8`)
-**Target Modules:** `CollatzLean/TropicalV2Control.lean` + bridge in `perfectoid_bridge/`
+**Target Modules:** `CollatzLean/TropicalV2Control.lean` + bridge in `CollatzSynthesis/`
 **Tasks:**
 1. **Euler Intra-Run Defect Identity (`CollatzLean/TropicalV2Control.lean`):**
-   - Prove `popcount_eq_onesRuns_add_adj11Count : ∀ n : Nat, popcount n = onesRuns n + adj11Count n` (eliminating `adj11Count` as an uncoupled primitive by identifying it as the `1`-run Euler characteristic defect of `n`), plus `(popcount n : ℤ) - (nafPoly n).eval 1 = (nafCarryPoly n).eval 1` in `perfectoid_bridge/`.
+   - Prove `popcount_eq_onesRuns_add_adj11Count : ∀ n : Nat, popcount n = onesRuns n + adj11Count n` (eliminating `adj11Count` as an uncoupled primitive by identifying it as the `1`-run Euler characteristic defect of `n`), plus `(popcount n : ℤ) - (nafPoly n).eval 1 = (nafCarryPoly n).eval 1` in `CollatzSynthesis/`.
 2. **Beat v1's `popcount ≤ 8` Record (or Prove `B-23` if `K_max = 8` Saturates):**
    - Exhibit the concrete odd killer seed above `2^27` where v1's `tropicalTwoBodyPot` fails at `k ≤ 8` (if one exists) AND certify via pure-kernel reflection (`rfl`/`decide`, zero `ofReduceBool`) a strictly stronger v2 tropical drop theorem covering **all odd `x > 134,217,728` with `popcount x ≤ 9` (and `popcount x ≤ 10` if kernel fuel stays fast)** within `1 ≤ k ≤ K_max` (`K_max ∈ {8, 9, 10}`), paired with an explicit Non-Vacuity Witness.
    - If any `ℕ`-realized Farkas dual ray blocks a natural multi-motif class, formalize it as Barrier `B-23` in `BARRIER_LEDGER.md`.
@@ -7623,10 +7623,10 @@ Build a loop-free Python/SymPy/HiGHS script (`ast.For`/`ast.While`/comprehension
 ---
 
 ### Milestone 4: Unified `EisensteinWangPrismV2` Functor & Verification
-**Target Module:** `perfectoid_bridge/PerfectoidBridge/EisensteinWangPrismV2.lean`
+**Target Module:** `CollatzSynthesis/CollatzSynthesis/EisensteinWangPrismV2.lean`
 1. Define the **non-redundant** v2 morphism/functor structure where `motif11`, `bkCarryPoly`, and `wordCVec` are derived algebraically via Bridges 1–3 rather than stored as disconnected fields, and prove the master v2 synthesis theorem + `CollatzConjecture ↔ ...` equivalence + non-vacuity witness.
 2. Run `python3 notes/eisenstein_wang_v2_lab.py` (exit `0`, zero loops/comprehensions).
-3. Incrementally build `lake build`, `(cd CollatzAnalytic && lake build)`, and `(cd perfectoid_bridge && lake build)` (never `lake clean`).
+3. Incrementally build `lake build`, `(cd CollatzAnalytic && lake build)`, and `(cd CollatzSynthesis && lake build)` (never `lake clean`).
 4. Wire all new modules and `#print axioms` checks into root files (confirming zero `sorryAx` and zero `ofReduceBool`) and update `BARRIER_LEDGER.md`, `README.md`, and `COLLATZ_PLAN.md`.
 
 ---
@@ -7654,10 +7654,10 @@ Ran check real N realizability of popcount=9 and popcount=10 walls
 Ran benchmark v2 tropical potential candidates across popcount=8,9,10
 Analyzed CollatzLean.lean:L140-250
 Analyzed CollatzAnalytic.lean:L1-107
-Analyzed PerfectoidBridge.lean:L180-300
+Analyzed CollatzSynthesis.lean:L180-300
 Ran read root files and verify 3-motif packing and superadditivity
 Analyzed CollatzLean.lean:L860-890
-Analyzed PerfectoidBridge.lean:L330-363
+Analyzed CollatzSynthesis.lean:L330-363
 Ran find minimal-node 3-branch tropicalV2Pot for popcount<=9 and 268436223
 Analyzed NoChristoffelCycles.lean:L1-65
 Ran read IsCollatzStep and compute exact subtree node counts for popcount<=9
@@ -7695,7 +7695,7 @@ Created WangEisensteinDeformation.lean
 Edited TropicalV2Control.lean
 Edited TropicalV2Control.lean
 Ran extract exact Lean errors from LaxHankelCycleOperator build log
-Ran build PerfectoidBridge.WangEisensteinDeformation · Exited with code 1
+Ran build CollatzSynthesis.WangEisensteinDeformation · Exited with code 1
 Ran rebuild CollatzLean.TropicalV2Control after fixes
 Ran check Finset.prod_le_prod signature in Mathlib
 Edited WangEisensteinDeformation.lean
@@ -7715,7 +7715,7 @@ Edited LaxHankelCycleOperator.lean
 Edited LaxHankelCycleOperator.lean
 Edited LaxHankelCycleOperator.lean
 Ran build CollatzAnalytic.LaxHankelCycleOperator after fixes · Exited with code 1
-Ran build PerfectoidBridge.WangEisensteinDeformation after fixes · Exited with code 1
+Ran build CollatzSynthesis.WangEisensteinDeformation after fixes · Exited with code 1
 Edited LaxHankelCycleOperator.lean
 Edited LaxHankelCycleOperator.lean
 Edited LaxHankelCycleOperator.lean
@@ -7740,20 +7740,20 @@ Edited WangEisensteinDeformation.lean
 Edited WangEisensteinDeformation.lean
 Edited LaxHankelCycleOperator.lean
 Ran build CollatzAnalytic.LaxHankelCycleOperator · Exited with code 1
-Ran build PerfectoidBridge.WangEisensteinDeformation · Exited with code 1
+Ran build CollatzSynthesis.WangEisensteinDeformation · Exited with code 1
 Edited WangEisensteinDeformation.lean
 Edited LaxHankelCycleOperator.lean
 Edited LaxHankelCycleOperator.lean
 Edited LaxHankelCycleOperator.lean
 Created EisensteinWangPrismV2.lean
 Ran build CollatzAnalytic.LaxHankelCycleOperator · Exited with code 1
-Ran build PerfectoidBridge.WangEisensteinDeformation · Exited with code 1
+Ran build CollatzSynthesis.WangEisensteinDeformation · Exited with code 1
 Edited WangEisensteinDeformation.lean
 Edited LaxHankelCycleOperator.lean
 Edited LaxHankelCycleOperator.lean
 Edited WangEisensteinDeformation.lean
 Ran build CollatzAnalytic.LaxHankelCycleOperator · Exited with code 1
-Ran build PerfectoidBridge.WangEisensteinDeformation · Exited with code 1
+Ran build CollatzSynthesis.WangEisensteinDeformation · Exited with code 1
 Edited WangEisensteinDeformation.lean
 Analyzed LaxHankelCycleOperator.lean:L290-335
 Edited LaxHankelCycleOperator.lean
@@ -7768,7 +7768,7 @@ Analyzed README.md:L1-45
 Analyzed README.md:L115-140
 Analyzed COLLATZ_PLAN.md:L1-40
 Ran build CollatzAnalytic.LaxHankelCycleOperator · Exited with code 1
-Ran build PerfectoidBridge.WangEisensteinDeformation
+Ran build CollatzSynthesis.WangEisensteinDeformation
 Analyzed LaxHankelCycleOperator.lean:L355-415
 Edited LaxHankelCycleOperator.lean
 Edited LaxHankelCycleOperator.lean
@@ -7780,7 +7780,7 @@ Ran build LaxHankelCycleOperator and EisensteinWangPrismV2 · Exited with code 1
 Edited LaxHankelCycleOperator.lean
 Edited LaxHankelCycleOperator.lean
 Ran build LaxHankelCycleOperator and EisensteinWangPrismV2 · Exited with code 1
-Analyzed PerfectoidBridge.lean:L1-85
+Analyzed CollatzSynthesis.lean:L1-85
 Edited CollatzLean.lean
 Edited CollatzLean.lean
 Edited BARRIER_LEDGER.md
@@ -7789,8 +7789,8 @@ Edited BARRIER_LEDGER.md
 Edited EisensteinWangPrismV2.lean
 Edited CollatzAnalytic.lean
 Edited CollatzAnalytic.lean
-Edited PerfectoidBridge.lean
-Edited PerfectoidBridge.lean
+Edited CollatzSynthesis.lean
+Edited CollatzSynthesis.lean
 Edited README.md
 Edited README.md
 Edited README.md
@@ -7800,9 +7800,9 @@ Ran incremental lake build across all 3 packages · Exited with code 1
 Running run Python lab, URL hygiene scan, and git status
 Edited EisensteinWangPrismV2.lean
 Ran run URL hygiene scan (excluding .lake) and git status
-Ran build perfectoid_bridge, audit all axioms, and run Python lab
+Ran build CollatzSynthesis, audit all axioms, and run Python lab
 
-Waiting for the background verification command (`perfectoid_bridge` build, three-package `#print axioms` audit, and `notes/eisenstein_wang_v2_lab.py`) to finish.
+Waiting for the background verification command (`CollatzSynthesis` build, three-package `#print axioms` audit, and `notes/eisenstein_wang_v2_lab.py`) to finish.
 
 Upgraded `EisensteinWangPrism` from Prototype v1 to the non-redundant, cross-fiber entangled **`EisensteinWangPrismV2`** architecture (Phase 60, `170` Mathlib-free modules in `CollatzLean`), verified across all three Lean 4 packages with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero external URLs outside `references.md`.
 
@@ -7812,7 +7812,7 @@ Upgraded `EisensteinWangPrism` from Prototype v1 to the non-redundant, cross-fib
    - AST-checked loop-free (`AST_CLEAN`) SymPy/exact-integer lab verifying all `(2 - X)` Wang–Breuil–Kisin identities, `popcount = onesRuns + adj11Count`, `popcount - nafPoly(n, 1) = nafCarryPoly(n, 1)`, 3-motif packing, 4-foil breaks (`3n - 1` at `5, 17`; `±5/7 ∈ ℤ[1/6]`; `5n + 1` at `13, 17`), 64–256 bit cluster fuzzing (`1,500` trials), symbolic `popcount ≤ 9` (`k ≤ 8`) closure, and `S × S` Lax / `r × r` Hankel mod-`D` factorizations (`EISENSTEIN_WANG_V2_LAB_ALL_PASSED`).
    - Confirmed `ℕ`-realizability triage: the coarse `v1` symbolic `popcount = 9` leaf (`c0 = 2051`) realizes to `805,306,687 = 63 + 2^8 + 3·2^28`, which still drops at `k = 2` under v1, whereas **`268,436,223 = 2^28 + 767`** (`popcount = 10`) genuinely defeats v1 `tropicalTwoBodyPot` across all `1 ≤ k ≤ 9`.
 
-2. **Cross-Fiber Bridge 1: Wang Grid ↔ Breuil–Kisin `(2 - X)` Deformation & `B-22` Torus Breaking** — [WangEisensteinDeformation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/WangEisensteinDeformation.lean)
+2. **Cross-Fiber Bridge 1: Wang Grid ↔ Breuil–Kisin `(2 - X)` Deformation & `B-22` Torus Breaking** — [WangEisensteinDeformation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/WangEisensteinDeformation.lean)
    - Defined `wangCarryList` & `wangCarryPoly` directly from `CollatzLean.tile` and proved `three_mul_binPoly_sub_eq_wang_eisenstein` and `wangCarryPoly_eq_bkCarryPoly_add_binPoly` (`wangCarryPoly n = bkCarryPoly n + binPoly n` for all `n : ℕ`), plus `wang_and_bkCarryPoly_coeff_bounds` (`{0, 1, 2} = {0, 1} + {0, 1}`).
    - Proved `popcount_sub_eval_one_nafPoly_eq_nafCarry` (`(popcount n : ℤ) - (nafPoly n).eval 1 = (nafCarryPoly n).eval 1`).
    - Broke `B-22`'s unweighted coboundary vanishing via `(X = 2)` exponential torus dilation (`wang_exponential_torus_obstruction`, strictly `< 0` on `(wangTorusLeft k, wangTorusTop k)`) and `(X = -1)` congruence (`alternating_binPoly_three_mul_add_one_mod_three`), with explicit non-vacuity witness.
@@ -7826,7 +7826,7 @@ Upgraded `EisensteinWangPrism` from Prototype v1 to the non-redundant, cross-fib
    - Defined `laxMatrix S w` and proved `laxMatrix_mulVec_wordC` and `laxMatrix_det` (`(laxMatrix S w).det = (-1)^(S - 1) * (2^S - 3^A)` for all `2 ≤ S`).
    - Generalized `circShift2` / `circShift3` (`hankelShift_three_eq_circShift3`) to arbitrary rank `r × r` `hankelShift S w r idx`, proving `integer_cycle_hankelShift_pow_dvd` (`(2^S - 3^A)^r ∣ det`), mod-`D` quotient factorization `hankelShift_mod_D_factorization` (`D ∣ (2^(r*(r-1)) * det(H_r) - (∏ u, C_{idx u}) * det(slopeMat))`), Archimedean rank vertex lower bound `integer_cycle_hankelShift_rank_vertex_lower_bound` (`∃ u, r ≤ x (idx u)`), `integer_cycle_hankelShift_hadamard_bound` (`D^r ≤ |det| ≤ r! * (M * D)^r`), 4-foil breaks (`hankelShift_breaks_ghostWord57`, `hankelShift_breaks_minusCycle5`), and rank-`4` non-vacuity witness on `-17`.
 
-5. **Non-Redundant `EisensteinWangPrismV2` Functor, Wiring & Documentation** — [EisensteinWangPrismV2.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/EisensteinWangPrismV2.lean), [CollatzLean.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean.lean), [CollatzAnalytic.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzAnalytic/CollatzAnalytic.lean), [PerfectoidBridge.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge.lean), [BARRIER_LEDGER.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/BARRIER_LEDGER.md), [README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md), [COLLATZ_PLAN.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/COLLATZ_PLAN.md)
+5. **Non-Redundant `EisensteinWangPrismV2` Functor, Wiring & Documentation** — [EisensteinWangPrismV2.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/EisensteinWangPrismV2.lean), [CollatzLean.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean.lean), [CollatzAnalytic.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzAnalytic/CollatzAnalytic.lean), [CollatzSynthesis.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis.lean), [BARRIER_LEDGER.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/BARRIER_LEDGER.md), [README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md), [COLLATZ_PLAN.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/notes/COLLATZ_PLAN.md)
    - Defined `EisensteinWangPrismV2` omitting `binPoly`, `bkCarryPoly`, `popcount`, and `adj11Count`, recovering all four via `toEisensteinWangPrismV2_cross_fiber_entanglement`, proving `collatz_iff_tropicalV2Pot_lyapunov`, `collatz_iff_eisensteinWangPrismV2_lyapunov`, and `eisenstein_wang_prism_v2_synthesis` with `268,436,223` non-vacuity witness.
 
 ### Verification Summary
@@ -7834,8 +7834,8 @@ Upgraded `EisensteinWangPrism` from Prototype v1 to the non-redundant, cross-fib
 - Incremental builds & `#print axioms`:
   - `CollatzLean` (`lake build` + `lake env lean CollatzLean.lean`): passed, `CLEAN_COLLATZ_LEAN` (`[propext, Quot.sound]` / `Classical.choice` only).
   - `CollatzAnalytic` (`lake build` + `lake env lean CollatzAnalytic.lean`): passed, `CLEAN_COLLATZ_ANALYTIC`.
-  - `perfectoid_bridge` (`lake build` + `lake env lean PerfectoidBridge.lean`): passed (`7876 jobs`), `CLEAN_PERFECTOID_BRIDGE`.
-- External URL grep scan across `CollatzLean`, `CollatzAnalytic`, `perfectoid_bridge`, `notes`, `BARRIER_LEDGER.md`, `README.md`, and `COLLATZ_PLAN.md` (excluding `.lake`): zero external URLs in project source or documentation files (only `lake-manifest.json` package metadata URLs).
+  - `CollatzSynthesis` (`lake build` + `lake env lean CollatzSynthesis.lean`): passed (`7876 jobs`), `CLEAN_PERFECTOID_BRIDGE`.
+- External URL grep scan across `CollatzLean`, `CollatzAnalytic`, `CollatzSynthesis`, `notes`, `BARRIER_LEDGER.md`, `README.md`, and `COLLATZ_PLAN.md` (excluding `.lake`): zero external URLs in project source or documentation files (only `lake-manifest.json` package metadata URLs).
 
 ----
 
@@ -7844,9 +7844,9 @@ Analyzed SiegelLemmaInt.lean:L1-110
 Ran verify exact all-popcount gap partition identity
 
 ### Strategy for v3 (`CarryWangSystem` + Companion Objects #2 & #3)
-- **Plain Classical Naming (`CarryWangSystemV3`):** Retire "Perfectoid / Breuil–Kisin Prism" terminology in v3 modules and public docs ([README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md), [COLLATZ_PLAN.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/COLLATZ_PLAN.md)) in favor of transparent classical names (*`CarryWangSystem`: `(2 - X)` carry generating polynomials, `(2, 3)` Wang-tile transducers, tropical ranking functions, and Lax–Hankel cycle resultants*), keeping a lossless equivalence bridge to [EisensteinWangPrismV2.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/EisensteinWangPrismV2.lean).
-- **3-Mode Inhomogeneous Escape from `$D^r$ Cancellation`:** Build `InhomogeneousCycleElimination.lean` supporting **all three** non-cancelling modes side-by-side on [LaxHankelCycleOperator.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzAnalytic/CollatzAnalytic/LaxHankelCycleOperator.lean): (A) word-difference + [SiegelLemmaInt.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/SiegelLemmaInt.lean) + `κ = 14`, (B) `2`-adic trough valuation locking $D \cdot (2^{a_i} - 1) \le C_{m_i}$ via [SteinerGeneralCircuitVal.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/SteinerGeneralCircuitVal.lean), and (C) flipped $1 \le |\det M|$ analytic remainder bounds via [LaurentQuarticClosure.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/LaurentQuarticClosure.lean).
-- **Escape Finite-Motif Whack-a-Mole via All-Popcount Gap Partition:** Prove the exact all-`popcount` partition `adj11 + adj101 + adj1001 + wideGapCount + 1 = popcount`, bridging [TropicalV2Control.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/TropicalV2Control.lean) (tight gaps $1, 2, 3$) directly to [SparseFamilyEscape.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/SparseFamilyEscape.lean) (wide gaps $\ge 4$, `syracuseStep n < n` at **unbounded** `popcount`) while testing unclamped / `popcount ≤ 10` tropical control.
+- **Plain Classical Naming (`CarryWangSystemV3`):** Retire "Perfectoid / Breuil–Kisin Prism" terminology in v3 modules and public docs ([README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md), [COLLATZ_PLAN.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/notes/COLLATZ_PLAN.md)) in favor of transparent classical names (*`CarryWangSystem`: `(2 - X)` carry generating polynomials, `(2, 3)` Wang-tile transducers, tropical ranking functions, and Lax–Hankel cycle resultants*), keeping a lossless equivalence bridge to [EisensteinWangPrismV2.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/EisensteinWangPrismV2.lean).
+- **3-Mode Inhomogeneous Escape from `$D^r$ Cancellation`:** Build `InhomogeneousCycleElimination.lean` supporting **all three** non-cancelling modes side-by-side on [LaxHankelCycleOperator.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzAnalytic/CollatzAnalytic/LaxHankelCycleOperator.lean): (A) word-difference + [SiegelLemmaInt.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/SiegelLemmaInt.lean) + `κ = 14`, (B) `2`-adic trough valuation locking $D \cdot (2^{a_i} - 1) \le C_{m_i}$ via [SteinerGeneralCircuitVal.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/SteinerGeneralCircuitVal.lean), and (C) flipped $1 \le |\det M|$ analytic remainder bounds via [LaurentQuarticClosure.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/LaurentQuarticClosure.lean).
+- **Escape Finite-Motif Whack-a-Mole via All-Popcount Gap Partition:** Prove the exact all-`popcount` partition `adj11 + adj101 + adj1001 + wideGapCount + 1 = popcount`, bridging [TropicalV2Control.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/TropicalV2Control.lean) (tight gaps $1, 2, 3$) directly to [SparseFamilyEscape.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzSynthesis/CollatzSynthesis/SparseFamilyEscape.lean) (wide gaps $\ge 4$, `syracuseStep n < n` at **unbounded** `popcount`) while testing unclamped / `popcount ≤ 10` tropical control.
 - **Seed Companion Object #2 (Multi-Scale `(2, 3)` Renormalizer):** Build an arbitrary-horizon $H$-step (`H = O(bitLen n)`) spacetime renormalization operator coupling [WangTileDuality.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/WangTileDuality.lean) and [Base3KummerBorrow.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/Base3KummerBorrow.lean) to attack dense `popcount ≈ bitLen / 2` trajectories across scales.
 - **Seed Companion Object #3 (Multi-Term $S$-Unit Cluster GCD Engine):** Group `wordC` into $m$ contiguous circuit clusters $\sum_{j=1}^m 3^{A_j} 2^{B_j}(3^{a_j} - 2^{a_j})$ to prove prime-$p \ge 5$ cyclotomic/order obstructions on $\gcd(\text{wordC}, 2^S - 3^A)$ for high-swap cycles.
 
@@ -7855,7 +7855,7 @@ Ran verify exact all-popcount gap partition identity
 
 ### Mandatory Naming, Honesty & Quality Rules
 1. **Classical Mathematical Terminology (Fix Over-Naming):**
-   - Name the unified v3 object **`CarryWangSystem`** / **`CarryWangState`** (`perfectoid_bridge/PerfectoidBridge/CarryWangSystemV3.lean` — *"$(2 - X)$ Carry Generating Polynomial & $(2, 3)$ Wang-Tile System"*), providing an exact lossless equivalence bridge to `EisensteinWangPrismV2` so existing builds stay untouched.
+   - Name the unified v3 object **`CarryWangSystem`** / **`CarryWangState`** (`CollatzSynthesis/CollatzSynthesis/CarryWangSystemV3.lean` — *"$(2 - X)$ Carry Generating Polynomial & $(2, 3)$ Wang-Tile System"*), providing an exact lossless equivalence bridge to `EisensteinWangPrismV2` so existing builds stay untouched.
    - Update `README.md` and `COLLATZ_PLAN.md` descriptions of Phases 59–61 to present these results in plain, respected number-theoretic language (`(2 - X)` carry generating polynomials, signed NAF, `(2, 3)` Wang-tile transducers, piecewise-linear tropical ranking functions, and Lax–Hankel cycle resultants) rather than pitching them as arithmetic-geometric "perfectoid/prism" foundations.
 2. **Strict Kernel & Simulation Standards:** Zero `sorryAx`, zero `ofReduceBool`, zero `lake clean`, loop-free `notes/*.py` (`ast.For`/`ast.While`/comprehensions count = 0), explicit Non-Vacuity Witnesses (`example : ∃ n > 134217728, H n`), 4-foil verification on every new invariant, and zero hardcoded URLs outside `references.md`.
 
@@ -7879,7 +7879,7 @@ Build a unified, pluggable 3-mode cycle-elimination toolkit on `LaxHankelCycleOp
 
 1. **Mode A — Word-Difference & Siegel Prefix Cancellation (`PrefixDiffSiegelMode`):**
    - Define integer shift-combinations `shiftCombo S w (c : Fin r → ℤ) (idx : Fin r → ℕ) : ℤ` and `r × r` difference-shift matrices `diffHankelMatrix` without substituting `C_m = D * x_m` on the upper side.
-   - Prove `integer_cycle_dvd_shiftCombo` (`D ∣ shiftCombo`) + **`2`-adic Non-Vanishing Criterion** (`shiftCombo % (2^K) ≠ 0 ⇒ |shiftCombo| ≥ D` on cycles): whenever `|shiftCombo| < D` (via prefix agreement or `PerfectoidBridge.siegel_pigeonhole_general` paired with `TwoLogMeasureSharp.scaledRhinForm23_kappa14_main`), **no positive integer cycle with word `w` exists**!
+   - Prove `integer_cycle_dvd_shiftCombo` (`D ∣ shiftCombo`) + **`2`-adic Non-Vanishing Criterion** (`shiftCombo % (2^K) ≠ 0 ⇒ |shiftCombo| ≥ D` on cycles): whenever `|shiftCombo| < D` (via prefix agreement or `CollatzSynthesis.siegel_pigeonhole_general` paired with `TwoLogMeasureSharp.scaledRhinForm23_kappa14_main`), **no positive integer cycle with word `w` exists**!
 2. **Mode B — `2`-Adic Trough Valuation Locking (`TroughValLockMode`):**
    - Couple `SteinerGeneralCircuitVal` (`AllOddSteps a (x m) ⇒ 2^a ∣ x m + 1 ⇒ 2^a - 1 ≤ x m`) directly with `D * x m = wordC S (rotateWord m w)`:
    - Prove **`integer_cycle_inhomogeneous_trough_bound`**: `D * (2^a - 1) ≤ wordC S (rotateWord m w)` and its multi-trough `r × r` product version `(∏ u, (2^(a u) - 1)) * D^r ≤ ...`, strictly false on rational ghost cycles (`ghostWord57` at `5/7` fails `2^2 - 1 ≤ 5/7`) and bounding rising-run lengths `a` unconditionally in terms of `wordC / D`!
@@ -7889,7 +7889,7 @@ Build a unified, pluggable 3-mode cycle-elimination toolkit on `LaxHankelCycleOp
 ---
 
 ### Milestone 2 (Fix Bottleneck #2 — Escape Finite-Motif Whack-a-Mole via Wide + Tight Gap Partition)
-**Target Modules:** `CollatzLean/WideTightGapPartition.lean` + bridge in `perfectoid_bridge/`
+**Target Modules:** `CollatzLean/WideTightGapPartition.lean` + bridge in `CollatzSynthesis/`
 Bridge `TropicalV2Control` (tight motifs `11₂, 101₂, 1001₂`) with `SparseFamilyEscape` (wide gaps `≥ 4`) across **arbitrary, unbounded `popcount`**:
 
 1. **Exact All-Popcount Gap Partition Theorems (`CollatzLean/WideTightGapPartition.lean`):**
@@ -7898,7 +7898,7 @@ Bridge `TropicalV2Control` (tight motifs `11₂, 101₂, 1001₂`) with `SparseF
      - `all_popcount_gap_count_partition : adj11Count n + adj101Count n + adj1001Count n + wideGapCount n + 1 = popcount n`,
      - `all_popcount_bitLen_span_partition : adj11Count n + 2 * adj101Count n + 3 * adj1001Count n + wideGapSpan n + 1 = bitLen n`,
      - `four_mul_wideGapCount_le_wideGapSpan : 4 * wideGapCount n ≤ wideGapSpan n`.
-2. **Unbounded-Popcount Zero-Tight-Motif Escape & Tight-Wide Dichotomy (`perfectoid_bridge/`):**
+2. **Unbounded-Popcount Zero-Tight-Motif Escape & Tight-Wide Dichotomy (`CollatzSynthesis/`):**
    - Prove **`zero_tight_motifs_implies_syracuse_strict_drop`**: for **every** odd `n ≥ 9` of **arbitrary unbounded `popcount`**, if `adj11Count n + adj101Count n + adj1001Count n = 0`, then `syracuseVal n = 2` and **`syracuseStep n < n` in 1 step** (connecting directly to `SparseFamilyEscape`)!
    - Prove the **Global Arbitrary-Popcount Tight-vs-Wide Dichotomy** above `2^27`: every odd `n > 134,217,728` satisfies at least one of:
      (i) `popcount n ≤ 9` (discharged in `1 ≤ k ≤ 8` steps by `tropicalV2Pot`),
@@ -7908,7 +7908,7 @@ Bridge `TropicalV2Control` (tight motifs `11₂, 101₂, 1001₂`) with `SparseF
 ---
 
 ### Milestone 3 (Companion Object #2 Prototype — Multi-Scale `(2, 3)` Renormalizer for Dense Orbits)
-**Target Module:** `perfectoid_bridge/PerfectoidBridge/MultiScale23Renormalization.lean`
+**Target Module:** `CollatzSynthesis/CollatzSynthesis/MultiScale23Renormalization.lean`
 Build the v1 foundation for **Missing Object #2** targeting multi-step `O(bitLen n)` trajectories beyond fixed `k ≤ 8`:
 
 1. Define the **`H`-Step `(2, 3)` Spacetime Renormalization Block** (`MultiScaleWangBlock H n`) over arbitrary horizon `H ≥ 1` combining `WangTileDuality.gridRows` / `iterShortcut H n`, `WangEisensteinDeformation`, and `Base3KummerBorrow`:
@@ -7934,7 +7934,7 @@ Build the v1 foundation for **Missing Object #3** targeting high-swap cycles whe
 ---
 
 ### Milestone 5: Unified `CarryWangSystemV3` Synthesis, Docs Cleanup & Full Verification
-**Target Module:** `perfectoid_bridge/PerfectoidBridge/CarryWangSystemV3.lean`
+**Target Module:** `CollatzSynthesis/CollatzSynthesis/CarryWangSystemV3.lean`
 1. Assemble `CarryWangSystem` / `CarryWangState` combining:
    - Exact lossless bridge `CarryWangState ≃ EisensteinWangPrismV2`,
    - Pluggable 3-mode `CycleEliminationWitness` (Milestone 1),
@@ -7943,7 +7943,7 @@ Build the v1 foundation for **Missing Object #3** targeting high-swap cycles whe
    - `m`-Cluster `S`-Unit GCD Engine (Milestone 4),
    with `CollatzConjecture ↔ ...` equivalence and explicit Non-Vacuity Witnesses above `134,217,728`.
 2. Update `README.md`, `COLLATZ_PLAN.md`, and `BARRIER_LEDGER.md` using clean, classical mathematical names (`CarryWangSystem`, `(2 - X)` carry polynomials, `(2, 3)` Wang-tile transducers) and preserving APAF watermarks.
-3. Run `python3 notes/carry_wang_v3_lab.py` (exit `0`, zero loops/comprehensions), run incremental builds across all three packages (`lake build`, `(cd CollatzAnalytic && lake build)`, `(cd perfectoid_bridge && lake build)` — never `lake clean`), and verify `#print axioms` shows zero `sorryAx` and zero `ofReduceBool`.
+3. Run `python3 notes/carry_wang_v3_lab.py` (exit `0`, zero loops/comprehensions), run incremental builds across all three packages (`lake build`, `(cd CollatzAnalytic && lake build)`, `(cd CollatzSynthesis && lake build)` — never `lake clean`), and verify `#print axioms` shows zero `sorryAx` and zero `ofReduceBool`.
 ````
 
 -----

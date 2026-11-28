@@ -2,7 +2,7 @@
 
 Nov 27, 2026 · @Ignatius Pang
 
-Do not prove the 2D zero estimate: its stated payoff (hypothesis-free exclusion of cycles with 1 to 18 circuits) is already proved by a different route, with a stronger bound, in uncommitted work on branch `phase-35`. The plan below lands that work, removes the false hypothesis from `perfectoid_bridge`, and then spends effort where something new is gained.
+Do not prove the 2D zero estimate: its stated payoff (hypothesis-free exclusion of cycles with 1 to 18 circuits) is already proved by a different route, with a stronger bound, in uncommitted work on branch `phase-35`. The plan below lands that work, removes the false hypothesis from `CollatzSynthesis`, and then spends effort where something new is gained.
 
 ## Verdict on each proposal
 
@@ -28,7 +28,7 @@ Caveats: the construction is my own derivation and I have not compared it with t
 
 ## The zero-estimate hypothesis is false as stated
 
-`LaurentQuartic2DZeroEstimate` (`perfectoid_bridge/PerfectoidBridge/LaurentQuarticClosure.lean`, line 326) fails at `A = 3g`, `S = 5g`, `g = 10^27`.
+`LaurentQuartic2DZeroEstimate` (`CollatzSynthesis/CollatzSynthesis/LaurentQuarticClosure.lean`, line 326) fails at `A = 3g`, `S = 5g`, `g = 10^27`.
 
 - The side conditions hold: `A >= 8.7e26`, `27^g < 32^g`, `5g <= 6g`. Here `b = bitLen A = 92` and `U = 256 * 92 = 23552`.
 - The matrix entry at row `(r, t)`, column `(u, v)` is `choose (u*S + v*A) r * 3^(t*u) * 2^(t*v)`.
@@ -46,9 +46,9 @@ Steps 1 to 3 are small and remove a false claim from the repository. Step 4 is t
 
 1. **Land Phases 39 and 40.** Commit the `phase-35` worktree as two commits and merge to `main`. Expect a conflict in `COLLATZ_PLAN.md`, which both sides edited. Owner: the repository owner gives the go-ahead; nothing is committed yet.
    - Done when: `main` contains `CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean` and both builds pass there.
-2. **Retire the false hypothesis.** In `LaurentQuarticClosure.lean`, add a doc comment on `LaurentQuartic2DZeroEstimate` recording the counterexample above, and correct the file header, `perfectoid_bridge/README.md`, and the two experimental-results notes where they call the reduction complete.
+2. **Retire the false hypothesis.** In `LaurentQuarticClosure.lean`, add a doc comment on `LaurentQuartic2DZeroEstimate` recording the counterexample above, and correct the file header, `CollatzSynthesis/README.md`, and the two experimental-results notes where they call the reduction complete.
    - Done when: no document describes the cycle results as conditional on that statement alone.
-3. **Prove `EffectiveQuarticLaurent23 6000000000` from the Phase 40 bound.** Add `CollatzAnalytic` as a path dependency of `perfectoid_bridge` (both pin Mathlib `v4.36.0`). The proof is a comparison of sizes: if `S > 2A` the gap `2^S - 3^A` already exceeds `3^A`; otherwise `S < 2^(b+1)`, so `11801^28 * S^85 < 2^(85b + 477)`, far below `2^(6000000000 * b^4)`.
+3. **Prove `EffectiveQuarticLaurent23 6000000000` from the Phase 40 bound.** Add `CollatzAnalytic` as a path dependency of `CollatzSynthesis` (both pin Mathlib `v4.36.0`). The proof is a comparison of sizes: if `S > 2A` the gap `2^S - 3^A` already exceeds `3^A`; otherwise `S < 2^(b+1)`, so `11801^28 * S^85 < 2^(85b + 477)`, far below `2^(6000000000 * b^4)`.
    - Done when: `quartic_laurent_closes_eighteen_circuit_cycles` is applied with no hypothesis, and `#print axioms` shows only the three standard axioms.
    - This makes the existing Schwarz and perturbation files unnecessary for the result. Keep them; do not extend them.
 4. **Replace the fixed 18 with a threshold in the constants.** The main-library theorem `scaledRhinForm_implies_laurent` accepts any `2κ + j <= 420`; the proved bound has `2κ + j = 198`. Work out how many circuits the unused margin buys with the current verified range (`2^27`), then state and prove the theorem for that count.
@@ -70,7 +70,7 @@ The second analysis is mostly right, and its Option A is the best new-content st
 | `InverseTreeQuantitativeDensity.lean` has only a `(log X)^2` family reaching 1 | Consistent with what I see | The theorem list matches, and a search of the main library found no counting theorem for integers reaching 1. I did not read all 450 lines. |
 | Crandall's power-law count is the cleanest new milestone | Agree | Known mathematics (`crandall1978` in `references.md`, cited from memory), elementary, and uniform in `X`. |
 | No `CollatzLean/` file conflicts between the sessions | Agree | Phases 39 and 40 touch only `CollatzAnalytic/` and root documents. `COLLATZ_PLAN.md` will still conflict. |
-| Option C: wire in and commit `perfectoid_bridge/` | Agree, with a condition | Do step 2 first, so the false hypothesis is labelled before the files are committed. |
+| Option C: wire in and commit `CollatzSynthesis/` | Agree, with a condition | Do step 2 first, so the false hypothesis is labelled before the files are committed. |
 
 ### Step 7: power-law count of integers reaching 1 (Option A)
 
@@ -88,16 +88,16 @@ The report is accurate about what compiles and misleading about what it means: T
 
 | Report claim | Verdict | Note |
 | --- | --- | --- |
-| Build passes, standard axioms only, no `sorry` | Partly checked | My search of `perfectoid_bridge/PerfectoidBridge/` found no `sorry`, custom `axiom` or `native_decide`. I did not re-run the 7705-job build. |
+| Build passes, standard axioms only, no `sorry` | Partly checked | My search of `CollatzSynthesis/CollatzSynthesis/` found no `sorry`, custom `axiom` or `native_decide`. I did not re-run the 7705-job build. |
 | Track 1: cycle closure "reduced purely to" `LaurentQuartic2DZeroEstimate` | Misleading | That statement is false (see above), so the reduction has no content. The Schwarz and perturbation bounds themselves may well be correct; they are simply not needed now. |
 | "Unconditional Vandermonde non-vanishing" | True but narrow | It covers rows `(0, i)` only, the pure-exponential case. It says nothing about the confluent matrix with binomial rows, which is where the counterexample lives. |
 | `quartic_laurent_closes_eighteen_circuit_cycles` | Useful | It is conditional on `EffectiveQuarticLaurent23`, which step 3 proves from the Phase 40 bound. After step 3 this theorem becomes hypothesis-free. |
 | Experiment 6: no linear Lyapunov function | True, weaker than it sounds | The theorem takes a strictly increasing `g` and exhibits one circuit where `n` rises with popcount and run count unchanged. It rules out that one functional form, evaluated one circuit at a time. |
 | Experiment 7: some fall has `b >= 2` for up to 9125 circuits | True, low value | I read the statement, not the proof. It follows from the existing period floor and adds no new restriction on cycles. |
 | Experiments 8 and 9: Hasse moments, `P(-1)` | Not checked | Identities that hold on every cycle. No inequality has been derived from them yet, which is why step 6 keeps this parked. |
-| Documents updated | Needs correction | `perfectoid_bridge/README.md` and line 181 of `COLLATZ_PLAN.md` on `main` list `LaurentQuarticClosure` as a verified "unconditional closure for m <= 18". Reword under step 2. |
+| Documents updated | Needs correction | `CollatzSynthesis/README.md` and line 181 of `COLLATZ_PLAN.md` on `main` list `LaurentQuarticClosure` as a verified "unconditional closure for m <= 18". Reword under step 2. |
 
-One correction to the second analysis: the wiring it lists under Option C is already done. `PerfectoidBridge.lean` imports both new files, so Option C is only the document fix and the commit.
+One correction to the second analysis: the wiring it lists under Option C is already done. `CollatzSynthesis.lean` imports both new files, so Option C is only the document fix and the commit.
 
 ## What stays open
 

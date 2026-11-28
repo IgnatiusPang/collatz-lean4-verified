@@ -3,7 +3,7 @@ name: collatz-lean4-standards
 description: >-
   Repository-specific Lean 4 (v4.36.0) architecture, API design, reflected certificate
   engineering, and tactic standards for CollatzLean (Mathlib-free), CollatzAnalytic, and
-  perfectoid_bridge. Use whenever writing or refactoring Lean 4 functions, structures,
+  CollatzSynthesis. Use whenever writing or refactoring Lean 4 functions, structures,
   inductive predicates, certificates, or proofs in this repository.
 ---
 
@@ -25,7 +25,7 @@ Complements global `lean4_formalization` with repository-specific conventions ac
 | :--- | :--- | :--- | :--- |
 | **Root Core** | `CollatzLean/` (`CollatzLean`) | Pure Lean `v4.36.0` (`Init`/`Std` only, **zero Mathlib**) | Elementary `Nat`/`Int`/`Bool`/`List` definitions, reflected kernel certificates, CF cascades, and cross-multiplied Diophantine/Baker/Laurent predicates (`ScaledRhinForm23`, `EffectiveLaurent23`, `SieveFloor`). |
 | **Analytic Engine** | `CollatzAnalytic/` (`CollatzAnalytic.*`) | `collatz_lean` (`..`) + `mathlib` (`v4.36.0`) | `ℝ`/`ℂ` calculus & integrals, Padé measures, Fourier operators, `Finset`/`BigOperators` word combinatorics, and unconditional discharge of `CollatzLean` analytic hypotheses ([`UnconditionalCycles.lean`](../../../CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean)). |
-| **Adelic / Geometric** | `perfectoid_bridge/` (`PerfectoidBridge`) | `collatz_lean` + `collatz_analytic` + `mathlib` (`v4.36.0`) | `ℤ_[2]`, Witt vectors, Breuil–Kisin lifts, Fontaine `Ainf`, Hausdorff dimension, Laurent determinants, formal barriers, and unified cross-package axiom audits. |
+| **Synthesis & Barriers** | `CollatzSynthesis/` (`CollatzSynthesis`) | `collatz_lean` + `collatz_analytic` + `mathlib` (`v4.36.0`) | Mixed-radix `(p, q)` carry polynomials, Laurent determinants, logarithmic density, `ℤ_[2]`/Witt bridges, formal barriers, and unified cross-package axiom audits. |
 
 * **Zero Mathlib leakage into `CollatzLean/`:** Never import `Mathlib.*` under `CollatzLean/` or `CollatzLean.lean`. Express real/rational bounds by clearing denominators into `Nat`/`Int` inequalities.
 * **Module layout:** Mirror Mathlib4 file stems in `CollatzAnalytic/CollatzAnalytic/<Module>.lean` under `namespace CollatzAnalytic.<Module>` unless extending the root `CollatzAnalytic` facade.
@@ -78,15 +78,15 @@ For large finite checks (`2^27` `DropTree` sieves, [`KrasikovLagariasPowerLaw.le
 
 ## 5. Build, Wiring & CI Verification Checklist
 
-1. **Preserve `.lake` caches:** **Never** run `lake clean`. Use incremental `lake build` inside root, `CollatzAnalytic/`, and `perfectoid_bridge/`.
-2. **Wire root exports & `#print axioms`:** Import new modules and add `#print axioms <Theorem>` checks to [`CollatzLean.lean`](../../../CollatzLean.lean), [`CollatzAnalytic.lean`](../../../CollatzAnalytic/CollatzAnalytic.lean), and/or [`PerfectoidBridge.lean`](../../../perfectoid_bridge/PerfectoidBridge.lean).
+1. **Preserve `.lake` caches:** **Never** run `lake clean`. Use incremental `lake build` inside root, `CollatzAnalytic/`, and `CollatzSynthesis/`.
+2. **Wire root exports & `#print axioms`:** Import new modules and add `#print axioms <Theorem>` checks to [`CollatzLean.lean`](../../../CollatzLean.lean), [`CollatzAnalytic.lean`](../../../CollatzAnalytic/CollatzAnalytic.lean), and/or [`CollatzSynthesis.lean`](../../../CollatzSynthesis/CollatzSynthesis.lean).
 3. **Audit axioms & source hygiene (zero warnings, zero unapproved axioms):**
    * Allowed axioms only: `[propext, Classical.choice, Quot.sound]`.
    * Confirm zero `sorryAx` and zero `ofReduceBool` across all 3 packages:
      * `lake env lean CollatzLean.lean | grep -E "sorryAx|ofReduceBool"`
      * `(cd CollatzAnalytic && lake env lean CollatzAnalytic.lean) | grep -E "sorryAx|ofReduceBool"`
-     * `(cd perfectoid_bridge && lake env lean PerfectoidBridge.lean) | grep -E "sorryAx|ofReduceBool"`
+     * `(cd CollatzSynthesis && lake env lean CollatzSynthesis.lean) | grep -E "sorryAx|ofReduceBool"`
    * Avoid writing literal incomplete-proof keywords inside Lean comments/docstrings so automated grep scans stay clean.
-4. **Repo cross-file constraints:** Keep all external URLs exclusively in [`references.md`](../../../references.md), keep `notes/*.py` scripts 100% functional (zero `for` loops or comprehensions), and update [`COLLATZ_PLAN.md`](../../../COLLATZ_PLAN.md) & [`README.md`](../../../README.md) when adding major modules.
+4. **Repo cross-file constraints:** Keep all external URLs exclusively in [`references.md`](../../../references.md), keep `simulations/{certificates,discovery}/*.py` scripts 100% functional (zero `for` loops or comprehensions), and update [`notes/COLLATZ_PLAN.md`](../../../notes/COLLATZ_PLAN.md) & [`README.md`](../../../README.md) when adding major modules.
 
 <!-- APAF Bioinformatics | SKILL.md | Approved | 2026-11-28 -->

@@ -1,6 +1,6 @@
 # Experimental Results: Generation-2 Candidate Ideas 6–9
 
-> **Script:** `notes/test_gen2_ideas.py` (executed cleanly, `exit 0`)  
+> **Script:** `simulations/barriers/test_gen2_ideas.py` (executed cleanly, `exit 0`)  
 > **Baseline:** Generation-1 findings in `notes/EXPERIMENTAL_RESULTS_FIVE_IDEAS.md` and `Stage6ExperimentalValidation.lean`.
 
 ---

@@ -4,10 +4,10 @@ Before proposing, designing, evaluating, or formalizing any new Collatz invarian
 
 Specifically, every candidate construction **must** be explicitly tested against and broken by all four machine-checked formal foils before implementation:
 
-1. **The $+1$ vs. $-1$ Carry Foil** (`CollatzLean/NegativeCycles.lean`, `perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean`): must break on $3n - 1$ (`5`, `17`) and distinguish $+1$ carry avalanches from $-1$ stalls.
-2. **The $\mathbb{N}$ vs. $\mathbb{Z}[1/6]$ Ghost-Cycle Foil** (`perfectoid_bridge/PerfectoidBridge/AdelicLieCrossRatio.lean`, `perfectoid_bridge/PerfectoidBridge/PerfectoidFractalDim.lean`): must isolate $\mathbb{N}$ from non-integer rational cycles like $-5/7$ carrying $p \ge 5$ denominators.
+1. **The $+1$ vs. $-1$ Carry Foil** (`CollatzLean/NegativeCycles.lean`, `CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean`): must break on $3n - 1$ (`5`, `17`) and distinguish $+1$ carry avalanches from $-1$ stalls.
+2. **The $\mathbb{N}$ vs. $\mathbb{Z}[1/6]$ Ghost-Cycle Foil** (`CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean`, `CollatzSynthesis/CollatzSynthesis/PerfectoidFractalDim.lean`): must isolate $\mathbb{N}$ from non-integer rational cycles like $-5/7$ carrying $p \ge 5$ denominators.
 3. **The $3n + 1$ vs. $5n + 1$ Slope Foil** (`CollatzLean/MultiplierBarrier.lean`): must preserve $+1$ sensitivity while breaking when $\log_2 3 < 2$ becomes $\log_2 5 > 2$ (`13`, `17`).
-4. **The Density-$1$ Blindness Foil** (`perfectoid_bridge/PerfectoidBridge/Stage5BarriersAndControl.lean`): must not confuse almost-everywhere contraction with pointwise exclusion of finite cycles or zero-density outliers.
+4. **The Density-$1$ Blindness Foil** (`CollatzSynthesis/CollatzSynthesis/Stage5BarriersAndControl.lean`): must not confuse almost-everywhere contraction with pointwise exclusion of finite cycles or zero-density outliers.
 
 ## Barrier Ledger Gate (`BARRIER_LEDGER.md`)
 
@@ -27,11 +27,11 @@ Treat all Python, SymPy, and LP solver outputs (`feasible` or `infeasible`) stri
 
 ## Lean 4 Coding & Architecture Standards (`collatz-lean4-standards`)
 
-When authoring, editing, or refactoring Lean 4 modules, functions, structures, inductive predicates, or reflected certificates in this repository, read and follow [`.agents/skills/collatz-lean4-standards/SKILL.md`](.agents/skills/collatz-lean4-standards/SKILL.md) (three-package Mathlib-free/`CollatzAnalytic`/`perfectoid_bridge` separation, zero `ofReduceBool` / `sorryAx`, explicit representation bridges, and Lean `v4.36.0` tactic standards).
+When authoring, editing, or refactoring Lean 4 modules, functions, structures, inductive predicates, or reflected certificates in this repository, read and follow [`.agents/skills/collatz-lean4-standards/SKILL.md`](.agents/skills/collatz-lean4-standards/SKILL.md) (three-package Mathlib-free/`CollatzAnalytic`/`CollatzSynthesis` separation, zero `ofReduceBool` / `sorryAx`, explicit representation bridges, and Lean `v4.36.0` tactic standards).
 
 ## SymPy & Python Simulation Standards (`collatz-sympy-simulation`)
 
-When using Python or SymPy to explore hypotheses, run multi-foil simulations, solve LP/Farkas dualities, or synthesize exact witnesses and Lean 4 certificates, read and follow [`.agents/skills/collatz-sympy-simulation/SKILL.md`](.agents/skills/collatz-sympy-simulation/SKILL.md) (exact `int`/`Rational`/`mpmath` arithmetic, loop-free `notes/*.py` AST compliance, and `sympy`/HiGHS witness verification).
+When using Python or SymPy to explore hypotheses, run multi-foil simulations, solve LP/Farkas dualities, or synthesize exact witnesses and Lean 4 certificates, read and follow [`.agents/skills/collatz-sympy-simulation/SKILL.md`](.agents/skills/collatz-sympy-simulation/SKILL.md) (exact `int`/`Rational`/`mpmath` arithmetic, loop-free `simulations/` AST compliance, and `sympy`/HiGHS witness verification).
 
 ## LP / Farkas Potential & Certificate Discovery (`farkas-lean-discovery`)
 

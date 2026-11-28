@@ -13,12 +13,12 @@ jobs:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
 
-      - name: Build and verify CollatzAnalytic and perfectoid_bridge
+      - name: Build and verify CollatzAnalytic and CollatzSynthesis
         run: |
           set -euo pipefail
           cd CollatzAnalytic
           lake build
-          cd ../perfectoid_bridge
+          cd ../CollatzSynthesis
           lake build
 
       - name: Check zero sorryAx and native_decide across all three packages
@@ -32,7 +32,7 @@ jobs:
             echo "Found sorryAx or ofReduceBool in CollatzAnalytic.lean"
             exit 1
           fi
-          if (cd perfectoid_bridge && lake env lean PerfectoidBridge.lean) | grep -E "sorryAx|ofReduceBool"; then
-            echo "Found sorryAx or ofReduceBool in PerfectoidBridge.lean"
+          if (cd CollatzSynthesis && lake env lean CollatzSynthesis.lean) | grep -E "sorryAx|ofReduceBool"; then
+            echo "Found sorryAx or ofReduceBool in CollatzSynthesis.lean"
             exit 1
           fi

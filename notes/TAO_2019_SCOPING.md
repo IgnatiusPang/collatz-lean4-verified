@@ -7,7 +7,7 @@
 
 ## 1. Target Formal Statements
 
-1. **Primary Target (`PerfectoidBridge.LogarithmicDensity.TaoAlmostBoundedOrbits`):**
+1. **Primary Target (`CollatzSynthesis.LogarithmicDensity.TaoAlmostBoundedOrbits`):**
    ```lean
    def TaoAlmostBoundedOrbits : Prop :=
      ∀ f : ℕ → ℝ, Filter.Tendsto f Filter.atTop Filter.atTop →
@@ -23,8 +23,8 @@
 
 | Repository Module | Already Verified Components |
 | :--- | :--- |
-| `PerfectoidBridge/LogarithmicDensity.lean` | `logWeight`, `logWeight_true` (`= harmonic N`), `abel_summation_logWeight`, `natDensityOne_implies_logDensityOne`, `HasLogDensityOne`, `TaoAlmostBoundedOrbits`. |
-| `PerfectoidBridge/SyracuseCharacterBridge.lean` | `(ℤ/3^kℤ)ˣ` additive character orthogonality (`addChar_zmod_orthogonality`), `ℓ¹ → ℓ^∞` Fourier bound (`norm_charPairingMod3Pow_le_l1NormInt`), level-`3^k` normalization & `8 : 1` skew. |
+| `CollatzSynthesis/LogarithmicDensity.lean` | `logWeight`, `logWeight_true` (`= harmonic N`), `abel_summation_logWeight`, `natDensityOne_implies_logDensityOne`, `HasLogDensityOne`, `TaoAlmostBoundedOrbits`. |
+| `CollatzSynthesis/SyracuseCharacterBridge.lean` | `(ℤ/3^kℤ)ˣ` additive character orthogonality (`addChar_zmod_orthogonality`), `ℓ¹ → ℓ^∞` Fourier bound (`norm_charPairingMod3Pow_le_l1NormInt`), level-`3^k` normalization & `8 : 1` skew. |
 | `CollatzAnalytic/SyracuseMeasure.lean` | Syracuse offset map `syracOffset`, two-sided recursions (`syracOffset_cons`, `syracOffset_snoc`), `3 ∤ syracOffset`, level-1 geometric law (`1/3`, `2/3`), and exact level-1 characteristic contraction `|χ₁(ω)|² = 1/3` (`syrac_level_one_char_norm_sq`). |
 | `CollatzLean/UniversalMod3PowMixing.lean` | Elementary all-`k ≥ 2` Dobrushin contraction & exponential TV mixing for `(ℤ/3^kℤ)ˣ` (`2` primitive root mod `3^k`). |
 | `CollatzLean/KorecSublinear.lean` & `ArbitrarySublinear.lean` | Natural-density-1 sublinear contraction `n^{p/q}` for `p/q > log₄(3) ≈ 0.792481`. |
