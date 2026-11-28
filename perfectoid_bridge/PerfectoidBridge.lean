@@ -38,6 +38,8 @@ import PerfectoidBridge.UnitCircleMahlerBarrier
 import PerfectoidBridge.Base3DeBruijnBarrier
 import CollatzAnalytic.CubicShiftHornerResultant
 import PerfectoidBridge.EisensteinWangPrism
+import PerfectoidBridge.WangEisensteinDeformation
+import PerfectoidBridge.EisensteinWangPrismV2
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms PerfectoidBridge.eval_two_binPoly
@@ -361,3 +363,13 @@ import PerfectoidBridge.EisensteinWangPrism
 #print axioms PerfectoidBridge.collatz_iff_tropicalTwoBodyPot_lyapunov
 #print axioms PerfectoidBridge.collatz_iff_eisensteinWang_tropical_lyapunov
 #print axioms PerfectoidBridge.eisenstein_wang_tropical_prototype_v1
+#print axioms PerfectoidBridge.three_mul_binPoly_sub_eq_wang_eisenstein
+#print axioms PerfectoidBridge.wangCarryPoly_eq_bkCarryPoly_add_binPoly
+#print axioms PerfectoidBridge.wang_and_bkCarryPoly_coeff_bounds
+#print axioms PerfectoidBridge.popcount_sub_eval_one_nafPoly_eq_nafCarry
+#print axioms PerfectoidBridge.wang_exponential_torus_obstruction
+#print axioms PerfectoidBridge.alternating_binPoly_three_mul_add_one_mod_three
+#print axioms PerfectoidBridge.toEisensteinWangPrismV2_cross_fiber_entanglement
+#print axioms PerfectoidBridge.collatz_iff_tropicalV2Pot_lyapunov
+#print axioms PerfectoidBridge.collatz_iff_eisensteinWangPrismV2_lyapunov
+#print axioms PerfectoidBridge.eisenstein_wang_prism_v2_synthesis
