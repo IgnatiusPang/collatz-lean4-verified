@@ -781,4 +781,357 @@ theorem corvaja_zannier_vanishing_subsum_barrier (S A K : ℕ) (_hA : 1 ≤ A)
     rw [hnat, Int.natAbs_natCast]
   exact ⟨hlen, hcoeffs, hnodup, hvan, hsum, hgcd⟩
 
+/-! ### 5. Phase 63 Milestone 3: Two-Sided Perron–Golden Sandwich & Rhin `κ = 14` Repulsion -/
+
+private lemma exponent_lt_of_three_pow_lt_two_pow (A S : ℕ) (h : 3 ^ A < 2 ^ S) : A < S := by
+  by_contra hle
+  have hSA : S ≤ A := by omega
+  have h23 : 2 ^ A ≤ 3 ^ A := Nat.pow_le_pow_left (by decide) A
+  have h2s : 2 ^ S ≤ 2 ^ A := Nat.pow_le_pow_right (by decide) hSA
+  omega
+
+/-- **Two-Sided Perron–Golden Cycle-Root Sandwich (`perron_cycle_root_two_sided_sandwich`):**
+    for every `1 ≤ A`, `2 ≤ S` with `3^A < 2^S` and every Perron root `ρ ∈ (1, 2)` solving
+    `(ρ + 1)^A = ρ^S`:
+    `(2^S - 3^A) / (S * 2^(S-1)) < 2 - ρ ≤ 6 * (2^S - 3^A) / ((3*S - 2*A) * 3^A)`. -/
+theorem perron_cycle_root_two_sided_sandwich (A S : ℕ) (hA : 1 ≤ A) (hS : 2 ≤ S)
+    (hratio : 3 ^ A < 2 ^ S) {ρ : ℝ} (hρ_lo : 1 < ρ) (hρ_hi : ρ < 2)
+    (hroot : (ρ + 1) ^ A = ρ ^ S) :
+    ((2 : ℝ) ^ S - (3 : ℝ) ^ A) / ((S : ℝ) * (2 : ℝ) ^ (S - 1)) < 2 - ρ ∧
+    2 - ρ ≤ (6 * ((2 : ℝ) ^ S - (3 : ℝ) ^ A)) / ((3 * (S : ℝ) - 2 * (A : ℝ)) * (3 : ℝ) ^ A) := by
+  have hAS : A < S := exponent_lt_of_three_pow_lt_two_pow A S hratio
+  have hD_pos : (0 : ℝ) < (2 : ℝ) ^ S - (3 : ℝ) ^ A := by
+    have hnat : ((3 ^ A : ℕ) : ℝ) < ((2 ^ S : ℕ) : ℝ) := by exact_mod_cast hratio
+    push_cast at hnat
+    linarith
+  have hS_pos : (0 : ℝ) < (S : ℝ) := by exact_mod_cast (by omega : 0 < S)
+  have h3S2A_pos : (0 : ℝ) < 3 * (S : ℝ) - 2 * (A : ℝ) := by
+    have hlt : (A : ℝ) < (S : ℝ) := by exact_mod_cast hAS
+    linarith
+  -- Part 1: Lower bound via MVT on `f(t) = t^S - (t + 1)^A`
+  have hlo : ((2 : ℝ) ^ S - (3 : ℝ) ^ A) / ((S : ℝ) * (2 : ℝ) ^ (S - 1)) < 2 - ρ := by
+    let f : ℝ → ℝ := fun t => t ^ S - (t + 1) ^ A
+    let f' : ℝ → ℝ := fun t => (S : ℝ) * t ^ (S - 1) - (A : ℝ) * (t + 1) ^ (A - 1)
+    have hf_cont : ContinuousOn f (Set.Icc ρ 2) := by
+      exact (continuous_pow S).continuousOn.sub
+        (((continuous_id.add continuous_const).pow A).continuousOn)
+    have hf_deriv : ∀ t ∈ Set.Ioo ρ 2, HasDerivAt f (f' t) t := by
+      intro t _
+      have h1 : HasDerivAt (fun x : ℝ => x ^ S) ((S : ℝ) * t ^ (S - 1)) t := by
+        simpa using hasDerivAt_pow S t
+      have h2 : HasDerivAt (fun x : ℝ => (x + 1) ^ A) ((A : ℝ) * (t + 1) ^ (A - 1)) t := by
+        simpa using ((hasDerivAt_id' t).add_const (1 : ℝ)).fun_pow A
+      exact h1.sub h2
+    obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope f f' hρ_hi hf_cont hf_deriv
+    have hc_lo : 1 < c := lt_trans hρ_lo hc.1
+    have hc_hi : c < 2 := hc.2
+    have hD_eq : f 2 - f ρ = (2 : ℝ) ^ S - (3 : ℝ) ^ A := by
+      dsimp [f]
+      rw [hroot]
+      ring
+    rw [hD_eq] at hslope
+    have hf'_eq : f' c * (2 - ρ) = (2 : ℝ) ^ S - (3 : ℝ) ^ A := by
+      rw [hslope]
+      have hne : (2 : ℝ) - ρ ≠ 0 := by linarith
+      field_simp [hne]
+    have hpow_lt : c ^ (S - 1) < (2 : ℝ) ^ (S - 1) :=
+      pow_lt_pow_left₀ hc_hi (by linarith) (by omega)
+    have hsub_pos : (0 : ℝ) < (A : ℝ) * (c + 1) ^ (A - 1) := by positivity
+    have hf'_lt : f' c < (S : ℝ) * (2 : ℝ) ^ (S - 1) := by
+      dsimp [f']
+      nlinarith
+    have hmul_lt : f' c * (2 - ρ) < ((S : ℝ) * (2 : ℝ) ^ (S - 1)) * (2 - ρ) :=
+      mul_lt_mul_of_pos_right hf'_lt (by linarith)
+    rw [hf'_eq] at hmul_lt
+    have hden_pos : (0 : ℝ) < (S : ℝ) * (2 : ℝ) ^ (S - 1) := by positivity
+    exact (div_lt_iff₀' hden_pos).mpr hmul_lt
+  -- Part 2: Upper bound via MVT on `g(t) = S * log t - A * log (t + 1)`
+  have hhi : 2 - ρ ≤ (6 * ((2 : ℝ) ^ S - (3 : ℝ) ^ A)) / ((3 * (S : ℝ) - 2 * (A : ℝ)) * (3 : ℝ) ^ A) := by
+    let g : ℝ → ℝ := fun t => (S : ℝ) * Real.log t - (A : ℝ) * Real.log (t + 1)
+    let g' : ℝ → ℝ := fun t => (S : ℝ) / t - (A : ℝ) / (t + 1)
+    have hg_deriv_all : ∀ t ∈ Set.Icc ρ 2, HasDerivAt g (g' t) t := by
+      intro t ht
+      have ht1 : 1 < t := lt_of_lt_of_le hρ_lo ht.1
+      have hlog1 : HasDerivAt Real.log t⁻¹ t := Real.hasDerivAt_log (by linarith)
+      have hlog2 : HasDerivAt (fun x : ℝ => Real.log (x + 1)) (t + 1)⁻¹ t := by
+        simpa using ((hasDerivAt_id' t).add_const (1 : ℝ)).log (by dsimp; linarith)
+      have h1 : HasDerivAt (fun x : ℝ => (S : ℝ) * Real.log x) ((S : ℝ) / t) t := by
+        simpa [div_eq_mul_inv] using hlog1.const_mul (S : ℝ)
+      have h2 : HasDerivAt (fun x : ℝ => (A : ℝ) * Real.log (x + 1)) ((A : ℝ) / (t + 1)) t := by
+        simpa [div_eq_mul_inv] using hlog2.const_mul (A : ℝ)
+      exact h1.sub h2
+    have hg_cont : ContinuousOn g (Set.Icc ρ 2) :=
+      fun t ht => (hg_deriv_all t ht).continuousAt.continuousWithinAt
+    have hg_deriv : ∀ t ∈ Set.Ioo ρ 2, HasDerivAt g (g' t) t :=
+      fun t ht => hg_deriv_all t ⟨le_of_lt ht.1, le_of_lt ht.2⟩
+    obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope g g' hρ_hi hg_cont hg_deriv
+    have hc_lo : 1 < c := lt_trans hρ_lo hc.1
+    have hc_hi : c < 2 := hc.2
+    have hgρ : g ρ = 0 := by
+      dsimp [g]
+      have hρ_pos : 0 < ρ := by linarith
+      have hρ1_pos : 0 < ρ + 1 := by linarith
+      have hlogeq := congrArg Real.log hroot
+      rw [Real.log_pow, Real.log_pow] at hlogeq
+      linarith
+    have hg2 : g 2 ≤ ((2 : ℝ) ^ S - (3 : ℝ) ^ A) / (3 : ℝ) ^ A := by
+      dsimp [g]
+      have h3 : (2 : ℝ) + 1 = 3 := by norm_num
+      have h23_pos : (0 : ℝ) < (2 : ℝ) ^ S / (3 : ℝ) ^ A := by positivity
+      have hlog_eq : (S : ℝ) * Real.log 2 - (A : ℝ) * Real.log (2 + 1) =
+          Real.log ((2 : ℝ) ^ S / (3 : ℝ) ^ A) := by
+        rw [h3, Real.log_div (by positivity) (by positivity), Real.log_pow, Real.log_pow]
+      rw [hlog_eq]
+      have hsub1 := Real.log_le_sub_one_of_pos h23_pos
+      have hdiff_eq : (2 : ℝ) ^ S / (3 : ℝ) ^ A - 1 =
+          ((2 : ℝ) ^ S - (3 : ℝ) ^ A) / (3 : ℝ) ^ A := by
+        field_simp
+      linarith
+    have hg'_lb : (3 * (S : ℝ) - 2 * (A : ℝ)) / 6 < g' c := by
+      have hgap : g' c - (3 * (S : ℝ) - 2 * (A : ℝ)) / 6 =
+          (2 - c) * ((S : ℝ) / (2 * c) - (A : ℝ) / (3 * (c + 1))) := by
+        dsimp [g']
+        field_simp
+        ring
+      have hterm : (A : ℝ) / (3 * (c + 1)) < (S : ℝ) / (2 * c) := by
+        rw [div_lt_div_iff₀ (by linarith) (by linarith)]
+        have hlt : (A : ℝ) < (S : ℝ) := by exact_mod_cast hAS
+        calc (A : ℝ) * (2 * c) < (S : ℝ) * (2 * c) := mul_lt_mul_of_pos_right hlt (by linarith)
+          _ < (S : ℝ) * (3 * (c + 1)) := mul_lt_mul_of_pos_left (by linarith) hS_pos
+      have hterm' : 0 < (S : ℝ) / (2 * c) - (A : ℝ) / (3 * (c + 1)) := sub_pos.mpr hterm
+      have hprod : 0 < (2 - c) * ((S : ℝ) / (2 * c) - (A : ℝ) / (3 * (c + 1))) :=
+        mul_pos (by linarith) hterm'
+      linarith [hgap, hprod]
+    have hmul_eq : g' c * (2 - ρ) = g 2 - g ρ := by
+      rw [hslope]
+      have hne : (2 : ℝ) - ρ ≠ 0 := by linarith
+      field_simp [hne]
+    rw [hgρ, sub_zero] at hmul_eq
+    have hmul_lb : ((3 * (S : ℝ) - 2 * (A : ℝ)) / 6) * (2 - ρ) <
+        ((2 : ℝ) ^ S - (3 : ℝ) ^ A) / (3 : ℝ) ^ A := by
+      have h1 : ((3 * (S : ℝ) - 2 * (A : ℝ)) / 6) * (2 - ρ) < g' c * (2 - ρ) :=
+        mul_lt_mul_of_pos_right hg'_lb (by linarith)
+      have h1' : ((3 * (S : ℝ) - 2 * (A : ℝ)) / 6) * (2 - ρ) < g 2 := by
+        rw [hmul_eq] at h1; exact h1
+      exact lt_of_lt_of_le h1' hg2
+    have h3s_pos : (0 : ℝ) < (3 * (S : ℝ) - 2 * (A : ℝ)) / 6 := by linarith
+    have hres := (lt_div_iff₀' h3s_pos).mpr hmul_lb
+    have hrhs_eq : (((2 : ℝ) ^ S - (3 : ℝ) ^ A) / (3 : ℝ) ^ A) / ((3 * (S : ℝ) - 2 * (A : ℝ)) / 6) =
+        (6 * ((2 : ℝ) ^ S - (3 : ℝ) ^ A)) / ((3 * (S : ℝ) - 2 * (A : ℝ)) * (3 : ℝ) ^ A) := by
+      field_simp
+    rw [hrhs_eq] at hres
+    exact le_of_lt hres
+  exact ⟨hlo, hhi⟩
+
+private theorem perron_cycle_root_rhin_repulsion_of_bound (K : ℕ) (hK : 0 < K)
+    (hrhin_bound : CollatzAnalytic.ScaledRhinForm23 K 14)
+    (A S : ℕ) (hA : 11801 ≤ A) (hratio : 3 ^ A < 2 ^ S)
+    {ρ : ℝ} (hρ_lo : 1 < ρ) (hρ_hi : ρ < 2) (hroot : (ρ + 1) ^ A = ρ ^ S) :
+    (3 : ℝ) ^ A / ((K : ℝ) * (S : ℝ) ^ 15 * (2 : ℝ) ^ (S - 1)) < 2 - ρ := by
+  have hA1 : 1 ≤ A := by omega
+  have hAS : A < S := exponent_lt_of_three_pow_lt_two_pow A S hratio
+  have hS2 : 2 ≤ S := by omega
+  have hsnd := (perron_cycle_root_two_sided_sandwich A S hA1 hS2 hratio hρ_lo hρ_hi hroot).1
+  have hrhin := hrhin_bound A S hA hratio
+  have hK_pos : (0 : ℝ) < (K : ℝ) := by exact_mod_cast hK
+  have hS_pos : (0 : ℝ) < (S : ℝ) := by exact_mod_cast (by omega : 0 < S)
+  have hrhinR : (3 : ℝ) ^ A ≤ ((2 : ℝ) ^ S - (3 : ℝ) ^ A) * ((K : ℝ) * (S : ℝ) ^ 14) := by
+    have hnat : ((3 ^ A : ℕ) : ℝ) ≤ (((2 ^ S - 3 ^ A) * (K * S ^ 14) : ℕ) : ℝ) := by
+      exact_mod_cast hrhin
+    rw [Nat.cast_mul, Nat.cast_sub (le_of_lt hratio), Nat.cast_mul, Nat.cast_pow, Nat.cast_pow,
+      Nat.cast_pow] at hnat
+    simpa only [Nat.cast_ofNat] using hnat
+  have hden_pos : (0 : ℝ) < (K : ℝ) * (S : ℝ) ^ 14 :=
+    mul_pos hK_pos (pow_pos hS_pos 14)
+  have hD_lb : (3 : ℝ) ^ A / ((K : ℝ) * (S : ℝ) ^ 14) ≤ (2 : ℝ) ^ S - (3 : ℝ) ^ A :=
+    (div_le_iff₀ hden_pos).mpr hrhinR
+  have hS2_pos : (0 : ℝ) < (S : ℝ) * (2 : ℝ) ^ (S - 1) :=
+    mul_pos hS_pos (pow_pos (by norm_num : (0 : ℝ) < 2) (S - 1))
+  have hdiv := div_le_div_of_nonneg_right hD_lb hS2_pos.le
+  have heq : ((3 : ℝ) ^ A / ((K : ℝ) * (S : ℝ) ^ 14)) / ((S : ℝ) * (2 : ℝ) ^ (S - 1)) =
+      (3 : ℝ) ^ A / ((K : ℝ) * (S : ℝ) ^ 15 * (2 : ℝ) ^ (S - 1)) := by
+    have hS15 : (S : ℝ) ^ 14 * (S : ℝ) = (S : ℝ) ^ 15 := by ring
+    rw [div_div, mul_assoc (K : ℝ) ((S : ℝ) ^ 14) _,
+      ← mul_assoc ((S : ℝ) ^ 14) (S : ℝ) _, hS15, mul_assoc (K : ℝ) _ _]
+  rw [heq] at hdiv
+  exact lt_of_le_of_lt hdiv hsnd
+
+set_option exponentiation.threshold 30000 in
+/-- **Unconditional Rhin `κ = 14` Perron–Golden Spectral Repulsion (`perron_cycle_root_rhin_kappa14_repulsion`):**
+    for **every** `11801 ≤ A`, `3^A < 2^S`, and Perron root `ρ ∈ (1, 2)` of `(ρ + 1)^A = ρ^S`,
+    `scaledRhinForm23_kappa14` (`K = 11801^22890`, `κ = 14`) unconditionally repels `ρ` away from `2`:
+    `3^A / (11801^22890 * S^15 * 2^(S-1)) < 2 - ρ`. -/
+theorem perron_cycle_root_rhin_kappa14_repulsion (A S : ℕ) (hA : 11801 ≤ A) (hratio : 3 ^ A < 2 ^ S)
+    {ρ : ℝ} (hρ_lo : 1 < ρ) (hρ_hi : ρ < 2) (hroot : (ρ + 1) ^ A = ρ ^ S) :
+    (3 : ℝ) ^ A / ((11801 : ℝ) ^ 22890 * (S : ℝ) ^ 15 * (2 : ℝ) ^ (S - 1)) < 2 - ρ := by
+  have h := perron_cycle_root_rhin_repulsion_of_bound (11801 ^ 22890)
+    (Nat.pow_pos (by decide)) CollatzAnalytic.scaledRhinForm23_kappa14 A S hA hratio hρ_lo hρ_hi hroot
+  rwa [Nat.cast_pow, Nat.cast_ofNat] at h
+
+/-! ### 6. Phase 63 Milestone 5: Arbitrary-Depth Hierarchical `ScalePeel` Cascade -/
+
+/-- Exact integer scale-peeling relation modulo `D := 2^S - 3^A`:
+    allows arbitrary chains of `2^a`-peeling (`2 ∤ D`) and `3^b`-peeling (`3 ∤ D`). -/
+inductive ScalePeel (D : ℤ) : ℤ → ℤ → Prop
+  | refl (r : ℤ) : ScalePeel D r r
+  | peel2 (a : ℕ) (c r r' : ℤ) (h : r + c * D = (2 : ℤ) ^ a * r') (hD2 : D % 2 ≠ 0) :
+      ScalePeel D r r'
+  | peel3 (b : ℕ) (c r r' : ℤ) (h : r + c * D = (3 : ℤ) ^ b * r') (hD3 : D % 3 ≠ 0) :
+      ScalePeel D r r'
+  | trans {r₁ r₂ r₃ : ℤ} : ScalePeel D r₁ r₂ → ScalePeel D r₂ r₃ → ScalePeel D r₁ r₃
+
+private lemma isCoprime_two_of_mod_two_ne_zero {D : ℤ} (hD : D % 2 ≠ 0) : IsCoprime (2 : ℤ) D := by
+  have hm : D % 2 = 1 := by omega
+  refine ⟨-(D / 2), 1, ?_⟩
+  omega
+
+private lemma isCoprime_three_of_mod_three_ne_zero {D : ℤ} (hD : D % 3 ≠ 0) : IsCoprime (3 : ℤ) D := by
+  have hcases : D % 3 = 1 ∨ D % 3 = 2 := by omega
+  rcases hcases with hm1 | hm2
+  · refine ⟨-(D / 3), 1, ?_⟩; omega
+  · refine ⟨-(2 * (D / 3) + 1), 2, ?_⟩; omega
+
+/-- **Divisibility Invariance Along Any Arbitrary-Depth `ScalePeel` Chain (`scalePeel_dvd_iff`):**
+    every peeling step preserves divisibility by `D` identically. -/
+theorem scalePeel_dvd_iff {D r₁ r₂ : ℤ} (h : ScalePeel D r₁ r₂) : D ∣ r₁ ↔ D ∣ r₂ := by
+  induction h with
+  | refl _ => exact Iff.rfl
+  | peel2 a c r r' heq hD2 =>
+    have hcop : IsCoprime D ((2 : ℤ) ^ a) :=
+      ((isCoprime_two_of_mod_two_ne_zero hD2).pow_left).symm
+    constructor
+    · intro hr
+      have hmul : D ∣ (2 : ℤ) ^ a * r' := by
+        rw [← heq]
+        exact dvd_add hr (dvd_mul_left D c)
+      exact hcop.dvd_of_dvd_mul_left hmul
+    · intro hr'
+      have hsub : D ∣ r + c * D := by
+        rw [heq]
+        exact dvd_mul_of_dvd_right hr' _
+      have : r = (r + c * D) - c * D := by ring
+      rw [this]
+      exact dvd_sub hsub (dvd_mul_left D c)
+  | peel3 b c r r' heq hD3 =>
+    have hcop : IsCoprime D ((3 : ℤ) ^ b) :=
+      ((isCoprime_three_of_mod_three_ne_zero hD3).pow_left).symm
+    constructor
+    · intro hr
+      have hmul : D ∣ (3 : ℤ) ^ b * r' := by
+        rw [← heq]
+        exact dvd_add hr (dvd_mul_left D c)
+      exact hcop.dvd_of_dvd_mul_left hmul
+    · intro hr'
+      have hsub : D ∣ r + c * D := by
+        rw [heq]
+        exact dvd_mul_of_dvd_right hr' _
+      have : r = (r + c * D) - c * D := by ring
+      rw [this]
+      exact dvd_sub hsub (dvd_mul_left D c)
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- **Arbitrary-Depth Hierarchical Cascade Cycle Elimination (`split_scale_cascade_no_cycle`):**
+    whenever a `ScalePeel` chain maps `wordC S w` modulo `D = 2^S - 3^A` to a nonzero residual `R`
+    strictly below `D`, `D ∤ wordC S w` and no positive `S`-periodic Collatz cycle realizes `w`. -/
+theorem split_scale_cascade_no_cycle {S : ℕ} (_hS : 1 ≤ S) (w : ℕ → Bool)
+    (hratio : 3 ^ onesTotal S w < 2 ^ S) (R : ℤ)
+    (hcasc : ScalePeel ((2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) (wordC S w : ℤ) R)
+    (hR_ne : R ≠ 0)
+    (hR_lt : |R| < (2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) :
+    ¬ (((2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) ∣ (wordC S w : ℤ)) ∧
+    ∀ (x : ℕ → ℕ), (∀ k, 1 ≤ x k) → (∀ k, x (k + S) = x k) →
+      (∀ k, IsCollatzStep (w k) (x k) (x (k + 1))) → False := by
+  set D : ℤ := (2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w
+  have hD_pos : 0 < D := by
+    have hnat : ((3 ^ onesTotal S w : ℕ) : ℤ) < ((2 ^ S : ℕ) : ℤ) := by exact_mod_cast hratio
+    dsimp [D]
+    linarith
+  have hndvd_R : ¬ (D ∣ R) := by
+    intro hd
+    have hle : D ≤ |R| := Int.le_abs_of_dvd hR_ne hd
+    linarith
+  have hndvd : ¬ (D ∣ (wordC S w : ℤ)) := fun h => hndvd_R ((scalePeel_dvd_iff hcasc).mp h)
+  refine ⟨hndvd, fun x _hx_pos hx_per hstep => ?_⟩
+  have hblk := collatz_block_eq_wordC S w x fun k _hk => hstep k
+  have hxs : x S = x 0 := by simpa using hx_per 0
+  rw [hxs] at hblk
+  have hblkZ : ((2 ^ S * x 0 : ℕ) : ℤ) = ((3 ^ onesTotal S w * x 0 + wordC S w : ℕ) : ℤ) :=
+    congrArg Nat.cast hblk
+  push_cast at hblkZ
+  have hdiv : D ∣ (wordC S w : ℤ) := by
+    refine ⟨(x 0 : ℤ), ?_⟩
+    dsimp [D]
+    linarith
+  exact hndvd hdiv
+
+set_option exponentiation.threshold 30000 in
+/-- **Unconditional `κ = 14` Cascade Cycle Elimination (`effective_rhin_kappa14_cascade_no_cycle`):**
+    uses `CollatzAnalytic.scaledRhinForm23_kappa14` to discharge `|R| < D` from
+    `|R| * (11801^22890 * S^14) < 3^(onesTotal S w)` along any `ScalePeel` chain. -/
+theorem effective_rhin_kappa14_cascade_no_cycle {S : ℕ} (hS : 1 ≤ S) (w : ℕ → Bool)
+    (hA11801 : 11801 ≤ onesTotal S w) (hratio : 3 ^ onesTotal S w < 2 ^ S) (R : ℤ)
+    (hcasc : ScalePeel ((2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) (wordC S w : ℤ) R)
+    (hR_ne : R ≠ 0)
+    (hR_scale : |R| * ((11801 ^ 22890 : ℤ) * (S : ℤ) ^ 14) < (3 : ℤ) ^ onesTotal S w) :
+    ¬ (((2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) ∣ (wordC S w : ℤ)) ∧
+    ∀ (x : ℕ → ℕ), (∀ k, 1 ≤ x k) → (∀ k, x (k + S) = x k) →
+      (∀ k, IsCollatzStep (w k) (x k) (x (k + 1))) → False := by
+  have hrhin := CollatzAnalytic.scaledRhinForm23_kappa14 (onesTotal S w) S hA11801 hratio
+  have hrhinZ : ((3 : ℤ) ^ onesTotal S w) ≤
+      ((2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) * ((11801 ^ 22890 : ℤ) * (S : ℤ) ^ 14) := by
+    have hnat : ((3 ^ onesTotal S w : ℕ) : ℤ) ≤
+        (((2 ^ S - 3 ^ onesTotal S w) * (11801 ^ 22890 * S ^ 14) : ℕ) : ℤ) := by
+      exact_mod_cast hrhin
+    rw [Nat.cast_mul, Nat.cast_sub (le_of_lt hratio), Nat.cast_mul] at hnat
+    simpa only [Nat.cast_pow, Nat.cast_ofNat] using hnat
+  have hS_posZ : (0 : ℤ) < (S : ℤ) := by exact_mod_cast hS
+  have hK₀_pos : (0 : ℤ) < (11801 ^ 22890 : ℤ) := pow_pos (by decide : (0 : ℤ) < 11801) 22890
+  have hK_pos : 0 < (11801 ^ 22890 : ℤ) * (S : ℤ) ^ 14 := mul_pos hK₀_pos (pow_pos hS_posZ 14)
+  have hlt_mul : |R| * ((11801 ^ 22890 : ℤ) * (S : ℤ) ^ 14) <
+      ((2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) * ((11801 ^ 22890 : ℤ) * (S : ℤ) ^ 14) :=
+    lt_of_lt_of_le hR_scale hrhinZ
+  have hR_lt : |R| < (2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w :=
+    lt_of_mul_lt_mul_right hlt_mul hK_pos.le
+  exact split_scale_cascade_no_cycle hS w hratio R hcasc hR_ne hR_lt
+
+/-- **4-Cluster 2-Stage Hierarchical Peeling Witness (`w_cascade4`, `S = 8, A = 5, D = 13`):**
+    1-stage peeling gives `431 + 13 = 3 * 148` with `|148| ≥ 13` (insufficient!),
+    whereas Stage-2 `peel3` gives `148 - 13 = 27 * 5` with `0 < 5 < 13`, eliminating the cycle. -/
+private def w_cascade4 (k : ℕ) : Bool :=
+  k % 8 = 0 || k % 8 = 1 || k % 8 = 3 || k % 8 = 5 || k % 8 = 7
+
+theorem w_cascade4_two_stage_peel_no_cycle :
+    onesTotal 8 w_cascade4 = 5 ∧
+    wordC 8 w_cascade4 = 431 ∧
+    ¬ ((13 : ℤ) ∣ 431) ∧
+    ∀ (x : ℕ → ℕ), (∀ k, 1 ≤ x k) → (∀ k, x (k + 8) = x k) →
+      (∀ k, IsCollatzStep (w_cascade4 k) (x k) (x (k + 1))) → False := by
+  have hA : onesTotal 8 w_cascade4 = 5 := by
+    rw [← onesTotalFast_eq]; decide
+  have hC : wordC 8 w_cascade4 = 431 := by
+    rw [← wordCFast_eq]; decide
+  have hcasc : ScalePeel ((2 : ℤ) ^ 8 - (3 : ℤ) ^ 5) (wordC 8 w_cascade4 : ℤ) 5 := by
+    rw [hC]
+    have hD13 : (2 : ℤ) ^ 8 - (3 : ℤ) ^ 5 = 13 := by norm_num
+    rw [hD13]
+    exact ScalePeel.trans
+      (ScalePeel.peel3 1 1 431 148 (by norm_num) (by decide))
+      (ScalePeel.peel3 3 (-1) 148 5 (by norm_num) (by decide))
+  have hres := split_scale_cascade_no_cycle (S := 8) (by decide) w_cascade4 (by rw [hA]; decide) 5
+    (by simpa [hA] using hcasc) (by decide) (by rw [hA]; norm_num)
+  have hndvd : ¬ ((13 : ℤ) ∣ 431) := by
+    have h1 := hres.1
+    rw [hA, hC, show (2 : ℤ) ^ 8 - (3 : ℤ) ^ 5 = 13 by norm_num] at h1
+    exact h1
+  exact ⟨hA, hC, hndvd, hres.2⟩
+
+/-- Explicit `> 2^27` non-vacuity witness for the Phase 63 Perron sandwich (`(A, S) = (17, 27)`, `3^17 = 129,140,163`, `2^27 = 134,217,728`). -/
+example : 134217728 = 2 ^ 27 ∧ 3 ^ 17 < 2 ^ 27 ∧
+    ∃ ρ ∈ Set.Ioo (1 : ℝ) 2, (ρ + 1) ^ 17 = ρ ^ 27 ∧
+      ((2 : ℝ) ^ 27 - (3 : ℝ) ^ 17) / ((27 : ℝ) * (2 : ℝ) ^ 26) < 2 - ρ ∧
+      2 - ρ ≤ (6 * ((2 : ℝ) ^ 27 - (3 : ℝ) ^ 17)) / ((3 * (27 : ℝ) - 2 * (17 : ℝ)) * (3 : ℝ) ^ 17) := by
+  refine ⟨rfl, by decide, ?_⟩
+  obtain ⟨ρ, hρ, hroot⟩ := exists_perron_cycle_root_Ioo_one_two 17 27 (by decide) (by decide) (by decide)
+  exact ⟨ρ, hρ, hroot, perron_cycle_root_two_sided_sandwich 17 27 (by decide) (by decide) (by decide) hρ.1 hρ.2 hroot⟩
+
 end CollatzAnalytic.EffectiveMultiTermSUnit

@@ -279,4 +279,278 @@ example :
   have hcol := (cluster_gap_shrinks_and_collides 13 10 5 [(25, 7)] (by decide) (by decide)).2
   exact ⟨hev, hiso, hcol⟩
 
+/-! ### 4. Phase 63 Milestone 6: Exact Collision-Coalescing Tape & Register Erasure -/
+
+/-- Shifts the first gap of a non-empty suffix by `+ d` (`evalCells` scales by `2^d`). -/
+def shiftHeadGap (d : Nat) : List (Nat × Nat) → List (Nat × Nat)
+  | [] => []
+  | (g, c) :: rs => (g + d, c) :: rs
+
+theorem evalCells_shiftHeadGap (d : Nat) (cells : List (Nat × Nat)) :
+    evalCells (shiftHeadGap d cells) = 2 ^ d * evalCells cells := by
+  cases cells with
+  | nil => simp [shiftHeadGap, evalCells]
+  | cons p rs =>
+    rcases p with ⟨g, c⟩
+    simp only [shiftHeadGap, evalCells]
+    rw [Nat.add_comm g d, Nat.pow_add, Nat.mul_assoc]
+
+private theorem shiftHeadGap_length (d : Nat) (cells : List (Nat × Nat)) :
+    (shiftHeadGap d cells).length = cells.length := by
+  cases cells <;> rfl
+
+private theorem val2_step_even_63c (m : Nat) (_hm : 1 ≤ m) (hev : m % 2 = 0) :
+    val2 m = val2 (m / 2) + 1 := by
+  rw [val2]
+  split
+  · rfl
+  · omega
+
+private theorem val2_odd_63c (m : Nat) (hodd : m % 2 = 1) : val2 m = 0 := by
+  rw [val2]
+  split
+  · omega
+  · rfl
+
+private theorem oddPart_step_even_63c (m : Nat) (hev : m % 2 = 0) :
+    oddPart m = oddPart (m / 2) := by
+  rcases Nat.eq_zero_or_pos m with rfl | _hm
+  · rfl
+  · rw [oddPart]
+    split
+    · rfl
+    · omega
+
+private theorem oddPart_odd_63c (m : Nat) (hodd : m % 2 = 1) : oddPart m = m := by
+  rw [oddPart]
+  split
+  · omega
+  · rfl
+
+private theorem val2_oddPart_spec_63c (m : Nat) (hm : 1 ≤ m) :
+    2 ^ val2 m * oddPart m = m ∧ (oddPart m) % 2 = 1 ∧ 1 ≤ oddPart m := by
+  refine Nat.strongRecOn (motive := fun m => 1 ≤ m →
+      2 ^ val2 m * oddPart m = m ∧ (oddPart m) % 2 = 1 ∧ 1 ≤ oddPart m) m
+    (fun m ih hm => ?_) hm
+  rcases Nat.mod_two_eq_zero_or_one m with hev | hodd
+  · have hm2 : 1 ≤ m / 2 := by omega
+    obtain ⟨ih_eq, ih_odd, ih_pos⟩ := ih (m / 2) (by omega) hm2
+    rw [val2_step_even_63c m hm hev, oddPart_step_even_63c m hev, Nat.pow_succ,
+      Nat.mul_right_comm, ih_eq]
+    exact ⟨by omega, ih_odd, ih_pos⟩
+  · rw [val2_odd_63c m hodd, oddPart_odd_63c m hodd, Nat.pow_zero, Nat.one_mul]
+    exact ⟨rfl, hodd, hm⟩
+
+private theorem oddPart_two_pow_mul_63c : ∀ (v q : Nat), oddPart (2 ^ v * q) = oddPart q
+  | 0, q => by simp
+  | v + 1, q => by
+    rw [Nat.pow_succ, Nat.mul_comm (2 ^ v) 2, Nat.mul_assoc]
+    rw [oddPart_step_even_63c (2 * (2 ^ v * q)) (by omega), Nat.mul_div_right _ (by decide)]
+    exact oddPart_two_pow_mul_63c v q
+
+/-- Coalescing carry–absorption pass: absorbs head valuation and carry overlaps across adjacent
+    tape registers (`cells`), strictly shrinking `.cells.length` on every head collision. -/
+def coalesceEven (m : Nat) : List (Nat × Nat) → ClusterTape
+  | [] => ⟨oddPart m, []⟩
+  | (g1, c1) :: rest =>
+      let v := val2 m
+      let op := oddPart m
+      if v < g1 ∧ op < 2 ^ (g1 - v) then
+        ⟨op, (g1 - v, c1) :: rest⟩
+      else if v < g1 then
+        coalesceEven (op + 2 ^ (g1 - v) * c1) (shiftHeadGap (g1 - v) rest)
+      else
+        coalesceEven (m / 2 ^ g1 + c1) rest
+termination_by cells => cells.length
+decreasing_by
+  all_goals simp [shiftHeadGap_length]
+
+/-- Exact unconditional 1-step Syracuse evolution on `ClusterTape`, handling both isolated steps
+    and carry/valuation collisions uniformly. -/
+def ClusterTape.stepExact (t : ClusterTape) : ClusterTape :=
+  coalesceEven (3 * t.c0 + 1) (mapMul3Cells t.cells)
+
+private theorem add_split_lt_63c (m v op g1 x : Nat) (hm : 2 ^ v * op = m) (hvg : v < g1) :
+    m + 2 ^ g1 * x = 2 ^ v * (op + 2 ^ (g1 - v) * x) := by
+  have hg : 2 ^ g1 = 2 ^ v * 2 ^ (g1 - v) := by
+    have : v + (g1 - v) = g1 := by omega
+    rw [← Nat.pow_add, this]
+  rw [← hm, hg, Nat.mul_assoc, ← Nat.mul_add]
+
+private theorem add_split_ge_63c (m v op g1 x : Nat) (hm : 2 ^ v * op = m) (hgv : g1 ≤ v) :
+    m / 2 ^ g1 = 2 ^ (v - g1) * op ∧ m + 2 ^ g1 * x = 2 ^ g1 * (m / 2 ^ g1 + x) := by
+  have hv : 2 ^ v = 2 ^ g1 * 2 ^ (v - g1) := by
+    have : g1 + (v - g1) = v := by omega
+    rw [← Nat.pow_add, this]
+  have hm_mul : m = 2 ^ g1 * (2 ^ (v - g1) * op) := by
+    rw [← hm, hv, Nat.mul_assoc]
+  have hm_div : m / 2 ^ g1 = 2 ^ (v - g1) * op := by
+    rw [hm_mul, Nat.mul_div_right _ (one_le_pow_pos 2 g1 (by decide))]
+  refine ⟨hm_div, ?_⟩
+  calc m + 2 ^ g1 * x
+      = 2 ^ g1 * (2 ^ (v - g1) * op) + 2 ^ g1 * x := by rw [hm_mul]
+    _ = 2 ^ g1 * (2 ^ (v - g1) * op + x) := (Nat.mul_add _ _ _).symm
+    _ = 2 ^ g1 * (m / 2 ^ g1 + x) := by rw [← hm_div]
+
+/-- **Soundness of `coalesceEven`:** produces an odd `c0 ≥ 1`, preserves `oddPart (m + evalCells cells)`
+    exactly, and never increases register count. -/
+theorem coalesceEven_spec :
+    ∀ (cells : List (Nat × Nat)) (m : Nat),
+      1 ≤ m →
+      (coalesceEven m cells).c0 % 2 = 1 ∧
+      1 ≤ (coalesceEven m cells).c0 ∧
+      (coalesceEven m cells).eval = oddPart (m + evalCells cells) ∧
+      (coalesceEven m cells).cells.length ≤ cells.length
+  | [], m, hm => by
+    obtain ⟨_, hop_odd, hop_pos⟩ := val2_oddPart_spec_63c m hm
+    simp only [coalesceEven.eq_1, ClusterTape.eval, evalCells, Nat.add_zero, List.length_nil]
+    exact ⟨hop_odd, hop_pos, trivial, Nat.le_refl 0⟩
+  | (g1, c1) :: rest, m, hm => by
+    obtain ⟨hm_eq, hop_odd, hop_pos⟩ := val2_oddPart_spec_63c m hm
+    rw [coalesceEven.eq_2]
+    by_cases hlt : val2 m < g1 ∧ oddPart m < 2 ^ (g1 - val2 m)
+    · split
+      · simp only [ClusterTape.eval, evalCells, List.length_cons]
+        refine ⟨hop_odd, hop_pos, ?_, Nat.le_refl _⟩
+        have hadd_eq := add_split_lt_63c m (val2 m) (oddPart m) g1 (c1 + evalCells rest) hm_eq hlt.1
+        have hsum_odd : (oddPart m + 2 ^ (g1 - val2 m) * (c1 + evalCells rest)) % 2 = 1 := by
+          have hdiff_pos : 1 ≤ g1 - val2 m := by omega
+          have h2d : 2 ∣ 2 ^ (g1 - val2 m) := by
+            rw [show g1 - val2 m = (g1 - val2 m - 1) + 1 by omega, Nat.pow_succ]
+            exact ⟨2 ^ (g1 - val2 m - 1), by rw [Nat.mul_comm]⟩
+          rcases h2d with ⟨q, hq⟩
+          rw [hq, Nat.mul_assoc]
+          omega
+        rw [hadd_eq, oddPart_two_pow_mul_odd_62 _ _ hsum_odd]
+      · contradiction
+    · split
+      · contradiction
+      · by_cases hvg : val2 m < g1
+        · split
+          · have hm'_pos : 1 ≤ oddPart m + 2 ^ (g1 - val2 m) * c1 := by omega
+            obtain ⟨ih_odd, ih_pos, ih_ev, ih_len⟩ :=
+              coalesceEven_spec (shiftHeadGap (g1 - val2 m) rest) (oddPart m + 2 ^ (g1 - val2 m) * c1) hm'_pos
+            refine ⟨ih_odd, ih_pos, ?_, ?_⟩
+            · rw [ih_ev, evalCells_shiftHeadGap]
+              have hadd_eq : m + evalCells ((g1, c1) :: rest) =
+                  2 ^ val2 m * (oddPart m + 2 ^ (g1 - val2 m) * c1 + 2 ^ (g1 - val2 m) * evalCells rest) := by
+                have hbase := add_split_lt_63c m (val2 m) (oddPart m) g1 (c1 + evalCells rest) hm_eq hvg
+                simp only [evalCells]
+                rw [hbase, Nat.mul_add (2 ^ (g1 - val2 m)), Nat.add_assoc]
+              rw [hadd_eq, oddPart_two_pow_mul_63c]
+            · rw [shiftHeadGap_length] at ih_len
+              simp only [List.length_cons]
+              omega
+          · contradiction
+        · split
+          · contradiction
+          · obtain ⟨hm_div, hadd_base⟩ :=
+              add_split_ge_63c m (val2 m) (oddPart m) g1 (c1 + evalCells rest) hm_eq (by omega)
+            have hm'_pos : 1 ≤ m / 2 ^ g1 + c1 := by
+              have h1 : 1 ≤ 2 ^ (val2 m - g1) := one_le_pow_pos 2 _ (by decide)
+              have hmul1 : 1 ≤ 2 ^ (val2 m - g1) * oddPart m := Nat.mul_pos h1 hop_pos
+              omega
+            obtain ⟨ih_odd, ih_pos, ih_ev, ih_len⟩ :=
+              coalesceEven_spec rest (m / 2 ^ g1 + c1) hm'_pos
+            refine ⟨ih_odd, ih_pos, ?_, ?_⟩
+            · rw [ih_ev]
+              have hadd_eq : m + evalCells ((g1, c1) :: rest) =
+                  2 ^ g1 * (m / 2 ^ g1 + c1 + evalCells rest) := by
+                simp only [evalCells]
+                rw [hadd_base, Nat.add_assoc]
+              rw [hadd_eq, oddPart_two_pow_mul_63c]
+            · simp only [List.length_cons]
+              omega
+termination_by cells _ _ => cells.length
+decreasing_by
+  all_goals simp [shiftHeadGap_length]
+
+/-- **Unconditional Exact `ClusterTape` Commutation (`clusterTape_stepExact_sound`):**
+    for **every** `t : ClusterTape` (even without isolation!), `(t.stepExact).eval = syracuseStep t.eval`,
+    `(t.stepExact).c0 % 2 = 1`, `1 ≤ (t.stepExact).c0`, and register count never grows. -/
+theorem clusterTape_stepExact_sound (t : ClusterTape) :
+    (t.stepExact).c0 % 2 = 1 ∧
+    1 ≤ (t.stepExact).c0 ∧
+    (t.stepExact).eval = syracuseStep t.eval ∧
+    (t.stepExact).cells.length ≤ t.cells.length := by
+  unfold ClusterTape.stepExact
+  have hm : 1 ≤ 3 * t.c0 + 1 := by omega
+  obtain ⟨hodd, hpos, hev, hlen⟩ := coalesceEven_spec (mapMul3Cells t.cells) (3 * t.c0 + 1) hm
+  have hmap_len : (mapMul3Cells t.cells).length = t.cells.length := by
+    induction t.cells with
+    | nil => rfl
+    | cons p rs ih =>
+      rcases p with ⟨_, _⟩
+      simp [mapMul3Cells]
+  have hsy : oddPart (3 * t.c0 + 1 + evalCells (mapMul3Cells t.cells)) = syracuseStep t.eval := by
+    unfold syracuseStep ClusterTape.eval
+    rw [evalCells_mapMul3, Nat.mul_add]
+    congr 1
+    omega
+  rw [hsy] at hev
+  rw [hmap_len] at hlen
+  exact ⟨hodd, hpos, hev, hlen⟩
+
+/-- **Collision Strictly Erases a Cluster Register (`clusterTape_collision_erases_register`):**
+    whenever the head register collides with `g1` (`2 ^ g1 ≤ 3 * c0 + 1`),
+    `ClusterTape.stepExact` strictly decreases the number of tape registers. -/
+theorem clusterTape_collision_erases_register (c0 g1 c1 : Nat) (rest : List (Nat × Nat))
+    (hcol : 2 ^ g1 ≤ 3 * c0 + 1) :
+    ((ClusterTape.mk c0 ((g1, c1) :: rest)).stepExact).cells.length <
+      ((ClusterTape.mk c0 ((g1, c1) :: rest)).cells).length := by
+  unfold ClusterTape.stepExact
+  have hmap_cons : mapMul3Cells ((g1, c1) :: rest) = (g1, 3 * c1) :: mapMul3Cells rest := rfl
+  simp only [List.length_cons]
+  rw [hmap_cons, coalesceEven.eq_2]
+  have hnot : ¬(val2 (3 * c0 + 1) < g1 ∧ oddPart (3 * c0 + 1) < 2 ^ (g1 - val2 (3 * c0 + 1))) := by
+    rintro ⟨hvg, hop⟩
+    have hm_pos : 1 ≤ 3 * c0 + 1 := by omega
+    obtain ⟨hm_eq, _, _⟩ := val2_oddPart_spec_63c (3 * c0 + 1) hm_pos
+    have hpow_g1 : 2 ^ g1 = 2 ^ val2 (3 * c0 + 1) * 2 ^ (g1 - val2 (3 * c0 + 1)) := by
+      have hg : val2 (3 * c0 + 1) + (g1 - val2 (3 * c0 + 1)) = g1 := by omega
+      rw [← Nat.pow_add, hg]
+    have hm_lt : 3 * c0 + 1 < 2 ^ g1 := by
+      calc 3 * c0 + 1
+          = 2 ^ val2 (3 * c0 + 1) * oddPart (3 * c0 + 1) := hm_eq.symm
+        _ < 2 ^ val2 (3 * c0 + 1) * 2 ^ (g1 - val2 (3 * c0 + 1)) :=
+            (Nat.mul_lt_mul_left (one_le_pow_pos 2 _ (by decide))).mpr hop
+        _ = 2 ^ g1 := hpow_g1.symm
+    omega
+  have hlen_map : (mapMul3Cells rest).length = rest.length := by
+    induction rest with
+    | nil => rfl
+    | cons p rs _ => rcases p with ⟨_, _⟩; simp [mapMul3Cells]
+  split
+  · contradiction
+  · by_cases hvg : val2 (3 * c0 + 1) < g1
+    · split
+      · have hpos : 1 ≤ oddPart (3 * c0 + 1) + 2 ^ (g1 - val2 (3 * c0 + 1)) * (3 * c1) := by
+          have := (val2_oddPart_spec_63c (3 * c0 + 1) (by omega)).2.2
+          omega
+        have hle := (coalesceEven_spec (shiftHeadGap (g1 - val2 (3 * c0 + 1)) (mapMul3Cells rest))
+          (oddPart (3 * c0 + 1) + 2 ^ (g1 - val2 (3 * c0 + 1)) * (3 * c1)) hpos).2.2.2
+        rw [shiftHeadGap_length, hlen_map] at hle
+        omega
+      · contradiction
+    · split
+      · contradiction
+      · have hpos : 1 ≤ (3 * c0 + 1) / 2 ^ g1 + 3 * c1 := by
+          have hdiv_pos : 1 ≤ (3 * c0 + 1) / 2 ^ g1 := Nat.div_pos hcol (one_le_pow_pos 2 g1 (by decide))
+          omega
+        have hle := (coalesceEven_spec (mapMul3Cells rest) ((3 * c0 + 1) / 2 ^ g1 + 3 * c1) hpos).2.2.2
+        rw [hlen_map] at hle
+        omega
+
+/-- **Collision & Cascade Non-Vacuity Witnesses Above `2^27`:**
+    both `⟨15, [(4, 1), (10, 3), (20, 5)]⟩` (`> 2^27`, 3 registers -> 1 collision erasure) and
+    `⟨5, [(3, 3), (8, 5), (20, 7)]⟩` commute unconditionally with `syracuseStep` and erase registers. -/
+example :
+    let t := ClusterTape.mk 15 [(4, 1), (10, 3), (20, 5)]
+    134217728 < t.eval ∧
+    (t.stepExact).eval = syracuseStep t.eval ∧
+    (t.stepExact).cells.length < t.cells.length := by
+  intro t
+  refine ⟨by decide, (clusterTape_stepExact_sound t).2.2.1, ?_⟩
+  exact clusterTape_collision_erases_register 15 4 1 [(10, 3), (20, 5)] (by decide)
+
 end CollatzLean

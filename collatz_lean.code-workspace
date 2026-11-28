@@ -3,14 +3,6 @@
 		{
 			"name": "CollatzLean (Core)",
 			"path": "."
-		},
-		{
-			"name": "CollatzAnalytic",
-			"path": "CollatzAnalytic"
-		},
-		{
-			"name": "CollatzSynthesis",
-			"path": "CollatzSynthesis"
 		}
 	],
 	"settings": {

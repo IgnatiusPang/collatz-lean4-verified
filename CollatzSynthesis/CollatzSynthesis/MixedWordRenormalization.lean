@@ -333,5 +333,241 @@ example :
   rw [hA] at hwang hfloor
   exact ⟨by decide, hwang, hfloor (by decide)⟩
 
+/-! ### 5. Phase 63 Milestone 2: Slack-Free Unweighted Conservation & Hasse Moment (`X = 1`) -/
+
+/-- **1-Step Slack-Free Popcount–Carry Balance (`odd_collatz_exact_carry_popcount_balance`):**
+    evaluating `binPoly_odd_collatz_bk` at `X = 1` gives exact equality
+    `popcount (3 * n + 1) + syracuseCarries n = 2 * popcount n + 1`. -/
+theorem odd_collatz_exact_carry_popcount_balance (n : ℕ) :
+    popcount (3 * n + 1) + syracuseCarries n = 2 * popcount n + 1 := by
+  have hpoly : (Polynomial.X + 1) * binPoly n + 1 - binPoly (3 * n + 1) =
+      (2 - Polynomial.X) * bkCarryPoly n := by
+    simpa [bkOddRaw] using bkOddRaw_sub_binPoly_eq_eisenstein n
+  have hev := congrArg (Polynomial.eval (1 : ℤ)) hpoly
+  simp only [Polynomial.eval_sub, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X,
+    Polynomial.eval_one, Polynomial.eval_ofNat, eval_one_binPoly, eval_one_bkCarryPoly] at hev
+  omega
+
+/-- **Even Halving Popcount Invariance (`even_collatz_popcount_eq`):**
+    for every `m m'` with `2 * m' = m`, `popcount m = popcount m'`. -/
+theorem even_collatz_popcount_eq {m m' : ℕ} (h : 2 * m' = m) : popcount m = popcount m' := by
+  rw [← h, popcount_mul_two]
+
+private theorem eval_one_binPoly_odd_step_63 {m m' : ℕ} (h : 2 * m' = 3 * m + 1) :
+    popcount m' + syracuseCarries m = 2 * popcount m + 1 := by
+  have hp : popcount (3 * m + 1) = popcount m' := by
+    rw [← h, popcount_mul_two]
+  rw [← hp]
+  exact odd_collatz_exact_carry_popcount_balance m
+
+/-- **All-Word Exact Slack-Free Carry Conservation (`mixed_word_exact_unweighted_carry_conservation`):**
+    along **every** mixed `H`-step `IsCollatzStep` word `(w, x)` with `A = onesTotal H w` odd steps,
+    `unweightedBkCarrySum H w x + popcount (x H) = popcount (x 0) + A + ∑_{t < H, w t} popcount (x t)`,
+    completely eliminating the `2^(A-1)` exponential dilution factor. -/
+theorem mixed_word_exact_unweighted_carry_conservation (H : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (h_step : ∀ t < H, IsCollatzStep (w t) (x t) (x (t + 1))) :
+    unweightedBkCarrySum H w x + popcount (x H) =
+      popcount (x 0) + onesTotal H w +
+        ∑ t ∈ Finset.range H, if w t then popcount (x t) else 0 := by
+  induction H with
+  | zero =>
+    simp [unweightedBkCarrySum, onesTotal]
+  | succ t ih =>
+    have ih' := ih fun s hs => h_step s (Nat.lt_succ_of_lt hs)
+    have hst := h_step t (Nat.lt_succ_self t)
+    unfold unweightedBkCarrySum at ih' ⊢
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, onesTotal_succ]
+    cases hwt : w t
+    · rw [hwt] at hst
+      simp only [IsCollatzStep, Bool.false_eq_true, ↓reduceIte] at hst
+      simp only [Bool.false_eq_true, ↓reduceIte, add_zero]
+      have hev := even_collatz_popcount_eq hst.2
+      omega
+    · rw [hwt] at hst
+      simp only [IsCollatzStep, ↓reduceIte] at hst ⊢
+      have hbal := eval_one_binPoly_odd_step_63 hst.2
+      omega
+
+/-- **Closed-Cycle Exact Carry Conservation (`closed_cycle_exact_unweighted_carry_conservation`):**
+    whenever `x S = x 0`, total unweighted carries satisfy
+    `unweightedBkCarrySum S w x = onesTotal S w + ∑_{t < S, w t} popcount (x t)`. -/
+theorem closed_cycle_exact_unweighted_carry_conservation (S : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (hcyc : x S = x 0) (h_step : ∀ t < S, IsCollatzStep (w t) (x t) (x (t + 1))) :
+    unweightedBkCarrySum S w x =
+      onesTotal S w + ∑ t ∈ Finset.range S, if w t then popcount (x t) else 0 := by
+  have h := mixed_word_exact_unweighted_carry_conservation S w x h_step
+  rw [hcyc] at h
+  omega
+
+/-- Binary Hasse first bit-moment `∑_j j * bit_j(n)`. -/
+def bitMoment (n : ℕ) : ℕ :=
+  if _hn : n = 0 then 0 else bitMoment (n / 2) + popcount (n / 2)
+termination_by n
+decreasing_by omega
+
+@[simp]
+theorem bitMoment_zero : bitMoment 0 = 0 := by
+  rw [bitMoment]; simp
+
+theorem bitMoment_two_mul (n : ℕ) : bitMoment (2 * n) = bitMoment n + popcount n := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [popcount_zero]
+  · rw [bitMoment]
+    have hne : 2 * n ≠ 0 := by omega
+    have hdiv : 2 * n / 2 = n := by omega
+    simp [hne, hdiv]
+
+theorem bitMoment_two_mul_add_one (n : ℕ) :
+    bitMoment (2 * n + 1) = bitMoment n + popcount n := by
+  rw [bitMoment]
+  have hdiv : (2 * n + 1) / 2 = n := by omega
+  simp [hdiv]
+
+theorem derivative_eval_one_binPoly (n : ℕ) :
+    (Polynomial.derivative (binPoly n)).eval 1 = (bitMoment n : ℤ) := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp
+    · have hm : n / 2 < n := Nat.div_lt_self hn (by decide)
+      have hdiv_eq : 2 * (n / 2) + n % 2 = n := by omega
+      have hpoly : binPoly n = Polynomial.C ((n % 2 : ℕ) : ℤ) + Polynomial.X * binPoly (n / 2) :=
+        binPoly_step hn
+      rw [hpoly, map_add, Polynomial.derivative_C, zero_add, Polynomial.derivative_mul,
+        Polynomial.derivative_X, one_mul, Polynomial.eval_add, Polynomial.eval_mul,
+        Polynomial.eval_X, one_mul, eval_one_binPoly, ih (n / 2) hm]
+      conv_rhs => rw [← hdiv_eq]
+      rcases Nat.mod_two_eq_zero_or_one n with hm0 | hm1
+      · rw [hm0, add_zero, bitMoment_two_mul]; push_cast; ring
+      · rw [hm1, bitMoment_two_mul_add_one]; push_cast; ring
+
+/-- **All-Word Hasse First-Derivative Bit-Moment Identity (`mixed_word_bk_first_derivative_moment`):**
+    differentiating `mixed_word_bk_renormalization` at `X = 1` relates the bit-moment flux between
+    `x 0` and `x H` to `(wordCPolyX1 H w)'(1)` and `(mixedBkCarryPoly H w x)'(1) - C_w(1)`. -/
+theorem mixed_word_bk_first_derivative_moment (H : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (h_step : ∀ t < H, IsCollatzStep (w t) (x t) (x (t + 1))) :
+    (onesTotal H w : ℤ) * (2 : ℤ) ^ (onesTotal H w - 1) * (popcount (x 0) : ℤ) +
+        (2 : ℤ) ^ onesTotal H w * (bitMoment (x 0) : ℤ) +
+        (Polynomial.derivative (wordCPolyX1 H w)).eval 1 -
+        ((H : ℤ) * (popcount (x H) : ℤ) + (bitMoment (x H) : ℤ)) =
+      (Polynomial.derivative (mixedBkCarryPoly H w x)).eval 1 -
+        (mixedBkCarryPoly H w x).eval 1 := by
+  have hid := mixed_word_bk_renormalization H w x h_step
+  have hder := congrArg (fun P : Polynomial ℤ => (Polynomial.derivative P).eval 1) hid
+  have hderL :
+      (Polynomial.derivative ((Polynomial.X + 1) ^ onesTotal H w)).eval 1 =
+        (onesTotal H w : ℤ) * (2 : ℤ) ^ (onesTotal H w - 1) := by
+    rw [Polynomial.derivative_pow, Polynomial.derivative_add, Polynomial.derivative_X,
+      Polynomial.derivative_one, add_zero, mul_one]
+    simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_add, Polynomial.eval_X,
+      Polynomial.eval_one]
+    norm_num
+  have hderX :
+      (Polynomial.derivative ((Polynomial.X : Polynomial ℤ) ^ H)).eval 1 = (H : ℤ) := by
+    rw [Polynomial.derivative_X_pow]
+    simp
+  simp only [map_sub, map_add, Polynomial.derivative_mul, Polynomial.derivative_ofNat,
+    Polynomial.derivative_X, Polynomial.eval_sub, Polynomial.eval_add,
+    Polynomial.eval_mul, Polynomial.eval_zero, Polynomial.eval_one,
+    hderL, hderX, eval_one_binPoly, derivative_eval_one_binPoly] at hder
+  have hval1 : ((1 : ℤ) + 1) ^ onesTotal H w = (2 : ℤ) ^ onesTotal H w := by ring
+  have hval2 : ((2 : ℤ) - 1) = 1 := by ring
+  simp only [Polynomial.eval_pow, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_one,
+    Polynomial.eval_ofNat, one_pow, one_mul, hval1, hval2] at hder
+  linarith
+
+/-- **Slack-Free & Moment Non-Vacuity Witness Above `2^27`:**
+    at `x_mixed4 0 = 134,217,755 > 2^27` (`H = 4`, `A = 3`), both the exact slack-free
+    conservation identity and the Hasse `X = 1` first-derivative bit-moment identity hold. -/
+example :
+    134217728 < x_mixed4 0 ∧
+    (unweightedBkCarrySum 4 w_mixed4 x_mixed4 + popcount (x_mixed4 4) =
+      popcount (x_mixed4 0) + onesTotal 4 w_mixed4 +
+        ∑ t ∈ Finset.range 4, if w_mixed4 t then popcount (x_mixed4 t) else 0) ∧
+    ((onesTotal 4 w_mixed4 : ℤ) * (2 : ℤ) ^ (onesTotal 4 w_mixed4 - 1) * (popcount (x_mixed4 0) : ℤ) +
+        (2 : ℤ) ^ onesTotal 4 w_mixed4 * (bitMoment (x_mixed4 0) : ℤ) +
+        (Polynomial.derivative (wordCPolyX1 4 w_mixed4)).eval 1 -
+        ((4 : ℤ) * (popcount (x_mixed4 4) : ℤ) + (bitMoment (x_mixed4 4) : ℤ)) =
+      (Polynomial.derivative (mixedBkCarryPoly 4 w_mixed4 x_mixed4)).eval 1 -
+        (mixedBkCarryPoly 4 w_mixed4 x_mixed4).eval 1) := by
+  have hstep : ∀ t < 4, IsCollatzStep (w_mixed4 t) (x_mixed4 t) (x_mixed4 (t + 1)) := by
+    intro t ht
+    interval_cases t <;> simp [IsCollatzStep, w_mixed4, x_mixed4] <;> decide
+  exact ⟨by decide,
+    mixed_word_exact_unweighted_carry_conservation 4 w_mixed4 x_mixed4 hstep,
+    mixed_word_bk_first_derivative_moment 4 w_mixed4 x_mixed4 hstep⟩
+
+/-- **Perron Resonant Closed-Cycle Carry Lower Bound (`closed_cycle_perron_resonant_carry_lower_bound`):**
+    combining `closed_cycle_perron_carry_pos` with the two-sided Perron–Golden sandwich
+    `perron_cycle_root_two_sided_sandwich` (`2 - ρ ≤ 6 * D / ((3*S - 2*A) * 3^A)`) proves an
+    explicit polynomial carry lower bound along any non-trivial `S`-periodic cycle, and pairs
+    with `perron_cycle_root_rhin_kappa14_repulsion` for `11801 ≤ A`. -/
+theorem closed_cycle_perron_resonant_carry_lower_bound (S : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (hcyc : x S = x 0) (h_step : ∀ t < S, IsCollatzStep (w t) (x t) (x (t + 1)))
+    (hA : 1 ≤ onesTotal S w) (hS : 2 ≤ S) (hratio : 3 ^ onesTotal S w < 2 ^ S) :
+    ∃ ρ ∈ Set.Ioo (1 : ℝ) 2,
+      (ρ + 1) ^ (onesTotal S w) = ρ ^ S ∧
+      ((2 : ℝ) ^ S - (3 : ℝ) ^ onesTotal S w) / ((S : ℝ) * (2 : ℝ) ^ (S - 1)) < 2 - ρ ∧
+      2 - ρ ≤ (6 * ((2 : ℝ) ^ S - (3 : ℝ) ^ onesTotal S w)) /
+        ((3 * (S : ℝ) - 2 * (onesTotal S w : ℝ)) * (3 : ℝ) ^ onesTotal S w) ∧
+      (wordCPolyX1 S w).eval₂ (Int.castRingHom ℝ) ρ *
+          ((3 * (S : ℝ) - 2 * (onesTotal S w : ℝ)) * (3 : ℝ) ^ onesTotal S w) ≤
+        6 * ((2 : ℝ) ^ S - (3 : ℝ) ^ onesTotal S w) *
+          (mixedBkCarryPoly S w x).eval₂ (Int.castRingHom ℝ) ρ := by
+  obtain ⟨ρ, hρ_mem, hroot, hpos, heq⟩ :=
+    closed_cycle_perron_carry_pos S w x hcyc h_step hA hS hratio
+  obtain ⟨hlo, hhi⟩ :=
+    perron_cycle_root_two_sided_sandwich (onesTotal S w) S hA hS hratio hρ_mem.1 hρ_mem.2 hroot
+  have hAS : onesTotal S w < S := by
+    by_contra hle
+    have hSA : S ≤ onesTotal S w := by omega
+    have h23 : 2 ^ onesTotal S w ≤ 3 ^ onesTotal S w := Nat.pow_le_pow_left (by decide) _
+    have h2s : 2 ^ S ≤ 2 ^ onesTotal S w := Nat.pow_le_pow_right (by decide) hSA
+    omega
+  have h3S2A_pos : (0 : ℝ) < (3 * (S : ℝ) - 2 * (onesTotal S w : ℝ)) * (3 : ℝ) ^ onesTotal S w := by
+    have hlt : (onesTotal S w : ℝ) < (S : ℝ) := by exact_mod_cast hAS
+    have h1 : (0 : ℝ) < 3 * (S : ℝ) - 2 * (onesTotal S w : ℝ) := by linarith
+    positivity
+  have h2ρ_pos : 0 < 2 - ρ := by linarith [hρ_mem.2]
+  have hC_nn : 0 ≤ (mixedBkCarryPoly S w x).eval₂ (Int.castRingHom ℝ) ρ := by
+    nlinarith
+  have hmul : (2 - ρ) * (mixedBkCarryPoly S w x).eval₂ (Int.castRingHom ℝ) ρ ≤
+      ((6 * ((2 : ℝ) ^ S - (3 : ℝ) ^ onesTotal S w)) /
+        ((3 * (S : ℝ) - 2 * (onesTotal S w : ℝ)) * (3 : ℝ) ^ onesTotal S w)) *
+        (mixedBkCarryPoly S w x).eval₂ (Int.castRingHom ℝ) ρ :=
+    mul_le_mul_of_nonneg_right hhi hC_nn
+  rw [heq] at hmul
+  have hbound :
+      (wordCPolyX1 S w).eval₂ (Int.castRingHom ℝ) ρ *
+          ((3 * (S : ℝ) - 2 * (onesTotal S w : ℝ)) * (3 : ℝ) ^ onesTotal S w) ≤
+        6 * ((2 : ℝ) ^ S - (3 : ℝ) ^ onesTotal S w) *
+          (mixedBkCarryPoly S w x).eval₂ (Int.castRingHom ℝ) ρ := by
+    rw [← le_div_iff₀ h3S2A_pos]
+    calc (wordCPolyX1 S w).eval₂ (Int.castRingHom ℝ) ρ ≤
+          (6 * ((2 : ℝ) ^ S - (3 : ℝ) ^ onesTotal S w)) /
+            ((3 * (S : ℝ) - 2 * (onesTotal S w : ℝ)) * (3 : ℝ) ^ onesTotal S w) *
+            (mixedBkCarryPoly S w x).eval₂ (Int.castRingHom ℝ) ρ := hmul
+      _ = (6 * ((2 : ℝ) ^ S - (3 : ℝ) ^ onesTotal S w) *
+            (mixedBkCarryPoly S w x).eval₂ (Int.castRingHom ℝ) ρ) /
+            ((3 * (S : ℝ) - 2 * (onesTotal S w : ℝ)) * (3 : ℝ) ^ onesTotal S w) := by
+          ring
+  exact ⟨ρ, hρ_mem, hroot, hlo, hhi, hbound⟩
+
+/-- Explicit `> 2^27` non-vacuity witness for `closed_cycle_perron_resonant_carry_lower_bound`'s
+    `(A, S) = (17, 27)` Perron sandwich paired with `(2 - ρ)` carry bridge. -/
+example : 134217728 = 2 ^ 27 ∧ 3 ^ 17 < 2 ^ 27 ∧
+    ∃ ρ ∈ Set.Ioo (1 : ℝ) 2, (ρ + 1) ^ 17 = ρ ^ 27 ∧
+      ((2 : ℝ) ^ 27 - (3 : ℝ) ^ 17) / ((27 : ℝ) * (2 : ℝ) ^ 26) < 2 - ρ := by
+  obtain ⟨h27, hrat, ρ, hmem, hroot, hlo, _⟩ :=
+    (show 134217728 = 2 ^ 27 ∧ 3 ^ 17 < 2 ^ 27 ∧
+        ∃ ρ ∈ Set.Ioo (1 : ℝ) 2, (ρ + 1) ^ 17 = ρ ^ 27 ∧
+          ((2 : ℝ) ^ 27 - (3 : ℝ) ^ 17) / ((27 : ℝ) * (2 : ℝ) ^ 26) < 2 - ρ ∧
+          2 - ρ ≤ (6 * ((2 : ℝ) ^ 27 - (3 : ℝ) ^ 17)) /
+            ((3 * (27 : ℝ) - 2 * (17 : ℝ)) * (3 : ℝ) ^ 17) from by
+      refine ⟨rfl, by decide, ?_⟩
+      obtain ⟨ρ, hmem, hroot⟩ := exists_perron_cycle_root_Ioo_one_two 17 27 (by decide) (by decide) (by decide)
+      exact ⟨ρ, hmem, hroot, perron_cycle_root_two_sided_sandwich 17 27 (by decide) (by decide) (by decide) hmem.1 hmem.2 hroot⟩)
+  exact ⟨h27, hrat, ρ, hmem, hroot, hlo⟩
+
 end
 end CollatzSynthesis

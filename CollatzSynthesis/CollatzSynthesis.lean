@@ -46,6 +46,8 @@ import CollatzSynthesis.BivariateCarryStokes
 import CollatzSynthesis.MixedWordRenormalization
 import CollatzSynthesis.RadixCorrelationEnergy
 import CollatzSynthesis.CarryWangSystemV4
+import CollatzSynthesis.SignedBivariateCarryStokes
+import CollatzSynthesis.CarryWangSystemV5
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -406,3 +408,15 @@ import CollatzSynthesis.CarryWangSystemV4
 #print axioms CollatzSynthesis.collatz_iff_carryWangSystemV4_lyapunov
 #print axioms CollatzSynthesis.collatz_iff_window_localized_or_collision_control
 #print axioms CollatzSynthesis.carry_wang_system_v4_six_objects_synthesis
+#print axioms CollatzSynthesis.signed_bivariate_carry_stokes_identity
+#print axioms CollatzSynthesis.signed_bivariate_stokes_bal23
+#print axioms CollatzSynthesis.signed_bivariate_stokes_bal32
+#print axioms CollatzSynthesis.signed_stokes_extends_unsigned
+#print axioms CollatzSynthesis.mixed_word_exact_unweighted_carry_conservation
+#print axioms CollatzSynthesis.closed_cycle_exact_unweighted_carry_conservation
+#print axioms CollatzSynthesis.mixed_word_bk_first_derivative_moment
+#print axioms CollatzSynthesis.closed_cycle_perron_resonant_carry_lower_bound
+#print axioms CollatzSynthesis.no_multi_step_joint_base2_base3_local_lyapunov_above_134m
+#print axioms CollatzSynthesis.mixed_word_base3_kummer_conservation
+#print axioms CollatzSynthesis.joint_base2_base3_closed_cycle_conservation
+#print axioms CollatzSynthesis.carry_wang_system_v5_round2_synthesis

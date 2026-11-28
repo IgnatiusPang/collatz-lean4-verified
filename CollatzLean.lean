@@ -165,6 +165,9 @@ import CollatzLean.WideTightGapPartition
 import CollatzLean.TropicalV3Cert10
 import CollatzLean.WindowLocalizedDrop
 import CollatzLean.ClusterCollisionCalculus
+import CollatzLean.TropicalV4Base
+import CollatzLean.WindowShieldedSieve16
+import CollatzLean.TropicalV4Cert11
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -913,3 +916,13 @@ import CollatzLean.ClusterCollisionCalculus
 #print axioms CollatzLean.clusterTape_isolated_step
 #print axioms CollatzLean.clusterTape_iter_isolated
 #print axioms CollatzLean.cluster_gap_shrinks_and_collides
+#print axioms CollatzLean.lsb_window_valuation_shielded_drop
+#print axioms CollatzLean.window_shielded_sieve16_density
+#print axioms CollatzLean.window_shielded_sieve16_universal_sound
+#print axioms CollatzLean.tropicalV3Pot_fails_k8_on_201334303_and_drops_k9
+#print axioms CollatzLean.tropicalV3Pot_fails_k11_on_218104767_and_drops_k12
+#print axioms CollatzLean.certifyV3Drop9_sound
+#print axioms CollatzLean.odd_gt_134m_popcount_eq_eleven_tropicalV4_drop
+#print axioms CollatzLean.coalesceEven_spec
+#print axioms CollatzLean.clusterTape_stepExact_sound
+#print axioms CollatzLean.clusterTape_collision_erases_register

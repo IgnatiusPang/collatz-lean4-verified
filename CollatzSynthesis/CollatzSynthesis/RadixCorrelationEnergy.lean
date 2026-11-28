@@ -412,5 +412,404 @@ theorem no_one_step_joint_base2_base3_local_lyapunov_above_134m
   rw [← b27_weighted_delta_sum_eq g w] at hrhs_nn
   linarith
 
+/-! ### 4. Phase 63 Milestone 4: Barrier `B-28` (`k = 1..4`) & Joint `(2, 3)` Closed-Cycle Conservation -/
+
+private theorem syracuseStep_eq_of_two_pow_mul_63 {v s t : ℕ} (ht_odd : t % 2 = 1)
+    (heq : 2 ^ v * t = 3 * s + 1) : syracuseStep s = t := by
+  unfold syracuseStep
+  rw [← heq, oddPart_two_pow_mul_odd_62 v t ht_odd]
+
+private lemma eight_seed_linear_farkas_barrier (k : ℕ)
+    (seeds targets : Fin 8 → ℕ) (weights : Fin 8 → ℝ)
+    (hwpos : ∀ i : Fin 8, 0 < weights i)
+    (hst : ∀ i : Fin 8,
+      134217728 < seeds i ∧ seeds i % 2 = 1 ∧ seeds i < targets i ∧
+      iterSyracuse k (seeds i) = targets i)
+    (hzero : ∀ j : Fin 14,
+      ∑ i : Fin 8, weights i * ((jointRadixFeat14 (targets i) j : ℝ) -
+        (jointRadixFeat14 (seeds i) j : ℝ)) = 0)
+    (g : ℕ → ℝ) (hg : Monotone g) (w : Fin 14 → ℝ) :
+    ∃ n : ℕ, 134217728 < n ∧ n % 2 = 1 ∧
+      jointBase2Base3LinearPot g w n ≤ jointBase2Base3LinearPot g w (iterSyracuse k n) := by
+  by_contra hnone
+  have hlt : ∀ n : ℕ, 134217728 < n → n % 2 = 1 →
+      jointBase2Base3LinearPot g w (iterSyracuse k n) < jointBase2Base3LinearPot g w n :=
+    fun n hn ho => lt_of_not_ge (fun h => hnone ⟨n, hn, ho, h⟩)
+  have hdecomp :
+      (∑ i : Fin 8,
+        weights i *
+          (jointBase2Base3LinearPot g w (targets i) -
+            jointBase2Base3LinearPot g w (seeds i))) =
+      ∑ i : Fin 8, weights i * (g (targets i) - g (seeds i)) := by
+    unfold jointBase2Base3LinearPot
+    have hterm : ∀ i : Fin 8,
+        weights i *
+          ((g (targets i) + ∑ j : Fin 14, w j * (jointRadixFeat14 (targets i) j : ℝ)) -
+           (g (seeds i) + ∑ j : Fin 14, w j * (jointRadixFeat14 (seeds i) j : ℝ))) =
+        weights i * (g (targets i) - g (seeds i)) +
+          ∑ j : Fin 14, w j *
+            (weights i * ((jointRadixFeat14 (targets i) j : ℝ) -
+              (jointRadixFeat14 (seeds i) j : ℝ))) := by
+      intro i
+      rw [add_sub_add_comm, mul_add, ← Finset.sum_sub_distrib, Finset.mul_sum]
+      congr 1
+      refine Finset.sum_congr rfl fun j _ => ?_
+      ring
+    simp_rw [hterm, Finset.sum_add_distrib]
+    have hswap :
+        (∑ i : Fin 8, ∑ j : Fin 14, w j *
+          (weights i * ((jointRadixFeat14 (targets i) j : ℝ) -
+            (jointRadixFeat14 (seeds i) j : ℝ)))) = 0 := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_eq_zero fun j _ => ?_
+      rw [← Finset.mul_sum, hzero j, mul_zero]
+    rw [hswap, add_zero]
+  have hlhs_neg :
+      (∑ i : Fin 8,
+        weights i *
+          (jointBase2Base3LinearPot g w (targets i) -
+            jointBase2Base3LinearPot g w (seeds i))) < 0 := by
+    refine Finset.sum_neg ?_ ⟨⟨0, by decide⟩, Finset.mem_univ _⟩
+    intro i _
+    have hs := hst i
+    have hdrop := hlt (seeds i) hs.1 hs.2.1
+    rw [hs.2.2.2] at hdrop
+    exact mul_neg_of_pos_of_neg (hwpos i) (sub_neg.mpr hdrop)
+  have hrhs_nn : 0 ≤ ∑ i : Fin 8, weights i * (g (targets i) - g (seeds i)) := by
+    refine Finset.sum_nonneg fun i _ => ?_
+    have hs := hst i
+    exact mul_nonneg (le_of_lt (hwpos i)) (sub_nonneg.mpr (hg (le_of_lt hs.2.2.1)))
+  linarith
+
+private def b28Seeds2 : Fin 8 → ℕ
+  | 0 => 134218185 | 1 => 134218299 | 2 => 134222283 | 3 => 134222473
+  | 4 => 134224089 | 5 => 134224105 | 6 => 134224331 | 7 => 134227513
+
+private def b28Targets2 : Fin 8 → ℕ
+  | 0 => 150995459 | 1 => 150995587 | 2 => 151000069 | 3 => 151000283
+  | 4 => 151002101 | 5 => 151002119 | 6 => 151002373 | 7 => 151005953
+
+private def b28Weights2 : Fin 8 → ℝ
+  | 0 => 7 | 1 => 26 | 2 => 2 | 3 => 6 | 4 => 8 | 5 => 61 | 6 => 7 | 7 => 12
+
+private def b28Check2 : Bool :=
+  (List.finRange 14).all fun j =>
+    (7 : ℤ)  * ((jointFeatFast 150995459 j : ℤ) - jointFeatFast 134218185 j) +
+    (26 : ℤ) * ((jointFeatFast 150995587 j : ℤ) - jointFeatFast 134218299 j) +
+    (2 : ℤ)  * ((jointFeatFast 151000069 j : ℤ) - jointFeatFast 134222283 j) +
+    (6 : ℤ)  * ((jointFeatFast 151000283 j : ℤ) - jointFeatFast 134222473 j) +
+    (8 : ℤ)  * ((jointFeatFast 151002101 j : ℤ) - jointFeatFast 134224089 j) +
+    (61 : ℤ) * ((jointFeatFast 151002119 j : ℤ) - jointFeatFast 134224105 j) +
+    (7 : ℤ)  * ((jointFeatFast 151002373 j : ℤ) - jointFeatFast 134224331 j) +
+    (12 : ℤ) * ((jointFeatFast 151005953 j : ℤ) - jointFeatFast 134227513 j) == 0
+
+private theorem b28Check2_eq_true : b28Check2 = true := by decide
+
+private theorem b28Seeds2_targets : ∀ i : Fin 8,
+    134217728 < b28Seeds2 i ∧ b28Seeds2 i % 2 = 1 ∧
+    b28Seeds2 i < b28Targets2 i ∧ iterSyracuse 2 (b28Seeds2 i) = b28Targets2 i := by
+  intro i
+  fin_cases i
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep 134218185) = 150995459
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 134218185) (t := 100663639) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 100663639) (t := 150995459) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep 134218299) = 150995587
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 134218299) (t := 201327449) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 201327449) (t := 150995587) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep 134222283) = 151000069
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 134222283) (t := 201333425) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 201333425) (t := 151000069) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep 134222473) = 151000283
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 134222473) (t := 100666855) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 100666855) (t := 151000283) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep 134224089) = 151002101
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 134224089) (t := 100668067) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 100668067) (t := 151002101) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep 134224105) = 151002119
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 134224105) (t := 100668079) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 100668079) (t := 151002119) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep 134224331) = 151002373
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 134224331) (t := 201336497) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 201336497) (t := 151002373) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep 134227513) = 151005953
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 134227513) (t := 100670635) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 100670635) (t := 151005953) (by decide) (by decide)⟩
+
+private def b28Seeds3 : Fin 8 → ℕ
+  | 0 => 134228807 | 1 => 588558631 | 2 => 585343399 | 3 => 581081179
+  | 4 => 551326985 | 5 => 543920073 | 6 => 142195623 | 7 => 157284169
+
+private def b28Targets3 : Fin 8 → ℕ
+  | 0 => 226511113 | 1 => 993192691 | 2 => 987766987 | 3 => 980574491
+  | 4 => 930364289 | 5 => 917865125 | 6 => 239955115 | 7 => 265417037
+
+private def b28Weights3 : Fin 8 → ℝ
+  | 0 => 10329 | 1 => 3917 | 2 => 11859 | 3 => 15442 | 4 => 4417 | 5 => 4784 | 6 => 17612 | 7 => 30724
+
+private def b28Check3 : Bool :=
+  (List.finRange 14).all fun j =>
+    (10329 : ℤ) * ((jointFeatFast 226511113 j : ℤ) - jointFeatFast 134228807 j) +
+    (3917 : ℤ)  * ((jointFeatFast 993192691 j : ℤ) - jointFeatFast 588558631 j) +
+    (11859 : ℤ) * ((jointFeatFast 987766987 j : ℤ) - jointFeatFast 585343399 j) +
+    (15442 : ℤ) * ((jointFeatFast 980574491 j : ℤ) - jointFeatFast 581081179 j) +
+    (4417 : ℤ)  * ((jointFeatFast 930364289 j : ℤ) - jointFeatFast 551326985 j) +
+    (4784 : ℤ)  * ((jointFeatFast 917865125 j : ℤ) - jointFeatFast 543920073 j) +
+    (17612 : ℤ) * ((jointFeatFast 239955115 j : ℤ) - jointFeatFast 142195623 j) +
+    (30724 : ℤ) * ((jointFeatFast 265417037 j : ℤ) - jointFeatFast 157284169 j) == 0
+
+private theorem b28Check3_eq_true : b28Check3 = true := by decide
+
+private theorem b28Seeds3_targets : ∀ i : Fin 8,
+    134217728 < b28Seeds3 i ∧ b28Seeds3 i % 2 = 1 ∧
+    b28Seeds3 i < b28Targets3 i ∧ iterSyracuse 3 (b28Seeds3 i) = b28Targets3 i := by
+  intro i
+  fin_cases i
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep 134228807)) = 226511113
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 134228807) (t := 201343211) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 201343211) (t := 302014817) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 302014817) (t := 226511113) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep 588558631)) = 993192691
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 588558631) (t := 882837947) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 882837947) (t := 1324256921) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 1324256921) (t := 993192691) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep 585343399)) = 987766987
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 585343399) (t := 878015099) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 878015099) (t := 1317022649) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 1317022649) (t := 987766987) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep 581081179)) = 980574491
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 581081179) (t := 871621769) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 871621769) (t := 653716327) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 653716327) (t := 980574491) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep 551326985)) = 930364289
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 551326985) (t := 413495239) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 413495239) (t := 620242859) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 620242859) (t := 930364289) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep 543920073)) = 917865125
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 543920073) (t := 407940055) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 407940055) (t := 611910083) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 611910083) (t := 917865125) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep 142195623)) = 239955115
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 142195623) (t := 213293435) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 213293435) (t := 319940153) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 319940153) (t := 239955115) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep 157284169)) = 265417037
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 157284169) (t := 117963127) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 117963127) (t := 176944691) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 176944691) (t := 265417037) (by decide) (by decide)⟩
+
+private def b28Seeds4 : Fin 8 → ℕ
+  | 0 => 150063851 | 1 => 679047805 | 2 => 541911251 | 3 => 661369427
+  | 4 => 774740551 | 5 => 835134035 | 6 => 780386939 | 7 => 550953939
+
+private def b28Targets4 : Fin 8 → ℕ
+  | 0 => 189924563 | 1 => 859419881 | 2 => 685856429 | 3 => 837045683
+  | 4 => 980531011 | 5 => 1056966515 | 6 => 987677221 | 7 => 697301081
+
+private def b28Weights4 : Fin 8 → ℝ
+  | 0 => 2146 | 1 => 10370 | 2 => 3910 | 3 => 8552 | 4 => 4739 | 5 => 2294 | 6 => 5675 | 7 => 4577
+
+private def b28Check4 : Bool :=
+  (List.finRange 14).all fun j =>
+    (2146 : ℤ)  * ((jointFeatFast 189924563 j : ℤ) - jointFeatFast 150063851 j) +
+    (10370 : ℤ) * ((jointFeatFast 859419881 j : ℤ) - jointFeatFast 679047805 j) +
+    (3910 : ℤ)  * ((jointFeatFast 685856429 j : ℤ) - jointFeatFast 541911251 j) +
+    (8552 : ℤ)  * ((jointFeatFast 837045683 j : ℤ) - jointFeatFast 661369427 j) +
+    (4739 : ℤ)  * ((jointFeatFast 980531011 j : ℤ) - jointFeatFast 774740551 j) +
+    (2294 : ℤ)  * ((jointFeatFast 1056966515 j : ℤ) - jointFeatFast 835134035 j) +
+    (5675 : ℤ)  * ((jointFeatFast 987677221 j : ℤ) - jointFeatFast 780386939 j) +
+    (4577 : ℤ)  * ((jointFeatFast 697301081 j : ℤ) - jointFeatFast 550953939 j) == 0
+
+private theorem b28Check4_eq_true : b28Check4 = true := by decide
+
+private theorem b28Seeds4_targets : ∀ i : Fin 8,
+    134217728 < b28Seeds4 i ∧ b28Seeds4 i % 2 = 1 ∧
+    b28Seeds4 i < b28Targets4 i ∧ iterSyracuse 4 (b28Seeds4 i) = b28Targets4 i := by
+  intro i
+  fin_cases i
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep (syracuseStep 150063851))) = 189924563
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 150063851) (t := 225095777) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 225095777) (t := 168821833) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 168821833) (t := 126616375) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 126616375) (t := 189924563) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep (syracuseStep 679047805))) = 859419881
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 3) (s := 679047805) (t := 254642927) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 254642927) (t := 381964391) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 381964391) (t := 572946587) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 572946587) (t := 859419881) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep (syracuseStep 541911251))) = 685856429
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 541911251) (t := 812866877) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 3) (s := 812866877) (t := 304825079) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 304825079) (t := 457237619) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 457237619) (t := 685856429) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep (syracuseStep 661369427))) = 837045683
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 661369427) (t := 992054141) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 3) (s := 992054141) (t := 372020303) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 372020303) (t := 558030455) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 558030455) (t := 837045683) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep (syracuseStep 774740551))) = 980531011
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 774740551) (t := 1162110827) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 1162110827) (t := 1743166241) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 1743166241) (t := 1307374681) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 1307374681) (t := 980531011) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep (syracuseStep 835134035))) = 1056966515
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 835134035) (t := 1252701053) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 3) (s := 1252701053) (t := 469762895) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 469762895) (t := 704644343) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 704644343) (t := 1056966515) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep (syracuseStep 780386939))) = 987677221
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 780386939) (t := 1170580409) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 1170580409) (t := 877935307) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 877935307) (t := 1316902961) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 2) (s := 1316902961) (t := 987677221) (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide, by
+      change syracuseStep (syracuseStep (syracuseStep (syracuseStep 550953939))) = 697301081
+      rw [syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 550953939) (t := 826430909) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 3) (s := 826430909) (t := 309911591) (by decide) (by decide),
+          syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 309911591) (t := 464867387) (by decide) (by decide)]
+      exact syracuseStep_eq_of_two_pow_mul_63 (v := 1) (s := 464867387) (t := 697301081) (by decide) (by decide)⟩
+
+/-- **Barrier `B-28` (`no_multi_step_joint_base2_base3_local_lyapunov_above_134m`):**
+    for **every** horizon `k ∈ {1, 2, 3, 4}`, every `Monotone g : ℕ → ℝ`, and every linear
+    weight vector `w : Fin 14 → ℝ` combining all 8 binary gap features and all 6 ternary Kummer
+    features, there exists an odd `n > 134,217,728` failing strict decrease under `iterSyracuse k`:
+    `jointBase2Base3LinearPot g w n ≤ jointBase2Base3LinearPot g w (iterSyracuse k n)`. -/
+theorem no_multi_step_joint_base2_base3_local_lyapunov_above_134m
+    (k : ℕ) (hk1 : 1 ≤ k) (hk4 : k ≤ 4)
+    (g : ℕ → ℝ) (hg : Monotone g) (w : Fin 14 → ℝ) :
+    ∃ n : ℕ, 134217728 < n ∧ n % 2 = 1 ∧
+      jointBase2Base3LinearPot g w n ≤ jointBase2Base3LinearPot g w (iterSyracuse k n) := by
+  rcases (show k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 by omega) with rfl | rfl | rfl | rfl
+  · exact no_one_step_joint_base2_base3_local_lyapunov_above_134m g hg w
+  · refine eight_seed_linear_farkas_barrier 2 b28Seeds2 b28Targets2 b28Weights2 ?_ b28Seeds2_targets ?_ g hg w
+    · intro i; fin_cases i <;> norm_num [b28Weights2]
+    · intro j
+      have hchk := b28Check2_eq_true
+      unfold b28Check2 at hchk
+      rw [List.all_eq_true] at hchk
+      have hj := beq_iff_eq.mp (hchk j (List.mem_finRange j))
+      have h_eq_s : ∀ i : Fin 8, jointRadixFeat14 (b28Seeds2 i) j = jointFeatFast (b28Seeds2 i) j := by
+        intro i; fin_cases i <;> exact (jointFeatFast_eq (by decide) (by decide) j).symm
+      have h_eq_t : ∀ i : Fin 8, jointRadixFeat14 (b28Targets2 i) j = jointFeatFast (b28Targets2 i) j := by
+        intro i; fin_cases i <;> exact (jointFeatFast_eq (by decide) (by decide) j).symm
+      simp_rw [h_eq_t, h_eq_s]
+      simp only [Fin.sum_univ_eight, b28Weights2, b28Targets2, b28Seeds2]
+      exact_mod_cast hj
+  · refine eight_seed_linear_farkas_barrier 3 b28Seeds3 b28Targets3 b28Weights3 ?_ b28Seeds3_targets ?_ g hg w
+    · intro i; fin_cases i <;> norm_num [b28Weights3]
+    · intro j
+      have hchk := b28Check3_eq_true
+      unfold b28Check3 at hchk
+      rw [List.all_eq_true] at hchk
+      have hj := beq_iff_eq.mp (hchk j (List.mem_finRange j))
+      have h_eq_s : ∀ i : Fin 8, jointRadixFeat14 (b28Seeds3 i) j = jointFeatFast (b28Seeds3 i) j := by
+        intro i; fin_cases i <;> exact (jointFeatFast_eq (by decide) (by decide) j).symm
+      have h_eq_t : ∀ i : Fin 8, jointRadixFeat14 (b28Targets3 i) j = jointFeatFast (b28Targets3 i) j := by
+        intro i; fin_cases i <;> exact (jointFeatFast_eq (by decide) (by decide) j).symm
+      simp_rw [h_eq_t, h_eq_s]
+      simp only [Fin.sum_univ_eight, b28Weights3, b28Targets3, b28Seeds3]
+      exact_mod_cast hj
+  · refine eight_seed_linear_farkas_barrier 4 b28Seeds4 b28Targets4 b28Weights4 ?_ b28Seeds4_targets ?_ g hg w
+    · intro i; fin_cases i <;> norm_num [b28Weights4]
+    · intro j
+      have hchk := b28Check4_eq_true
+      unfold b28Check4 at hchk
+      rw [List.all_eq_true] at hchk
+      have hj := beq_iff_eq.mp (hchk j (List.mem_finRange j))
+      have h_eq_s : ∀ i : Fin 8, jointRadixFeat14 (b28Seeds4 i) j = jointFeatFast (b28Seeds4 i) j := by
+        intro i; fin_cases i <;> exact (jointFeatFast_eq (by decide) (by decide) j).symm
+      have h_eq_t : ∀ i : Fin 8, jointRadixFeat14 (b28Targets4 i) j = jointFeatFast (b28Targets4 i) j := by
+        intro i; fin_cases i <;> exact (jointFeatFast_eq (by decide) (by decide) j).symm
+      simp_rw [h_eq_t, h_eq_s]
+      simp only [Fin.sum_univ_eight, b28Weights4, b28Targets4, b28Seeds4]
+      exact_mod_cast hj
+
+section
+open CollatzAnalytic.NoChristoffelCycles CollatzAnalytic.TwoSwapCutRotation
+
+/-- **All-Word Base-3 Kummer Conservation (`mixed_word_base3_kummer_conservation`):**
+    along any `H`-step `IsCollatzStep` word `(w, x)` with `A = onesTotal H w`,
+    `2 * ∑_{t < H} base3Sum (x (t + 1)) = ∑_{t < H} base3Sum (x t) + A + 2 * ∑_{t < H} base3DoubleCarries (x (t + 1))`. -/
+theorem mixed_word_base3_kummer_conservation (H : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (h_step : ∀ t < H, IsCollatzStep (w t) (x t) (x (t + 1))) :
+    2 * ∑ t ∈ Finset.range H, base3Sum (x (t + 1)) =
+      (∑ t ∈ Finset.range H, base3Sum (x t)) + onesTotal H w +
+        2 * ∑ t ∈ Finset.range H, base3DoubleCarries (x (t + 1)) := by
+  induction H with
+  | zero => simp [onesTotal]
+  | succ t ih =>
+    have ih' := ih fun s hs => h_step s (Nat.lt_succ_of_lt hs)
+    have hst := h_step t (Nat.lt_succ_self t)
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, onesTotal_succ]
+    cases hwt : w t
+    · rw [hwt] at hst
+      simp only [IsCollatzStep, Bool.false_eq_true, ↓reduceIte] at hst
+      simp only [Bool.false_eq_true, ↓reduceIte, add_zero]
+      have hk := base3Sum_two_mul (x (t + 1))
+      rw [hst.2] at hk
+      omega
+    · rw [hwt] at hst
+      simp only [IsCollatzStep, ↓reduceIte] at hst ⊢
+      have hodd : (x t) % 2 = 1 := Nat.odd_iff.mp hst.1
+      have hdiv : x (t + 1) = (3 * x t + 1) / 2 := by omega
+      have hk := odd_shortcut_base3_kummer_balance hodd
+      rw [← hdiv] at hk
+      omega
+
+/-- **Joint Base-2 / Base-3 Exact Closed-Cycle Conservation (`joint_base2_base3_closed_cycle_conservation`):**
+    for every `S`-periodic `IsCollatzStep` trajectory `(w, x)` (`x S = x 0`):
+    1. **Base 2:** `unweightedBkCarrySum S w x = onesTotal S w + ∑_{t < S, w t} popcount (x t)`
+    2. **Base 3:** `∑_{t < S} base3Sum (x t) = onesTotal S w + 2 * ∑_{t < S} base3DoubleCarries (x (t + 1))`. -/
+theorem joint_base2_base3_closed_cycle_conservation (S : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (hcyc : x S = x 0) (h_step : ∀ t < S, IsCollatzStep (w t) (x t) (x (t + 1))) :
+    (unweightedBkCarrySum S w x =
+      onesTotal S w + ∑ t ∈ Finset.range S, if w t then popcount (x t) else 0) ∧
+    (∑ t ∈ Finset.range S, base3Sum (x t) =
+      onesTotal S w + 2 * ∑ t ∈ Finset.range S, base3DoubleCarries (x (t + 1))) := by
+  refine ⟨closed_cycle_exact_unweighted_carry_conservation S w x hcyc h_step, ?_⟩
+  have hk := mixed_word_base3_kummer_conservation S w x h_step
+  have hshift : ∑ t ∈ Finset.range S, base3Sum (x (t + 1)) =
+      ∑ t ∈ Finset.range S, base3Sum (x t) := by
+    cases S with
+    | zero => simp
+    | succ m =>
+      have h2 := Finset.sum_range_succ (fun t => base3Sum (x t)) m
+      have h3 : ∑ i ∈ Finset.range m, base3Sum (x (i + 1)) + base3Sum (x 0) =
+          ∑ i ∈ Finset.range (m + 1), base3Sum (x i) := (Finset.sum_range_succ' (fun t => base3Sum (x t)) m).symm
+      rw [Finset.sum_range_succ, hcyc]
+      omega
+  rw [hshift] at hk
+  omega
+
+end
+
+/-- Explicit `> 2^27` non-vacuity witness for `B-28` (`k = 4` seed `150,063,851 ↦ 189,924,563`)
+    and base-3 word Kummer balance along `134,217,755 → ...`. -/
+example : 134217728 < b28Seeds4 0 ∧ b28Seeds4 0 % 2 = 1 ∧
+    b28Seeds4 0 < b28Targets4 0 ∧ iterSyracuse 4 (b28Seeds4 0) = b28Targets4 0 :=
+  b28Seeds4_targets 0
+
 end
 end CollatzSynthesis

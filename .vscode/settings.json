@@ -1,0 +1,10 @@
+{
+	"files.exclude": {
+		"CollatzAnalytic": true,
+		"CollatzSynthesis": true
+	},
+	"search.exclude": {
+		"CollatzAnalytic": true,
+		"CollatzSynthesis": true
+	}
+}

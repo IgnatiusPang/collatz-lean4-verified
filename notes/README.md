@@ -10,6 +10,8 @@ This directory holds Markdown research notes, scoping reports, and barrier evalu
 | [`COLLATZ_LANGLANDS.md`](COLLATZ_LANGLANDS.md) | $\text{GL}_2$ Borel representation Rosetta Stone and architectural correspondence |
 | [`HANDOVER_PHASE35.md`](HANDOVER_PHASE35.md) | Archived Phase 35 development handover snapshot |
 | [`Objects_List.md`](Objects_List.md) | 6-Object Architecture overview (`CarryWangSystem` v4), Open-Frontier boundaries & Popcount glossary |
+| [`carry_wang_system_v5_plan.md`](carry_wang_system_v5_plan.md) | Phase 63 (`CarryWangSystem` v5) 6-engine bottleneck triage, Four-Foil audit, and `/plan` blueprint |
+| [`cracking_the_two_core_walls.md`](cracking_the_two_core_walls.md) | Exact anatomy of Wall A (dense non-shielded orbits) & Wall B (non-split cycles) + Phase 64+ attack directions |
 | [`carry_wang_system_v3_notes.md`](carry_wang_system_v3_notes.md) | Phase 61 `(2 - X)` carry generating polynomial & `(2, 3)` Wang-tile notes |
 | [`EXPERIMENTAL_RESULTS_FIVE_IDEAS.md`](EXPERIMENTAL_RESULTS_FIVE_IDEAS.md) | Generation-1 experimental outcomes backing `Stage6ExperimentalValidation.lean` (`simulations/barriers/test_five_ideas.py`) |
 | [`EXPERIMENTAL_RESULTS_GEN2_IDEAS.md`](EXPERIMENTAL_RESULTS_GEN2_IDEAS.md) | Generation-2 experimental outcomes backing `Stage7Gen2Validation.lean` (`simulations/barriers/test_gen2_ideas.py`) |
