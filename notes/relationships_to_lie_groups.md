@@ -7340,3 +7340,153 @@ Because `IsWedgeAdmissible k D₀` only checks `100000 * (k * 3 ^ (D₀ + 1)) < 
 * `rhinKSwapCutoff 5 0` $= 20 \times 5 \times 15 = \mathbf{1500 \le 1538}$!
 * At $S = 53$: $\lceil 53 / 5 \rceil = 11 \implies 329 \times 2^{11} = 673,792 < 1,500,000$ (needs $S \ge 56$, which would immediately become unconditional for **all** $S$ the moment `m ≤ 26` upgrades to **`m ≤ 28`**!).
 ---
+
+/plan Execute a multi-track "Collatz Wall-Climbing" research and Lean 4 formalization campaign governed by `AGENTS.md`, `BARRIER_LEDGER.md`, and the four repository skills (`collatz-kill-switches`, `collatz-sympy-simulation`, `farkas-lean-discovery`, `collatz-lean4-standards`).
+
+### Mandatory Ground Rules (Zero False Positives & Zero False Negatives)
+1. Read `AGENTS.md`, `BARRIER_LEDGER.md`, `.agents/skills/collatz-kill-switches/SKILL.md`, `.agents/skills/collatz-sympy-simulation/SKILL.md`, `.agents/skills/farkas-lean-discovery/SKILL.md`, and `.agents/skills/collatz-lean4-standards/SKILL.md` before writing code.
+2. **Pre-Flight Gate:** Confirm each candidate breaks on all 4 formal foils (`3n - 1` at `5, 17`; `-5/7 ∈ ℤ[1/6]`; `5n + 1` at `13, 17`; pointwise cycle exclusion vs. density-1) and does not collide with `B-01`..`B-08` in `BARRIER_LEDGER.md`.
+3. **Two-Sided Lean Kernel Audit:** Treat all Python, SymPy, and LP solver outputs (`feasible` or `infeasible`) strictly as untrusted rumors until verified in Lean 4 against real `CollatzLean` dynamics:
+   - **Primal Feasible / Positive Claim (Anti–False-Positive):** Scale weights to exact integers, verify via `rfl`/`decide` (zero `ofReduceBool`) + symbolic `∀ n : ℕ` soundness theorem, AND prove an explicit **Non-Vacuity Witness** (`example : ∃ n > N₀, H n`) for every conditional hypothesis `H`.
+   - **Dual Infeasible / Apparent Failure (Anti–False-Negative):** Never discard an ansatz from a raw `"infeasible"` solver status. Extract the exact `sympy.Rational` Farkas ray (`y ≥ 0`, `Aᵀ y = 0`, `bᵀ y < 0`) and run **`ℕ`-Realizability Triage** via CRT/backtracking:
+     - *Phantom cycle (unrealizable by positive odd `n : ℕ` above threshold):* **keep the ansatz alive**—split only the conflicting window/residue state (`mod 2^{M+1}`) and re-solve.
+     - *`ℕ`-realized obstruction:* prove a **Universally Quantified Lean Barrier Theorem** (`∀ params, ∃ n : ℕ, ...`) directly on `CollatzLean.iterSyracuse` / `iterCollatz` and append a row to `BARRIER_LEDGER.md` in the same turn.
+4. **Hygiene:** Zero `sorryAx`, zero `ofReduceBool`, zero `lake clean`, loop-free `notes/*.py` (`ast.For`/`ast.While` count = 0), and zero hardcoded URLs outside `references.md`.
+
+---
+
+### Phase 0: Loop-Free 4-Foil, Witness-Bank & Realizability Lab (`notes/wall_climbing_lab.py`)
+Build a loop-free Python/SymPy/HiGHS testbench (`sympy.Rational`, `int`, `scipy.optimize.linprog(..., method="highs")`) implementing:
+- Exact generalized Syracuse map `T_{a,b}(n)` (`3n+1`, `3n-1`, `5n+1`, and rational `ℚ` action on `-5/7`).
+- Automated 4-foil kill-switch matrix + cumulative killer-seed regression array seeded from `BARRIER_LEDGER.md` (`5`, `13`, `17`, `134238503`, `215024129`).
+- Scale-free homogeneous LP runner + CRT/backtracking `ℕ`-realizability checker separating coarse-partition phantom cycles from genuine integer counter-orbits.
+
+---
+
+### Track B (Priority 1): Variable-Horizon 2-Body Run-Gap Control-Lyapunov Potentials
+**Target:** `PerfectoidBridge.collatz_iff_syracuseControlLyapunovAbove_134m` (`CollatzConjecture ↔ ∃ V : ℕ → ℕ, SyracuseControlLyapunovAbove 134217728 V` in `perfectoid_bridge/PerfectoidBridge/AdelicProductRigidity.lean`).
+**Escaping `B-07` & `B-08`:** `no_eight_step_linear_popcount_runs_lyapunov_above_134m` only kills fixed `k = 8` 1-body linear `g(n) + α·popcount(n) + β·onesRuns(n)`. Use `SyracuseControlLyapunovAbove`'s state-dependent stopping horizon `τ(n) ≥ 1` (`1 ≤ τ(n) ≤ K_max`) and adjacent cluster-gap features from `CollatzLean/SyracuseLagAutomaton.lean` (`splitOverlapRem`, `sumGaps`).
+**Tasks:**
+1. Parameterize homogeneous 2-body run-gap potentials `V_w(n) = bitLen(n) + ∑_i ψ(l_i) + ∑_i K(g_i, l_i, l_{i+1})` with variable horizon `1 ≤ τ(n) ≤ K_max` (`K_max ∈ {8, 12, 16}`), passing Phase 0 4-foil and `134238503` checks.
+2. Run scale-free HiGHS LP + `ℕ`-realizability triage:
+   - If primal feasible on a finite depth/cluster truncation: export exact integer certificate tree in `CollatzLean/` + `*_sound` + `example : ∃ n > 134217728, H n`.
+   - If phantom cycle in Farkas dual: refine conflicting `2`-adic suffix window and re-solve.
+   - If `ℕ`-realized cycle above `2^27`: prove a **2-Body / Variable-Horizon Barrier Theorem** directly on `iterSyracuse` and record in `BARRIER_LEDGER.md`.
+
+---
+
+### Track A (Priority 2): Simultaneous Cyclic-Shift Horner Resultants for `NoNontrivialCycles`
+**Target:** Algebraic / `p`-adic cycle obstructions extending `PerfectoidBridge.laurentMatrix` (`perfectoid_bridge/PerfectoidBridge/LaurentDeterminant.lean`) and `TwoSwapCutRotation.wordC` (`CollatzLean/TwoSwapCutRotation.lean`).
+**Tasks:**
+1. Using `sympy.Matrix` over `ZZ`, test cyclic-shift + Horner-prefix resultant matrices built from `wordC S (rotate r w)` and `2^S` vs `3^m` elimination relations across 1-swap, 2-swap, 3-swap, and `ℤ[1/6]` ghost words.
+2. Check two-sided validity: if a submatrix has non-vanishing determinant on non-constant words and `(2^S - 3^m)^r` divisibility on integer cycles (while failing on `3n-1` / `5n+1` / `-5/7`), formalize the **Multi-Shift Resultant Obstruction** + non-vacuity witness; if `det ≡ 0 mod (2^S - 3^m)` identically, formalize the exact polynomial syzygy as a **Circulant Rank-Deficiency Barrier** in `BARRIER_LEDGER.md`.
+
+---
+
+### Track C (Priority 3): Non-Adjacent-Form (`{-1, 0, +1}`) Eisenstein Transducer Modulo `(2 - X)`
+**Target:** Bridging `FunctionField.poly_collatz_conjecture` to `ℕ` via `Stage4ConditionalClosure.syracuseStep_binPoly_eisenstein` (`bkOddRaw (binPoly z) - X^(syracuseVal z) * binPoly (syracuseStep z) = (2 - X) * bkCarryPoly z`).
+**Tasks:**
+1. Formalize canonical NAF (`nafDigits : ℕ → List Int`, `nafPoly : ℕ → Polynomial ℤ`), proving `eval 2 (nafPoly n) = n`, `d_i * d_{i+1} = 0`, `2 * nafWeight n ≤ nafLen n + 1`, and `binPoly n - nafPoly n = (2 - X) * Q(X)`.
+2. Run `farkas-lean-discovery` with `ℕ`-realizability triage on bounded-window signed-digit Syracuse transducers: formalize either a **Verified NAF Subshift Contraction Theorem** (+ non-vacuity example) or the exact **`ℕ`-Realized Alternating-Chain Barrier** and log it in `BARRIER_LEDGER.md`.
+
+---
+
+### Final Verification & Integration
+1. Run `python3 notes/wall_climbing_lab.py` (exit `0`) and verify zero imperative loops via `ast.walk`.
+2. Build all modified Lean packages incrementally (`lake build`, `(cd CollatzAnalytic && lake build)`, `(cd perfectoid_bridge && lake build)` — never `lake clean`).
+3. Wire new modules into package roots (`CollatzLean.lean`, `CollatzAnalytic.lean`, `PerfectoidBridge.lean`), verify `#print axioms` shows only `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `ofReduceBool`), and update `BARRIER_LEDGER.md` and `COLLATZ_PLAN.md` accurately.
+
+---- 
+Analyzed README.md:L141-234
+Analyzed PerfectoidBridge.lean:L1-200
+Analyzed Stage7Gen2Validation.lean:L1-120
+Analyzed Stage6ExperimentalValidation.lean:L1-120
+Analyzed Stage6ExperimentalValidation.lean:L311-549
+Analyzed UniversalHaarShift.lean:L1-90
+Ran check k-step popcount/runs invariance witnesses
+
+### Audit Summary & Strategy
+- **Missing Exposition & Ledger Entries:** Four already-proved barriers—mod-$2^L$ ghost loops in [Stage6ExperimentalValidation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean), circuit-trough witnesses in [Stage7Gen2Validation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean), all-level $8:1$ $3$-adic Haar skew in [UniversalHaarShift.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/UniversalHaarShift.lean), and multiplicative inhomogeneity in [LoopFreeFractran.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/CollatzLean/LoopFreeFractran.lean)—are missing from [BARRIER_LEDGER.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/BARRIER_LEDGER.md) and invisible in [README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md).
+- **Half-Finished Lean Barrier Theorems (`Stage6` & `Stage7`):** `two_circuit_trough_134224735_witness` in [Stage7Gen2Validation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean#L84-L89) and `mod_two_pow_ghost_plus_one_loop` in [Stage6ExperimentalValidation.lean](file:///Users/ignatiuspang/Workings/2026/collatz_lean/perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean) were proved only as raw step witnesses, never wrapped into universally quantified `∀`-impossibility theorems.
+- **Horizon Gap in `B-07`:** `Stage6` only kills fixed `k = 8` linear `(g, popcount, onesRuns)` potentials (`134238503`); extending to a multi-horizon witness table (`k ∈ {1..10, 12, 16}`, starting at `k = 1 : 134217739 → 201326609`) closes the loophole that another fixed step count might work.
+- **Unformalized Smooth / Physics / Complex Interpolation Barrier:** Formalizing a new `PerfectoidBridge/SmoothContinuationBarrier.lean` proves via the Intermediate Value Theorem that **every** continuous interpolation of `collatzStep`, `shortcutStep`, or `syracuseStep` (including Chamberland's cosine map) creates spurious positive real fixed points $x_* \in (1, 2)$ or $(3, 5)$, ruling out smooth/Riemannian/PDE global-attractor proofs on $(0, \infty)$.
+- **Front-Page Visibility Upgrade:** Add a prominent **Atlas of Machine-Checked Barriers** section and `perfectoid_bridge/` summary table to [README.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/README.md) linking directly to [BARRIER_LEDGER.md](file:///Users/ignatiuspang/Workings/2026/collatz_lean/BARRIER_LEDGER.md).
+
+````text
+/plan Upgrade the repository's formal dead-end proofs and public exposition across `perfectoid_bridge/`, `BARRIER_LEDGER.md`, `README.md`, and `COLLATZ_PLAN.md`, adhering strictly to `AGENTS.md` and `collatz-lean4-standards` (zero `sorryAx`, zero `ofReduceBool`, zero `lake clean`, zero hardcoded URLs outside `references.md`).
+
+---
+
+### Step 1: Complete Half-Finished Lean Barrier Theorems (`Stage6` & `Stage7`)
+
+1. **Wrap the 2-Circuit Trough Witness (`perfectoid_bridge/PerfectoidBridge/Stage7Gen2Validation.lean`):**
+   - `two_circuit_trough_134224735_witness` (`134224735 → 272112007` across `[(5, 5), (7, 1)]` with unchanged `popcount = 11`, `onesRuns = 5`) is already proved as a raw witness without a quantified barrier theorem.
+   - Add `no_two_circuit_trough_linear_lyapunov_above_134m` proving:
+     `∀ (g : ℕ → ℝ), StrictMono g → ∀ α β : ℝ, ∃ n a₁ b₁ a₂ b₂ : ℕ, 134217728 < n ∧ ValidCircuits [(a₁, b₁), (a₂, b₂)] n ∧ g n + α * popcount n + β * onesRuns n < g (iterShortcut (a₁ + b₁ + a₂ + b₂) n) + ...`
+   - Wire `#print axioms PerfectoidBridge.no_two_circuit_trough_linear_lyapunov_above_134m` into `perfectoid_bridge/PerfectoidBridge.lean`.
+
+2. **Prove the Universal Finite-Window `mod 2^L` Potential Barrier (`perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean`):**
+   - `mod_two_pow_ghost_plus_one_loop` (`2^(L+2) + 1`) and `mod_two_pow_ghost_minus_one_loop` (`2^(L+1) - 1`) currently show residue self-loops mod `2^L` without stating the universal ranking impossibility.
+   - Add `no_mod_two_pow_lyapunov_above_threshold`:
+     for every window depth `L ≥ 1`, every threshold `M : ℕ`, and every state function `V : ZMod (2 ^ L) → ℝ`, there exists an odd `n > M` (`n = 2 ^ (L + K + 2) + 1` for large `K`) such that `(syracuseStep n : ZMod (2 ^ L)) = (n : ZMod (2 ^ L))`, hence `V (syracuseStep n) = V n` (no strict decrease is possible on any purely `2`-adic finite suffix state space).
+   - Wire `#print axioms` into `perfectoid_bridge/PerfectoidBridge.lean`.
+
+3. **Close Fixed-Horizon Loopholes Around `k = 8` (`perfectoid_bridge/PerfectoidBridge/Stage6ExperimentalValidation.lean`):**
+   - Generalize `no_eight_step_linear_popcount_runs_lyapunov_above_134m` from `k = 8` alone to a verified multi-horizon barrier `no_fixed_horizon_linear_popcount_runs_lyapunov_above_134m` covering `k ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16}` above `134,217,728` using exact pure-kernel `decide` witnesses:
+     - `k = 1`: `134217739 → 201326609` (`pop = 4, runs = 3`)
+     - `k = 2`: `134217771 → 150994993` (`pop = 5, runs = 4`)
+     - `k = 3`: `134219055 → 452989313` (`pop = 8, runs = 5`)
+     - `k = 4`: `134218537 → 339740675` (`pop = 6, runs = 5`)
+     - `k = 5`: `134227167 → 254821889` (`pop = 10, runs = 5`)
+     - `k = 6`: `134258091 → 191160449` (`pop = 11, runs = 7`)
+     - `k = 7`: `134229355 → 143339651` (`pop = 10, runs = 7`)
+     - `k = 8`: `134238503 → 215024129` (`pop = 8, runs = 6`)
+     - `k = 9`: `134241587 → 161271809` (`pop = 10, runs = 6`)
+     - `k = 10`: `134270043 → 241958981` (`pop = 10, runs = 6`)
+     - `k = 12`: `134221559 → 544211135` (`pop = 11, runs = 4`)
+     - `k = 16`: `134237487 → 344424473` (`pop = 10, runs = 6`)
+
+---
+
+### Step 2: New Lean Module for Smooth, Topological & Real-Analytic Barriers (`perfectoid_bridge/PerfectoidBridge/SmoothContinuationBarrier.lean`)
+
+Formalize why smooth dynamics, Riemannian gradient/geodesic contraction, PDE flows, and cosine-interpolated extensions on `ℝ` cannot globally contract `(0, ∞)` to `1`:
+
+1. **Universal Continuous Interpolation Spurious Fixed-Point Barrier (`continuous_collatz_spurious_fixed_point_barrier` & `continuous_syracuse_spurious_fixed_point_barrier`):**
+   - Prove via Mathlib's Intermediate Value Theorem (`intermediate_value_Icc`) that for **every** continuous function `F : ℝ → ℝ`:
+     - If `∀ n : ℕ, F n = collatzStep n` (or `shortcutStep n`), then since `F 1 > 1` and `F 2 = 1 < 2`, there exists a non-integer real fixed point `x_* ∈ Set.Ioo 1 2` (`1 < x_* ∧ x_* < 2`) such that `F x_* = x_*` and `∀ k : ℕ, F^[k] x_* = x_* ≠ 1`.
+     - If `∀ n : ℕ, n % 2 = 1 → F n = syracuseStep n`, then since `F 3 = 5 > 3` and `F 5 = 1 < 5`, there exists a non-integer real fixed point `x_* ∈ Set.Ioo 3 5` (`3 < x_* ∧ x_* < 5`, `¬ ∃ m : ℤ, (m : ℝ) = x_*` for `(1, 2)`) such that `∀ k : ℕ, F^[k] x_* = x_* ≠ 1`.
+   - **Global Continuous Lyapunov Corollary (`no_global_continuous_lyapunov_on_Ici_one`):** No continuous extension `F : ℝ → ℝ` of `collatzStep` or `syracuseStep` admits any real potential `V : ℝ → ℝ` with `V (F x) < V x` for all `x > 1`.
+
+2. **Chamberland Cosine Extension (`chamberlandStep : ℝ → ℝ`):**
+   - Define `chamberlandStep x = (x / 2) * (Real.cos (Real.pi * x / 2)) ^ 2 + ((3 * x + 1) / 2) * (Real.sin (Real.pi * x / 2)) ^ 2` (matching the standard smooth/entire shortcut interpolation).
+   - Prove:
+     - `chamberlandStep_continuous : Continuous chamberlandStep`,
+     - `chamberlandStep_nat (n : ℕ) : chamberlandStep n = shortcutStep n` (non-vacuity witness showing the universal `Continuous F` hypothesis in (1) is inhabited!),
+     - `chamberlandStep_has_spurious_real_fixed_point : ∃ x ∈ Set.Ioo 1 2, (¬ ∃ m : ℤ, (m : ℝ) = x) ∧ ∀ k : ℕ, chamberlandStep^[k] x = x`.
+   - Import `PerfectoidBridge.SmoothContinuationBarrier` in `perfectoid_bridge/PerfectoidBridge.lean` and add `#print axioms` checks.
+
+---
+
+### Step 3: Upgrade Exposition Across `BARRIER_LEDGER.md`, `README.md`, and `COLLATZ_PLAN.md`
+
+1. **Expand `BARRIER_LEDGER.md` from `B-01..B-08` to `B-01..B-12`:**
+   - Update `B-07` with the multi-horizon `k ∈ {1..10, 12, 16}` theorem.
+   - Add **`B-09` (Variable-Horizon 1- & 2-Circuit Trough Linear Barrier):** `no_one_circuit_trough_linear_lyapunov_above_134m` (`134217771`) & `no_two_circuit_trough_linear_lyapunov_above_134m` (`134224735`) in `Stage7Gen2Validation.lean`.
+   - Add **`B-10` (Finite-Window `mod 2^L` Quotient / Karp Automaton Barrier):** `mod_two_pow_ghost_plus_one_loop`, `mod_two_pow_ghost_minus_one_loop`, & `no_mod_two_pow_lyapunov_above_threshold` in `Stage6ExperimentalValidation.lean`.
+   - Add **`B-11` (Universal `3`-Adic Haar `8 : 1` Skew & Multiplicative Inhomogeneity):** `uniform_not_stationary_all_mod_three_pow` (`CollatzLean/UniversalHaarShift.lean`) & `collatz_not_coprime_homogeneous` (`CollatzLean/LoopFreeFractran.lean`).
+   - Add **`B-12` (Continuous / Smooth / Chamberland Real-Extension Fixed-Point Barrier):** `continuous_collatz_spurious_fixed_point_barrier`, `continuous_syracuse_spurious_fixed_point_barrier`, & `chamberlandStep_has_spurious_real_fixed_point` in `SmoothContinuationBarrier.lean`.
+   - Add a concise **"Folklore Approach → Formal Barrier Cross-Reference"** mapping common dead-end proposals (smooth geometry / PDEs / chaos, complex cosine dynamics, $2$-adic Haar / fractal dimension, Markov mixing, finite-state bit automata, naive bit-count Lyapunovs) directly to `B-01`..`B-12`.
+
+2. **Surface Barriers Prominently in `README.md` & `COLLATZ_PLAN.md`:**
+   - Link `[BARRIER_LEDGER.md](BARRIER_LEDGER.md)` directly in Pillar 5 of `README.md`.
+   - Add a dedicated **"Machine-Checked No-Go & Barrier Highlights (`perfectoid_bridge/` & `CollatzLean/`)"** section in `README.md` summarizing the 12 barriers and why each rules out a classic Collatz folklore approach, plus update `COLLATZ_PLAN.md` to link `BARRIER_LEDGER.md`.
+
+---
+
+### Step 4: Verification Gates
+1. Build incrementally (`(cd perfectoid_bridge && lake build)` — never `lake clean`).
+2. Run `cd perfectoid_bridge && lake env lean PerfectoidBridge.lean | grep -E "sorryAx|ofReduceBool"` and verify empty output.
+3. Verify APAF footer watermarks on `BARRIER_LEDGER.md` and zero hardcoded external URLs outside `references.md`.
+````
+---

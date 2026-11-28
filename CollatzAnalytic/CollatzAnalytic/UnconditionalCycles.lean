@@ -3,6 +3,7 @@ import CollatzLean.ExcursionCascade26
 import CollatzLean.TwoSwapCycles
 import CollatzLean.ChainOfMinimaHercher
 import CollatzAnalytic.TwoLogMeasure
+import CollatzAnalytic.TwoLogMeasureSharp
 
 /-!
 # Phase 40E: the cycle results without Rhin's hypothesis
@@ -18,6 +19,10 @@ open CollatzLean
 /-- The main library's `ScaledRhinForm23`, proved. -/
 theorem scaledRhinForm23_main : CollatzLean.ScaledRhinForm23 (11801 ^ 28) 85 :=
   scaledRhinForm23_unconditional
+
+/-- Sharpened `κ = 14` unconditional Rhin form (`Phase 52`, matching Rhin 1987's exponent). -/
+theorem scaledRhinForm23_kappa14_main : CollatzLean.ScaledRhinForm23 (11801 ^ 22890) 14 :=
+  scaledRhinForm23_kappa14
 
 /-- `EffectiveLaurent23` holds. -/
 theorem effectiveLaurent23_unconditional : EffectiveLaurent23 :=
