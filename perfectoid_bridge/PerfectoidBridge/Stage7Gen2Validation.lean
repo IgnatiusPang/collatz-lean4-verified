@@ -163,6 +163,24 @@ theorem two_circuit_trough_134224735_witness :
     decide
   exact ⟨by decide, hv, hit18, hpr.1, hpr.2⟩
 
+/-- Even evaluating strictly at variable-horizon 2-circuit troughs `K(n) = a₁ + b₁ + a₂ + b₂`,
+    no linear potential `g n + α * popcount n + β * onesRuns n` (`StrictMono g`) drops for all
+    `n > 2^27`. -/
+theorem no_two_circuit_trough_linear_lyapunov_above_134m
+    (g : ℕ → ℝ) (hg : StrictMono g) (α β : ℝ) :
+    ∃ n a₁ b₁ a₂ b₂ : ℕ, 134217728 < n ∧
+      1 ≤ a₁ ∧ 1 ≤ b₁ ∧ 1 ≤ a₂ ∧ 1 ≤ b₂ ∧
+      ValidCircuits [(a₁, b₁), (a₂, b₂)] n ∧
+      g n + α * (popcount n : ℝ) + β * (onesRuns n : ℝ) <
+        g (iterShortcut (a₁ + b₁ + a₂ + b₂) n) +
+          α * (popcount (iterShortcut (a₁ + b₁ + a₂ + b₂) n) : ℝ) +
+          β * (onesRuns (iterShortcut (a₁ + b₁ + a₂ + b₂) n) : ℝ) := by
+  obtain ⟨hgt, hv, hit, hpop, hruns⟩ := two_circuit_trough_134224735_witness
+  refine ⟨134224735, 5, 5, 7, 1, hgt, by decide, by decide, by decide, by decide, hv, ?_⟩
+  rw [show (5 + 5 + 7 + 1 : ℕ) = 18 by rfl, hit, hpop, hruns]
+  have hlt := hg (by decide : 134224735 < 272112007)
+  linarith
+
 /-! ### 2. Experiment 7: Mersenne Minimal-Fall Anti-Chaining & Closed-Cycle Fall Pigeonhole -/
 
 /-- For every `a : ℕ`, `(3^a + 1) % 8` is either `2` (even `a`) or `4` (odd `a`), hence `8 ∤ 3^a + 1`. -/

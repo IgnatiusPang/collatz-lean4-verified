@@ -154,6 +154,7 @@ import CollatzLean.KrasikovLagariasPowerLaw
 import CollatzLean.HercherAllPairsCert
 import CollatzLean.HercherAllPairsCert71
 import CollatzLean.ChainOfMinimaHercher
+import CollatzLean.SyracuseTwoBodyControl
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -840,3 +841,9 @@ import CollatzLean.ChainOfMinimaHercher
 #print axioms CollatzLean.sieve2_71_laurent_no_nontrivial_cycles_le_95
 #print axioms CollatzLean.sieve2_71_allPairs101_laurent_no_nontrivial_cycles_le_101
 #print axioms CollatzLean.sieve2_71_allPairs111_laurent_no_nontrivial_cycles_le_111
+#print axioms CollatzLean.bitLenFast64_eq_bitLen
+#print axioms CollatzLean.adj101Fast64_eq_adj101Count
+#print axioms CollatzLean.twoBodyPotFast64_eq
+#print axioms CollatzLean.twoBodyPot_drops_on_134238503
+#print axioms CollatzLean.certifyTwoBodyDrop_sound
+#print axioms CollatzLean.odd_gt_134m_popcount_le_six_twoBody_drop

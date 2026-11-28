@@ -223,6 +223,59 @@ theorem mod_two_pow_ghost_minus_one_loop (L : ℕ) (hL : 1 ≤ L) :
     rw [hsyr, hsyr_eq, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
   exact ⟨hm_mod, hval, hsyr_mod⟩
 
+/-- **Universal Finite-Window `mod 2^L` Ranking Barrier:**
+    for every bit-window depth `L ≥ 1`, every threshold `M : ℕ`, and every state function
+    `V : ZMod (2 ^ L) → ℝ`, there exists an odd `n > M` (`n = 2^(L + M + 2) + 1`) whose
+    Syracuse step lands in the exact same residue class modulo `2 ^ L`, forcing `V (syracuseStep n) = V n`. -/
+theorem no_mod_two_pow_lyapunov_above_threshold
+    (L : ℕ) (hL : 1 ≤ L) (M : ℕ) (V : ZMod (2 ^ L) → ℝ) :
+    ∃ n : ℕ, M < n ∧ n % 2 = 1 ∧
+      ((syracuseStep n : ℕ) : ZMod (2 ^ L)) = ((n : ℕ) : ZMod (2 ^ L)) ∧
+      V (syracuseStep n) = V n := by
+  let L' : ℕ := L + M
+  let n : ℕ := 2 ^ (L' + 2) + 1
+  have hL'_ge : 1 ≤ L' := by dsimp [L']; omega
+  have hn_gt : M < n := by
+    have hlt := @Nat.lt_two_pow_self (L' + 2)
+    dsimp [n, L'] at hlt ⊢
+    omega
+  have h2Lp2_even : (2 ^ (L' + 2)) % 2 = 0 := by
+    rw [show L' + 2 = (L' + 1) + 1 by omega, Nat.pow_succ']
+    omega
+  have hn_odd : n % 2 = 1 := by dsimp [n]; omega
+  have hpowL_ge2 : 2 ≤ 2 ^ L := by
+    rw [show L = (L - 1) + 1 by omega, Nat.pow_succ']
+    have hp : 1 ≤ 2 ^ (L - 1) := Nat.pow_pos (by decide)
+    omega
+  have hdvd_pow : 2 ^ L ∣ 2 ^ L' := Nat.pow_dvd_pow 2 (by dsimp [L']; omega)
+  rcases hdvd_pow with ⟨q, hq⟩
+  have h2Lp2_eq : 2 ^ (L' + 2) = 2 ^ L * (4 * q) := by
+    calc
+      2 ^ (L' + 2) = 4 * 2 ^ L' := by rw [Nat.pow_add]; ring
+      _ = 2 ^ L * (4 * q) := by rw [hq]; ring
+  have hn_mod : n % 2 ^ L = 1 := by
+    dsimp [n]
+    rw [h2Lp2_eq, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
+  have h_even_q : (2 ^ L * q) % 2 = 0 := by
+    rw [← hq, show L' = (L' - 1) + 1 by omega, Nat.pow_succ']
+    omega
+  have hu_odd : (3 * 2 ^ L' + 1) % 2 = 1 := by
+    rw [hq]
+    omega
+  have h3n1 : 3 * n + 1 = 2 ^ 2 * (3 * 2 ^ L' + 1) := by
+    dsimp [n]
+    rw [Nat.pow_add]
+    ring
+  have hsyr : syracuseStep n = 3 * 2 ^ L' + 1 := by
+    unfold syracuseStep
+    rw [h3n1, oddPart_two_pow_mul_odd_s6 2 (3 * 2 ^ L' + 1) hu_odd]
+  have hsyr_mod : syracuseStep n % 2 ^ L = 1 := by
+    rw [hsyr, hq, show 3 * (2 ^ L * q) = 2 ^ L * (3 * q) by ring,
+      Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
+  have hzmod : ((syracuseStep n : ℕ) : ZMod (2 ^ L)) = ((n : ℕ) : ZMod (2 ^ L)) :=
+    (ZMod.natCast_eq_natCast_iff' (syracuseStep n) n (2 ^ L)).mpr (by rw [hsyr_mod, hn_mod])
+  exact ⟨n, hn_gt, hn_odd, hzmod, congrArg V hzmod⟩
+
 /-! ### 3. Experiment 3: Refutation of K=8 Linear (g(n), popcount, onesRuns) Lyapunov Potentials -/
 
 private theorem syracuseStep_eq_of_factor_s6 (x v y : ℕ) (hy : y % 2 = 1)
@@ -275,6 +328,87 @@ theorem no_eight_step_linear_popcount_runs_lyapunov_above_134m
     syracuse_eight_134238503_witness.2.2.2.2]
   have hlt := hg (by decide : 134238503 < 215024129)
   linarith
+
+private def checkSyracusePath : ℕ → List ℕ → ℕ → Bool
+  | x, [], target => decide (x = target)
+  | x, v :: vs, target =>
+    let m := 3 * x + 1
+    let y := m / 2 ^ v
+    decide (2 ^ v * y = m ∧ y % 2 = 1) && checkSyracusePath y vs target
+
+private theorem checkSyracusePath_sound :
+    ∀ (vs : List ℕ) (x target : ℕ),
+      checkSyracusePath x vs target = true → iterSyracuse vs.length x = target
+  | [], x, target, h => by
+    simpa [checkSyracusePath, iterSyracuse] using h
+  | v :: vs, x, target, h => by
+    simp only [checkSyracusePath, Bool.and_eq_true, decide_eq_true_eq] at h
+    rcases h with ⟨⟨hmul, hy_odd⟩, htail⟩
+    have hsyr : syracuseStep x = (3 * x + 1) / 2 ^ v :=
+      syracuseStep_eq_of_factor_s6 x v ((3 * x + 1) / 2 ^ v) hy_odd hmul.symm
+    simp only [List.length_cons, iterSyracuse, hsyr]
+    exact checkSyracusePath_sound vs ((3 * x + 1) / 2 ^ v) target htail
+
+private theorem multi_horizon_witness_of_cert (s t : ℕ) (vs : List ℕ)
+    (hs_gt : 134217728 < s) (hs_odd : s % 2 = 1) (hst : s < t)
+    (hpath : checkSyracusePath s vs t = true)
+    (hpop : popcount t = popcount s) (hruns : onesRuns t = onesRuns s)
+    (g : ℕ → ℝ) (hg : StrictMono g) (α β : ℝ) :
+    ∃ n : ℕ, 134217728 < n ∧ n % 2 = 1 ∧
+      g n + α * (popcount n : ℝ) + β * (onesRuns n : ℝ) <
+        g (iterSyracuse vs.length n) + α * (popcount (iterSyracuse vs.length n) : ℝ) +
+          β * (onesRuns (iterSyracuse vs.length n) : ℝ) := by
+  refine ⟨s, hs_gt, hs_odd, ?_⟩
+  rw [checkSyracusePath_sound vs s t hpath, hpop, hruns]
+  have hlt := hg hst
+  linarith
+
+/-- Fixed Syracuse step horizons verified above `2^27` against linear `(g, popcount, onesRuns)`. -/
+def IsTestedFixedHorizon (k : ℕ) : Prop :=
+  k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16] : List ℕ)
+
+/-- **Multi-Horizon Linear `(g, popcount, onesRuns)` Barrier Above `2^27`:**
+    for **every** tested fixed horizon `k ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16}`, every
+    strictly monotone `g : ℕ → ℝ`, and every `α β : ℝ`, there exists an odd `n > 134,217,728`
+    where `g n + α * popcount n + β * onesRuns n` strictly increases after `k` Syracuse steps. -/
+theorem no_fixed_horizon_linear_popcount_runs_lyapunov_above_134m
+    (k : ℕ) (hk : k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16] : List ℕ))
+    (g : ℕ → ℝ) (hg : StrictMono g) (α β : ℝ) :
+    ∃ n : ℕ, 134217728 < n ∧ n % 2 = 1 ∧
+      g n + α * (popcount n : ℝ) + β * (onesRuns n : ℝ) <
+        g (iterSyracuse k n) + α * (popcount (iterSyracuse k n) : ℝ) +
+          β * (onesRuns (iterSyracuse k n) : ℝ) := by
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
+  rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact multi_horizon_witness_of_cert 134217739 201326609 [1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134217771 150994993 [1, 2]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134219055 452989313 [1, 1, 1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134218537 339740675 [2, 1, 1, 1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134227167 254821889 [1, 1, 1, 1, 3]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134258091 191160449 [1, 2, 2, 2, 1, 1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134229355 143339651 [1, 2, 2, 1, 3, 1, 1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134238503 215024129 [1, 1, 2, 1, 3, 2, 1, 1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134241587 161271809 [1, 3, 3, 2, 1, 1, 1, 1, 1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134270043 241958981 [1, 2, 1, 1, 2, 1, 1, 3, 2, 1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134221559 544211135 [1, 1, 3, 2, 2, 1, 2, 1, 1, 1, 1, 1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+  · exact multi_horizon_witness_of_cert 134237487 344424473 [1, 1, 1, 2, 2, 2, 1, 1, 2, 1, 1, 3, 3, 1, 1, 1]
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) g hg α β
+
+/-- Non-vacuity witness for `no_fixed_horizon_linear_popcount_runs_lyapunov_above_134m` at `k = 1`. -/
+example : IsTestedFixedHorizon 1 := by
+  unfold IsTestedFixedHorizon
+  decide
 
 /-! ### 4. Experiment 4: Parametric Consecutive Steiner Circuit CRT Anti-Burn Theorem -/
 

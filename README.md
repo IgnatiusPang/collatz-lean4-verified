@@ -2,7 +2,7 @@
 
 > **Note:** This is a personal hobby project (also used as a fun way to put unused AI tokens to good use) and does **not** prove the Collatz conjecture. It is a machine-checked Lean 4 (`v4.36.0`) formalization of unconditional partial results (no nontrivial cycles with `1 ≤ m ≤ 26` circuits, no nontrivial Christoffel/balanced cycles for arbitrary `m → ∞`, `2^27` kernel verification, the $\mathbb{F}_2[t]$ analogue) and formal barriers isolating why the full conjecture remains open.
 
-A multi-package Lean 4 (`v4.36.0`) formalization across **163 verified Mathlib-free modules** in `CollatzLean` (Phases 1–51), plus two Mathlib4 companion packages (`CollatzAnalytic/` and `perfectoid_bridge/`), unified under a $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md) and tracked in [COLLATZ_PLAN.md](COLLATZ_PLAN.md).
+A multi-package Lean 4 (`v4.36.0`) formalization across **164 verified Mathlib-free modules** in `CollatzLean` (Phases 1–55), plus two Mathlib4 companion packages (`CollatzAnalytic/` and `perfectoid_bridge/`), unified under a $\text{GL}_2$ Borel representation in [COLLATZ_LANGLANDS.md](COLLATZ_LANGLANDS.md), tracked in [COLLATZ_PLAN.md](COLLATZ_PLAN.md), and guarded by [BARRIER_LEDGER.md](BARRIER_LEDGER.md).
 
 ## 5-Pillar Architecture Map
 
@@ -12,7 +12,18 @@ A multi-package Lean 4 (`v4.36.0`) formalization across **163 verified Mathlib-f
 | **2. Density & Power Laws** | `TerrasDensity`, `ArbitrarySublinear`, `KrasikovGrid65Base`, `KrasikovLagariasPowerLaw`, `CollatzAnalytic.KrasikovPowerLawReal` | Terras density-1 stopping time, Korec `n^{0.793}` density-1 sublinear contraction, and Krasikov–Lagarias `Grid65` LP power law `reachesOneCount X ≥ C · X^0.85 > X^0.84`. |
 | **3. Function-Field & FRACTRAN Contrasts** | `FunctionField`, `CarrylessCollatz`, `NegativeCycles`, `MultiplierBarrier`, `LoopFreeFractran` | Full unconditional Global Collatz theorem in `𝔽₂[t]` (`poly_collatz_conjecture`), `3n - 1` / `5n + 1` counter-cycles, and surging loop-free FRACTRAN maps. |
 | **4. 2-Adic / 3-Adic & Profinite Borel Structure** | `UniversalMod3PowMixing`, `ProfiniteTowerMod3Pow`, `SixAdicBorelGroup`, `perfectoid_bridge` | Universal Dobrushin `(ℤ/3^kℤ)ˣ` contraction, `B₂(ℤ₆)ˣ` solvable Borel spectral theory, Bernstein–Lagarias conjugacy, and Breuil–Kisin / Witt $\delta_2$ / Fontaine $A_{\text{inf}}$ lifts. |
-| **5. Formal Barriers** | `ConwayFractran`, `UniversalHaarShift`, `PerfectoidFractalDim`, `Stage5BarriersAndControl` | Conway undecidability reduction, universal $8 : 1$ Haar skew, Hausdorff fractal-dimension barrier (`dimH < 1` vs `dimH ℕ = 0`), and density-1 vs pointwise blindness. |
+| **5. Formal Barriers & Wall-Climbing Lab** | `ConwayFractran`, `UniversalHaarShift`, `LoopFreeFractran`, `PerfectoidFractalDim`, `Stage5BarriersAndControl`, `Stage6ExperimentalValidation`, `Stage7Gen2Validation`, `TwoBodyControlBarrier`, `CyclicShiftHornerResultant`, `NAFEisensteinTransducer`, `SmoothContinuationBarrier`, [BARRIER_LEDGER.md](BARRIER_LEDGER.md) | Conway undecidability reduction, universal $8 : 1$ Haar skew & multiplicative inhomogeneity (`B-14`), Hausdorff fractal-dimension & density-1 blindness (`B-04`, `B-06`), `B-01`–`B-15` machine-checked barriers (including `k ∈ {1..10, 12, 16}` multi-horizon `B-07`, `mod 2^L` suffix loops `B-13`, `15`-seed 2-body Farkas `B-09`, Horner syzygy `B-10`, signed NAF `B-11`, IVT smooth/Chamberland continuation fixed points `B-15`), and `1 ≤ k ≤ 8` variable-horizon `twoBodyPot` cover for `popcount ≤ 6` (`SyracuseTwoBodyControl`). |
+
+## Atlas of Machine-Checked Barriers (`B-01`–`B-15`)
+
+All 15 machine-checked no-go theorems and explicit counter-witnesses are indexed in [BARRIER_LEDGER.md](BARRIER_LEDGER.md) (`perfectoid_bridge/` & `CollatzLean/`):
+
+| Category | Barriers | Flagship Lean Theorems | Ruled-Out Folklore Strategy |
+| :--- | :--- | :--- | :--- |
+| **Sign, Slope & Homogeneity Foils** | `B-01`, `B-02`, `B-14` | `minus_cycle_at_5`, `five_cycle_at_13`, `uniform_not_stationary_all_mod_three_pow`, `collatz_not_coprime_homogeneous` | Sign-blind drift (`3n - 1`), pure `+1` carry ignoring `log₂ 3 < 2` (`5n + 1`), `(ℤ/3^kℤ)ˣ` uniform Haar & homogeneous FRACTRAN |
+| **Measure, $2$-Adic & Window Automaton Walls** | `B-03`, `B-04`, `B-05`, `B-06`, `B-13` | `s_int_inv_six_cycle_iff_integer_cycle`, `fractal_dimension_barrier`, `conway_fractran_nontrivial_loop_barrier`, `tao_almost_bounded_blind_to_bounded_exceptions`, `no_mod_two_pow_lyapunov_above_threshold` | `ℤ[1/6]` / `aff₁` / cross-ratio heuristics, `dimH < 1` on `ℤ_[2]`, residue-class FRACTRAN halting, bulk density-1 lifting, finite `mod 2^L` ranking |
+| **Lyapunov & Symbolic Algebra Obstructions** | `B-07`–`B-12` | `no_fixed_horizon_linear_popcount_runs_lyapunov_above_134m`, `two_circuit_crt_arbitrary_rises_single_fall`, `no_one_step_two_body_run_gap_lyapunov_above_134m`, `hornerShiftMatrix_det_eq_zero`, `no_one_step_linear_naf_pos_neg_lyapunov_above_134m`, `no_two_circuit_trough_linear_lyapunov_above_134m` | Fixed-horizon `k ∈ {1..10, 12, 16}` & 1-/2-circuit trough `(g, popcount, onesRuns)` potentials, `k=1` 2-body run-gap potentials, arbitrary-horizon Mersenne `2^(K_max+28)-1`, `3 × 3` Horner syzygy elimination, signed NAF linear potentials |
+| **Smooth / Trigonometric Extensions** | `B-15` | `continuous_collatz_spurious_fixed_point_barrier`, `continuous_syracuse_spurious_fixed_point_barrier`, `no_global_continuous_lyapunov_on_Ioi_one`, `chamberlandStep_has_spurious_real_fixed_point` | Continuous/smooth/PDE/Riemannian flows on `(0, ∞)` and Chamberland's cosine extension (`chamberland1996`) — every `Continuous F` creates spurious fixed points on `(1, 2)` or `(3, 5)` |
 
 ## Mathematical Honesty
 
@@ -46,7 +57,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 
 The main library `CollatzLean` stays Mathlib-free and keeps the two-logarithm bound as an explicit hypothesis; `CollatzAnalytic` depends on it by path and discharges the hypothesis unconditionally. Unconditional exclusion of arbitrary-shape cycles with `m ≥ 27` circuits (without external `2^68`/`2^71` sieve assumptions) and divergent orbits remain open.
 
-## Module Inventory (`CollatzLean`, 163 Verified Modules)
+## Module Inventory (`CollatzLean`, 164 Verified Modules)
 
 | Module | Verified Highlights |
 | :--- | :--- |
@@ -209,6 +220,7 @@ The main library `CollatzLean` stays Mathlib-free and keeps the two-logarithm bo
 | `CollatzLean.HercherAllPairsCert` | Phase 51A: Mathlib-free Hensel / residue-class kernel certificates (`allPairs69`, `allPairs70`, `allPairs110`, `allPairs176`, `allPairs282`, `allPairs80`, `allPairs128`, `allPairs205`, `allPairs326`) via pure-kernel `decide` (`checkAllPairsCuts`). |
 | `CollatzLean.HercherAllPairsCert71` | Phase 51B: Mathlib-free extended two-rise `AllPairs` kernel certificates (`allPairs72`, `allPairs120`, `allPairs192`, `allPairs306`, `allPairs488`, `allPairs85`, `allPairs137`, `allPairs219`, `allPairs348`, `allPairs555`) via `checkAllPairsCuts`. |
 | `CollatzLean.ChainOfMinimaHercher` | Phase 51B: Simons–de Weger (`simons-deweger2005`, `m ≤ 68`) and Hercher chain-of-minima / two-rise `AllPairs` exclusions (`hercher2022`, `barina2021`, `alick-lean`, `marshall-m-cycles`) proving `sieve2_68_laurent_no_nontrivial_cycles_le_68` / `_le_91` / `_le_92` and `sieve2_71_*_le_95` / `_le_101` / `_le_111`, discharged unconditionally in `CollatzAnalytic.UnconditionalCycles`. |
+| `CollatzLean.SyracuseTwoBodyControl` | Phase 55 (Track B): Mathlib-free reflected kernel automaton `certifyTwoBodyDrop` proving variable-horizon (`1 ≤ k ≤ 8`) decrease of `twoBodyPot` (`bitLen`, `popcount`, `adj101Count`) for all odd `x > 2^27` with `popcount x ≤ 6` (`odd_gt_134m_popcount_le_six_twoBody_drop`), defeating `B-07` killer seed `134,238,503` at `k = 1, 5` (`twoBodyPot_drops_on_134238503`). |
 
 ## Build & Verify
 

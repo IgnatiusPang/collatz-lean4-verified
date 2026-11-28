@@ -23,6 +23,7 @@ External sources cited by this project. Cite these entries by key; do not hardco
 | `barina2021` | D. Barina, "Convergence verification of the Collatz problem", *The Journal of Supercomputing* 77 (2021), 2681–2688 | https://doi.org/10.1007/s11227-020-03368-x |
 | `mazur-terras` | L. Mazur, Lean 4 formalization of Terras's finite-stopping-time density-one theorem | https://github.com/lechmazur/terras_density_one |
 | `borgatta-shadowing` | P. Borgatta, Lean 4 + Mathlib formalization of Collatz phantom-shadowing core (`sorry`-free) | https://github.com/PieroBorgatta/CollatzShadowing |
+| `chamberland1996` | M. Chamberland, "An update on the 3x+1 problem", *Butlletí de la Societat Catalana de Matemàtiques* 11 (1996), 19–45 | (cited from memory; not fetched) |
 
 ## What was checked on 2026-11-26
 
