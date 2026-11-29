@@ -308,7 +308,7 @@ python3 simulations/discovery/six_objects_v6_lab.py
 
 ## How to Cite & Attribute
 
-Citation metadata lives in [`CITATION.cff`](CITATION.cff); the attribution notice that redistributors must retain is [`NOTICE`](NOTICE). DOI `10.5281/zenodo.24649155` is pre-reserved for `v1.0.0` (the release date in `CITATION.cff` will be filled when tagged).
+Citation metadata lives in [`CITATION.cff`](CITATION.cff); the attribution notice that redistributors must retain is [`NOTICE`](NOTICE). Archival DOI for `v1.0.0`: `10.5281/zenodo.24649155`.
 
 ```bibtex
 @software{pang2026collatzlean,

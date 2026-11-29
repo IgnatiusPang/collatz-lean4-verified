@@ -98,7 +98,7 @@ The old `11801 ^ 22890` constant still lives in **5 remaining non-Pillai/non-Sen
 ## Final Verification & Docs Gate (After Tracks 1–3)
 1. Run all 3 builds (`lake build`, `CollatzAnalytic && lake build --offline`, `CollatzSynthesis && lake build --offline`) and all 3 standalone `lake env lean` axiom audits → zero `sorryAx`, zero `ofReduceBool`, zero errors.
 2. Run `python3 simulations/barriers/ledger_sync_check.py` (confirm `B-01 .. B-41` or `B-42`) + loop-free AST gate on all new labs + `python3 -m compileall -q simulations`.
-3. Run hygiene checks (`NO_LOCAL_PATHS`, zero `~/`, zero raw URLs outside `references.md`/`*lake-manifest.json`/`LICENSE`/`CITATION.cff`/`NOTICE`, zero broken `.md` links).
+3. Run hygiene checks (`NO_LOCAL_PATHS`, zero home-directory tilde paths, zero raw URLs outside `references.md`/`*lake-manifest.json`/`LICENSE`/`CITATION.cff`/`NOTICE`, zero broken `.md` links).
 4. Update `README.md`, `notes/WALLS_RESEARCH_GUIDE.md`, `notes/COLLATZ_PLAN.md`, `notes/Objects_List.md`, and `simulations/README.md` with exact module counts and results.
 5. Commit and push to private `origin/main` (keep repo **private**, no tag/release).
 

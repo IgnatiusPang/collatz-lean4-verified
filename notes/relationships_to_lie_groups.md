@@ -7479,7 +7479,7 @@ Formalize why smooth dynamics, Riemannian gradient/geodesic contraction, PDE flo
    - Add a concise **"Folklore Approach → Formal Barrier Cross-Reference"** mapping common dead-end proposals (smooth geometry / PDEs / chaos, complex cosine dynamics, $2$-adic Haar / fractal dimension, Markov mixing, finite-state bit automata, naive bit-count Lyapunovs) directly to `B-01`..`B-12`.
 
 2. **Surface Barriers Prominently in `README.md` & `COLLATZ_PLAN.md`:**
-   - Link `[BARRIER_LEDGER.md](BARRIER_LEDGER.md)` directly in Pillar 5 of `README.md`.
+   - Link `BARRIER_LEDGER.md` directly in Pillar 5 of `README.md`.
    - Add a dedicated **"Machine-Checked No-Go & Barrier Highlights (`CollatzSynthesis/` & `CollatzLean/`)"** section in `README.md` summarizing the 12 barriers and why each rules out a classic Collatz folklore approach, plus update `COLLATZ_PLAN.md` to link `BARRIER_LEDGER.md`.
 
 ---

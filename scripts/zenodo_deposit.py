@@ -67,24 +67,34 @@ def build_metadata(version: str) -> dict:
             ),
             "upload_type": "software",
             "description": (
-                "<p><strong>collatz-lean4-verified</strong> is a multi-package Lean 4 (v4.36.0) "
-                "formalization built with zero <code>sorryAx</code>, zero <code>Lean.ofReduceBool</code>, "
-                "and zero custom axioms. Note: it does <strong>not</strong> prove the Collatz conjecture; "
-                "instead it certifies unconditional partial exclusions, reusable standalone Diophantine and "
-                "carry-polynomial theorems, and a formal Barrier Ledger of ruled-out proof strategies.</p>"
+                "<p><strong>collatz-lean4-verified</strong> is a 339-module Lean 4 (v4.36.0) "
+                "formalization (237 Mathlib-free modules in <code>CollatzLean</code>, 50 in "
+                "<code>CollatzAnalytic</code>, and 52 in <code>CollatzSynthesis</code>) built with zero "
+                "<code>sorryAx</code>, zero <code>Lean.ofReduceBool</code>, and zero custom axioms, "
+                "unified under <code>BiRadixCarrySystem</code> (<code>BiRadixCarrySystemV8</code> with a "
+                "five-case kill-switch audit). Note: it does <strong>not</strong> prove the Collatz "
+                "conjecture; instead it certifies unconditional partial exclusions, reusable standalone "
+                "Diophantine and carry-polynomial theorems, and a formal Barrier Ledger of ruled-out "
+                "proof strategies.</p>"
                 "<ul>"
                 "<li><strong>Unconditional Collatz Cycle Bounds:</strong> No nontrivial cycles with "
                 "<code>1 &le; m &le; 34</code> circuits (via pure-kernel <code>2^28</code> verification), "
-                "all Christoffel/balanced cycles, circular 2-swaps and <em>k</em>-swaps, plus "
-                "<code>94.79%</code> <code>W = 20</code> residue shielding.</li>"
-                "<li><strong>Reusable (2, 3) Diophantine Theorems:</strong> Unconditional "
-                "<code>&kappa; = 14</code> measure for <code>|S log 2 - A log 3|</code> (with prefactor-free "
-                "Chebyshev <code>lcm(1..n) &le; (291/100)^n</code>), <code>&kappa; = 9</code> measure for "
-                "<code>log 2</code>, Effective Pillai for <code>|2^x - 3^y| = c</code>, complete "
-                "Senge&ndash;Straus <code>(2, 2)</code> classification, and Mahler <code>2</code>-adic "
-                "itinerary density bounds.</li>"
-                "<li><strong>Formal Barrier Ledger (B-01..B-41):</strong> Universally quantified no-go "
-                "theorems with explicit counter-witnesses synced against <code>BarrierRegistry.lean</code>.</li>"
+                "all Christoffel/balanced cycles, circular 2-swaps and <em>k</em>-swaps, spread "
+                "<code>&le; 3</code>, <code>onesRuns &le; 2</code>, plus <code>94.79%</code> "
+                "<code>W = 20</code> residue shielding (<code>496,960 / 524,288</code>).</li>"
+                "<li><strong>Reusable (2, 3) Diophantine &amp; Mahler Theorems:</strong> Unconditional "
+                "<code>&kappa; = 14</code> measure with constant <code>15 &middot; 10^55</code> for "
+                "<code>|S log 2 - A log 3|</code> (paired with prefactor-free Chebyshev "
+                "<code>lcm(1..n) &le; (291/100)^n</code>), <code>&kappa; = 9</code> measure for "
+                "<code>log 2</code>, Effective Pillai <code>max(x, y) &le; 2 &lfloor;log2 c&rfloor; + 376</code> "
+                "(and complete solutions for <code>c &le; 7</code>), complete Senge&ndash;Straus "
+                "<code>(2, 2)</code> classification (<code>{0, 1, 2, 3, 4, 6, 9, 10, 12, 18, 36}</code>), "
+                "and Mahler <code>(3/2)^W</code> survivor / <code>(9/2) X^(log2(3/2))</code> "
+                "<code>Z</code>-number density bounds.</li>"
+                "<li><strong>Formal Barrier Ledger (B-01..B-41):</strong> 41 universally quantified "
+                "no-go theorems (including <code>&Phi;_5</code> <code>d = 5</code> witnesses in "
+                "<code>B-36</code>) with explicit counter-witnesses synced against "
+                "<code>BarrierRegistry.lean</code>.</li>"
                 "</ul>"
             ),
             "creators": [
@@ -105,6 +115,8 @@ def build_metadata(version: str) -> dict:
                 "number theory",
                 "S-unit equations",
                 "Pillai conjecture",
+                "Mahler Z-numbers",
+                "BiRadixCarrySystem",
                 "barrier ledger",
             ],
             "license": "Apache-2.0",

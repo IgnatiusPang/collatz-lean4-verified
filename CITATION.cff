@@ -1,5 +1,3 @@
-# Pre-release draft: uncomment and set date-released when tagging v1.0.0
-# (see notes/PUBLIC_RELEASE_CHECKLIST.md, Phase 5).
 cff-version: 1.2.0
 message: "If you use this Lean 4 library, standalone (2, 3) theorems, or Barrier Ledger in research or AI benchmarks, please cite this repository."
 title: "collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas"
@@ -11,7 +9,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-9703-5741"
 license: Apache-2.0
 version: "1.0.0"
-# date-released: "<YYYY-MM-DD>"
+date-released: "2026-11-29"
 repository-code: "https://github.com/IgnatiusPang/collatz-lean4-verified"
 doi: "10.5281/zenodo.24649155"
 keywords:
