@@ -66,7 +66,7 @@ Executed and extended to eight tracks plus walls research; per-track results are
 
 - **Track 1** used a lighter proof than the rank-rotation lemma (adjacent-pair argument ending in `D ∣ 2^t`), with threshold `x_max ≤ 3·x_min`. The linear discrepancy bridge was not reached, so no `k`-swap corollary; no `CarryWangCone` v8 wrapper was made.
 - **Track 2** witness for "every word is admitted" is `B = wordC·X^wordC`, `M = D·2^wordC`, and the main statement holds for every solving `C`.
-- **Track 3** `B-36` is scoped to `d = 2`; `d = 5` is open.
+- **Track 3** `B-36` is scoped to `d = 2`. `d = 5` was later settled by a complete search to `S ≤ 60`: two primitive rotation orbits with `Φ_5 ∣ wordC` at `S = 55` (lab only; see the Results table in the probe plan).
 - Ledger now runs `B-01`–`B-40`.
 
 <!-- APAF Bioinformatics | phase67_execution_plan_20261129_144358.md | Approved | 2026-11-29 -->
