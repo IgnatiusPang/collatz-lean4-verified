@@ -2,9 +2,9 @@ collatz-lean4-verified (CollatzLean, CollatzAnalytic, CollatzSynthesis)
 Copyright 2026 Ignatius Pang
 
 Affiliation: Australian Proteome Analysis Facility (APAF), Macquarie University
-Original repository: <github-repo-url>
-Author ORCID: <orcid-id>
-Archival DOI: <reserved-zenodo-doi>
+Original repository: https://github.com/IgnatiusPang/collatz-lean4-verified
+Author ORCID: 0000-0001-9703-5741
+Archival DOI: 10.5281/zenodo.24649155
 
 This software includes machine-checked Lean 4 formalizations, Python discovery
 labs, and the Formal Barrier Ledger (BARRIER_LEDGER.md) authored by Ignatius Pang

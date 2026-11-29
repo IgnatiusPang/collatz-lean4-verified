@@ -307,7 +307,7 @@ python3 simulations/discovery/six_objects_v6_lab.py
 
 ## How to Cite & Attribute
 
-Citation metadata lives in [`CITATION.cff`](CITATION.cff); the attribution notice that redistributors must retain is [`NOTICE`](NOTICE). Placeholders in angle brackets are filled in at release time.
+Citation metadata lives in [`CITATION.cff`](CITATION.cff); the attribution notice that redistributors must retain is [`NOTICE`](NOTICE). DOI `10.5281/zenodo.24649155` is pre-reserved for `v1.0.0` (the release date in `CITATION.cff` will be filled when tagged).
 
 ```bibtex
 @software{pang2026collatzlean,
@@ -315,15 +315,15 @@ Citation metadata lives in [`CITATION.cff`](CITATION.cff); the attribution notic
   title     = {collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas},
   year      = {2026},
   version   = {1.0.0},
-  doi       = {<reserved-zenodo-doi>},
-  note      = {Lean 4 (v4.36.0) repository; ORCID <orcid-id>; GitHub repo URL listed in references.md}
+  doi       = {10.5281/zenodo.24649155},
+  note      = {Lean 4 (v4.36.0) repository; ORCID 0000-0001-9703-5741; GitHub repo URL listed in references.md}
 }
 ```
 
 ## Affiliation & Acknowledgements
 
-Authored by Ignatius Pang at the **Australian Proteome Analysis Facility (APAF), Macquarie University**, Sydney, Australia.
-We gratefully acknowledge support from APAF and Macquarie University (alongside computational and AI resources used during development). Copyright remains with the author as recorded in [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE); final institutional wording is pending confirmation against Macquarie University IP policy before public release (see Phase 5D of [`notes/PUBLIC_RELEASE_CHECKLIST.md`](notes/PUBLIC_RELEASE_CHECKLIST.md)).
+Authored by Ignatius Pang, **Australian Proteome Analysis Facility (APAF), Macquarie University**, Sydney, Australia.
+The author gratefully acknowledges the research environment at APAF and Macquarie University. This repository is an independent mathematical formalization released under the Apache License 2.0 (`Copyright 2026 Ignatius Pang`); views and any errors are the author's own and do not necessarily represent Macquarie University or APAF.
 
 ## License
 

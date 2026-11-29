@@ -24,6 +24,7 @@ External sources cited by this project. Cite these entries by key; do not hardco
 | `mazur-terras` | L. Mazur, Lean 4 formalization of Terras's finite-stopping-time density-one theorem | https://github.com/lechmazur/terras_density_one |
 | `borgatta-shadowing` | P. Borgatta, Lean 4 + Mathlib formalization of Collatz phantom-shadowing core (`sorry`-free) | https://github.com/PieroBorgatta/CollatzShadowing |
 | `chamberland1996` | M. Chamberland, "An update on the 3x+1 problem", *Butlletí de la Societat Catalana de Matemàtiques* 11 (1996), 19–45 | (cited from memory; not fetched) |
+| `collatz-lean4-verified` | I. Pang, "collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas", Apache-2.0 (`v1.0.0`, reserved DOI `10.5281/zenodo.24649155`) | https://github.com/IgnatiusPang/collatz-lean4-verified |
 
 ## What was checked on 2026-11-26
 
