@@ -48,6 +48,10 @@ This directory houses the repository's standalone Python exploration, Farkas dua
 | [`sturmian_discrepancy_spread_lab.py`](discovery/sturmian_discrepancy_spread_lab.py) | Phase 68 Track 5: spread versus discrepancy and swap distance for `S ≤ 20`, phase-slip family approaching spread 3 (about 23 s) |
 | [`small_order_prime_power_wordC_lab.py`](discovery/small_order_prime_power_wordC_lab.py) | Phase 68 Track 6: `M ∣ D` with `M ∣ wordC` over 15 moduli to `S ≤ 100`, concatenation closure (`B-37`; about 1 s) |
 | [`bounded_ones_runs_cycle_lab.py`](discovery/bounded_ones_runs_cycle_lab.py) | Phase 68 Track 7: confinement time inside `onesRuns ≤ K` for `K = 1, 2, 3`, odd `n < 2^22` (about 3 s) |
+| [`bounded_ones_runs_k3_lab.py`](discovery/bounded_ones_runs_k3_lab.py) | Phase 74 Track 1: 1-step (`C_step1 = 3`, `75/243` classes) and full (`C_full = 9`) confinement analysis for `onesRuns ≤ 3`, `79` small fallers (`≤ 4109`), `k_max = 5` infinite exit (`max tau_3 = 18` sporadic), and 5-foil verification (`3n - 1` `17`, `5n + 1` `13, 17`, `3n + 13` `211`, `-5/7`, density-0; under 3 s) | [`BoundedOnesRunsThree.lean`](../CollatzAnalytic/CollatzAnalytic/BoundedOnesRunsThree.lean) |
+| [`discrepancy2_integrality_lab.py`](discovery/discrepancy2_integrality_lab.py) | Phase 74 Track 2: upgraded all-`S` `(k, D₀)` unconditional closure table under `m ≤ 34` + `tightKSwapCutoff` (`k ≤ 9`: `(1,41), (2,18), (3,11), (4,7), (5,4), (6,3), (7,1), (8,0), (9,0)`), exhaustive `S ≤ 16` discrepancy-`2` scan, and `c'^r ++ c^(m-r)` unbounded-swap families (about 3 s) | [`TightUnifiedKSwapClosure.lean`](../CollatzAnalytic/CollatzAnalytic/TightUnifiedKSwapClosure.lean) |
+| [`phi5_thinning_mechanism_lab.py`](discovery/phi5_thinning_mechanism_lab.py) | Phase 74 Track 3: explains the Phase 72 `Φ_5 ∣ wordC` deficit (`121` vs. `448`) via dynamical `T_q` (`n_min ≤ n_cap`, `A/S` drift vs. `0.50–0.61` attractor) — vanishes at critical slope (`13` vs. `10.06` at `(18, 11)`), not a Collatz obstruction (about 5 s) | Phase 74 Track 3 (diagnostic closed) |
+| [`envelope_walk_repetition_lab.py`](discovery/envelope_walk_repetition_lab.py) | Phase 74 Track 4: exact envelope repetition cap (`r_max = 204` at `W = 16, r₀ = 27, R = 16`, verified at `205` reps `> 2^28`) alongside 2-walk alternating cycles `(e = 3, 4)` inside `R = 2..4` (`spread = 1.9731`, `L = 2..8`, `n₀ > 2^28`; about 1 s) | [`OverflowWalkRepetitionBarrier.lean`](../CollatzSynthesis/CollatzSynthesis/OverflowWalkRepetitionBarrier.lean) (`B-43`) |
 | [`kappa_scaling_meta_barrier_lab.py`](discovery/kappa_scaling_meta_barrier_lab.py) | Phase 68 Track 8: ceiling `m_max(X₀, κ)` of the plain size chain and balanced near-critical ghosts above the floor (`B-40`; about 90 s) |
 | [`senge_straus_22_lab.py`](discovery/senge_straus_22_lab.py) | Walls research, Wall 5: all `n` with `popcount ≤ 2` and base-3 digit sum `≤ 2` (exponents to 400) |
 | [`erdos_mod3k_even_H_lab.py`](discovery/erdos_mod3k_even_H_lab.py) | Walls research, Wall 1: surviving `{0,1}`-trit classes of `2^H mod 3^k`, `k ≤ 12` (`B-38`) |
@@ -83,4 +87,4 @@ print("AST_CLEAN")
 '
 ```
 
-<!-- APAF Bioinformatics | README.md | Approved | 2026-11-29 -->
+<!-- APAF Bioinformatics | README.md | Approved | 2026-11-30 -->

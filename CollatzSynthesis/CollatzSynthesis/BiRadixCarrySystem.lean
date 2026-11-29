@@ -129,7 +129,7 @@ structure UniformCycleLaws : Prop where
     type_of% @CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three
   ones_runs_two :
     type_of% @CollatzAnalytic.BoundedOnesRunsCycle.no_nontrivial_syracuse_cycle_onesRuns_le_two
-  ones_runs :
+  ones_runs_three :
     type_of% @CollatzAnalytic.BoundedOnesRunsThree.no_nontrivial_syracuse_cycle_onesRuns_le_three
   ones_runs_four :
     type_of% @CollatzAnalytic.BoundedOnesRunsFour.no_nontrivial_syracuse_cycle_onesRuns_le_four
@@ -139,9 +139,9 @@ structure UniformCycleLaws : Prop where
     type_of% @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_one_swap_cycles
   two_swap :
     type_of% @CollatzAnalytic.no_nontrivial_two_swap_cycles
-  k_swap_tight :
+  quasi_balanced_k_swap_tight :
     type_of% @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_quasi_balanced_k_swap_cycles_tight
-  k_swap_le_nine :
+  k_swap_tight :
     type_of% @CollatzAnalytic.TightUnifiedKSwapClosure.k_swap_all_S_closed_tight_unconditional
 
 /-- The unconditional cycle record: no nontrivial cycle with at most `34` circuits. -/
@@ -416,6 +416,16 @@ theorem syracuse_cycle_five_runs {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ
     ∃ k, 4 < onesRuns (iterSyracuse k n) :=
   h.syracuse_cycle_long_runs n p hodd hp hcyc hn
 
+/-- **Tight `k`-swap closure (`k ≤ 9`) through the object (Phase 74 Track 2).** No nontrivial
+periodic Collatz trajectory satisfies any regime in `KSwapTightUnconditionalMode`. -/
+theorem periodic_k_swap_tight {X : ℕ} (h : BiRadixCarrySystem X)
+    (S r : ℕ) (x : ℕ → ℕ) (hx_nontriv : ∃ n, 2 < x n) (hx_pos : ∀ n, 1 ≤ x n)
+    (h_per_x : ∀ n, x (n + S) = x n) (w : ℕ → Bool) (h_per_w : ∀ n, w (n + S) = w n)
+    (h_step : ∀ n, CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w n) (x n) (x (n + 1)))
+    (h_mode : CollatzAnalytic.TightUnifiedKSwapClosure.KSwapTightUnconditionalMode S r w) :
+    False :=
+  h.uniform.k_swap_tight S r x hx_nontriv hx_pos h_per_x w h_per_w h_step h_mode
+
 /-- On a Syracuse cycle every state of the lifted orbit is coherent and its two untilts agree. -/
 theorem cycle_orbit_glued {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ)
     (hcyc : iterSyracuse p n = n) (k : ℕ) :
@@ -478,7 +488,7 @@ example :
 `TwoThreeLaws` (`Senge–Straus` + `Erdős` odd-`H` Stokes + `Mahler` `fib` bound). -/
 example (n p : ℕ) (hodd : n % 2 = 1) (hp : 1 ≤ p) (hcyc : iterSyracuse p n = n)
     (hruns : ∀ k, onesRuns (iterSyracuse k n) ≤ 3) : n = 1 :=
-  biRadixCarrySystem_two_pow_28.uniform.ones_runs n p hodd hp hcyc hruns
+  biRadixCarrySystem_two_pow_28.uniform.ones_runs_three n p hodd hp hcyc hruns
 
 example :
     (∀ n : ℕ, popcount n ≤ 2 → base3Sum n ≤ 2 → n ≤ 36) ∧
@@ -491,8 +501,8 @@ example :
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
   omega
 
-/-- Stage 3 non-vacuity (`BoundedOnesRunsFour` + `SengeStrausPopcountThree`):
-`K ≤ 4` cycle exclusion, `popcount 81 ≤ 3 ∧ base3Sum 81 ≤ 1`, and `(3, 2)` LSB clamp at `28`. -/
+/-- Stage 3 non-vacuity (`BoundedOnesRunsFour`, `SengeStrausPopcountThree`, `TightUnifiedKSwapClosure`):
+`K ≤ 4` cycle exclusion, `popcount 81 ≤ 3 ∧ base3Sum 81 ≤ 1`, `(3, 2)` LSB clamp at `28`, and `k ≤ 9` swap closure. -/
 example (n p : ℕ) (hodd : n % 2 = 1) (hp : 1 ≤ p) (hcyc : iterSyracuse p n = n)
     (hruns : ∀ k, onesRuns (iterSyracuse k n) ≤ 4) : n = 1 :=
   biRadixCarrySystem_two_pow_28.uniform.ones_runs_four n p hodd hp hcyc hruns
@@ -507,6 +517,15 @@ example : (CollatzLean.popcount 81 ≤ 3 ∧ CollatzLean.base3Sum 81 ≤ 1) ∧
       (a := 4) (b := 3) (c := 2) (x := 3) (y := 0)
       (by decide) (by decide) (by decide) (by decide)).2,
     by decide⟩⟩
+
+/-- The tight `k`-swap law (`k ≤ 9`) used through the object (Phase 74 Track 2). -/
+example (S r : ℕ) (x : ℕ → ℕ) (hx_nontriv : ∃ n, 2 < x n) (hx_pos : ∀ n, 1 ≤ x n)
+    (h_per_x : ∀ n, x (n + S) = x n) (w : ℕ → Bool) (h_per_w : ∀ n, w (n + S) = w n)
+    (h_step : ∀ n, CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w n) (x n) (x (n + 1)))
+    (h_mode : CollatzAnalytic.TightUnifiedKSwapClosure.KSwapTightUnconditionalMode S r w) :
+    False :=
+  biRadixCarrySystem_two_pow_28.uniform.k_swap_tight S r x hx_nontriv hx_pos h_per_x w h_per_w h_step
+    h_mode
 
 end CollatzSynthesis
 
@@ -525,4 +544,5 @@ end CollatzSynthesis
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_long_runs
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_four_runs
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_five_runs
+#print axioms CollatzSynthesis.BiRadixCarrySystem.periodic_k_swap_tight
 #print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_orbit_glued

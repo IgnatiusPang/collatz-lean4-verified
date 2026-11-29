@@ -482,6 +482,9 @@ import CollatzSynthesis.OverflowWalkRepetitionBarrier
 #print axioms CollatzSynthesis.BiRadixCycleOrbit.circShift3_dichotomy
 #print axioms CollatzSynthesis.BiRadixCarrySystem.nontrivial_cycle_profile
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_long_runs
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_four_runs
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_five_runs
+#print axioms CollatzSynthesis.BiRadixCarrySystem.periodic_k_swap_tight
 #print axioms CollatzSynthesis.parametricFieldAudit
 #print axioms CollatzSynthesis.tilt_fibre_sign_blind_barrier
 #print axioms CollatzSynthesis.overflow_bounded_valuation_residue_free
