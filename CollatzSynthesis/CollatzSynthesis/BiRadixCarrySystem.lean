@@ -17,6 +17,7 @@ import CollatzAnalytic.UniformSpreadCycleExclusion
 import CollatzAnalytic.BoundedOnesRunsCycle
 import CollatzAnalytic.BoundedOnesRunsThree
 import CollatzAnalytic.OneSwapAndTightCycleLaws
+import CollatzAnalytic.TightUnifiedKSwapClosure
 import CollatzAnalytic.SengeStrausTwoTwo
 import CollatzAnalytic.UnconditionalCycles
 import CollatzLean.OverflowDropShield20
@@ -136,6 +137,8 @@ structure UniformCycleLaws : Prop where
     type_of% @CollatzAnalytic.no_nontrivial_two_swap_cycles
   k_swap_tight :
     type_of% @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_quasi_balanced_k_swap_cycles_tight
+  k_swap_le_nine :
+    type_of% @CollatzAnalytic.TightUnifiedKSwapClosure.k_swap_all_S_closed_tight_unconditional
 
 /-- The unconditional cycle record: no nontrivial cycle with at most `34` circuits. -/
 structure CycleRecordLaws : Prop where
@@ -284,7 +287,8 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
       @CollatzLean.no_nontrivial_christoffel_collatz_cycles,
       @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_one_swap_cycles,
       @CollatzAnalytic.no_nontrivial_two_swap_cycles,
-      @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_quasi_balanced_k_swap_cycles_tight⟩
+      @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_quasi_balanced_k_swap_cycles_tight,
+      @CollatzAnalytic.TightUnifiedKSwapClosure.k_swap_all_S_closed_tight_unconditional⟩
   record := ⟨@CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits⟩
   two_three :=
     ⟨@CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight,
