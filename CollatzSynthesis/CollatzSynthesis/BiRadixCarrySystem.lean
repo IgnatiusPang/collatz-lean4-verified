@@ -25,6 +25,8 @@ import CollatzAnalytic.SengeStrausTwoTwo
 import CollatzAnalytic.SengeStrausPopcountThree
 import CollatzAnalytic.SengeStrausThreeTwo
 import CollatzAnalytic.UnconditionalCycles
+import CollatzAnalytic.PostThreeSpreadCycles
+import CollatzAnalytic.MacroClusterCycleExclusion
 import CollatzLean.OverflowDropShield20
 
 /-!
@@ -164,6 +166,18 @@ structure UniformCycleLaws : Prop where
     type_of% @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_quasi_balanced_k_swap_cycles_tight
   k_swap_tight :
     type_of% @CollatzAnalytic.TightUnifiedKSwapClosure.k_swap_all_S_closed_tight_unconditional
+  syracuse_gt_two_mul_min :
+    type_of% @CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_syracuse_cycle_gt_two_mul_min
+  phase_slip :
+    type_of% @CollatzAnalytic.PostThreeSpreadCycles.no_nontrivial_phase_slip_collatz_cycle
+  consec_double_phase_slip :
+    type_of% @CollatzAnalytic.PostThreeSpreadCycles.no_nontrivial_consec_double_phase_slip_cycle
+  image_separated_zero_inversion :
+    type_of% @CollatzAnalytic.PostThreeSpreadCycles.no_nontrivial_cycle_of_image_separated_zero_inversion
+  multi_cluster_le_64 :
+    type_of% @CollatzAnalytic.MacroClusterCycleExclusion.no_syracuse_cycle_min_multiCluster_le_64
+  multi_cluster_gap_lt_266 :
+    type_of% @CollatzAnalytic.MacroClusterCycleExclusion.cycle_min_multiCluster_gap_lt_266
 
 /-- The unconditional cycle record: no nontrivial cycle with at most `34` circuits. -/
 structure CycleRecordLaws : Prop where
@@ -337,7 +351,13 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
       @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_one_swap_cycles,
       @CollatzAnalytic.no_nontrivial_two_swap_cycles,
       @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_quasi_balanced_k_swap_cycles_tight,
-      @CollatzAnalytic.TightUnifiedKSwapClosure.k_swap_all_S_closed_tight_unconditional⟩
+      @CollatzAnalytic.TightUnifiedKSwapClosure.k_swap_all_S_closed_tight_unconditional,
+      @CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_syracuse_cycle_gt_two_mul_min,
+      @CollatzAnalytic.PostThreeSpreadCycles.no_nontrivial_phase_slip_collatz_cycle,
+      @CollatzAnalytic.PostThreeSpreadCycles.no_nontrivial_consec_double_phase_slip_cycle,
+      @CollatzAnalytic.PostThreeSpreadCycles.no_nontrivial_cycle_of_image_separated_zero_inversion,
+      @CollatzAnalytic.MacroClusterCycleExclusion.no_syracuse_cycle_min_multiCluster_le_64,
+      @CollatzAnalytic.MacroClusterCycleExclusion.cycle_min_multiCluster_gap_lt_266⟩
   record := ⟨@CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits⟩
   two_three :=
     ⟨@CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight,
@@ -483,6 +503,22 @@ theorem cycle_orbit_glued {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ)
   ⟨BiRadixState.orbit_periodic n p hcyc k,
     h.carrier.glue _ (h.carrier.coherent (iterSyracuse k n))⟩
 
+/-- **1-octave cycle exclusion through the object (Phase 76 Track 1):**
+every nontrivial odd Syracuse cycle spans more than one octave (`2 * x_min < x_max`). -/
+theorem syracuse_cycle_gt_two_mul_min {X : ℕ} (h : BiRadixCarrySystem X) (p x₀ : ℕ)
+    (hp : 1 ≤ p) (hodd : x₀ % 2 = 1) (hcyc : iterSyracuse p x₀ = x₀) (hn : x₀ ≠ 1) :
+    ∃ i j, 2 * iterSyracuse j x₀ < iterSyracuse i x₀ :=
+  h.uniform.syracuse_gt_two_mul_min p x₀ hp hodd hcyc hn
+
+/-- **Multi-cluster gap cap through the object (Phase 76 Track 2):**
+every multi-cluster Syracuse cycle minimum with `1 ≤ l1 ≤ 64` satisfies `G < 266`. -/
+theorem syracuse_cycle_multiCluster_gap_lt_266 {X : ℕ} (h : BiRadixCarrySystem X)
+    (l1 G U p : ℕ) (hl1 : 1 ≤ l1) (hl64 : l1 ≤ 64) (hU : 1 ≤ U) (hp : 1 ≤ p)
+    (hcyc : iterSyracuse p ((2 ^ l1 - 1) + 2 ^ G * U) = (2 ^ l1 - 1) + 2 ^ G * U)
+    (hmin : ∀ k, (2 ^ l1 - 1) + 2 ^ G * U ≤ iterSyracuse k ((2 ^ l1 - 1) + 2 ^ G * U)) :
+    G < 266 :=
+  h.uniform.multi_cluster_gap_lt_266 l1 G U p hl1 hl64 hU hp hcyc hmin
+
 end BiRadixCarrySystem
 
 /-! ## 6. Non-vacuity above `2^27` -/
@@ -596,3 +632,5 @@ end CollatzSynthesis
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_six_runs
 #print axioms CollatzSynthesis.BiRadixCarrySystem.periodic_k_swap_tight
 #print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_orbit_glued
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_gt_two_mul_min
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_multiCluster_gap_lt_266

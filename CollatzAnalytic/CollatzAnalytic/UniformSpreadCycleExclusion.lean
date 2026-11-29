@@ -1,5 +1,7 @@
 import Mathlib.Tactic
 import CollatzLean.ChristoffelCycles
+import CollatzLean.CycleCarryLaw
+import CollatzLean.GenAffineStepOddD
 import CollatzAnalytic.NoChristoffelCycles
 
 /-!
@@ -427,6 +429,239 @@ example : (1 : ℕ) ≤ 1 ∧ (∀ k, 1 ≤ iterShortcut k 1) ∧ (∀ k, iterSh
   ⟨le_refl _, fun k => by rcases iter_one_two k 1 (Or.inl rfl) with h | h <;> omega,
     fun k => by rcases iter_one_two k 1 (Or.inl rfl) with h | h <;> omega, by decide⟩
 
+/-! ## 5. 1-Octave Syracuse Bridge (Phase 76 Track 1 Warm-Up) -/
+
+private theorem iterShortcut_two_pow_mul : ∀ (t q : ℕ), 1 ≤ q → iterShortcut t (2 ^ t * q) = q
+  | 0, q, _ => by simp [iterShortcut]
+  | t + 1, q, hq => by
+    have hev : (2 ^ (t + 1) * q) % 2 = 0 := by
+      rw [pow_succ, show 2 ^ t * 2 * q = 2 * (2 ^ t * q) by ring]
+      exact Nat.mul_mod_right 2 _
+    have hstep : shortcutStep (2 ^ (t + 1) * q) = 2 ^ t * q := by
+      unfold shortcutStep
+      simp only [hev, ↓reduceIte]
+      rw [pow_succ, show 2 ^ t * 2 * q = 2 * (2 ^ t * q) by ring, Nat.mul_div_right _ (by decide)]
+    show iterShortcut t (shortcutStep (2 ^ (t + 1) * q)) = q
+    rw [hstep]
+    exact iterShortcut_two_pow_mul t q hq
+
+private theorem syracuseVal_pos_of_odd {u : ℕ} (hodd : u % 2 = 1) : 1 ≤ syracuseVal u := by
+  unfold syracuseVal
+  have hfact := two_pow_val2_mul_oddPart (3 * u + 1) (by omega)
+  by_contra h0
+  have hv0 : val2 (3 * u + 1) = 0 := by omega
+  rw [hv0, pow_zero, one_mul] at hfact
+  have hop_odd := oddPart_odd (3 * u + 1) (by omega)
+  rw [hfact] at hop_odd
+  omega
+
+private theorem iterShortcut_syracuse_block {u : ℕ} (hodd : u % 2 = 1) :
+    iterShortcut (syracuseVal u) u = syracuseStep u ∧
+    ∀ s < syracuseVal u,
+      (s = 0 ∧ iterShortcut s u = u) ∨
+      (1 ≤ s ∧ syracuseStep u ≤ iterShortcut s u ∧ iterShortcut s u ≤ (3 * u + 1) / 2) := by
+  let v := syracuseVal u
+  let y := syracuseStep u
+  have hv_pos : 1 ≤ v := syracuseVal_pos_of_odd hodd
+  have hfact : 2 ^ v * y = 3 * u + 1 := two_pow_val2_mul_oddPart (3 * u + 1) (by omega)
+  have hy_pos : 1 ≤ y := oddPart_pos (3 * u + 1) (by omega)
+  have hhalf : (3 * u + 1) / 2 = 2 ^ (v - 1) * y := by
+    have hvs : 2 ^ v * y = 2 * (2 ^ (v - 1) * y) := by
+      conv_lhs => rw [show v = (v - 1) + 1 by omega]
+      rw [pow_succ]; ring
+    rw [← hfact, hvs, Nat.mul_div_right _ (by decide)]
+  have hstep0 : shortcutStep u = 2 ^ (v - 1) * y := by
+    unfold shortcutStep
+    simp [hodd, hhalf]
+  have hmid : ∀ t ≤ v - 1, iterShortcut (1 + t) u = 2 ^ (v - 1 - t) * y := by
+    intro t ht
+    rw [iterShortcut_add 1 t u]
+    have hs1 : iterShortcut 1 u = shortcutStep u := rfl
+    rw [hs1, hstep0]
+    have hsplit : 2 ^ (v - 1) * y = 2 ^ t * (2 ^ (v - 1 - t) * y) := by
+      rw [← mul_assoc, ← pow_add, show t + (v - 1 - t) = v - 1 by omega]
+    rw [hsplit]
+    exact iterShortcut_two_pow_mul t (2 ^ (v - 1 - t) * y) (Nat.mul_pos (Nat.pow_pos (by decide)) hy_pos)
+  refine ⟨?_, ?_⟩
+  · have := hmid (v - 1) (le_refl _)
+    rwa [show 1 + (v - 1) = v by omega, Nat.sub_self, pow_zero, one_mul] at this
+  · intro s hs
+    rcases Nat.eq_zero_or_pos s with rfl | hs_pos
+    · left; exact ⟨rfl, rfl⟩
+    · right
+      have hm := hmid (s - 1) (by omega)
+      rw [show 1 + (s - 1) = s by omega] at hm
+      refine ⟨hs_pos, ?_, ?_⟩
+      · rw [hm]
+        exact Nat.le_mul_of_pos_left y (Nat.pow_pos (by decide))
+      · rw [hm, hhalf]
+        exact Nat.mul_le_mul_right y (Nat.pow_le_pow_right (by decide : 0 < 2) (by omega))
+
+private theorem iterShortcut_sumSyracuseVal (p x : ℕ) (hodd : x % 2 = 1) :
+    iterShortcut (sumSyracuseVal p x) x = iterSyracuse p x ∧
+    ∀ k < sumSyracuseVal p x,
+      ∃ j < p, ∃ s < syracuseVal (iterSyracuse j x),
+        iterShortcut k x = iterShortcut s (iterSyracuse j x) := by
+  induction p with
+  | zero =>
+    simp [sumSyracuseVal, sumBelow, iterSyracuse, iterShortcut]
+  | succ p ih =>
+    obtain ⟨ih_eq, ih_lt⟩ := ih
+    have hp_odd : iterSyracuse p x % 2 = 1 := iterSyracuse_odd p x hodd
+    have hblk := iterShortcut_syracuse_block hp_odd
+    have hsum_succ : sumSyracuseVal (p + 1) x = sumSyracuseVal p x + syracuseVal (iterSyracuse p x) := by
+      simp [sumSyracuseVal, sumBelow]
+    have hnext : iterSyracuse (p + 1) x = syracuseStep (iterSyracuse p x) := by
+      rw [iterSyracuse_add p 1 x]; rfl
+    refine ⟨?_, ?_⟩
+    · rw [hsum_succ, iterShortcut_add, ih_eq, hblk.1, ← hnext]
+    · intro k hk
+      rw [hsum_succ] at hk
+      rcases Nat.lt_or_ge k (sumSyracuseVal p x) with hlt | hge
+      · obtain ⟨j, hj, s, hs, heq⟩ := ih_lt k hlt
+        exact ⟨j, by omega, s, hs, heq⟩
+      · refine ⟨p, Nat.lt_succ_self p, k - sumSyracuseVal p x, by omega, ?_⟩
+        conv_lhs => rw [show k = sumSyracuseVal p x + (k - sumSyracuseVal p x) by omega]
+        rw [iterShortcut_add, ih_eq]
+
+private theorem syracuse_cycle_pos {x₀ : ℕ} (hodd : x₀ % 2 = 1) : ∀ k, 1 ≤ iterSyracuse k x₀
+  | 0 => by show 1 ≤ x₀; omega
+  | k + 1 => by
+    rw [iterSyracuse_add k 1 x₀]
+    exact oddPart_pos _ (by omega)
+
+private lemma syracuseVal_le_sumSyracuseVal : ∀ (p x : ℕ), 1 ≤ p → syracuseVal x ≤ sumSyracuseVal p x
+  | 0, _, hp => by omega
+  | 1, x, _ => by simp [sumSyracuseVal, sumBelow, iterSyracuse]
+  | p + 2, x, _ => by
+    have ih := syracuseVal_le_sumSyracuseVal (p + 1) x (by omega)
+    simp only [sumSyracuseVal, sumBelow] at ih ⊢
+    omega
+
+/-- **Track 1 Warm-Up (`no_nontrivial_syracuse_one_octave_cycle`):**
+Every odd `iterSyracuse`-cycle (`∀ p ≥ 1`) whose vertices lie in one octave (`M_odd ≤ 2 * m_odd`,
+hence strictly `M_odd < 2 * m_odd` by oddness) lifts to shortcut spread `≤ 3` and must be `{1}`. -/
+theorem no_nontrivial_syracuse_one_octave_cycle (p x₀ : ℕ) (hp : 1 ≤ p) (hodd : x₀ % 2 = 1)
+    (hcyc : iterSyracuse p x₀ = x₀)
+    (hoct : ∀ i j, iterSyracuse i x₀ ≤ 2 * iterSyracuse j x₀) : x₀ = 1 := by
+  classical
+  have hx0_pos : 1 ≤ x₀ := by omega
+  have hP : ∃ v, ∃ i, iterSyracuse i x₀ = v := ⟨x₀, 0, rfl⟩
+  obtain ⟨i_min, hmin_eq⟩ := Nat.find_spec hP
+  let m₀ := Nat.find hP
+  have hm0_pos : 1 ≤ m₀ := by
+    dsimp [m₀]; rw [← hmin_eq]; exact syracuse_cycle_pos hodd i_min
+  have hlo_odd : ∀ j, m₀ ≤ iterSyracuse j x₀ := fun j => Nat.find_min' hP ⟨j, rfl⟩
+  have hhi_odd : ∀ j, iterSyracuse j x₀ ≤ 2 * m₀ - 1 := by
+    intro j
+    have hle := hoct j i_min
+    have hj_odd : iterSyracuse j x₀ % 2 = 1 := iterSyracuse_odd j x₀ hodd
+    change iterSyracuse j x₀ ≤ 2 * Nat.find hP - 1
+    rw [← hmin_eq]
+    omega
+  obtain ⟨hS_eq, hS_decomp⟩ := iterShortcut_sumSyracuseVal p x₀ hodd
+  let S := sumSyracuseVal p x₀
+  have hS_pos : 1 ≤ S :=
+    le_trans (syracuseVal_pos_of_odd hodd) (syracuseVal_le_sumSyracuseVal p x₀ hp)
+  have hcyc_S : iterShortcut S x₀ = x₀ := hS_eq.trans hcyc
+  have hmul_S : ∀ q : ℕ, iterShortcut (q * S) x₀ = x₀ := by
+    intro q
+    induction q with
+    | zero => simp [iterShortcut]
+    | succ q ih => rw [Nat.succ_mul, iterShortcut_add, ih, hcyc_S]
+  have hbounds : ∀ k : ℕ, m₀ ≤ iterShortcut k x₀ ∧ iterShortcut k x₀ ≤ 3 * m₀ := by
+    intro k
+    have hk_eq : iterShortcut k x₀ = iterShortcut (k % S) x₀ := by
+      conv_lhs => rw [show k = (k / S) * S + k % S by
+        rw [Nat.mul_comm]; exact (Nat.div_add_mod k S).symm]
+      rw [iterShortcut_add, hmul_S]
+    rw [hk_eq]
+    obtain ⟨j, _, s, hs, heq⟩ := hS_decomp (k % S) (Nat.mod_lt _ hS_pos)
+    rw [heq]
+    have hj_odd : iterSyracuse j x₀ % 2 = 1 := iterSyracuse_odd j x₀ hodd
+    have hblk := (iterShortcut_syracuse_block hj_odd).2 s hs
+    rcases hblk with ⟨_, hs0⟩ | ⟨_, hlo_s, hhi_s⟩
+    · rw [hs0]
+      exact ⟨hlo_odd j, le_trans (hhi_odd j) (by omega)⟩
+    · have hnext_lo : m₀ ≤ syracuseStep (iterSyracuse j x₀) := by
+        have := hlo_odd (j + 1)
+        rwa [iterSyracuse_add j 1 x₀] at this
+      have h2 := hhi_odd j
+      omega
+  have h12 := no_nontrivial_cycle_of_orbit_spread_le_three S x₀ hS_pos hx0_pos hcyc_S
+    (fun a b => le_trans (hbounds a).2 (Nat.mul_le_mul_left 3 (hbounds b).1))
+  omega
+
+/-- **Contrapositive:** every nontrivial odd Syracuse cycle strictly spans more than one octave
+(`2 * x_odd_min < x_odd_max`). -/
+theorem nontrivial_syracuse_cycle_gt_two_mul_min (p x₀ : ℕ) (hp : 1 ≤ p) (hodd : x₀ % 2 = 1)
+    (hcyc : iterSyracuse p x₀ = x₀) (hn : x₀ ≠ 1) :
+    ∃ i j, 2 * iterSyracuse j x₀ < iterSyracuse i x₀ := by
+  by_contra hne
+  push Not at hne
+  exact hn (no_nontrivial_syracuse_one_octave_cycle p x₀ hp hodd hcyc hne)
+
+private theorem genSyrStepD_minus_five : genSyrStepD 3 1 true 5 = 7 := by
+  unfold genSyrStepD
+  change oddPart (3 * 5 - 1) = 7
+  rw [show 3 * 5 - 1 = 2 ^ 1 * 7 by decide, oddPart_two_pow_mul_odd_62 1 7 (by decide)]
+
+private theorem genSyrStepD_minus_seven : genSyrStepD 3 1 true 7 = 5 := by
+  unfold genSyrStepD
+  change oddPart (3 * 7 - 1) = 5
+  rw [show 3 * 7 - 1 = 2 ^ 2 * 5 by decide, oddPart_two_pow_mul_odd_62 2 5 (by decide)]
+
+private theorem iterGenSyrD_minus5_mem :
+    ∀ k : ℕ, iterGenSyrD 3 1 true k 5 = 5 ∨ iterGenSyrD 3 1 true k 5 = 7
+  | 0 => Or.inl rfl
+  | k + 1 => by
+    rw [iterGenSyrD_add 3 1 true k 1 5]
+    rcases iterGenSyrD_minus5_mem k with hk | hk <;> rw [hk]
+    · right; exact genSyrStepD_minus_five
+    · left; exact genSyrStepD_minus_seven
+
+/-- **`3n - 1` 1-octave foil:** under `3n - 1`, `{5, 7}` is a period-`2` odd Syracuse cycle
+contained inside one octave (`7 ≤ 2 * 5`) yet nontrivial. -/
+theorem syracuse_one_octave_minus_foil :
+    iterGenSyrD 3 1 true 2 5 = 5 ∧
+    (∀ i j, iterGenSyrD 3 1 true i 5 ≤ 2 * iterGenSyrD 3 1 true j 5) ∧ (5 : ℕ) ≠ 1 := by
+  have h2 : iterGenSyrD 3 1 true 2 5 = 5 := by
+    change genSyrStepD 3 1 true (genSyrStepD 3 1 true 5) = 5
+    rw [genSyrStepD_minus_five, genSyrStepD_minus_seven]
+  refine ⟨h2, fun i j => ?_, by decide⟩
+  rcases iterGenSyrD_minus5_mem i with hi | hi <;>
+    rcases iterGenSyrD_minus5_mem j with hj | hj <;> omega
+
+/-- Non-vacuity above `2^27`: the `1`-octave block bound on `2^28 + 1` matches `shortcutStep`. -/
+example : 2 ^ 27 < 2 ^ 28 + 1 ∧ (2 ^ 28 + 1) % 2 = 1 ∧
+    syracuseStep (2 ^ 28 + 1) = 3 * 2 ^ 26 + 1 ∧
+    iterShortcut 2 (2 ^ 28 + 1) = syracuseStep (2 ^ 28 + 1) ∧
+    (∀ i j, iterSyracuse i 1 ≤ 2 * iterSyracuse j 1) ∧ iterSyracuse 1 1 = 1 := by
+  have hstep1 : syracuseStep 1 = 1 := by
+    unfold syracuseStep
+    rw [show 3 * 1 + 1 = 2 ^ 2 * 1 by decide, oddPart_two_pow_mul_odd_62 2 1 (by decide)]
+  have hstep28 : syracuseStep (2 ^ 28 + 1) = 3 * 2 ^ 26 + 1 := by
+    unfold syracuseStep
+    rw [show 3 * (2 ^ 28 + 1) + 1 = 2 ^ 2 * (3 * 2 ^ 26 + 1) by decide,
+      oddPart_two_pow_mul_odd_62 2 (3 * 2 ^ 26 + 1) (by decide)]
+  have hsyr1 : iterSyracuse 1 1 = 1 := hstep1
+  have hval28 : syracuseVal (2 ^ 28 + 1) = 2 := by
+    have hf := two_pow_val2_mul_oddPart (3 * (2 ^ 28 + 1) + 1) (by decide)
+    change 2 ^ syracuseVal (2 ^ 28 + 1) * syracuseStep (2 ^ 28 + 1) = 3 * (2 ^ 28 + 1) + 1 at hf
+    rw [hstep28] at hf
+    by_contra hne
+    rcases (by omega : syracuseVal (2 ^ 28 + 1) ≤ 1 ∨ 3 ≤ syracuseVal (2 ^ 28 + 1)) with hlo | hhi
+    · have : 2 ^ syracuseVal (2 ^ 28 + 1) ≤ 2 ^ 1 := Nat.pow_le_pow_right (by decide : 0 < 2) hlo
+      nlinarith
+    · have : 2 ^ 3 ≤ 2 ^ syracuseVal (2 ^ 28 + 1) := Nat.pow_le_pow_right (by decide : 0 < 2) hhi
+      nlinarith
+  refine ⟨by decide, by decide, hstep28, ?_, fun i j => ?_, hsyr1⟩
+  · have hblk := (iterShortcut_syracuse_block (u := 2 ^ 28 + 1) (by decide)).1
+    rwa [hval28] at hblk
+  · have h1 : ∀ k : ℕ, iterSyracuse k 1 = 1 := by
+      intro k; induction k with | zero => rfl | succ k ih => rw [iterSyracuse_add, ih]; exact hsyr1
+    rw [h1 i, h1 j]; omega
+
 end CollatzAnalytic.UniformSpreadCycleExclusion
 
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.swap_pair_period
@@ -437,3 +672,6 @@ end CollatzAnalytic.UniformSpreadCycleExclusion
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.minus_foil
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.three_pow_window_le
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.spread_three_pow_window_le
+#print axioms CollatzAnalytic.UniformSpreadCycleExclusion.no_nontrivial_syracuse_one_octave_cycle
+#print axioms CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_syracuse_cycle_gt_two_mul_min
+#print axioms CollatzAnalytic.UniformSpreadCycleExclusion.syracuse_one_octave_minus_foil
