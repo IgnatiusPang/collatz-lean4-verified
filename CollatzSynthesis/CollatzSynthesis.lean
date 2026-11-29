@@ -66,6 +66,7 @@ import CollatzSynthesis.MahlerFiniteHorizonBarrier
 import CollatzSynthesis.MahlerTwoAdicItinerary
 import CollatzSynthesis.MahlerThreeHalvesCount
 import CollatzSynthesis.OverflowWalkRepetitionBarrier
+import CollatzSynthesis.SymbolicConveyorBeltBarrier
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -523,3 +524,6 @@ import CollatzSynthesis.OverflowWalkRepetitionBarrier
 #print axioms CollatzSynthesis.overflow_step_27_w16_rising_bound
 #print axioms CollatzSynthesis.overflow_multi_walk_realizable
 #print axioms CollatzSynthesis.alternating_two_walk_envelope_evasion_above_2_28
+#print axioms CollatzSynthesis.SymbolicConveyorBeltBarrier.conveyor_belt_no_monotone_runs_window_lyapunov
+#print axioms CollatzSynthesis.SymbolicConveyorBeltBarrier.coalesceWindow_spurious_loop_L_le_four
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_six_runs

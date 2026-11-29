@@ -397,12 +397,128 @@ example : ∃ n, 2 ^ 27 < n ∧ n % 2 = 1 ∧ onesRuns n ≤ 4 ∧
   obtain ⟨n, hgt, hodd, hr, _, _⟩ := nonvacuous_k4_above_two_pow_27
   exact ⟨n, hgt, hodd, hr, onesRuns_le_four_exit_or_one n hodd hr⟩
 
+/-- **Warm-Up (`onesRuns n ≤ popcount n`):** every maximal run of `1`s contains at least one `1`-bit. -/
+theorem onesRuns_le_popcount (n : ℕ) : onesRuns n ≤ popcount n := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp [onesRuns_zero, popcount_zero]
+    · have ih_div := ih (n / 2) (by omega)
+      rw [onesRuns_step n hn, popcount_step n hn]
+      split_ifs with h
+      · have hmod : n % 2 = 1 := h.1
+        omega
+      · omega
+
+/-- Every odd `n` with `popcount n ≤ 4` either reaches `1` or attains `5 ≤ onesRuns` within `69` steps. -/
+theorem popcount_le_four_exit_or_one (n : ℕ) (hodd : n % 2 = 1) (hp : popcount n ≤ 4) :
+    ∃ j ≤ 69, iterSyracuse j n = 1 ∨ 5 ≤ onesRuns (iterSyracuse j n) :=
+  onesRuns_le_four_exit_or_one n hodd (le_trans (onesRuns_le_popcount n) hp)
+
+/-- **Warm-Up cycle corollary (`all m`):** every odd Syracuse cycle keeping `popcount ≤ 4` on every
+vertex is `n = 1` (unconditional across all periods `p ≥ 1`). -/
+theorem no_nontrivial_syracuse_cycle_popcount_le_four (n p : ℕ) (hodd : n % 2 = 1) (hp : 1 ≤ p)
+    (hcyc : iterSyracuse p n = n) (hpop : ∀ k, popcount (iterSyracuse k n) ≤ 4) : n = 1 :=
+  no_nontrivial_syracuse_cycle_onesRuns_le_four n p hodd hp hcyc
+    (fun k => le_trans (onesRuns_le_popcount _) (hpop k))
+
+private theorem fastPopcount_two_pow_mul_add_three (k : ℕ) (hk : 2 ≤ k) :
+    popcount (2 ^ k + 3) = 3 := by
+  obtain ⟨m, rfl⟩ : ∃ m, k = m + 2 := ⟨k - 2, by omega⟩
+  have hpm : 1 ≤ 2 ^ m := Nat.one_le_two_pow
+  have hp2 : 2 ^ (m + 2) = 4 * 2 ^ m := by ring
+  have hpos1 : 0 < 2 ^ (m + 2) + 3 := by rw [hp2]; omega
+  have hpos2 : 0 < (2 ^ (m + 2) + 3) / 2 := by rw [hp2]; omega
+  rw [popcount_step (2 ^ (m + 2) + 3) hpos1, popcount_step ((2 ^ (m + 2) + 3) / 2) hpos2]
+  have hd1 : (2 ^ (m + 2) + 3) / 2 = 2 * 2 ^ m + 1 := by rw [hp2]; omega
+  have hm1 : (2 ^ (m + 2) + 3) % 2 = 1 := by rw [hp2]; omega
+  have hd2 : (2 * 2 ^ m + 1) / 2 = 2 ^ m := by omega
+  have hm2 : (2 * 2 ^ m + 1) % 2 = 1 := by omega
+  rw [hd1, hm1, hd2, hm2]
+  have hpc := popcount_mul_two_pow m 1
+  rw [mul_one, popcount_one] at hpc
+  omega
+
+private theorem genSyrStepD_eq_fastOddPart {q dAbs : ℕ} {minus : Bool} {x : ℕ}
+    (hlt : genNumD q dAbs minus x < 16384) :
+    genSyrStepD q dAbs minus x = fastOddPart 14 (genNumD q dAbs minus x) :=
+  (fastOddPart_eq 14 (genNumD q dAbs minus x) hlt).symm
+
+/-- **Foil 1 (`3n - 1`):** `5 → 7 → 5` keeps `popcount ≤ 3 ≤ 4`. -/
+theorem minus_cycle_five_popcount_le_four :
+    iterGenSyrD 3 1 true 2 5 = 5 ∧ ∀ k, popcount (iterGenSyrD 3 1 true k 5) ≤ 4 := by
+  have h57 : genSyrStepD 3 1 true 5 = 7 := by
+    rw [genSyrStepD_eq_fastOddPart (by decide)]; decide
+  have h75 : genSyrStepD 3 1 true 7 = 5 := by
+    rw [genSyrStepD_eq_fastOddPart (by decide)]; decide
+  have hcyc : iterGenSyrD 3 1 true 2 5 = 5 := by
+    change genSyrStepD 3 1 true (genSyrStepD 3 1 true 5) = 5
+    rw [h57, h75]
+  refine ⟨hcyc, fun k => ?_⟩
+  have hmod : iterGenSyrD 3 1 true k 5 = iterGenSyrD 3 1 true (k % 2) 5 := by
+    conv_lhs => rw [← Nat.div_add_mod k 2]
+    rw [iterGenSyrD_add]
+    have hmul : ∀ t : ℕ, iterGenSyrD 3 1 true (2 * t) 5 = 5 := by
+      intro t; induction t with
+      | zero => rfl
+      | succ t ih => rw [Nat.mul_succ, iterGenSyrD_add, ih, hcyc]
+    rw [hmul]
+  rw [hmod]
+  rcases Nat.mod_two_eq_zero_or_one k with h | h
+  · rw [h]; change popcount 5 ≤ 4; decide
+  · rw [h]; change popcount (genSyrStepD 3 1 true 5) ≤ 4; rw [h57]; decide
+
+/-- **Foil 3 (`5n + 1`):** `13 → 33 → 83 → 13` keeps `popcount ≤ 4` (`popcount 13 = 3`,
+`popcount 33 = 2`, `popcount 83 = 4`). -/
+theorem five_plus_cycle_thirteen_popcount_le_four :
+    iterGenSyrD 5 1 false 3 13 = 13 ∧ ∀ k, popcount (iterGenSyrD 5 1 false k 13) ≤ 4 := by
+  have h1 : genSyrStepD 5 1 false 13 = 33 := by
+    rw [genSyrStepD_eq_fastOddPart (by decide)]; decide
+  have h2 : genSyrStepD 5 1 false 33 = 83 := by
+    rw [genSyrStepD_eq_fastOddPart (by decide)]; decide
+  have h3 : genSyrStepD 5 1 false 83 = 13 := by
+    rw [genSyrStepD_eq_fastOddPart (by decide)]; decide
+  have hcyc : iterGenSyrD 5 1 false 3 13 = 13 := by
+    change genSyrStepD 5 1 false (genSyrStepD 5 1 false (genSyrStepD 5 1 false 13)) = 13
+    rw [h1, h2, h3]
+  refine ⟨hcyc, fun k => ?_⟩
+  have hmod : iterGenSyrD 5 1 false k 13 = iterGenSyrD 5 1 false (k % 3) 13 := by
+    conv_lhs => rw [← Nat.div_add_mod k 3]
+    rw [iterGenSyrD_add]
+    have hmul : ∀ t : ℕ, iterGenSyrD 5 1 false (3 * t) 13 = 13 := by
+      intro t; induction t with
+      | zero => rfl
+      | succ t ih => rw [Nat.mul_succ, iterGenSyrD_add, ih, hcyc]
+    rw [hmul]
+  rw [hmod]
+  have hlt : k % 3 < 3 := Nat.mod_lt k (by decide)
+  rcases (by omega : k % 3 = 0 ∨ k % 3 = 1 ∨ k % 3 = 2) with h | h | h
+  · rw [h]; change popcount 13 ≤ 4; decide
+  · rw [h]; change popcount (genSyrStepD 5 1 false 13) ≤ 4; rw [h1]; decide
+  · rw [h]; change popcount (genSyrStepD 5 1 false (genSyrStepD 5 1 false 13)) ≤ 4
+    rw [h1, h2]; decide
+
+/-- Non-vacuity above `2^27` for `popcount ≤ 4`: `n = 2^30 + 3 = 1073741827` (`popcount = 3 ≤ 4`)
+satisfies the exit theorem cleanly. -/
+theorem nonvacuous_popcount4_above_two_pow_27 :
+    ∃ n, 2 ^ 27 < n ∧ n % 2 = 1 ∧ popcount n ≤ 4 ∧
+      ∃ j ≤ 69, iterSyracuse j n = 1 ∨ 5 ≤ onesRuns (iterSyracuse j n) := by
+  have hpc : popcount (2 ^ 30 + 3) = 3 := fastPopcount_two_pow_mul_add_three 30 (by decide)
+  refine ⟨2 ^ 30 + 3, by norm_num, by norm_num, by omega, ?_⟩
+  exact popcount_le_four_exit_or_one (2 ^ 30 + 3) (by norm_num) (by omega)
+
 end CollatzAnalytic.BoundedOnesRunsFour
 
 #print axioms CollatzAnalytic.BoundedOnesRunsFour.verifyExit4_k4
 #print axioms CollatzAnalytic.BoundedOnesRunsFour.verifyExit4_sound
 #print axioms CollatzAnalytic.BoundedOnesRunsFour.onesRuns_le_four_exit_or_one
 #print axioms CollatzAnalytic.BoundedOnesRunsFour.no_nontrivial_syracuse_cycle_onesRuns_le_four
+#print axioms CollatzAnalytic.BoundedOnesRunsFour.onesRuns_le_popcount
+#print axioms CollatzAnalytic.BoundedOnesRunsFour.popcount_le_four_exit_or_one
+#print axioms CollatzAnalytic.BoundedOnesRunsFour.no_nontrivial_syracuse_cycle_popcount_le_four
+#print axioms CollatzAnalytic.BoundedOnesRunsFour.minus_cycle_five_popcount_le_four
+#print axioms CollatzAnalytic.BoundedOnesRunsFour.five_plus_cycle_thirteen_popcount_le_four
+#print axioms CollatzAnalytic.BoundedOnesRunsFour.nonvacuous_popcount4_above_two_pow_27
 #print axioms CollatzAnalytic.BoundedOnesRunsFour.minus_cycle_seventeen_onesRuns_le_four
 #print axioms CollatzAnalytic.BoundedOnesRunsFour.five_plus_cycle_thirteen_onesRuns_le_four
 #print axioms CollatzAnalytic.BoundedOnesRunsFour.five_plus_cycle_seventeen_onesRuns_le_four
