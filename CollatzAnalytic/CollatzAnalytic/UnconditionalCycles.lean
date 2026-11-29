@@ -4,6 +4,7 @@ import CollatzLean.TwoSwapCycles
 import CollatzLean.ChainOfMinimaHercher
 import CollatzLean.ExcursionCascade28Cond
 import CollatzLean.SieveFloor28
+import CollatzLean.ExcursionCascade28Pairs
 import CollatzAnalytic.TwoLogMeasure
 import CollatzAnalytic.TwoLogMeasureSharp
 
@@ -195,5 +196,16 @@ theorem no_nontrivial_cycles_le_twenty_nine_circuits (cs : List (Nat × Nat)) (n
     (hne : cs ≠ []) (hlen : cs.length ≤ 29) (hn : 1 ≤ n) (hv : ValidCircuits cs n)
     (hcyc : iterShortcut (totalStepsCircuits cs) n = n) : n = 1 ∨ n = 2 ∨ n = 4 :=
   sieve2_28_no_nontrivial_cycles_le_29 CollatzLean.sieveFloor_two_pow_28 cs n hne hlen hn hv hcyc
+
+/-- **No nontrivial Collatz cycle has at most `34` circuits** (Phase 66: kernel-verified `2^28`
+    sieve floor + the two-rise `AllPairs` chain cascade `ExcursionCascade28Pairs` starting at
+    `allPairs39 : AllPairs 39 45` + `scaledRhinForm23_main`). No hypothesis beyond the ones
+    displayed; supersedes the `m ≤ 29` record. -/
+theorem no_nontrivial_cycles_le_thirty_four_circuits (cs : List (Nat × Nat)) (n : Nat)
+    (hne : cs ≠ []) (hlen : cs.length ≤ 34) (hn : 1 ≤ n) (hv : ValidCircuits cs n)
+    (hcyc : iterShortcut (totalStepsCircuits cs) n = n) : n = 1 ∨ n = 2 ∨ n = 4 :=
+  CollatzLean.sieve2_28_pairs_scaledRhinForm_no_nontrivial_cycles_le_34
+    CollatzLean.sieveFloor_two_pow_28 (11801 ^ 28) 85 28 (Nat.le_refl _) (by decide)
+    scaledRhinForm23_main cs n hne hlen hn hv hcyc
 
 end CollatzAnalytic

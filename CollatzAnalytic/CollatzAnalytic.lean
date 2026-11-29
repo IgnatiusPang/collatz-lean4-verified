@@ -158,6 +158,7 @@ import CollatzAnalytic.CycleSUnitNonDegeneracy
 #print axioms CollatzAnalytic.sieve2_28_no_nontrivial_cycles_le_29
 #print axioms CollatzAnalytic.sieve2_28_no_nontrivial_cycles_le_28
 #print axioms CollatzAnalytic.no_nontrivial_cycles_le_twenty_nine_circuits
+#print axioms CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits
 #print axioms CollatzAnalytic.GaloisCycleHeightBounds.NonnegCoeff.mul
 #print axioms CollatzAnalytic.GaloisCycleHeightBounds.NonnegCoeff.sum
 #print axioms CollatzAnalytic.GaloisResultantDivisibility.two_sub_X_ideal_iff

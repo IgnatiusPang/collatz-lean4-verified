@@ -10,7 +10,13 @@ This directory holds Markdown research notes, scoping reports, and barrier evalu
 | [`COLLATZ_LANGLANDS.md`](COLLATZ_LANGLANDS.md) | $\text{GL}_2$ Borel representation Rosetta Stone and architectural correspondence |
 | [`HANDOVER_PHASE35.md`](HANDOVER_PHASE35.md) | Archived Phase 35 development handover snapshot |
 | [`Objects_List.md`](Objects_List.md) | 6-Object Architecture overview (`CarryWangSystem` v4), Open-Frontier boundaries & Popcount glossary |
+| [`WALLS_RESEARCH_GUIDE.md`](WALLS_RESEARCH_GUIDE.md) | Unified 7-wall research guide for `CarryWangCone` v7 (Walls 1–3 tested + Walls 4–7 generalization benchmarks & attack playbooks) |
+| [`PUBLIC_RELEASE_CHECKLIST.md`](PUBLIC_RELEASE_CHECKLIST.md) | Step-by-step pre-release verification, axiom audit, hygiene, citation, and clean-clone checklist before going public |
 | [`carry_wang_system_v5_plan.md`](carry_wang_system_v5_plan.md) | Phase 63 (`CarryWangSystem` v5) 6-engine bottleneck triage, Four-Foil audit, and `/plan` blueprint |
+| [`carry_wang_system_v6_plan.md`](carry_wang_system_v6_plan.md) | Phase 64–65 (`CarryWangSystem` v6) cross-fiber bridges, Track A cycle record, and Track B three-wall plan |
+| [`wall1_erdos_base23_stokes_20261129_110913.md`](wall1_erdos_base23_stokes_20261129_110913.md) | Wall 1 guide: Erdős's $2^H$ in base 3 via Bridge 1 `(2, 3)` Stokes & south-boundary evaluations |
+| [`wall2_galois_resultant_sunit_20261129_110913.md`](wall2_galois_resultant_sunit_20261129_110913.md) | Wall 2 guide: All-roots Galois resultant + `{0, 1}` positivity vs. Baker/Rhin linear forms |
+| [`wall3_bidirectional_23_automaton_20261129_110913.md`](wall3_bidirectional_23_automaton_20261129_110913.md) | Wall 3 guide: Bidirectional `(2, 3)` overflow automaton + backward $3^t$-adic ancestor filter |
 | [`cracking_the_two_core_walls.md`](cracking_the_two_core_walls.md) | Exact anatomy of Wall A (dense non-shielded orbits) & Wall B (non-split cycles) + Phase 64+ attack directions |
 | [`carry_wang_system_v3_notes.md`](carry_wang_system_v3_notes.md) | Phase 61 `(2 - X)` carry generating polynomial & `(2, 3)` Wang-tile notes |
 | [`EXPERIMENTAL_RESULTS_FIVE_IDEAS.md`](EXPERIMENTAL_RESULTS_FIVE_IDEAS.md) | Generation-1 experimental outcomes backing `Stage6ExperimentalValidation.lean` (`simulations/barriers/test_five_ideas.py`) |

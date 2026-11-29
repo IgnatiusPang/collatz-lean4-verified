@@ -4,7 +4,7 @@ Companion Mathlib4 synthesis & barrier subproject (`v4.36.0`) connecting the sta
 
 ## Architecture & Stages
 
-Keeping `CollatzLean` standalone preserves zero-Mathlib compilation speed across its 231 core modules, while `CollatzSynthesis/` builds a synthesis, Track 3 parametric sparsity/closure, Track 2 logarithmic-density / Fourier mixing, and Track 1 Thue–Siegel / Laurent interpolation extension on top of `CollatzLean.FunctionField`, `CollatzLean.CarryDynamics`, `CollatzLean.TwoAdicConjugacy`, `CollatzLean.AdelicCycleBridge`, `CollatzLean.CycleCarryLaw`, `CollatzLean.PopcountFour`, `CollatzLean.CircuitTelescoping`, `CollatzLean.SuperConvergentOctillion`, `CollatzLean.Convergent492k`, `CollatzLean.ArbitrarySublinear`, and `CollatzLean.ProfiniteTowerMod3Pow`:
+Keeping `CollatzLean` standalone preserves zero-Mathlib compilation speed across its 235 core modules, while `CollatzSynthesis/` builds a synthesis, Track 3 parametric sparsity/closure, Track 2 logarithmic-density / Fourier mixing, and Track 1 Thue–Siegel / Laurent interpolation extension on top of `CollatzLean.FunctionField`, `CollatzLean.CarryDynamics`, `CollatzLean.TwoAdicConjugacy`, `CollatzLean.AdelicCycleBridge`, `CollatzLean.CycleCarryLaw`, `CollatzLean.PopcountFour`, `CollatzLean.CircuitTelescoping`, `CollatzLean.SuperConvergentOctillion`, `CollatzLean.Convergent492k`, `CollatzLean.ArbitrarySublinear`, and `CollatzLean.ProfiniteTowerMod3Pow`:
 
 | Module | Mathematical Role | Verified Highlights |
 | :--- | :--- | :--- |
@@ -31,6 +31,7 @@ Keeping `CollatzLean` standalone preserves zero-Mathlib compilation speed across
 | `CollatzSynthesis.CarryWangSystemV4` & `CollatzSynthesis.CarryWangSystemV5` | Phase 62–63: Complete 6-object (`v4` & Round-2 `v5`) master synthesis & non-vacuity bundles | `toCarryWangStateV4_bivariate_recovery`, `collatz_iff_carryWangSystemV4_lyapunov`, `carry_wang_system_v4_six_objects_synthesis`, & `carry_wang_system_v5_round2_synthesis`. |
 | `CollatzSynthesis.PreMersenneWhipBarrier` & `CollatzSynthesis.CarryWangSystemV6` | Phase 64: Barrier `B-29` (Pre-Mersenne Whip, uniform in `m ≥ 14`), Round-3 6-object synthesis, and cross-fiber bridges (Stokes `(1, 1)` projection, Cycle Galois–`S`-unit operator, overflow transducer ⇄ `iterExact` ⇄ mod-3 ancestor filter) | `no_streak_burnout_popcount_lyapunov_above_134m`, `carry_wang_system_v6_synthesis`, `cycle_galois_sunit_operator`, `carry_wang_system_v6_cross_fiber_bridges` |
 | `CollatzSynthesis.OverflowOutputSurjectivityBarrier`, `CollatzSynthesis.ErdosBase3MomentBarrier`, & `CollatzSynthesis.ScalePeelCompletenessBarrier` | Phase 65: barriers `B-31` (overflow output surjectivity), `B-32` (boundary-blind Erdős base-3 Stokes; plus `two_pow_base3_digit_two_of_mod_eighteen`), and `B-33` (`ScalePeel` completeness) |
+| `CollatzSynthesis.ConeKillSwitchAudit`, `CollatzSynthesis.BarrierRegistry`, `CollatzSynthesis.CarryWangConeV7`, & `CollatzSynthesis.OverflowBoundedValuationBarrier` | Phase 66: four-foil audit structure, ledger registry (`B-01`–`B-34`), composed v7 cone with named fields (`carryWangCone_two_pow_28`), and barrier `B-34` |
 | `CollatzSynthesis` | Root aggregator & axiom audit | Imports all synthesis modules and verifies via `#print axioms` that zero `sorryAx` and zero custom axioms are used. |
 
 ## Build

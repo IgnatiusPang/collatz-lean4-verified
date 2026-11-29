@@ -176,6 +176,10 @@ import CollatzLean.ExcursionCascade28Cond
 import CollatzLean.OverflowTapeAncestorBridge
 import CollatzLean.CycleMinimumSurvivor20
 import CollatzLean.SieveFloor28
+import CollatzLean.GenAffineStep
+import CollatzLean.ExcursionEnvelopeObject
+import CollatzLean.HercherAllPairsCert28
+import CollatzLean.ExcursionCascade28Pairs
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -970,5 +974,17 @@ import CollatzLean.SieveFloor28
 #print axioms CollatzLean.cycle_min_mod_two_pow_20_unshielded
 #print axioms CollatzLean.collatz_verified_up_to_268435456
 #print axioms CollatzLean.sieveFloor_two_pow_28
+#print axioms CollatzLean.genSyr_window_transfer
+#print axioms CollatzLean.overflowLaws_three_plus
+#print axioms CollatzLean.not_overflowLaws_three_minus
+#print axioms CollatzLean.not_overflowLaws_five_plus
+#print axioms CollatzLean.mersenne_shield_breaks_foils
+#print axioms CollatzLean.chain_succ_monomial_bound
+#print axioms CollatzLean.cycle_start_envelope
+#print axioms CollatzLean.excursionEnvelopeLaws_two_pow_28
+#print axioms CollatzLean.allPairs39
+#print axioms CollatzLean.sieve2_28_pairs_circuits_le_34_odd_bound
+#print axioms CollatzLean.sieve2_28_pairs_laurent_no_nontrivial_cycles_le_34
+#print axioms CollatzLean.sieve2_28_pairs_scaledRhinForm_no_nontrivial_cycles_le_34
 #print axioms CollatzLean.laurent_implies_no_nontrivial_le_twenty_nine_circuits
 #print axioms CollatzLean.scaledRhinForm_implies_no_nontrivial_le_twenty_nine_circuits

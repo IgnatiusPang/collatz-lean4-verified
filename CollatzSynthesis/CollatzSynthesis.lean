@@ -53,6 +53,10 @@ import CollatzSynthesis.CarryWangSystemV6
 import CollatzSynthesis.OverflowOutputSurjectivityBarrier
 import CollatzSynthesis.ErdosBase3MomentBarrier
 import CollatzSynthesis.ScalePeelCompletenessBarrier
+import CollatzSynthesis.OverflowBoundedValuationBarrier
+import CollatzSynthesis.BarrierRegistry
+import CollatzSynthesis.ConeKillSwitchAudit
+import CollatzSynthesis.CarryWangConeV7
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -459,4 +463,7 @@ import CollatzSynthesis.ScalePeelCompletenessBarrier
 #print axioms CollatzSynthesis.ScalePeelCompletenessBarrier.scalePeel_orbit_class
 #print axioms CollatzSynthesis.ScalePeelCompletenessBarrier.scalePeel_small_residual_iff_not_dvd
 #print axioms CollatzSynthesis.ScalePeelCompletenessBarrier.scalePeel_cascade_hypothesis_iff_not_dvd
+#print axioms CollatzSynthesis.cone_separates_all_four_foils
+#print axioms CollatzSynthesis.carryWangCone_two_pow_28
+#print axioms CollatzSynthesis.overflow_bounded_valuation_residue_free
 #print axioms CollatzSynthesis.overflow_output_reaches_every_odd_mersenne

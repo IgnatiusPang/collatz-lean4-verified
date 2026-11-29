@@ -20,6 +20,7 @@ This directory houses the repository's standalone Python exploration, Farkas dua
 | [`check_cascade_m.py`](certificates/check_cascade_m.py) | Exact `m`-circuit cycle cascade & two-tier excursion calculator at `2^27` | [`CollatzLean/ExcursionCascade26.lean`](../CollatzLean/ExcursionCascade26.lean) |
 | [`stream_sieve_268m_gen.py`](certificates/stream_sieve_268m_gen.py) | Deterministic generator for the `2^28` streaming sieve shards (`selfcheck` reproduces the `2^27` tree: 168,807 leaves; `emit OUT_DIR` writes the Lean files) | [`CollatzLean/StreamSieve268MA.lean`](../CollatzLean/StreamSieve268MA.lean) … `MF`, [`SieveFloor28.lean`](../CollatzLean/SieveFloor28.lean) |
 | [`primitive_hercher_opt.py`](certificates/primitive_hercher_opt.py) | Required sieve floor `K_req(m)` for `m ≤ 111` under the cascade, pairwise repulsion and the `mod 2^20` minimum filter; calibration against the Lean records (about 8 s) | planning table only (not kernel-proved) |
+| [`pairs28_lean_model.py`](certificates/pairs28_lean_model.py) | Faithful Lean-weights model of the two-rise cascade at floor `2^28`; calibrated on `m = 29` (`2^28`) and `m = 92` (`2^68`); recipe for `m ≤ 34` (about 24 s) | [`CollatzLean/ExcursionCascade28Pairs.lean`](../CollatzLean/ExcursionCascade28Pairs.lean) |
 | [`step4_circuit_threshold_check.py`](certificates/step4_circuit_threshold_check.py) | Audit of Rhin exponent margin `2κ + j = 198` vs. the `2^27` sieve floor | [`CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean`](../CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean) |
 
 ### `discovery/`
@@ -36,6 +37,8 @@ This directory houses the repository's standalone Python exploration, Farkas dua
 | [`galois_resultant_lab.py`](discovery/galois_resultant_lab.py) | Phase 65 Wall 2: exact resultants `Res((X+1)^A - X^S, W)` versus `D ∣ wordC` (`B-30`; needs `sympy`) |
 | [`erdos_base3_stokes_lab.py`](discovery/erdos_base3_stokes_lab.py) | Phase 65 Wall 1: `2^H` versus `{0,1}`-trit fakes under `(1,1)` moments, `X = -1`, `Y = ω`; pseudo-grid search (HiGHS, exact re-verification); `3^k`-adic survivor table (`B-32`; 10+ minutes) |
 | [`few_low_hills_sunit_lab.py`](discovery/few_low_hills_sunit_lab.py) | Phase 65 A5: `⟨2, 3⟩`-orbit of `wordC mod D` for low-hill + giant-hill words; `ScalePeel` completeness (`B-33`; about 1 s) |
+| [`overflow_size_bridge_lab.py`](discovery/overflow_size_bridge_lab.py) | Phase 66 D2: envelope-bounded hand-off valuation, output classes mod `3^t`, completeness of the `e`-labelled residue graph, ghost-shadowing closed walks above `2^28` (`B-34`; about 6 s) |
+| [`sign_lock_cluster_gap_lab.py`](discovery/sign_lock_cluster_gap_lab.py) | Phase 66 D3: per-term size bounds of the sign-locked circuit equation; positive rational solutions for every word (about 1 s) |
 
 ### `barriers/`
 | Script | Purpose | Write-Up & Lean Validation |

@@ -1,0 +1,77 @@
+import CollatzLean.NegativeCycles
+import CollatzLean.MultiplierBarrier
+import CollatzLean.UniversalHaarShift
+import CollatzLean.Base3KummerBorrow
+import CollatzLean.WangTileCylinderDischarging
+import CollatzAnalytic.CyclicShiftHornerResultant
+import CollatzAnalytic.KoopmanMomentBarrier
+import CollatzAnalytic.CoarseQuasiOrbitBarrier
+import CollatzAnalytic.MultiTermSUnitCluster
+import CollatzAnalytic.EffectiveMultiTermSUnit
+import CollatzAnalytic.GaloisResultantDivisibility
+import CollatzSynthesis.AdelicLieCrossRatio
+import CollatzSynthesis.PerfectoidFractalDim
+import CollatzSynthesis.Stage5BarriersAndControl
+import CollatzSynthesis.Stage6ExperimentalValidation
+import CollatzSynthesis.TwoBodyControlBarrier
+import CollatzSynthesis.NAFEisensteinTransducer
+import CollatzSynthesis.Stage7Gen2Validation
+import CollatzSynthesis.SmoothContinuationBarrier
+import CollatzSynthesis.Base6DeBruijnBarrier
+import CollatzSynthesis.BreuilKisinGoldenSpectral
+import CollatzSynthesis.UnitCircleMahlerBarrier
+import CollatzSynthesis.MultiScale23Renormalization
+import CollatzSynthesis.RadixCorrelationEnergy
+import CollatzSynthesis.PreMersenneWhipBarrier
+import CollatzSynthesis.OverflowOutputSurjectivityBarrier
+import CollatzSynthesis.ErdosBase3MomentBarrier
+import CollatzSynthesis.ScalePeelCompletenessBarrier
+import CollatzSynthesis.OverflowBoundedValuationBarrier
+
+/-!
+# Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
+
+One line per ledger row `B-01` … `B-34`, naming the row's primary Lean theorem. Renaming or
+deleting a barrier theorem breaks this file, so the ledger cannot silently drift from the code.
+`simulations/barriers/ledger_sync_check.py` checks that every ledger row has a line here and that
+the IDs are contiguous. **Append a line here in the same turn as any new ledger row.**
+-/
+
+namespace CollatzSynthesis.BarrierRegistry
+
+example := @CollatzLean.minus_cycle_at_5 -- B-01
+example := @CollatzLean.five_cycle_at_13 -- B-02
+example := @CollatzSynthesis.s_int_inv_six_cycle_iff_integer_cycle -- B-03
+example := @CollatzSynthesis.dimH_natRange_eq_zero -- B-04
+example := @CollatzSynthesis.conway_fractran_nontrivial_loop_barrier -- B-05
+example := @CollatzSynthesis.bulk_density_one_blind_to_bounded_exceptions -- B-06
+example := @CollatzSynthesis.no_eight_step_linear_popcount_runs_lyapunov_above_134m -- B-07
+example := @CollatzSynthesis.two_circuit_crt_arbitrary_rises_single_fall -- B-08
+example := @CollatzSynthesis.no_one_step_two_body_run_gap_lyapunov_above_134m -- B-09
+example := @CollatzAnalytic.CyclicShiftHornerResultant.hornerShiftMatrix_det_eq_zero -- B-10
+example := @CollatzSynthesis.naf_134217803_witness -- B-11
+example := @CollatzSynthesis.no_one_circuit_trough_linear_lyapunov_above_134m -- B-12
+example := @CollatzSynthesis.mod_two_pow_ghost_plus_one_loop -- B-13
+example := @CollatzLean.uniform_not_stationary_all_mod_three_pow -- B-14
+example := @CollatzSynthesis.continuous_collatz_spurious_fixed_point_barrier -- B-15
+example := @CollatzSynthesis.no_symmetric_base6_lyapunov_above_threshold -- B-16
+example := @CollatzSynthesis.no_positive_spectral_binPoly_lyapunov_above_threshold -- B-17
+example := @CollatzAnalytic.KoopmanMomentBarrier.c19_rational_koopman_ghost_barrier -- B-18
+example := @CollatzSynthesis.no_unit_circle_modulus_lyapunov_above_threshold -- B-19
+example := @CollatzLean.base3Sum_three_mul_sub_one_of_mod3_ne_zero -- B-20
+example := @CollatzAnalytic.CoarseQuasiOrbitBarrier.c19_coarse_integer_quasi_cycle_barrier -- B-21
+example := @CollatzLean.wangTorus_int_edge_coboundary_eq_zero -- B-22
+example := @CollatzSynthesis.no_one_step_unclamped_wide_tight_gap_lyapunov_above_134m -- B-23
+example := @CollatzAnalytic.MultiTermSUnitCluster.local_prime_s_unit_obstruction_barrier_295 -- B-24
+example := @CollatzAnalytic.EffectiveMultiTermSUnit.ideal_span_two_sub_X_cycle_collapse -- B-25
+example := @CollatzAnalytic.EffectiveMultiTermSUnit.corvaja_zannier_vanishing_subsum_barrier -- B-26
+example := @CollatzSynthesis.no_one_step_joint_base2_base3_local_lyapunov_above_134m -- B-27
+example := @CollatzSynthesis.no_multi_step_joint_base2_base3_local_lyapunov_above_134m -- B-28
+example := @CollatzSynthesis.no_streak_burnout_popcount_lyapunov_above_134m -- B-29
+example := @CollatzAnalytic.GaloisResultantDivisibility.all_roots_galois_divisibility_is_classical -- B-30
+example := @CollatzSynthesis.overflow_output_surjective -- B-31
+example := @CollatzSynthesis.erdos_base3_stokes_moment_barrier -- B-32
+example := @CollatzSynthesis.ScalePeelCompletenessBarrier.scalePeel_small_residual_iff_not_dvd -- B-33
+example := @CollatzSynthesis.overflow_bounded_valuation_residue_free -- B-34
+
+end CollatzSynthesis.BarrierRegistry
