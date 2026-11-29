@@ -64,6 +64,7 @@ import CollatzSynthesis.ErdosFixedDepthTritBarrier
 import CollatzSynthesis.MahlerFiniteHorizonBarrier
 import CollatzSynthesis.MahlerTwoAdicItinerary
 import CollatzSynthesis.MahlerThreeHalvesCount
+import CollatzSynthesis.OverflowWalkRepetitionBarrier
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -475,6 +476,8 @@ import CollatzSynthesis.MahlerThreeHalvesCount
 #print axioms CollatzSynthesis.cone_audit_five_cases
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
 #print axioms CollatzSynthesis.BiRadixCarrySystem.nontrivial_cycle_profile
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_four_runs
+#print axioms CollatzSynthesis.BiRadixCarrySystem.periodic_k_swap_tight
 #print axioms CollatzSynthesis.parametricFieldAudit
 #print axioms CollatzSynthesis.tilt_fibre_sign_blind_barrier
 #print axioms CollatzSynthesis.overflow_bounded_valuation_residue_free
@@ -509,3 +512,7 @@ import CollatzSynthesis.MahlerThreeHalvesCount
 #print axioms CollatzSynthesis.no_zHorizon_26_of_one_le_of_lt_64
 #print axioms CollatzSynthesis.no_twoAdic_class_filter_separates
 #print axioms CollatzSynthesis.fiveHalves_classes_card
+#print axioms CollatzSynthesis.overflow_consec_rising_repetition_cap
+#print axioms CollatzSynthesis.overflow_step_27_w16_rising_bound
+#print axioms CollatzSynthesis.overflow_multi_walk_realizable
+#print axioms CollatzSynthesis.alternating_two_walk_envelope_evasion_above_2_28
