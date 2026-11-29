@@ -16,9 +16,11 @@ import CollatzAnalytic.CycleSUnitNonDegeneracy
 import CollatzAnalytic.UniformSpreadCycleExclusion
 import CollatzAnalytic.BoundedOnesRunsCycle
 import CollatzAnalytic.BoundedOnesRunsThree
+import CollatzAnalytic.BoundedOnesRunsFour
 import CollatzAnalytic.OneSwapAndTightCycleLaws
 import CollatzAnalytic.TightUnifiedKSwapClosure
 import CollatzAnalytic.SengeStrausTwoTwo
+import CollatzAnalytic.SengeStrausPopcountThree
 import CollatzAnalytic.UnconditionalCycles
 import CollatzLean.OverflowDropShield20
 
@@ -129,6 +131,8 @@ structure UniformCycleLaws : Prop where
     type_of% @CollatzAnalytic.BoundedOnesRunsCycle.no_nontrivial_syracuse_cycle_onesRuns_le_two
   ones_runs :
     type_of% @CollatzAnalytic.BoundedOnesRunsThree.no_nontrivial_syracuse_cycle_onesRuns_le_three
+  ones_runs_four :
+    type_of% @CollatzAnalytic.BoundedOnesRunsFour.no_nontrivial_syracuse_cycle_onesRuns_le_four
   christoffel :
     type_of% @CollatzLean.no_nontrivial_christoffel_collatz_cycles
   one_swap :
@@ -150,6 +154,12 @@ structure TwoThreeLaws : Prop where
     type_of% @CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight
   senge_straus :
     type_of% @CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_iff
+  three_pow_popcount_three :
+    type_of% @CollatzAnalytic.SengeStrausPopcountThree.popcount_three_pow_le_three_iff
+  senge_straus_three_one :
+    type_of% @CollatzAnalytic.SengeStrausPopcountThree.senge_straus_popcount_three_base3Sum_one_iff
+  three_two_lsb_clamp :
+    type_of% @CollatzAnalytic.SengeStrausPopcountThree.three_two_lsb_clamp
   mahler_fib_density :
     type_of% @zHorizon_residue_ncard_le_fib
   mahler_bounded_64 :
@@ -284,6 +294,7 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
     ⟨@CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three,
       @CollatzAnalytic.BoundedOnesRunsCycle.no_nontrivial_syracuse_cycle_onesRuns_le_two,
       @CollatzAnalytic.BoundedOnesRunsThree.no_nontrivial_syracuse_cycle_onesRuns_le_three,
+      @CollatzAnalytic.BoundedOnesRunsFour.no_nontrivial_syracuse_cycle_onesRuns_le_four,
       @CollatzLean.no_nontrivial_christoffel_collatz_cycles,
       @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_one_swap_cycles,
       @CollatzAnalytic.no_nontrivial_two_swap_cycles,
@@ -293,6 +304,9 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
   two_three :=
     ⟨@CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight,
       @CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_iff,
+      @CollatzAnalytic.SengeStrausPopcountThree.popcount_three_pow_le_three_iff,
+      @CollatzAnalytic.SengeStrausPopcountThree.senge_straus_popcount_three_base3Sum_one_iff,
+      @CollatzAnalytic.SengeStrausPopcountThree.three_two_lsb_clamp,
       @zHorizon_residue_ncard_le_fib,
       @no_zHorizon_26_of_one_le_of_lt_64,
       @erdos_two_pow_odd_H_digit_two_via_stokes_neg_one⟩
@@ -380,19 +394,26 @@ theorem nontrivial_cycle_profile {X : ℕ} (h : BiRadixCarrySystem X) (cs : List
   by_contra hlen
   exact hnt (h.record.m_le_34 cs x hne (by omega) hx hv hcyc)
 
-/-- **Runs law through the object (upgraded to `K = 3`).** Every nontrivial Syracuse cycle has a
-vertex with at least four runs of ones. -/
+/-- **Runs law through the object (upgraded to `K = 4`).** Every nontrivial Syracuse cycle has a
+vertex with at least five runs of ones. -/
 theorem syracuse_cycle_long_runs {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ) (hodd : n % 2 = 1)
     (hp : 1 ≤ p) (hcyc : iterSyracuse p n = n) (hn : n ≠ 1) :
-    ∃ k, 3 < onesRuns (iterSyracuse k n) := by
+    ∃ k, 4 < onesRuns (iterSyracuse k n) := by
   by_contra hall
   push Not at hall
-  exact hn (h.uniform.ones_runs n p hodd hp hcyc hall)
+  exact hn (h.uniform.ones_runs_four n p hodd hp hcyc hall)
 
-/-- Compatibility alias for `syracuse_cycle_long_runs`. -/
+/-- Compatibility alias (`3 < onesRuns`, derived from `syracuse_cycle_long_runs`). -/
 theorem syracuse_cycle_four_runs {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ) (hodd : n % 2 = 1)
     (hp : 1 ≤ p) (hcyc : iterSyracuse p n = n) (hn : n ≠ 1) :
-    ∃ k, 3 < onesRuns (iterSyracuse k n) :=
+    ∃ k, 3 < onesRuns (iterSyracuse k n) := by
+  obtain ⟨k, hk⟩ := h.syracuse_cycle_long_runs n p hodd hp hcyc hn
+  exact ⟨k, by omega⟩
+
+/-- Alias for `syracuse_cycle_long_runs` (`4 < onesRuns`). -/
+theorem syracuse_cycle_five_runs {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ) (hodd : n % 2 = 1)
+    (hp : 1 ≤ p) (hcyc : iterSyracuse p n = n) (hn : n ≠ 1) :
+    ∃ k, 4 < onesRuns (iterSyracuse k n) :=
   h.syracuse_cycle_long_runs n p hodd hp hcyc hn
 
 /-- On a Syracuse cycle every state of the lifted orbit is coherent and its two untilts agree. -/
@@ -470,6 +491,23 @@ example :
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
   omega
 
+/-- Stage 3 non-vacuity (`BoundedOnesRunsFour` + `SengeStrausPopcountThree`):
+`K ≤ 4` cycle exclusion, `popcount 81 ≤ 3 ∧ base3Sum 81 ≤ 1`, and `(3, 2)` LSB clamp at `28`. -/
+example (n p : ℕ) (hodd : n % 2 = 1) (hp : 1 ≤ p) (hcyc : iterSyracuse p n = n)
+    (hruns : ∀ k, onesRuns (iterSyracuse k n) ≤ 4) : n = 1 :=
+  biRadixCarrySystem_two_pow_28.uniform.ones_runs_four n p hodd hp hcyc hruns
+
+example : (CollatzLean.popcount 81 ≤ 3 ∧ CollatzLean.base3Sum 81 ≤ 1) ∧
+    (1 ≤ 2 ∧ 2 ≤ 2 ∧ 2 ^ 4 + 2 ^ 3 + 2 ^ 2 = 3 ^ 3 + 3 ^ 0) :=
+  ⟨(biRadixCarrySystem_two_pow_28.two_three.senge_straus_three_one 81).2 (by decide),
+   ⟨(biRadixCarrySystem_two_pow_28.two_three.three_two_lsb_clamp
+      (a := 4) (b := 3) (c := 2) (x := 3) (y := 0)
+      (by decide) (by decide) (by decide) (by decide)).1,
+    (biRadixCarrySystem_two_pow_28.two_three.three_two_lsb_clamp
+      (a := 4) (b := 3) (c := 2) (x := 3) (y := 0)
+      (by decide) (by decide) (by decide) (by decide)).2,
+    by decide⟩⟩
+
 end CollatzSynthesis
 
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
@@ -486,4 +524,5 @@ end CollatzSynthesis
 #print axioms CollatzSynthesis.BiRadixCarrySystem.nontrivial_cycle_profile
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_long_runs
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_four_runs
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_five_runs
 #print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_orbit_glued

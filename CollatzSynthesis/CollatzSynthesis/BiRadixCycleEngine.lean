@@ -9,8 +9,10 @@ import CollatzSynthesis.MahlerTwoAdicItinerary
 import CollatzAnalytic.CyclicShiftHornerResultant
 import CollatzAnalytic.CubicShiftHornerResultant
 import CollatzAnalytic.BoundedOnesRunsThree
+import CollatzAnalytic.BoundedOnesRunsFour
 import CollatzAnalytic.OneSwapAndTightCycleLaws
 import CollatzAnalytic.SengeStrausTwoTwo
+import CollatzAnalytic.SengeStrausPopcountThree
 
 /-!
 # `BiRadixCycleEngine`: Closed-Orbit Carrier, Symbolic Pattern Layer & Extended Parametric Audit
@@ -40,6 +42,7 @@ open CollatzAnalytic.TwoSwapCutRotation
 open CollatzAnalytic.CyclicShiftHornerResultant
 open CollatzAnalytic.CubicShiftHornerResultant
 open CollatzAnalytic.BoundedOnesRunsThree
+open CollatzAnalytic.BoundedOnesRunsFour
 
 /-! ## 1. Closed-Orbit Multi-Shift Carrier (`BiRadixCycleOrbit`) -/
 
@@ -206,23 +209,25 @@ theorem multiShiftOrbitLaws : MultiShiftOrbitLaws where
   breaks_ghost57 := @circShift2_breaks_ghostWord57
   breaks_minus5 := @circShift2_breaks_minusCycle5
 
-/-- Symbolic `SymSeg` (`fix b | var b`) block-transducer compression laws (`onesRuns ≤ 3`). -/
+/-- Symbolic `SymSeg` (`fix b | var b`) block-transducer compression laws (`onesRuns ≤ 3` and `≤ 4`). -/
 structure SymbolicPatternLaws : Prop where
   runs_exact : type_of% @onesRuns_of_matches
   exit_sound : type_of% @verifyExit_sound
   k3_exit_or_one : type_of% @onesRuns_le_three_exit_or_one
+  k4_exit_or_one : type_of% @onesRuns_le_four_exit_or_one
 
 theorem symbolicPatternLaws : SymbolicPatternLaws where
   runs_exact := @onesRuns_of_matches
   exit_sound := @verifyExit_sound
   k3_exit_or_one := @onesRuns_le_three_exit_or_one
+  k4_exit_or_one := @onesRuns_le_four_exit_or_one
 
 /-! ## 3. Map-Parametric Cycle Bundles (`SymbolicRunLawsD`, `CycleIntegralityClampD`) -/
 
-/-- Map-parametric symbolic `K ≤ 3` ones-runs cycle exclusion for `n ↦ oddPart (q n ± d)`. -/
+/-- Map-parametric symbolic `K ≤ 4` ones-runs cycle exclusion for `n ↦ oddPart (q n ± d)`. -/
 def SymbolicRunLawsD (q dAbs : ℕ) (minus : Bool) : Prop :=
   ∀ n p : ℕ, n % 2 = 1 → 1 ≤ p → iterGenSyrD q dAbs minus p n = n →
-    (∀ k, onesRuns (iterGenSyrD q dAbs minus k n) ≤ 3) → n = 1
+    (∀ k, onesRuns (iterGenSyrD q dAbs minus k n) ≤ 4) → n = 1
 
 /-- Map-parametric unscaled (`d = 1`) cycle drift divisibility and `(2, q)` archimedean
 contraction (`q^k < 2^S`). -/
@@ -239,9 +244,9 @@ private theorem iterGenSyrD_three_one_plus (k n : ℕ) :
 theorem symbolicRunLawsD_three_one_plus : SymbolicRunLawsD 3 1 false := by
   intro n p hodd hp hcyc hruns
   have hcyc' : iterSyracuse p n = n := by simpa [iterGenSyrD_three_one_plus] using hcyc
-  have hruns' : ∀ k, onesRuns (iterSyracuse k n) ≤ 3 := by
+  have hruns' : ∀ k, onesRuns (iterSyracuse k n) ≤ 4 := by
     intro k; simpa [iterGenSyrD_three_one_plus] using hruns k
-  exact no_nontrivial_syracuse_cycle_onesRuns_le_three n p hodd hp hcyc' hruns'
+  exact no_nontrivial_syracuse_cycle_onesRuns_le_four n p hodd hp hcyc' hruns'
 
 /-- Every `q n + 1` map (`1 ≤ q`) satisfies `CycleIntegralityClampD q 1 false` — in particular
 `5n + 1` satisfies it, proving integrality without `3 < 4` slope/overflow is blind to `5n + 1`. -/
@@ -266,21 +271,21 @@ theorem cycleIntegralityClampD_plus_one {q : ℕ} (hq : 1 ≤ q) : CycleIntegral
 /-- Foil 1 (`3n - 1`): `SymbolicRunLawsD` breaks at `n = 17` (`p = 7`). -/
 theorem not_symbolicRunLawsD_three_one_minus : ¬ SymbolicRunLawsD 3 1 true := by
   intro h
-  have h17 := minus_cycle_seventeen_onesRuns_le_three
+  have h17 := minus_cycle_seventeen_onesRuns_le_four
   have heq := h 17 7 (by decide) (by decide) h17.1 h17.2
   omega
 
 /-- Foil 3 (`5n + 1`): `SymbolicRunLawsD` breaks at `n = 13` (`p = 3`). -/
 theorem not_symbolicRunLawsD_five_one_plus : ¬ SymbolicRunLawsD 5 1 false := by
   intro h
-  have h13 := five_plus_cycle_thirteen_onesRuns_le_three
+  have h13 := five_plus_cycle_thirteen_onesRuns_le_four
   have heq := h 13 3 (by decide) (by decide) h13.1 h13.2
   omega
 
 /-- Foil 5 (`3n + 13`): `SymbolicRunLawsD` breaks at `n = 211` (`p = 5`). -/
 theorem not_symbolicRunLawsD_three_thirteen_plus : ¬ SymbolicRunLawsD 3 13 false := by
   intro h
-  have h211 := plus_thirteen_cycle_211_onesRuns_le_three
+  have h211 := plus_thirteen_cycle_211_onesRuns_le_four
   have heq := h 211 5 (by decide) (by decide) h211.1 h211.2
   omega
 
