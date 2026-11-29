@@ -1,14 +1,17 @@
-import CollatzSynthesis.CarryWangSystemV3
+import CollatzSynthesis.BiRadixBinaryFibre
 import CollatzSynthesis.BivariateCarryStokes
 import CollatzSynthesis.MixedWordRenormalization
 import CollatzSynthesis.RadixCorrelationEnergy
 import CollatzLean.ClusterCollisionCalculus
+import CollatzLean.FunctionField
+import CollatzLean.CycleCarryLaw
+import CollatzSynthesis.Stage1BreuilKisin
 
 /-!
-# Phase 62 Milestone 6: `CarryWangSystem` v4 & the Complete 6-Object Architecture
+# `BiRadixState`: the data layer of `BiRadixCarrySystem` (formerly `CarryWangStateV4`), and the Phase 62 record
 
-Unifies all **6 Mathematical Objects** (Objects #1–#6) into `CarryWangStateV4` with lossless
-projection back to `CarryWangState` (`CarryWangSystemV3`), `CollatzConjecture ↔`
+Unifies all **6 Mathematical Objects** (Objects #1–#6) into `BiRadixState` with lossless
+projection back to `BinaryCarryState` (`BiRadixBinaryFibre`), `CollatzConjecture ↔`
 control-Lyapunov equivalences, and unconditional machine-checked non-vacuity witnesses above `2^27`:
 
 1. **Object #1 v4 (`BivariateCarryStokes`, `WindowLocalizedDrop`, `TropicalV3Cert10`):**
@@ -48,83 +51,83 @@ open CollatzAnalytic.EffectiveMultiTermSUnit
 
 noncomputable section
 
-/-! ### 1. `CarryWangStateV4` Unified State & Projection Bridge to v3 -/
+/-! ### 1. `BiRadixState` Unified State & Projection to the Binary Component -/
 
-/-- Phase 62 unified 6-object state extending `CarryWangState` with vertical balanced-ternary
+/-- Phase 62 unified 6-object state extending `BinaryCarryState` with vertical balanced-ternary
     and Kummer-borrow coordinates. -/
-structure CarryWangStateV4 where
-  core : CarryWangState
+structure BiRadixState where
+  core : BinaryCarryState
   balTernaryGenPoly : Polynomial ℤ
   balTernaryCarryGenPoly : Polynomial ℤ
   ternaryCount2 : ℕ
   ternaryDoubleCarries : ℕ
 
-/-- Canonical lift `ℕ → CarryWangStateV4`. -/
-def toCarryWangStateV4 (n : ℕ) : CarryWangStateV4 where
-  core := toCarryWangState n
+/-- Canonical lift `ℕ → BiRadixState`. -/
+def BiRadixState.ofNat (n : ℕ) : BiRadixState where
+  core := BinaryCarryState.ofNat n
   balTernaryGenPoly := balTernaryPoly n
   balTernaryCarryGenPoly := balTernaryCarryPoly n
   ternaryCount2 := base3Count2 n
   ternaryDoubleCarries := base3DoubleCarries n
 
-/-- Forgetful projection back to v3 (`CarryWangState`). -/
-def CarryWangStateV4.toV3 (s : CarryWangStateV4) : CarryWangState := s.core
+/-- Forgetful projection to the binary component (`BinaryCarryState`). -/
+def BiRadixState.toBinary (s : BiRadixState) : BinaryCarryState := s.core
 
 /-- Algebraic recovery of both `(2 - X)` binary/NAF and `(3 - X)` ternary/balanced-ternary fibers
     on every odd `n ≥ 1`. -/
-theorem toCarryWangStateV4_bivariate_recovery {n : ℕ} (hn : 1 ≤ n) (hodd : n % 2 = 1) :
-    (toCarryWangStateV4 n).toV3.derivedBinPoly = binPoly n ∧
-    (toCarryWangStateV4 n).toV3.derivedHamming = popcount n ∧
-    (toCarryWangStateV4 n).balTernaryGenPoly.eval 3 = (n : ℤ) ∧
-    base3Poly n - (toCarryWangStateV4 n).balTernaryGenPoly =
-      (3 - Polynomial.X) * (toCarryWangStateV4 n).balTernaryCarryGenPoly ∧
+theorem BiRadixState.ofNat_bivariate_recovery {n : ℕ} (hn : 1 ≤ n) (hodd : n % 2 = 1) :
+    (BiRadixState.ofNat n).toBinary.derivedBinPoly = binPoly n ∧
+    (BiRadixState.ofNat n).toBinary.derivedHamming = popcount n ∧
+    (BiRadixState.ofNat n).balTernaryGenPoly.eval 3 = (n : ℤ) ∧
+    base3Poly n - (BiRadixState.ofNat n).balTernaryGenPoly =
+      (3 - Polynomial.X) * (BiRadixState.ofNat n).balTernaryCarryGenPoly ∧
     radixEnergy23 n =
       (adj11Count n + adj101Count n + adj1001Count n) ^ 2 +
-        (toCarryWangStateV4 n).ternaryCount2 ^ 2 +
-        (toCarryWangStateV4 n).ternaryDoubleCarries ^ 2 := by
-  have hrec := toCarryWangState_six_fiber_recovery hn hodd
+        (BiRadixState.ofNat n).ternaryCount2 ^ 2 +
+        (BiRadixState.ofNat n).ternaryDoubleCarries ^ 2 := by
+  have hrec := BinaryCarryState.ofNat_six_fiber_recovery hn hodd
   refine ⟨hrec.1, hrec.2.2.1, eval_three_balTernaryPoly n,
     base3Poly_sub_balTernaryPoly_eq_three_sub_X n, rfl⟩
 
-/-! ### 2. Global `CollatzConjecture ↔` Reductions via v4 Potentials & Localization -/
+/-! ### 2. Global `CollatzConjecture ↔` Reductions via Bi-Radix State Potentials & Localization -/
 
-/-- General piecewise-maximum potential on `CarryWangStateV4 → ℕ`. -/
-def CarryWangSystemV4Pot (fs : List (CarryWangStateV4 → ℕ)) (C : ℕ) (n : ℕ) : ℕ :=
-  16 * (toCarryWangStateV4 n).toV3.bitHeight + C -
-    fs.foldl (fun acc f => Nat.max acc (f (toCarryWangStateV4 n))) 0
+/-- General piecewise-maximum potential on `BiRadixState → ℕ`. -/
+def biRadixStatePot (fs : List (BiRadixState → ℕ)) (C : ℕ) (n : ℕ) : ℕ :=
+  16 * (BiRadixState.ofNat n).toBinary.bitHeight + C -
+    fs.foldl (fun acc f => Nat.max acc (f (BiRadixState.ofNat n))) 0
 
-/-- **`CarryWangSystem` v4 Equivalence (`collatz_iff_carryWangSystemV4_lyapunov`):**
-    `CollatzConjecture` holds iff some piecewise-maximum `CarryWangSystemV4Pot fs C` satisfies
+/-- **Bi-radix state potential equivalence (`collatz_iff_biRadixStatePot_lyapunov`):**
+    `CollatzConjecture` holds iff some piecewise-maximum `biRadixStatePot fs C` satisfies
     `SyracuseControlLyapunovAbove 134217728`. -/
-theorem collatz_iff_carryWangSystemV4_lyapunov :
+theorem collatz_iff_biRadixStatePot_lyapunov :
     CollatzConjecture ↔
-      ∃ (fs : List (CarryWangStateV4 → ℕ)) (C : ℕ),
-        SyracuseControlLyapunovAbove 134217728 (CarryWangSystemV4Pot fs C) := by
+      ∃ (fs : List (BiRadixState → ℕ)) (C : ℕ),
+        SyracuseControlLyapunovAbove 134217728 (biRadixStatePot fs C) := by
   constructor
   · intro hC
-    obtain ⟨fs, C, hL⟩ := collatz_iff_carryWangSystem_lyapunov.mp hC
-    refine ⟨fs.map (fun f s => f s.toV3), C, ?_⟩
-    have hfold : ∀ (l : List (CarryWangState → ℕ)) (acc : ℕ) (m : ℕ),
-        (l.map (fun f (s : CarryWangStateV4) => f s.toV3)).foldl
-          (fun a g => Nat.max a (g (toCarryWangStateV4 m))) acc =
-        l.foldl (fun a f => Nat.max a (f (toCarryWangState m))) acc := by
+    obtain ⟨fs, C, hL⟩ := collatz_iff_binaryStatePot_lyapunov.mp hC
+    refine ⟨fs.map (fun f s => f s.toBinary), C, ?_⟩
+    have hfold : ∀ (l : List (BinaryCarryState → ℕ)) (acc : ℕ) (m : ℕ),
+        (l.map (fun f (s : BiRadixState) => f s.toBinary)).foldl
+          (fun a g => Nat.max a (g (BiRadixState.ofNat m))) acc =
+        l.foldl (fun a f => Nat.max a (f (BinaryCarryState.ofNat m))) acc := by
       intro l
       induction l with
       | nil => intro _ _; rfl
       | cons f rest ih =>
         intro acc m
         simp only [List.map_cons, List.foldl_cons]
-        exact ih (Nat.max acc (f (toCarryWangState m))) m
+        exact ih (Nat.max acc (f (BinaryCarryState.ofNat m))) m
     have hpot :
-        CarryWangSystemV4Pot (fs.map (fun f s => f s.toV3)) C = CarryWangSystemPot fs C := by
+        biRadixStatePot (fs.map (fun f s => f s.toBinary)) C = binaryStatePot fs C := by
       funext m
-      unfold CarryWangSystemV4Pot CarryWangSystemPot
+      unfold biRadixStatePot binaryStatePot
       rw [hfold fs 0 m]
       rfl
     rw [hpot]
     exact hL
   · rintro ⟨fs, C, hL⟩
-    exact collatz_iff_syracuseControlLyapunovAbove_134m.mpr ⟨CarryWangSystemV4Pot fs C, hL⟩
+    exact collatz_iff_syracuseControlLyapunovAbove_134m.mpr ⟨biRadixStatePot fs C, hL⟩
 
 private theorem iterCollatz_val2_eq_oddPart_62 (z : ℕ) (hz : 1 ≤ z) :
     iterCollatz (val2 z) z = oddPart z := by
@@ -232,11 +235,11 @@ theorem collatz_iff_window_localized_or_collision_control :
   · intro hL
     exact collatz_iff_syracuseControlLyapunovAbove_134m.mpr ⟨id, hL⟩
 
-/-! ### 3. Master 6-Object Phase 62 Synthesis (`carry_wang_system_v4_six_objects_synthesis`) -/
+/-! ### 3. Master 6-Object Phase 62 Synthesis (`biradix_phase62_six_objects_synthesis`) -/
 
-/-- **Master 6-Object Synthesis (`carry_wang_system_v4_six_objects_synthesis`):**
+/-- **Master 6-Object Synthesis (`Phase62Record`):**
     packages the complete Phase 62 architecture uniting Objects #1–#6 and Barriers `B-25..B-27`:
-    1. Global `CollatzConjecture ↔` via `CarryWangSystemV4Pot` & Syracuse drop above `2^27`.
+    1. Global `CollatzConjecture ↔` via `biRadixStatePot` & Syracuse drop above `2^27`.
     2. Object #1 v4: 2D bivariate `(p, q)` Stokes identity (`bivariate_carry_stokes_identity`),
        balanced ternary `(3 - X)` deformation, and unbounded-`popcount` LSB-window localization
        (`lsb_window_isolated_syracuse_drop`).
@@ -249,10 +252,61 @@ theorem collatz_iff_window_localized_or_collision_control :
     6. Object #5 + `B-26`: Split-scale multi-cluster cycle exclusion (`effective_rhin_kappa14_split_scale_no_cycle`)
        and infinite Corvaja–Zannier vanishing-subsum family (`corvaja_zannier_vanishing_subsum_barrier`).
     7. Object #6: Arbitrary-`r` multi-cluster isolated step and mandatory collision (`cluster_gap_shrinks_and_collides`). -/
-theorem carry_wang_system_v4_six_objects_synthesis :
+structure Phase62Record : Prop where
+  lyapunov_equiv :
     (CollatzConjecture ↔
-      ∃ (fs : List (CarryWangStateV4 → ℕ)) (C : ℕ),
-        SyracuseControlLyapunovAbove 134217728 (CarryWangSystemV4Pot fs C)) ∧
+    ∃ (fs : List (BiRadixState → ℕ)) (C : ℕ),
+    SyracuseControlLyapunovAbove 134217728 (biRadixStatePot fs C))
+  object1_stokes_ternary_window :
+    -- Object #1 v4: Bivariate Stokes + Balanced Ternary (3 - X) + Unbounded-Popcount Window Drop
+    ((∀ {p : ℕ}, 0 < p → ∀ (q : ℕ) (left top : List ℕ),
+    ((q : MvPolynomial (Fin 2) ℤ) * varY - 1) * varX * fluxR p q left top -
+    ((p : MvPolynomial (Fin 2) ℤ) - varX) * varY * fluxD p q left top =
+    varX * (varY ^ top.length * boundaryRight p q left top - boundaryLeft left) +
+    (p : MvPolynomial (Fin 2) ℤ) * varY *
+    (varX ^ left.length * boundaryBottom p q left top - boundaryTop top)) ∧
+    (∀ n : ℕ, base3Poly n - balTernaryPoly n = (3 - Polynomial.X) * balTernaryCarryPoly n) ∧
+    (∀ r W k u : ℕ, 1 ≤ r → r % 2 = 1 → 1 ≤ k → 3 ^ k * (r + 1) ≤ 2 ^ W →
+    iterSyracuse k r < r → iterSyracuse k (2 ^ W * u + r) < 2 ^ W * u + r))
+  object2_renormalization :
+    -- Object #2 v2: All-Word (X+1, 2-X) Renormalization & Unweighted Cycle Carry Floor
+    (∀ H : ℕ, ∀ (w : ℕ → Bool) (x : ℕ → ℕ),
+    (∀ t < H, IsCollatzStep (w t) (x t) (x (t + 1))) →
+    (Polynomial.X + 1) ^ (onesTotal H w) * binPoly (x 0) + wordCPolyX1 H w -
+    Polynomial.X ^ H * binPoly (x H) =
+    (2 - Polynomial.X) * mixedBkCarryPoly H w x)
+  object3_ideal_collapse_perron :
+    -- Object #3 v2 + B-25: Ideal Collapse & Generalized Perron-Golden Root on (1, 2)
+    ((∀ A S : ℕ,
+    Ideal.span ({(2 : Polynomial ℤ) - Polynomial.X,
+    (Polynomial.X + 1) ^ A - Polynomial.X ^ S} : Set (Polynomial ℤ)) =
+    Ideal.span ({(2 : Polynomial ℤ) - Polynomial.X,
+    Polynomial.C ((2 : ℤ) ^ S - (3 : ℤ) ^ A)} : Set (Polynomial ℤ))) ∧
+    (∀ A S : ℕ, 1 ≤ A → 2 ≤ S → 3 ^ A < 2 ^ S →
+    ∃ ρ ∈ Set.Ioo (1 : ℝ) 2, (ρ + 1) ^ A = ρ ^ S))
+  object4_dense_coupling_farkas :
+    -- Object #4 + B-27: Dense Binary/Ternary Coupling & 14-Feature Joint Farkas Barrier
+    ((∀ n : ℕ, 9 ≤ n → n % 2 = 1 → bitLen n ≤ 2 * popcount n →
+    1 ≤ adj11Count n + adj101Count n + adj1001Count n ∧
+    base3Count2 (3 * n + 1) = base3Count2 n) ∧
+    (∀ (g : ℕ → ℝ), Monotone g → ∀ w : Fin 14 → ℝ,
+    ∃ n : ℕ, 134217728 < n ∧ n % 2 = 1 ∧
+    jointBase2Base3LinearPot g w n ≤ jointBase2Base3LinearPot g w (syracuseStep n)))
+  object5_vanishing_subsum_split_scale :
+    -- Object #5 + B-26: Vanishing-Subsum Obstruction & Split-Scale Multi-Cluster Exclusion
+    (∀ S A K : ℕ, 1 ≤ A → 3 ^ A < 2 ^ S → 1 ≤ K →
+    (czFamily S A K).length = 3 * K + 2 ∧ HasVanishingSubsum (czFamily S A K) ∧
+    evalSUnitSum (czFamily S A K) = (2 : ℤ) ^ S - (3 : ℤ) ^ A)
+  object6_cluster_collision :
+    -- Object #6: Arbitrary-r Bit-Cluster Gap Shrinkage & Mandatory Finite-Time Collision
+    (∀ (c0 g1 c1 : ℕ) (rest : List (Nat × Nat)), 1 ≤ c0 → c0 % 2 = 1 →
+    ∃ j : ℕ, j ≤ g1 ∧ 2 ^ (g1 - sumSyracuseVal j c0) ≤ 3 * iterSyracuse j c0 + 1)
+
+/-- The conjunction behind `phase62Record` (kept private; use the structure). -/
+private theorem biradix_phase62_six_objects_synthesis_conj :
+    (CollatzConjecture ↔
+      ∃ (fs : List (BiRadixState → ℕ)) (C : ℕ),
+        SyracuseControlLyapunovAbove 134217728 (biRadixStatePot fs C)) ∧
     -- Object #1 v4: Bivariate Stokes + Balanced Ternary (3 - X) + Unbounded-Popcount Window Drop
     ((∀ {p : ℕ}, 0 < p → ∀ (q : ℕ) (left top : List ℕ),
       ((q : MvPolynomial (Fin 2) ℤ) * varY - 1) * varX * fluxR p q left top -
@@ -291,7 +345,7 @@ theorem carry_wang_system_v4_six_objects_synthesis :
     -- Object #6: Arbitrary-r Bit-Cluster Gap Shrinkage & Mandatory Finite-Time Collision
     (∀ (c0 g1 c1 : ℕ) (rest : List (Nat × Nat)), 1 ≤ c0 → c0 % 2 = 1 →
       ∃ j : ℕ, j ≤ g1 ∧ 2 ^ (g1 - sumSyracuseVal j c0) ≤ 3 * iterSyracuse j c0 + 1) := by
-  refine ⟨collatz_iff_carryWangSystemV4_lyapunov,
+  refine ⟨collatz_iff_biRadixStatePot_lyapunov,
     ⟨fun hp q left top => bivariate_carry_stokes_identity hp q left top,
       base3Poly_sub_balTernaryPoly_eq_three_sub_X, lsb_window_isolated_syracuse_drop⟩,
     mixed_word_bk_renormalization,
@@ -305,6 +359,11 @@ theorem carry_wang_system_v4_six_objects_synthesis :
       ⟨hb.1, hb.2.2.2.1, hb.2.2.2.2.1⟩,
     fun c0 g1 c1 rest hc1 hodd =>
       (cluster_gap_shrinks_and_collides c0 g1 c1 rest hc1 hodd).2⟩
+
+/-- The record as an instance of `Phase62Record`. -/
+theorem phase62Record : Phase62Record :=
+  let h := biradix_phase62_six_objects_synthesis_conj
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
 /-- **Complete 6-Object Non-Vacuity Witness Above `2^27`:**
     Simultaneously exhibits concrete witnesses above `134,217,728` across Objects #1–#6:
@@ -352,6 +411,117 @@ example :
     exact ⟨by decide,
       (clusterTape_isolated_step 13 10 5 [(25, 7)] (by decide) (by decide) (by decide)).2.2⟩
   exact ⟨h1, h2, h4, h6⟩
+
+/-! ## Methods, invariant and laws of the carrier -/
+
+namespace BiRadixState
+
+/-- The integer the state represents. -/
+def value (s : BiRadixState) : ℕ := s.core.rawVal
+
+/-- Binary fibre: the `{0, 1}` lift `binPoly`, derived from signed NAF and its carry. -/
+def binaryFibre (s : BiRadixState) : Polynomial ℤ := s.core.derivedBinPoly
+
+/-- Binary odd-step carry `bkCarryPoly`, derived from the Wang carry. -/
+def binaryCarry (s : BiRadixState) : Polynomial ℤ := s.core.derivedBkCarryPoly
+
+/-- Wang carry of the step `n ↦ 3n + 1`. -/
+def wangCarry (s : BiRadixState) : Polynomial ℤ := s.core.wangCarryGenPoly
+
+/-- Ternary fibre: the balanced-ternary lift. -/
+def ternaryFibre (s : BiRadixState) : Polynomial ℤ := s.balTernaryGenPoly
+
+/-- Ternary carry: `base3Poly - ternaryFibre = (3 - X) * ternaryCarry`. -/
+def ternaryCarry (s : BiRadixState) : Polynomial ℤ := s.balTernaryCarryGenPoly
+
+/-- Hamming weight, derived at `X = 1`. -/
+def hamming (s : BiRadixState) : ℕ := s.core.derivedHamming
+
+/-- Binary untilt: evaluation of the binary fibre at `X = 2`. -/
+def untilt2 (s : BiRadixState) : ℤ := s.binaryFibre.eval 2
+
+/-- Ternary untilt: evaluation of the ternary fibre at `X = 3`. -/
+def untilt3 (s : BiRadixState) : ℤ := s.ternaryFibre.eval 3
+
+/-- Binary tilt: reduction of the binary fibre to `𝔽₂[X]` (carry-free arithmetic). -/
+def tilt2 (s : BiRadixState) : Polynomial (ZMod 2) := modTwoPoly s.binaryFibre
+
+/-- Method: one Syracuse step. -/
+def syr (s : BiRadixState) : BiRadixState := ofNat (syracuseStep s.value)
+
+/-- Method: the affine step `n ↦ 3n + 1`. -/
+def affine (s : BiRadixState) : BiRadixState := ofNat (3 * s.value + 1)
+
+/-- The Syracuse orbit of `n` as a sequence of states. -/
+def orbit (n k : ℕ) : BiRadixState := ofNat (iterSyracuse k n)
+
+@[simp] theorem value_ofNat (n : ℕ) : (ofNat n).value = n := rfl
+
+theorem ofNat_injective : Function.Injective ofNat := fun a b h => by
+  simpa using congrArg value h
+
+@[simp] theorem syr_ofNat (n : ℕ) : (ofNat n).syr = ofNat (syracuseStep n) := rfl
+
+@[simp] theorem affine_ofNat (n : ℕ) : (ofNat n).affine = ofNat (3 * n + 1) := rfl
+
+@[simp] theorem orbit_value (n k : ℕ) : (orbit n k).value = iterSyracuse k n := rfl
+
+theorem orbit_zero (n : ℕ) : orbit n 0 = ofNat n := rfl
+
+/-- One step along the orbit is the `syr` method. -/
+theorem orbit_succ (n k : ℕ) : orbit n (k + 1) = (orbit n k).syr := by
+  unfold orbit syr
+  rw [value_ofNat, iterSyracuse_add]
+  rfl
+
+/-- **Class invariant.** The fibres agree with the value they encode. -/
+structure Coherent (s : BiRadixState) : Prop where
+  binary : s.binaryFibre = binPoly s.value
+  binary_carry : s.binaryCarry = bkCarryPoly s.value
+  hamming_eq : s.hamming = popcount s.value
+  ternary : base3Poly s.value - s.ternaryFibre = (3 - Polynomial.X) * s.ternaryCarry
+  untilt2_eq : s.untilt2 = s.value
+  untilt3_eq : s.untilt3 = s.value
+
+/-- Every constructed state is coherent. -/
+theorem ofNat_coherent (n : ℕ) : (ofNat n).Coherent := by
+  have hent := toEisensteinWangPrismV2_cross_fiber_entanglement n
+  have hbin : (ofNat n).binaryFibre = binPoly n := hent.1
+  refine ⟨hbin, hent.2.1, hent.2.2.1, base3Poly_sub_balTernaryPoly_eq_three_sub_X n, ?_,
+    eval_three_balTernaryPoly n⟩
+  unfold untilt2
+  rw [hbin]
+  exact eval_two_binPoly n
+
+/-- **Gluing.** The binary and ternary untilts of a coherent state are the same integer. -/
+theorem Coherent.untilt_glue {s : BiRadixState} (h : s.Coherent) : s.untilt2 = s.untilt3 := by
+  rw [h.untilt2_eq, h.untilt3_eq]
+
+/-- A coherent state is determined by its binary fibre. -/
+theorem Coherent.value_eq_of_binaryFibre {s t : BiRadixState} (hs : s.Coherent) (ht : t.Coherent)
+    (h : s.binaryFibre = t.binaryFibre) : s.value = t.value := by
+  have h2 : (s.value : ℤ) = t.value := by rw [← hs.untilt2_eq, ← ht.untilt2_eq, untilt2, untilt2, h]
+  exact_mod_cast h2
+
+/-- **Step law.** `3 B(n) + 1 - B(3n + 1) = (2 - X) · wangCarry(n)`. -/
+theorem affine_step (n : ℕ) :
+    3 * (ofNat n).binaryFibre + 1 - (ofNat n).affine.binaryFibre =
+      (2 - Polynomial.X) * (ofNat n).wangCarry :=
+  (toEisensteinWangPrismV2_cross_fiber_entanglement n).2.2.2.2
+
+/-- **Tilt law.** The tilt of the Breuil–Kisin step is the `𝔽₂[X]` Collatz step. -/
+theorem tilt_step (n : ℕ) : modTwoPoly (bkCollatzStep n) = (ofNat (polyCollatzStep n)).tilt2 := by
+  unfold tilt2
+  rw [(ofNat_coherent _).binary, value_ofNat]
+  exact modTwoPoly_bkCollatzStep n
+
+/-- A Syracuse cycle lifts to a periodic orbit of states. -/
+theorem orbit_periodic (n p : ℕ) (hcyc : iterSyracuse p n = n) (k : ℕ) :
+    orbit n (k + p) = orbit n k := by
+  unfold orbit
+  rw [Nat.add_comm, iterSyracuse_add, hcyc]
+
+end BiRadixState
 
 end
 end CollatzSynthesis

@@ -20,7 +20,7 @@ Generic linear forms in logarithms (`Baker`, `Rhin` $\kappa = 14$) lower-bound $
   - `phi3_dvd_iff`: $\Phi_3 \mid (X + 1)^A - X^S \iff \text{Even } A \land 2A \equiv S \pmod 3$.
   - `galois_cycle_roots_off_unit_circle`: outside that congruence, every root satisfies $\|\zeta\| \ne 1$.
   - `nonneg_coeff_eval₂_norm_le` & `closed_cycle_galois_height_bound`: uses nonnegativity of `mixedBkCarryPoly` (`eval 1` = cumulative weighted carries).
-- **Bridge 2 Operator & `-5/7` Ghost Foil** (`CollatzSynthesis/CollatzSynthesis/CarryWangSystemV6.lean`):
+- **Bridge 2 Operator & `-5/7` Ghost Foil** (`CollatzSynthesis/CollatzSynthesis/BiRadixBridges.lean`):
   - `cycle_galois_sunit_operator` (couples all-roots Galois equation, height bound, $\Phi_3$ off-circle classification, bi-radix coprimality, and Rhin $\kappa = 14$ `ScalePeel` lower bound).
   - `bridge2_ghost_five_sevenths_foil` (tracks `ghostWord57` at $S = 4, A = 2, D = 7, C = 5$).
 

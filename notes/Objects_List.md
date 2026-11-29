@@ -4,7 +4,7 @@ I am trying to invent mathematical objects, kind of like how perfectoids was inv
 
 **Current object name: The BiRadixCarrySystem** 
 
-**The 6 Component Engines (all built and merged into `CarryWangSystem` v6 — [CarryWangSystemV6.lean](../CollatzSynthesis/CollatzSynthesis/CarryWangSystemV6.lean)):**
+**The 6 Component Engines (all built and merged into `CarryWangSystem` v6 — [BiRadixBridges.lean](../CollatzSynthesis/CollatzSynthesis/BiRadixBridges.lean)):**
 1. **Object #1 (`CarryWangSystem` / 2D Bivariate Carry–Stokes & Overflow Sieve):** `BivariateCarryStokes.lean`, `SignedBivariateCarryStokes.lean`, `OverflowCarryTransducer.lean`, `AdaptiveCarrySieve20.lean`
 2. **Object #2 (`MultiScale23Renormalization` & Mixed-Word `(2 - X)` Hasse Calculus):** `MultiScale23Renormalization.lean`, `MixedWordRenormalization.lean`
 3. **Object #3 (Galois–Eisenstein Cycle Operator & Unit-Circle Height Engine):** `GaloisCycleHeightBounds.lean`, `MultiTermSUnitCluster.lean`, `InhomogeneousCycleElimination.lean`
@@ -12,15 +12,15 @@ I am trying to invent mathematical objects, kind of like how perfectoids was inv
 5. **Object #5 (Bi-Radix `ScalePeel` & Effective `{2, 3}` $S$-Unit Engine):** `EffectiveMultiTermSUnit.lean`, `UnconditionalCycles.lean`, `ExcursionCascade28Cond.lean`
 6. **Object #6 (Bit-Cluster Collision Calculus & Streak-Burnout Tape):** `ClusterCollisionCalculus.lean`, `PreMersenneWhip.lean`, `PreMersenneWhipBarrier.lean`, `OverflowTapeAncestorBridge.lean`
 * **Object #7 (Phase 66, built): Excursion Envelope / size object** — `ExcursionEnvelopeLaws X` in `ExcursionEnvelopeObject.lean` (floor, ratio sign, squeeze, chain envelope, single-circuit and two-rise caps); its two-rise law at floor `2^28` gives the `m ≤ 34` record (`ExcursionCascade28Pairs.lean`).
-* **v7 in code:** `BiRadixCarrySystem X` (`BiRadixCarrySystemV7.lean`) composes seven object bundles and the three bridges with named fields; `OverflowLaws q minus` is parameterised by the map so the `3n − 1` and `5n + 1` foils are instance questions; `cone_separates_all_four_foils` is the machine-checked kill-switch audit.
-* **v8 in code:** `BiRadixCarrySystemV8 X` (`BiRadixCarrySystemV8.lean`) wraps v7 unchanged and adds `UniformCycleLaws` (spread `> 3` and `onesRuns ≤ 2`, both for every period) `TwoThreeLaws` (tight Pillai bound and the complete Senge–Straus `(2, 2)` classification), the `W = 20` shield, the odd-shift harness, and the five-case audit `cone_audit_five_cases` (`ConeKillSwitchAuditV8.lean`): the fifth case is `3n + 13`, where the Object #1 bundle holds and integrality (`13 ∤ 211`) is the law that breaks.
+* **Current object (Phase 73):** `BiRadixCarrySystem X` in [`BiRadixCarrySystem.lean`](../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystem.lean) is the single canonical version; v7 and v8 were folded into it and are in git history only. It has three layers. **Data:** `BiRadixState` (extends `BiRadixState`) holds the binary fibre (signed NAF, NAF carry, Wang carry) and the ternary fibre (balanced ternary and its `(3 − X)` carry) of one number, with constructor `ofNat`, fibre accessors, the two untilts `untilt2` (`eval 2`) and `untilt3` (`eval 3`), the tilt `tilt2` (to `𝔽₂[X]`), and methods `syr`, `affine`, `orbit`. Its class invariant `Coherent` holds for every constructed state (`ofNat_coherent`), the untilts glue (`Coherent.untilt_glue`), and the step and tilt laws are `affine_step` (`3B(n) + 1 − B(3n + 1) = (2 − X)·wangCarry`) and `tilt_step`. **Interface:** the law bundles `CarrierLaws`, Objects #1–#7, `ConeBridges`, `UniformCycleLaws`, `CycleRecordLaws` (`m ≤ 34`), `TwoThreeLaws`, the `W = 20` shield, the odd-shift harness and the five-case audit `cone_audit_five_cases`; every field is the exact statement of its source theorem. **Consequences:** `nontrivial_cycle_profile` (a nontrivial cycle lies above the floor, has `3^A < 2^S`, at least `35` circuits and spread above `3`), `syracuse_cycle_long_runs`, and `cycle_orbit_glued`. The data layer is a lossless re-encoding, not a new constraint; the cross-fibre theorems it rests on are the state recovery theorems in `BiRadixBinaryFibre`/`V4` and the three Phase 64 bridges.
+* **History:** v7 (Phase 66) composed seven object bundles and the three bridges with named fields; v8 (Phase 68–69) added the uniform cycle laws, the `(2, 3)` laws, the `W = 20` shield, the odd-shift harness and the fifth audit case `3n + 13`, where the Object #1 bundle holds and integrality (`13 ∤ 211`) is the law that breaks.
 * **Tested and closed (Phase 65/66):** the bidirectional `(2, 3)` transfer automaton, with or without the size bound, prunes nothing (`B-31`, `B-34`).
 
 ---
 
-## The Merged Mathematical Object: `CarryWangSystem` v6 (Coupled `(2, 3)` Carry–Wang Fiber System)
+## The Merged Mathematical Object: `BiRadixCarrySystem` (formerly `CarryWangSystem` v3–v6 and `CarryWangCone` v7–v8; Coupled `(2, 3)` Carry–Wang Fiber System)
 
-By merging all 6 engines across Bridges 1, 2, and 3 in [CarryWangSystemV6.lean](../CollatzSynthesis/CollatzSynthesis/CarryWangSystemV6.lean), the repository now centers on **one unified algebraic–dynamical object**: a **Coupled `(2, 3)` Carry–Wang Fiber System** built to force the three inequivalent places of Collatz — **$p = 2$** (binary shifts & carries), **$p = 3$** (ternary digits & $3^t$-adic congruences), and **$\infty$** (archimedean positivity & finite digit support in $\mathbb{N}$) — to interact inside one kernel-checked structure (`carry_wang_system_v6_synthesis` + `carry_wang_system_v6_cross_fiber_bridges`).
+By merging all 6 engines across Bridges 1, 2, and 3 in [BiRadixBridges.lean](../CollatzSynthesis/CollatzSynthesis/BiRadixBridges.lean), the repository now centers on **one unified algebraic–dynamical object**: a **Coupled `(2, 3)` Carry–Wang Fiber System** built to force the three inequivalent places of Collatz — **$p = 2$** (binary shifts & carries), **$p = 3$** (ternary digits & $3^t$-adic congruences), and **$\infty$** (archimedean positivity & finite digit support in $\mathbb{N}$) — to interact inside one kernel-checked structure (`phase64Record` + `crossFiberRecord`).
 
 ### In Plain English: What Is It?
 
@@ -49,7 +49,7 @@ Think of it as a **dual-base (base-2 and base-3) bookkeeping machine** that watc
      - Base-2 carry–popcount law (`odd_collatz_exact_carry_popcount_balance`, `unweightedBkCarrySum`), and
      - Base-3 Kummer doubling-carry law (`base3Sum_two_mul`, `base3DoubleCarries`), plus odd-step ternary `count2` invariance breaking the `3n - 1` (`B-20a`) and `5n + 1` foils (`foil_complete_joint_23_cycle_rigidity`, `joint_23_foil_separation`).
 
-2. **Bridge 2 (Objects #2 + #3 + #5) — The All-Roots Galois–$S$-Unit Cycle Operator ([GaloisCycleHeightBounds.lean](../CollatzAnalytic/CollatzAnalytic/GaloisCycleHeightBounds.lean), [CarryWangSystemV6.lean](../CollatzSynthesis/CollatzSynthesis/CarryWangSystemV6.lean)):**
+2. **Bridge 2 (Objects #2 + #3 + #5) — The All-Roots Galois–$S$-Unit Cycle Operator ([GaloisCycleHeightBounds.lean](../CollatzAnalytic/CollatzAnalytic/GaloisCycleHeightBounds.lean), [BiRadixBridges.lean](../CollatzSynthesis/CollatzSynthesis/BiRadixBridges.lean)):**
    - Treats any hypothetical $S$-periodic orbit with $A$ odd steps globally via `(z + 1)^A = z^S`.
    - Packages into a single theorem (`cycle_galois_sunit_operator`) five simultaneous constraints on the same cycle:
      1. All-$S$-root Galois evaluation `(2 - ζ) * C(ζ) = W_d(ζ)` (`complex_galois_cycle_root_eval`),
@@ -71,15 +71,15 @@ Think of it as a **dual-base (base-2 and base-3) bookkeeping machine** that watc
 
 ## Historical Archive: `CarryWangSystem` v4 (Phase 62 Baseline)
 
-**`CarryWangSystem` v4** ([CarryWangSystemV4.lean](../CollatzSynthesis/CollatzSynthesis/CarryWangSystemV4.lean), written in Phase 62) upgraded v3 from a **1D base-2 column system** into a **2D, dual-base `(2 - X, 3Y - 1)` algebra** putting base $2$ and base $3$ on equal footing (`carry_wang_system_v4_six_objects_synthesis`).
+**`CarryWangSystem` v4** ([BiRadixState.lean](../CollatzSynthesis/CollatzSynthesis/BiRadixState.lean), written in Phase 62) upgraded v3 from a **1D base-2 column system** into a **2D, dual-base `(2 - X, 3Y - 1)` algebra** putting base $2$ and base $3$ on equal footing (`phase62Record`).
 
 ---
 
-### 1. How `CarryWangStateV4` Upgrades v3's State Space
+### 1. How `BiRadixState` Upgrades v3's State Space
 
 In v3, binary digits were lifted to signed NAF `{-1, 0, +1}` modulo $(2 - X)$, while base $3$ only appeared indirectly through column carries.
 
-`CarryWangStateV4` wraps `core : CarryWangState` (v3) and adds the **symmetric base-3 vertical fiber** ([BivariateCarryStokes.lean](../CollatzSynthesis/CollatzSynthesis/BivariateCarryStokes.lean)):
+`BiRadixState` wraps `core : BinaryCarryState` (v3) and adds the **symmetric base-3 vertical fiber** ([BivariateCarryStokes.lean](../CollatzSynthesis/CollatzSynthesis/BivariateCarryStokes.lean)):
 - **Balanced Ternary lift (`balTernaryPoly n ∈ {-1, 0, +1}[X]`):** evaluates at $X = 3$ to $n$ and satisfies the exact $(3 - X)$ carry congruence
   $$\text{base3Poly}(n) - \text{balTernaryPoly}(n) \;=\; (3 - X)\,\text{balTernaryCarryPoly}(n),$$
   mirroring binary NAF's $(2 - X)$ equation on the nose.
@@ -188,7 +188,7 @@ All 6 mathematical objects are now formalized across `CollatzLean/`, `CollatzAna
 | **Object #5 (`EffectiveMultiTermSUnit`, `TwoLogMeasureSharp`)** | Effective split-scale multi-cluster `{2, 3}` `S`-unit cycle exclusion (`effective_split_scale_multicluster_no_cycle`) and unconditional `κ = 14` Rhin coupling | [EffectiveMultiTermSUnit.lean](../CollatzAnalytic/CollatzAnalytic/EffectiveMultiTermSUnit.lean) (`split_scale_top_cluster_identity`, `effective_split_scale_runs_no_cycle`, `effective_rhin_kappa14_split_scale_no_cycle`) | **`B-26` (`corvaja_zannier_vanishing_subsum_barrier`):** Unbounded-term effective Subspace Theorem remains open mathematically, and `czFamily S A K` exhibits vanishing subsums; unconditional slice holds under split-scale separation |
 | **Object #6 (`ClusterCollisionCalculus`)** | Arbitrary-`r` multi-cluster register calculus (`ClusterTape`), isolated upper-cluster evolution before collision, and finite-time collision bound | [ClusterCollisionCalculus.lean](../CollatzLean/ClusterCollisionCalculus.lean) (`clusterTape_isolated_step`, `clusterTape_iter_isolated`, `cluster_gap_shrinks_and_collides`) | **Open boundary:** Proves universal collision and tracks `r`-cluster evolution cleanly across isolated spans; post-collision global termination over arbitrary colliding cascades reduces to `CollatzConjecture ↔` (`CarryWangSystemV4.lean`) |
 
-### Phase 63 Round-2 Upgrades (`CarryWangSystem` v5 — [CarryWangSystemV5.lean](../CollatzSynthesis/CollatzSynthesis/CarryWangSystemV5.lean))
+### Phase 63 Round-2 Upgrades (`CarryWangSystem` v5 — [BiRadixRound2Laws.lean](../CollatzSynthesis/CollatzSynthesis/BiRadixRound2Laws.lean))
 
 1. **Object #1 v5:** Pure-kernel `91.14%` (`29,864 / 32,768`) `W = 16` valuation-shielded unbounded-`popcount` sieve ([WindowShieldedSieve16.lean](../CollatzLean/WindowShieldedSieve16.lean)), `32`-shard `popcount = 11` (`1 ≤ k ≤ 9`) closure ([TropicalV4Cert11.lean](../CollatzLean/TropicalV4Cert11.lean)) + `201,334,303` / `218,104,767` hard walls ([TropicalV4Base.lean](../CollatzLean/TropicalV4Base.lean)), and exact signed `ℤ`-tile bivariate Stokes ([SignedBivariateCarryStokes.lean](../CollatzSynthesis/CollatzSynthesis/SignedBivariateCarryStokes.lean)).
 2. **Object #2 v3:** Slack-free mixed-word carry conservation (`mixed_word_exact_unweighted_carry_conservation`, `closed_cycle_exact_unweighted_carry_conservation`) & Hasse `X = 1` first-derivative bit-moment flux (`mixed_word_bk_first_derivative_moment` in [MixedWordRenormalization.lean](../CollatzSynthesis/CollatzSynthesis/MixedWordRenormalization.lean)).
@@ -197,7 +197,7 @@ All 6 mathematical objects are now formalized across `CollatzLean/`, `CollatzAna
 5. **Object #5 v2:** Arbitrary-depth hierarchical `{2, 3}` `ScalePeel` cascade (`scalePeel_dvd_iff`, `split_scale_cascade_no_cycle`, `effective_rhin_kappa14_cascade_no_cycle`) & 2-stage 4-cluster witness `w_cascade4_two_stage_peel_no_cycle`.
 6. **Object #6 v2:** Unconditional exact post-collision transition (`ClusterTape.stepExact`, `clusterTape_stepExact_sound`) & strict register erasure upon collision (`clusterTape_collision_erases_register` in [ClusterCollisionCalculus.lean](../CollatzLean/ClusterCollisionCalculus.lean)).
 
-### Phase 64 Round-3 Upgrades (`CarryWangSystem` v6 — [CarryWangSystemV6.lean](../CollatzSynthesis/CollatzSynthesis/CarryWangSystemV6.lean))
+### Phase 64 Round-3 Upgrades (`CarryWangSystem` v6 — [BiRadixBridges.lean](../CollatzSynthesis/CollatzSynthesis/BiRadixBridges.lean))
 
 1. **Object #1 v6 (Attack A1):** Uniform overflow carry-transfer operator (`overflow_carry_transfer`, `exists_first_overflow` — every odd residue overflows by `t ≤ W`), adaptive 2-stage `W = 16 + 4 = 20` sieve (`492,557 / 524,288 ≈ 93.95%`, `adaptive_sieve20_child_sound`, `adaptive_sieve20_density`), signed closed-cycle Stokes boundary (`signed_stokes_closed_cycle_boundary`).
 2. **Object #2 v4 (Attack B1):** Second Hasse bit-spread law (`mixed_word_bk_second_derivative_moment`, `bitSpread`) & all-roots complex Galois cycle equation (`complex_galois_cycle_root_eval`).
@@ -212,7 +212,8 @@ All 6 mathematical objects are now formalized across `CollatzLean/`, `CollatzAna
 - **Bridge 3 (#1 + #6 + `3^t`-adic filter):** `overflow_transducer_commutes_iterExact`, `syracuse_ancestor_mod_three`, `mersenne_ancestor_filter`, `iterSyracuse_ancestor_mod_three_pow`, `mersenne_two_step_ancestor_mod_nine`, `mersenne_v2_two_orphan_mod_six`, and `mersenne_v2_two_v1_parity`.
 - **Phase 65 result for the 7th-object candidate (bidirectional `(2, 3)` transfer automaton):** the mod-`3^t` output lock `overflow_output_mod_three_pow_lock` holds, but by `B-31` (`overflow_output_surjective`) residue-only pruning on `(r₀ mod 2^W, state mod 3^k)` excludes nothing. Not promoted to an object; the live direction is size-aware (the realising upper blocks are astronomically large).
 - **Phase 65 status of the other objects:** #2/#3 all-roots Galois adds nothing beyond `D ∣ wordC` (`B-30`); #5 `ScalePeel` is a certificate format, not a shortening mechanism (`B-33`); the grouped cycle equation of every genuine circuit cycle is sign-locked (`valid_circuit_cycle_sunit_no_vanishing_subsum`).
-- **Phase 71–72 status (339 library modules, 342 `.lean` files; ledger `B-01`–`B-41`):** no new object was promoted. The bundle formerly named `CarryWangCone` is now `BiRadixCarrySystem` (V7, V8); `CarryWangSystem` v3–v6 and `CarryWangState` keep their names. Object #5 (`ScalePeel`) and the split-scale, bi-radix peel, Perron and `k`-swap statements have tight companions on the constant `15·10^55` with no `A ≥ 11801` floor ([TightConstantCompanions.lean](../CollatzAnalytic/CollatzAnalytic/TightConstantCompanions.lean)); these are constant improvements and close no new case. Objects #2/#3: `B-36` now also records two primitive `Φ_5 ∣ wordC` words at `S = 55` (existence only). Outside the objects, Wall 6 gained the `(3/2)^W` class count and a `Z`-number density bound ([MahlerThreeHalvesCount.lean](../CollatzSynthesis/CollatzSynthesis/MahlerThreeHalvesCount.lean)). Details: [phase71_to_72_plan.md](phase71_to_72_plan.md).
+- **Phase 71–72 status (339 library modules, 342 `.lean` files; ledger `B-01`–`B-41`):** no new object was promoted. The bundle formerly named `CarryWangCone` is now `BiRadixCarrySystem` (V7, V8); `CarryWangSystem` v3–v6 and `BinaryCarryState` keep their names. Object #5 (`ScalePeel`) and the split-scale, bi-radix peel, Perron and `k`-swap statements have tight companions on the constant `15·10^55` with no `A ≥ 11801` floor ([TightConstantCompanions.lean](../CollatzAnalytic/CollatzAnalytic/TightConstantCompanions.lean)); these are constant improvements and close no new case. Objects #2/#3: `B-36` now also records two primitive `Φ_5 ∣ wordC` words at `S = 55` (existence only). Outside the objects, Wall 6 gained the `(3/2)^W` class count and a `Z`-number density bound ([MahlerThreeHalvesCount.lean](../CollatzSynthesis/CollatzSynthesis/MahlerThreeHalvesCount.lean)). Details: [phase71_to_72_plan.md](phase71_to_72_plan.md).
+- **Phase 73 status (339 library modules, 342 `.lean` files; ledger `B-01`–`B-42`):** `BiRadixCarrySystem` is the one canonical object (formerly `CarryWangSystem` v3–v6 and `CarryWangCone` v7–v8). It now has a data layer (`BiRadixState`), a computed audit of its map-parametric part (`parametricFieldAudit`), and the consequence theorem `nontrivial_cycle_profile`. Track B tested the perfectoid tilt as a carrier: barrier `B-42` (the `𝔽₂[X]` tilt of the step is sign-blind). Details: [phase73_biradix_health_and_tilt_plan.md](phase73_biradix_health_and_tilt_plan.md).
 
 <!-- APAF Bioinformatics | Objects_List.md | Approved | 2026-11-29 -->
 

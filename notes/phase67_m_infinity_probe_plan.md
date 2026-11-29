@@ -4,7 +4,7 @@
 
 ## Context & Ground Rules
 
-Phase 66 reached unconditional `m ≤ 34` (`no_nontrivial_cycles_le_thirty_four_circuits`), `BiRadixCarrySystem` v7 ([`../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystemV7.lean`](../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystemV7.lean), `biRadixCarrySystem_two_pow_28`), Object #7 `ExcursionEnvelopeLaws` ([`../CollatzLean/ExcursionEnvelopeObject.lean`](../CollatzLean/ExcursionEnvelopeObject.lean)), [`../CollatzLean/GenAffineStep.lean`](../CollatzLean/GenAffineStep.lean), and [`../CollatzSynthesis/CollatzSynthesis/BarrierRegistry.lean`](../CollatzSynthesis/CollatzSynthesis/BarrierRegistry.lean) (`B-01`–`B-34`).
+Phase 66 reached unconditional `m ≤ 34` (`no_nontrivial_cycles_le_thirty_four_circuits`), `BiRadixCarrySystem` v7 ([`../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystem.lean`](../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystem.lean), `biRadixCarrySystem_two_pow_28`), Object #7 `ExcursionEnvelopeLaws` ([`../CollatzLean/ExcursionEnvelopeObject.lean`](../CollatzLean/ExcursionEnvelopeObject.lean)), [`../CollatzLean/GenAffineStep.lean`](../CollatzLean/GenAffineStep.lean), and [`../CollatzSynthesis/CollatzSynthesis/BarrierRegistry.lean`](../CollatzSynthesis/CollatzSynthesis/BarrierRegistry.lean) (`B-01`–`B-34`).
 
 Because pure floor + Baker/Rhin + envelope cascades are capped at `m = O(log X₀)` (`485/306 ≈ 1.585` per circuit) and every word with `3^A < 2^S` has a positive rational ghost satisfying all size laws (`simulations/discovery/sign_lock_cluster_gap_lab.py`), **do not grind `m = 35, 36, ...` with larger `AllPairs` certificates.** Instead, run eight targeted double-sided probes attacking the exact gap between finite `m` and `m = ∞`.
 
@@ -23,7 +23,7 @@ Because pure floor + Baker/Rhin + envelope cascades are capped at `m = O(log X�
 - **Target:** Prove an unconditional **`m = ∞`** structural exclusion theorem showing that any nontrivial Collatz cycle (for **arbitrary** `m ≥ 1`) cannot stay inside a bounded peak-to-trough ratio `x_max / x_min ≤ R` (or polynomial spread in `S`) — turning the `ExcursionEnvelopeLaws` floor `2^28` + `κ = 14` measure into an explicit uniform-in-`m` lower bound on `x_max / x_min` (and/or excluding bounded-circuit-shape families beyond Christoffel and `k`-swaps).
 - **Prediction:** **Provable true (Side A).**
 - **First Lab:** [`../simulations/discovery/uniform_m_spread_lab.py`](../simulations/discovery/uniform_m_spread_lab.py) — **Lab done (`UNIFORM_M_SPREAD_LAB_ALL_PASSED`)**: confirms exact constant threshold `x_max ≤ 3 · x_min` (`{1, 2}` only; breaks on `3n - 1` `[5, 7, 10]` spread `2`; no growing `R(S) → ∞` from `κ = 14`).
-- **Lean Deliverable:** `CollatzAnalytic/CollatzAnalytic/UniformSpreadCycleExclusion.lean` (plus optional field/export in [`../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystemV7.lean`](../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystemV7.lean) or v8).
+- **Lean Deliverable:** `CollatzAnalytic/CollatzAnalytic/UniformSpreadCycleExclusion.lean` (plus optional field/export in [`../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystem.lean`](../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystem.lean) or v8).
 
 ---
 

@@ -8,7 +8,7 @@ Ground rules are unchanged from [`phase67_m_infinity_probe_plan.md`](phase67_m_i
 |---|---|---|
 | 0 | Sync module counts; commit and push Phase 67–68 | Done (`f098935`, `c229a88`) |
 | 1 (69A) | `lcmUpTo n ≤ (291/100)^n` with prefactor 1 for every `n`; `linear_form_kappa14_tight` with `K = 11801^15`; tightened `pillai_effective_max_le`; complete classification of `popcount ≤ 2 ∧ base3Sum ≤ 2` | Done: constant `15·10^55` (also stated as `11801^15`); Pillai `+ 376` and complete lists for `c ≤ 7`; Senge–Straus fully classified (`n ≤ 36`) |
-| 2 (69B) | Fifth audit case `3n + 13`; `BiRadixCarrySystemV8` | Done (`cone_audit_five_cases`, `biRadixCarrySystemV8_two_pow_28` with `TwoThreeLaws`, `shield20`, `odd_shift`) |
+| 2 (69B) | Fifth audit case `3n + 13`; `BiRadixCarrySystemV8` | Done (`cone_audit_five_cases`, `biRadixCarrySystem_two_pow_28` with `TwoThreeLaws`, `shield20`, `odd_shift`) |
 | 3 (70) | Mahler 2-adic parity itinerary: one lab, one Lean module, time-boxed | Done: itinerary law, `fib(W+2)` class bound, `[1, 64)` empty at horizon 26, barrier `B-41`. True count `≈ (3/2)^W` is lab-only |
 | 4 (71) | Release prep per [`PUBLIC_RELEASE_CHECKLIST.md`](PUBLIC_RELEASE_CHECKLIST.md): links, `NOTICE`, `CITATION.cff`, README sections, dry run | Links fixed (0 broken), `NOTICE` and `CITATION.cff` drafted, README sections added, SPDX headers on six flagship modules. Publishing steps and the affiliation choice stay with the owner |
 

@@ -1,6 +1,6 @@
 # Phase 63 Blueprint: `CarryWangSystem` v5 (Round-2 Upgrades Across All 6 Engines)
 
-Permanent design record, pre-verified empirical/algebraic findings, Four-Foil Kill-Switch audit, and `/plan` specification for upgrading the six engines of [`CarryWangSystem` v4](Objects_List.md) ([`CarryWangSystemV4.lean`](../CollatzSynthesis/CollatzSynthesis/CarryWangSystemV4.lean)).
+Permanent design record, pre-verified empirical/algebraic findings, Four-Foil Kill-Switch audit, and `/plan` specification for upgrading the six engines of [`CarryWangSystem` v4](Objects_List.md) ([`CarryWangSystemV4.lean`](../CollatzSynthesis/CollatzSynthesis/BiRadixState.lean)).
 
 ---
 
@@ -77,7 +77,7 @@ Permanent design record, pre-verified empirical/algebraic findings, Four-Foil Ki
 1. **Inductive Multi-Tier Scale Peeling (`split_scale_cascade_no_cycle`):**
    - Generalize single-cluster `split_scale_top_cluster_identity` to an inductive `d`-stage cluster-peeling predicate (`ScaleCascadedivNonZero`) that peels a hierarchy of separated run-clusters modulo `D = 2^S - 3^A` using coprimality of `2^g` and `3^a` to `D` (explicitly guarding against `B-26` vanishing subsums), paired with an unconditional `κ = 14` corollary and an explicit ≥4-cluster non-vacuity witness where single-cluster split fails or requires 2+ peels.
 
-### Milestone 6 — Engine #6 v2 & Master `CarryWangSystem` v5 Synthesis (`CollatzLean/ClusterCollisionCalculus.lean` & `CollatzSynthesis/CollatzSynthesis/CarryWangSystemV5.lean`)
+### Milestone 6 — Engine #6 v2 & Master `CarryWangSystem` v5 Synthesis (`CollatzLean/ClusterCollisionCalculus.lean` & `CollatzSynthesis/CollatzSynthesis/BiRadixRound2Laws.lean`)
 1. **Total Post-Collision Coalescence & Strict Register Erasure (`ClusterTape.stepExact`):**
    - In `CollatzLean/ClusterCollisionCalculus.lean`, define recursive `coalesceEven : Nat → List (Nat × Nat) → ClusterTape` and `ClusterTape.stepExact` (scaling upper cells by `3` via `mapMul3Cells` and coalescing `3 * c0 + 1` across `cells` whenever `val2 m ≥ g1` or `m >> v ≥ 2^(g1 - v)`).
    - Prove for **every** `t : ClusterTape` with `1 ≤ t.c0` and `t.c0 % 2 = 1`:
@@ -85,7 +85,7 @@ Permanent design record, pre-verified empirical/algebraic findings, Four-Foil Ki
      2) **Unconditional Commutation:** `t.stepExact.eval = syracuseStep t.eval` (valid across isolated steps, single collisions, AND multi-register cascading avalanches!),
      3) **Monotonicity & Irreversible Register Erasure:** `t.stepExact.cells.length ≤ t.cells.length`, and whenever `t.cells = (g1, c1) :: rest` collides (`2 ^ g1 ≤ 3 * t.c0 + 1`), **`t.stepExact.cells.length < t.cells.length`** (`r ↦ ≤ r - 1`, formalizing irreversible Minsky-register erasure against `B-05`).
 2. **Master Synthesis & Repository Wiring (`CarryWangSystemV5.lean`):**
-   - Create `CollatzSynthesis/CollatzSynthesis/CarryWangSystemV5.lean` packaging `carry_wang_system_v5_synthesis` across all 6 upgraded engines + non-vacuity witnesses above `2^27`.
+   - Create `CollatzSynthesis/CollatzSynthesis/BiRadixRound2Laws.lean` packaging `carry_wang_system_v5_synthesis` across all 6 upgraded engines + non-vacuity witnesses above `2^27`.
    - Wire all new modules and `#print axioms` checks into `CollatzLean.lean`, `CollatzAnalytic/CollatzAnalytic.lean`, and `CollatzSynthesis/CollatzSynthesis.lean`; verify all three builds pass with zero `sorryAx` and zero `ofReduceBool`; and update `BARRIER_LEDGER.md`, `README.md`, `CollatzSynthesis/README.md`, `notes/COLLATZ_PLAN.md`, and `notes/Objects_List.md`.
 ```
 

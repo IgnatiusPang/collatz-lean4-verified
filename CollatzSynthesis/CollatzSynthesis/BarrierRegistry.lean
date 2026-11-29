@@ -14,6 +14,7 @@ import CollatzAnalytic.MultiTermSUnitCluster
 import CollatzAnalytic.EffectiveMultiTermSUnit
 import CollatzAnalytic.GaloisResultantDivisibility
 import CollatzSynthesis.AdelicLieCrossRatio
+import CollatzSynthesis.BiRadixTiltCarrier
 import CollatzSynthesis.PerfectoidFractalDim
 import CollatzSynthesis.Stage5BarriersAndControl
 import CollatzSynthesis.Stage6ExperimentalValidation
@@ -42,7 +43,7 @@ import CollatzAnalytic.KappaScalingMetaBarrier
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
 
-One line per ledger row `B-01` … `B-41`, naming the row's primary Lean theorem. Renaming or
+One line per ledger row `B-01` … `B-42`, naming the row's primary Lean theorem. Renaming or
 deleting a barrier theorem breaks this file, so the ledger cannot silently drift from the code.
 `simulations/barriers/ledger_sync_check.py` checks that every ledger row has a line here and that
 the IDs are contiguous. **Append a line here in the same turn as any new ledger row.**
@@ -91,5 +92,6 @@ example := @CollatzSynthesis.erdos_fixed_depth_trit_barrier -- B-38
 example := @CollatzSynthesis.no_finite_horizon_refutation -- B-39
 example := @CollatzAnalytic.KappaScalingMetaBarrier.kappa_scaling_meta_barrier_any_measure -- B-40
 example := @CollatzSynthesis.no_twoAdic_class_filter_separates -- B-41
+example := @CollatzSynthesis.tilt_fibre_sign_blind_barrier -- B-42
 
 end CollatzSynthesis.BarrierRegistry

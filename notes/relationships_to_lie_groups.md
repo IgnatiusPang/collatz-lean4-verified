@@ -7844,7 +7844,7 @@ Analyzed SiegelLemmaInt.lean:L1-110
 Ran verify exact all-popcount gap partition identity
 
 ### Strategy for v3 (`CarryWangSystem` + Companion Objects #2 & #3)
-- **Plain Classical Naming (`CarryWangSystemV3`):** Retire "Perfectoid / Breuil–Kisin Prism" terminology in v3 modules and public docs ([README.md](../README.md), [COLLATZ_PLAN.md](./COLLATZ_PLAN.md)) in favor of transparent classical names (*`CarryWangSystem`: `(2 - X)` carry generating polynomials, `(2, 3)` Wang-tile transducers, tropical ranking functions, and Lax–Hankel cycle resultants*), keeping a lossless equivalence bridge to [EisensteinWangPrismV2.lean](../CollatzSynthesis/CollatzSynthesis/EisensteinWangPrismV2.lean).
+- **Plain Classical Naming (`BiRadixBinaryFibre`):** Retire "Perfectoid / Breuil–Kisin Prism" terminology in v3 modules and public docs ([README.md](../README.md), [COLLATZ_PLAN.md](./COLLATZ_PLAN.md)) in favor of transparent classical names (*`CarryWangSystem`: `(2 - X)` carry generating polynomials, `(2, 3)` Wang-tile transducers, tropical ranking functions, and Lax–Hankel cycle resultants*), keeping a lossless equivalence bridge to [EisensteinWangPrismV2.lean](../CollatzSynthesis/CollatzSynthesis/EisensteinWangPrismV2.lean).
 - **3-Mode Inhomogeneous Escape from `$D^r$ Cancellation`:** Build `InhomogeneousCycleElimination.lean` supporting **all three** non-cancelling modes side-by-side on [LaxHankelCycleOperator.lean](../CollatzAnalytic/CollatzAnalytic/LaxHankelCycleOperator.lean): (A) word-difference + [SiegelLemmaInt.lean](../CollatzSynthesis/CollatzSynthesis/SiegelLemmaInt.lean) + `κ = 14`, (B) `2`-adic trough valuation locking $D \cdot (2^{a_i} - 1) \le C_{m_i}$ via [SteinerGeneralCircuitVal.lean](../CollatzLean/SteinerGeneralCircuitVal.lean), and (C) flipped $1 \le |\det M|$ analytic remainder bounds via [LaurentQuarticClosure.lean](../CollatzSynthesis/CollatzSynthesis/LaurentQuarticClosure.lean).
 - **Escape Finite-Motif Whack-a-Mole via All-Popcount Gap Partition:** Prove the exact all-`popcount` partition `adj11 + adj101 + adj1001 + wideGapCount + 1 = popcount`, bridging [TropicalV2Control.lean](../CollatzLean/TropicalV2Control.lean) (tight gaps $1, 2, 3$) directly to [SparseFamilyEscape.lean](../CollatzSynthesis/CollatzSynthesis/SparseFamilyEscape.lean) (wide gaps $\ge 4$, `syracuseStep n < n` at **unbounded** `popcount`) while testing unclamped / `popcount ≤ 10` tropical control.
 - **Seed Companion Object #2 (Multi-Scale `(2, 3)` Renormalizer):** Build an arbitrary-horizon $H$-step (`H = O(bitLen n)`) spacetime renormalization operator coupling [WangTileDuality.lean](../CollatzLean/WangTileDuality.lean) and [Base3KummerBorrow.lean](../CollatzLean/Base3KummerBorrow.lean) to attack dense `popcount ≈ bitLen / 2` trajectories across scales.
@@ -7855,7 +7855,7 @@ Ran verify exact all-popcount gap partition identity
 
 ### Mandatory Naming, Honesty & Quality Rules
 1. **Classical Mathematical Terminology (Fix Over-Naming):**
-   - Name the unified v3 object **`CarryWangSystem`** / **`CarryWangState`** (`CollatzSynthesis/CollatzSynthesis/CarryWangSystemV3.lean` — *"$(2 - X)$ Carry Generating Polynomial & $(2, 3)$ Wang-Tile System"*), providing an exact lossless equivalence bridge to `EisensteinWangPrismV2` so existing builds stay untouched.
+   - Name the unified v3 object **`CarryWangSystem`** / **`BinaryCarryState`** (`CollatzSynthesis/CollatzSynthesis/BiRadixBinaryFibre.lean` — *"$(2 - X)$ Carry Generating Polynomial & $(2, 3)$ Wang-Tile System"*), providing an exact lossless equivalence bridge to `EisensteinWangPrismV2` so existing builds stay untouched.
    - Update `README.md` and `COLLATZ_PLAN.md` descriptions of Phases 59–61 to present these results in plain, respected number-theoretic language (`(2 - X)` carry generating polynomials, signed NAF, `(2, 3)` Wang-tile transducers, piecewise-linear tropical ranking functions, and Lax–Hankel cycle resultants) rather than pitching them as arithmetic-geometric "perfectoid/prism" foundations.
 2. **Strict Kernel & Simulation Standards:** Zero `sorryAx`, zero `ofReduceBool`, zero `lake clean`, loop-free `notes/*.py` (`ast.For`/`ast.While`/comprehensions count = 0), explicit Non-Vacuity Witnesses (`example : ∃ n > 134217728, H n`), 4-foil verification on every new invariant, and zero hardcoded URLs outside `references.md`.
 
@@ -7933,10 +7933,10 @@ Build the v1 foundation for **Missing Object #3** targeting high-swap cycles whe
 
 ---
 
-### Milestone 5: Unified `CarryWangSystemV3` Synthesis, Docs Cleanup & Full Verification
-**Target Module:** `CollatzSynthesis/CollatzSynthesis/CarryWangSystemV3.lean`
-1. Assemble `CarryWangSystem` / `CarryWangState` combining:
-   - Exact lossless bridge `CarryWangState ≃ EisensteinWangPrismV2`,
+### Milestone 5: Unified `BiRadixBinaryFibre` Synthesis, Docs Cleanup & Full Verification
+**Target Module:** `CollatzSynthesis/CollatzSynthesis/BiRadixBinaryFibre.lean`
+1. Assemble `CarryWangSystem` / `BinaryCarryState` combining:
+   - Exact lossless bridge `BinaryCarryState ≃ EisensteinWangPrismV2`,
    - Pluggable 3-mode `CycleEliminationWitness` (Milestone 1),
    - All-`popcount` Tight-Wide Gap Partition & unbounded sparse/tropical drop synthesis (Milestone 2),
    - Multi-Scale `(2, 3)` Renormalization Block (Milestone 3), and

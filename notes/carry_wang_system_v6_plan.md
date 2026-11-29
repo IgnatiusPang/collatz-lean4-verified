@@ -23,7 +23,7 @@
 
 ### Milestone 2 — Object #2 v4 + Attack B1 (Part 1): Second Hasse Bit-Variance & All-Roots Complex Galois Equation
 1. **Second Hasse Derivative (`X = 1`) Bit-Spread Law (`CollatzSynthesis/CollatzSynthesis/MixedWordRenormalization.lean`):**
-   - Extend `mixed_word_bk_first_derivative_moment` (`CarryWangSystemV5`) by applying the second formal derivative (`Polynomial.derivative^[2]` at `X = 1`) to `mixed_word_bk_renormalization`, proving an exact multi-step identity coupling quadratic bit-position spread `(binPoly (x t)).derivative.derivative.eval 1` (`= ∑ i(i - 1) b_i`) with `bitMoment`, `popcount`, and carry spread.
+   - Extend `mixed_word_bk_first_derivative_moment` (`BiRadixRound2Laws`) by applying the second formal derivative (`Polynomial.derivative^[2]` at `X = 1`) to `mixed_word_bk_renormalization`, proving an exact multi-step identity coupling quadratic bit-position spread `(binPoly (x t)).derivative.derivative.eval 1` (`= ∑ i(i - 1) b_i`) with `bitMoment`, `popcount`, and carry spread.
 2. **All-Roots Complex Galois Cycle Equation (`complex_galois_cycle_root_eval`):**
    - Evaluate `closed_cycle_polynomial_eisenstein` over `ℂ` at **any** complex root `ζ : ℂ` solving `(ζ + 1)^A = ζ^S` (`A := onesTotal S w`), proving `(2 - ζ) * (mixedBkCarryPoly S w x).eval₂ (Int.castRingHom ℂ) ζ = (wordCPolyX1 S w).eval₂ (Int.castRingHom ℂ) ζ` (eliminating `binPoly (x 0)` across all `S` Galois roots simultaneously).
 
@@ -58,8 +58,8 @@
 2. **Barrier `B-29` — The Pre-Mersenne Whip (`CollatzSynthesis/CollatzSynthesis/PreMersenneWhipBarrier.lean`):**
    - Formalize the infinite odd-exponent family `preMersenneSeed m := (2 ^ (2 * m + 3) - 5) / 3` (`m ≥ 13`, concrete witness `m = 14 → 715,827,881 > 2^27` stepping `715,827,881 → 536,870,911 = 2^29 - 1 → 805,306,367 > 715,827,881` with `popcount: 15 → 29 → 29` and `lsbOnesRun: 1 → 29 → 28`).
    - Prove universally (`∀ g : ℕ → ℝ, Monotone g → ∀ α β : ℝ`) that **no** potential `V(n) = g n + α * popcount n + β * lsbOnesRun n` can satisfy both `V (syracuseStep (2^29 - 1)) < V (2^29 - 1)` and `min (V (syracuseStep 715827881)) (V (iterSyracuse 2 715827881)) < V 715827881` without violating single-metric well-foundedness across `preMersenneSeed m` and `2^(2*m+1) - 1` (specifically prove no `1`-step or `2`-step decrease holds simultaneously on `2^29 - 1` at `k = 1` and `715,827,881` at `k = 2`), and append **`B-29`** to `BARRIER_LEDGER.md`.
-3. **Master `CarryWangSystem` v6 Synthesis & Full Verification (`CollatzSynthesis/CollatzSynthesis/CarryWangSystemV6.lean`):**
-   - Package all 6 Round-3 / Phase 64 theorems and `B-29` into `carry_wang_system_v6_synthesis` with `> 2^27` non-vacuity witnesses.
+3. **Master `CarryWangSystem` v6 Synthesis & Full Verification (`CollatzSynthesis/CollatzSynthesis/BiRadixBridges.lean`):**
+   - Package all 6 Round-3 / Phase 64 theorems and `B-29` into `phase64Record` with `> 2^27` non-vacuity witnesses.
    - Wire imports and `#print axioms` checks into `CollatzLean.lean`, `CollatzAnalytic/CollatzAnalytic.lean`, and `CollatzSynthesis/CollatzSynthesis.lean`; verify all 3 `lake build`s + zero `sorryAx`/`ofReduceBool` + `simulations/discovery/six_objects_v6_lab.py`; and update `BARRIER_LEDGER.md`, `README.md`, `CollatzSynthesis/README.md`, `simulations/README.md`, `notes/COLLATZ_PLAN.md`, and `notes/Objects_List.md`.
 
 ---

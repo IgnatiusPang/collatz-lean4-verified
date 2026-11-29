@@ -2,7 +2,7 @@ import CollatzLean.GenAffineStep
 import CollatzLean.ExcursionEnvelopeObject
 import CollatzLean.NegativeCycles
 import CollatzSynthesis.AdelicLieCrossRatio
-import CollatzSynthesis.CarryWangSystemV6
+import CollatzSynthesis.BiRadixBridges
 
 /-!
 # Phase 66 (C4): machine-checked kill-switch audit of the `BiRadixCarrySystem` v7 pilot

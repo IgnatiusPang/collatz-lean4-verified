@@ -44,7 +44,7 @@ Building directly on `CollatzSynthesis/CollatzSynthesis/MahlerTwoAdicItinerary.l
      - Bridge from `ZHorizon (W + 1) ξ` to `mahlerIntervals W` (each surviving residue mod `2^W` maps injectively into `mahlerIntervals W`).
      - Real `Z`-number uniqueness per `⌊ξ⌋` (`zNumber_unique_of_floor_eq`) + density corollary `zNumbers_below_card_le` (`≤ 3 * (3/2)^(Nat.clog 2 X)` and real `rpow` form `< (9/2) * X^(log (3/2) / log 2)`).
      - **Foil & non-vacuity:** Explicit `5/2` break at `W = 4` (`fiveHalves_breaks_three_halves_count`, reusing `fiveHalves_classes_card`) and non-vacuity witness at `W = 28` (`2^28 > 2^27` surviving horizon `28`).
-3. **Wire into `CollatzSynthesis/CollatzSynthesis.lean` (`#print axioms`) & `BiRadixCarrySystemV8.lean` (or `v8` notes).**
+3. **Wire into `CollatzSynthesis/CollatzSynthesis.lean` (`#print axioms`) & `BiRadixCarrySystem.lean` (or `v8` notes).**
 
 ---
 
@@ -82,8 +82,8 @@ The old `11801 ^ 22890` constant still lives in **5 remaining non-Pillai/non-Sen
    - Audit `unconditionalKSwapCutoff` / `unconditionalKSwapCutoff20`: check whether upgrading from Phase 40's `(11801^28, κ = 85)` or `11801^22890` to `(15 * 10^55, κ = 14)` drastically shrinks the unconditional circular `k`-swap threshold (e.g., for `k = 2, 3`). If `unconditionalKSwapCutoff` drops small enough to close **circular `3`-swaps** unconditionally for all periods (or shrinks the gap dramatically), formalize that tight companion!
 3. **`CollatzAnalytic/CollatzAnalytic/InhomogeneousCycleElimination.lean`:**
    - Audit whether the inhomogeneous 3-mode elimination cutoff drops into a kernel-checkable range under `15 * 10^55`.
-4. **`CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean` & `CollatzSynthesis/CollatzSynthesis/CarryWangSystemV6.lean`:**
-   - Confirm `m ≤ 34` is unaffected (`B-40` shows it is floor/AllPairs-bound, not `K`-bound); expose the tight `ScalePeel` / Perron bounds cleanly in `BiRadixCarrySystemV8.lean` without changing `CarryWangSystemV6.lean` statements.
+4. **`CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean` & `CollatzSynthesis/CollatzSynthesis/BiRadixBridges.lean`:**
+   - Confirm `m ≤ 34` is unaffected (`B-40` shows it is floor/AllPairs-bound, not `K`-bound); expose the tight `ScalePeel` / Perron bounds cleanly in `BiRadixCarrySystem.lean` without changing `CarryWangSystemV6.lean` statements.
 
 ### Step-by-Step Tasks (Track 3)
 1. **Audit Lab (`simulations/discovery/tight_constant_audit_lab.py`, loop-free):**
@@ -122,7 +122,7 @@ Differences from the plan above:
 
 - **Track 1** was proved without interval lists. The proof tracks one number per parity word (the cap `c` of the reachable fractional parts) and uses the linear potential `1 + 6c((3/2)^W − 1)`; it is written once over any ordered field with a floor and instantiated at `ℚ` and `ℝ`. The exact identity `N_W = F_0 + … + F_W` and the true constant (about `1.55`) are lab-only. The count was not added as a field of the v8 system, to keep that structure's statement unchanged.
 - **Track 3** claims that did not hold: circular 3-swaps do not close for all periods (the binding term is `3^(2D₀+2)`, not the constant); `InhomogeneousCycleElimination` has no cutoff to shrink; `KappaScalingMetaBarrier` and the `m ≤ 34` record do not use the constant. The non-vacuity onset of the residual-scale statements falls from `A = 195513` to `A = 191`.
-- **Rename (owner request, same session):** `CarryWangCone` → `BiRadixCarrySystem` (V7 and V8 files, structures and theorems). `CarryWangSystem` (V3–V6) and `CarryWangState` keep their names.
+- **Rename (owner request, same session):** `CarryWangCone` → `BiRadixCarrySystem` (V7 and V8 files, structures and theorems). `CarryWangSystem` (V3–V6) and `BinaryCarryState` keep their names.
 - **Open after this phase:** the mechanism behind the thinning of `Φ_d ∣ wordC` for primitive words.
 
 <!-- APAF Bioinformatics | phase71_to_72_plan.md | Approved | 2026-11-29 -->

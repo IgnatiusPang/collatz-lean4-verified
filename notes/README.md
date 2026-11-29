@@ -10,7 +10,7 @@ This directory holds Markdown research notes, scoping reports, and barrier evalu
 | [`COLLATZ_LANGLANDS.md`](COLLATZ_LANGLANDS.md) | $\text{GL}_2$ Borel representation Rosetta Stone and architectural correspondence |
 | [`HANDOVER_PHASE35.md`](HANDOVER_PHASE35.md) | Archived Phase 35 development handover snapshot |
 | [`Objects_List.md`](Objects_List.md) | 6-Object Architecture overview (`CarryWangSystem` v4), Open-Frontier boundaries & Popcount glossary |
-| [`WALLS_RESEARCH_GUIDE.md`](WALLS_RESEARCH_GUIDE.md) | Unified 7-wall research guide for `BiRadixCarrySystem` v7 (Walls 1–3 tested + Walls 4–7 generalization benchmarks & attack playbooks) |
+| [`WALLS_RESEARCH_GUIDE.md`](WALLS_RESEARCH_GUIDE.md) | Unified 7-wall research guide for `BiRadixCarrySystem` (Walls 1–3 tested + Walls 4–7 generalization benchmarks & attack playbooks) |
 | [`PUBLIC_RELEASE_CHECKLIST.md`](PUBLIC_RELEASE_CHECKLIST.md) | Step-by-step pre-release verification, axiom audit, hygiene, citation, and clean-clone checklist before going public |
 | [`phase67_m_infinity_probe_plan.md`](phase67_m_infinity_probe_plan.md) | Phase 67–68 `/plan` and results: 8-track double-sided probe of the `m = ∞` cycle gap (`D ∣ wordC` × `{0, 1}` positivity × `BiRadixCarrySystem` v7) |
 | [`phase67_execution_plan_20261129_144358.md`](phase67_execution_plan_20261129_144358.md) | Phase 67 execution plan (`c42c195` baseline): Tracks 1–4 lab-first verification, Track 1 re-scoping (`x_max < 3·x_min`), and Lean 4 wiring steps |
