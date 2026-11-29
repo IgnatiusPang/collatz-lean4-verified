@@ -2,6 +2,8 @@ import CollatzLean.EffectiveMeasureHierarchy
 import CollatzLean.ExcursionCascade26
 import CollatzLean.TwoSwapCycles
 import CollatzLean.ChainOfMinimaHercher
+import CollatzLean.ExcursionCascade28Cond
+import CollatzLean.SieveFloor28
 import CollatzAnalytic.TwoLogMeasure
 import CollatzAnalytic.TwoLogMeasureSharp
 
@@ -163,5 +165,35 @@ theorem sieve2_71_allPairs111_no_nontrivial_cycles_le_111
     n = 1 ∨ n = 2 ∨ n = 4 :=
   CollatzLean.sieve2_71_allPairs111_laurent_no_nontrivial_cycles_le_111
     hfloor effectiveLaurent23_unconditional hpairs cs n hne hlen hn hv hcyc
+
+/-- **Parametric one-bit-ahead closure (`m ≤ 29` under `SieveFloor (2 ^ 28)`, Phase 64):**
+    the Rhin hypothesis is discharged unconditionally via `scaledRhinForm23_main`
+    (`K = 11801^28`, `κ = 85`). The kernel-verified sieve floor is `2^27` (ceiling `m = 26`); one
+    more verified bit of sieve closes `m ≤ 29`. -/
+theorem sieve2_28_no_nontrivial_cycles_le_29
+    (hfloor : CollatzLean.SieveFloor (2 ^ 28))
+    (cs : List (Nat × Nat)) (n : Nat)
+    (hne : cs ≠ []) (hlen : cs.length ≤ 29) (hn : 1 ≤ n) (hv : CollatzLean.ValidCircuits cs n)
+    (hcyc : CollatzLean.iterShortcut (CollatzLean.totalStepsCircuits cs) n = n) :
+    n = 1 ∨ n = 2 ∨ n = 4 :=
+  CollatzLean.sieve2_28_scaledRhinForm_no_nontrivial_cycles_le_29 hfloor (11801 ^ 28) 85 28
+    (Nat.le_refl _) (by decide) scaledRhinForm23_main cs n hne hlen hn hv hcyc
+
+/-- **`m ≤ 28` under `SieveFloor (2 ^ 28)` (Phase 64 Milestone 5 target statement).** -/
+theorem sieve2_28_no_nontrivial_cycles_le_28
+    (hfloor : CollatzLean.SieveFloor (2 ^ 28))
+    (cs : List (Nat × Nat)) (n : Nat)
+    (hne : cs ≠ []) (hlen : cs.length ≤ 28) (hn : 1 ≤ n) (hv : CollatzLean.ValidCircuits cs n)
+    (hcyc : CollatzLean.iterShortcut (CollatzLean.totalStepsCircuits cs) n = n) :
+    n = 1 ∨ n = 2 ∨ n = 4 :=
+  sieve2_28_no_nontrivial_cycles_le_29 hfloor cs n hne (by omega) hn hv hcyc
+
+/-- **No nontrivial Collatz cycle has at most `29` circuits** (Phase 65: kernel-verified `2^28`
+    sieve floor `sieveFloor_two_pow_28` + the `2^28` excursion cascade + `scaledRhinForm23_main`).
+    No hypothesis beyond the ones displayed; supersedes the `m ≤ 26` record. -/
+theorem no_nontrivial_cycles_le_twenty_nine_circuits (cs : List (Nat × Nat)) (n : Nat)
+    (hne : cs ≠ []) (hlen : cs.length ≤ 29) (hn : 1 ≤ n) (hv : ValidCircuits cs n)
+    (hcyc : iterShortcut (totalStepsCircuits cs) n = n) : n = 1 ∨ n = 2 ∨ n = 4 :=
+  sieve2_28_no_nontrivial_cycles_le_29 CollatzLean.sieveFloor_two_pow_28 cs n hne hlen hn hv hcyc
 
 end CollatzAnalytic

@@ -803,6 +803,86 @@ theorem joint_base2_base3_closed_cycle_conservation (S : ℕ) (w : ℕ → Bool)
   rw [hshift] at hk
   omega
 
+/-! ### Phase 64 (Object #4 v3 / Attack B2 part 1): foil-complete joint `(2, 3)` cycle rigidity -/
+
+/-- **Foil-Complete Joint `(2, 3)` Closed-Cycle Rigidity (`foil_complete_joint_23_cycle_rigidity`):**
+    every `S`-periodic `IsCollatzStep` trajectory satisfies simultaneously
+    (a) the exact binary carry law, (b) the exact ternary Kummer balance, and (c) odd-step ternary
+    `2`-digit invariance, both in the map form `base3Count2 (3 * x t + 1) = base3Count2 (x t)` and
+    in the trajectory form `base3Count2 (2 * x (t + 1)) = base3Count2 (x t)`. Law (b) alone
+    survives the `3n - 1` foil (`B-20a`); (a) and (c) break it (`joint_23_foil_separation`). -/
+theorem foil_complete_joint_23_cycle_rigidity (S : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (hcyc : x S = x 0) (h_step : ∀ t < S, IsCollatzStep (w t) (x t) (x (t + 1))) :
+    (unweightedBkCarrySum S w x =
+      onesTotal S w + ∑ t ∈ Finset.range S, if w t then popcount (x t) else 0) ∧
+    (∑ t ∈ Finset.range S, base3Sum (x t) =
+      onesTotal S w + 2 * ∑ t ∈ Finset.range S, base3DoubleCarries (x (t + 1))) ∧
+    (∀ t < S, w t = true →
+      base3Count2 (3 * x t + 1) = base3Count2 (x t) ∧
+      base3Count2 (2 * x (t + 1)) = base3Count2 (x t)) := by
+  obtain ⟨h2, h3⟩ := joint_base2_base3_closed_cycle_conservation S w x hcyc h_step
+  refine ⟨h2, h3, fun t ht hwt => ?_⟩
+  have hst := h_step t ht
+  rw [hwt] at hst
+  simp only [IsCollatzStep, ↓reduceIte] at hst
+  refine ⟨base3Count2_three_mul_add_one (x t), ?_⟩
+  rw [hst.2]
+  exact base3Count2_three_mul_add_one (x t)
+
+/-- **Carry-Deficiency Cycle Exclusion (`carry_deficiency_cycle_exclusion`):** an `IsCollatzStep`
+    word whose states violate the exact binary carry identity, or the ternary parity congruence
+    `(∑_{t < S} base3Sum (x t)) % 2 = A % 2`, cannot close up into an `S`-periodic cycle. -/
+theorem carry_deficiency_cycle_exclusion (S : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (h_step : ∀ t < S, IsCollatzStep (w t) (x t) (x (t + 1)))
+    (hviol : unweightedBkCarrySum S w x ≠
+        onesTotal S w + ∑ t ∈ Finset.range S, (if w t then popcount (x t) else 0) ∨
+      (∑ t ∈ Finset.range S, base3Sum (x t)) % 2 ≠ onesTotal S w % 2) :
+    x S ≠ x 0 := by
+  intro hcyc
+  obtain ⟨h2, h3⟩ := joint_base2_base3_closed_cycle_conservation S w x hcyc h_step
+  rcases hviol with h | h
+  · exact h h2
+  · omega
+
+/-- **Foil Separation Theorem (`joint_23_foil_separation`):**
+    * `3n - 1` shortcut cycle `5 → 7 → 10 → 5` (`S = 3`, `A = 2`): the ternary balance **holds**
+      (`8 = 2 + 2 * 3`, `B-20a`), but the binary carry law fails (`8 ≠ 7`) and ternary `2`-digit
+      invariance fails at `7 → 10` (`base3Count2 20 = 2 ≠ 1`);
+    * `5n + 1` shortcut cycle `13 → 33 → 83 → 208 → 104 → 52 → 26 → 13` (`S = 7`, `A = 3`): the
+      ternary balance fails (`33 ≠ 3 + 2 * 14 = 31`), the binary carry law fails (`10 ≠ 12`) and
+      `2`-digit invariance fails at `13 → 33` (`base3Count2 66 = 1 ≠ 0`). -/
+theorem joint_23_foil_separation :
+    (base3Sum 5 + base3Sum 7 + base3Sum 10 =
+      2 + 2 * (base3DoubleCarries 7 + base3DoubleCarries 10 + base3DoubleCarries 5)) ∧
+    (syracuseCarries 5 + syracuseCarries 7 ≠ 2 + (popcount 5 + popcount 7)) ∧
+    (base3Count2 (2 * 10) ≠ base3Count2 7) ∧
+    (base3Sum 13 + base3Sum 33 + base3Sum 83 + base3Sum 208 + base3Sum 104 + base3Sum 52 +
+        base3Sum 26 ≠
+      3 + 2 * (base3DoubleCarries 33 + base3DoubleCarries 83 + base3DoubleCarries 208 +
+        base3DoubleCarries 104 + base3DoubleCarries 52 + base3DoubleCarries 26 +
+        base3DoubleCarries 13)) ∧
+    (syracuseCarries 13 + syracuseCarries 33 + syracuseCarries 83 ≠
+      3 + (popcount 13 + popcount 33 + popcount 83)) ∧
+    (base3Count2 (2 * 33) ≠ base3Count2 13) := by
+  have d5 := base3Sum_two_mul 5
+  have d7 := base3Sum_two_mul 7
+  have d10 := base3Sum_two_mul 10
+  have d13 := base3Sum_two_mul 13
+  have d26 := base3Sum_two_mul 26
+  have d33 := base3Sum_two_mul 33
+  have d52 := base3Sum_two_mul 52
+  have d83 := base3Sum_two_mul 83
+  have d104 := base3Sum_two_mul 104
+  have d208 := base3Sum_two_mul 208
+  norm_num [base3Sum_step, base3Sum_zero] at d5 d7 d10 d13 d26 d33 d52 d83 d104 d208
+  refine ⟨?_, by decide, ?_, ?_, by decide, ?_⟩
+  · norm_num [base3Sum_step, base3Sum_zero]
+    omega
+  · norm_num [base3Count2_step, base3Count2_zero]
+  · norm_num [base3Sum_step, base3Sum_zero]
+    omega
+  · norm_num [base3Count2_step, base3Count2_zero]
+
 end
 
 /-- Explicit `> 2^27` non-vacuity witness for `B-28` (`k = 4` seed `150,063,851 ↦ 189,924,563`)

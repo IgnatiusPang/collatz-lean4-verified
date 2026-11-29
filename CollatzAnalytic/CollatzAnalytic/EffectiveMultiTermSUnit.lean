@@ -1134,4 +1134,85 @@ example : 134217728 = 2 ^ 27 ∧ 3 ^ 17 < 2 ^ 27 ∧
   obtain ⟨ρ, hρ, hroot⟩ := exists_perron_cycle_root_Ioo_one_two 17 27 (by decide) (by decide) (by decide)
   exact ⟨ρ, hρ, hroot, perron_cycle_root_two_sided_sandwich 17 27 (by decide) (by decide) (by decide) hρ.1 hρ.2 hroot⟩
 
+/-! ### 7. Phase 64 Milestone 5: Bi-Radix `(2^g * 3^a)` `ScalePeel` & 5-Cluster 3-Stage Witness -/
+
+/-- `D = 2^S - 3^A`-type moduli (odd, prime to `3`) are coprime to every bi-radix scale `2^g * 3^a`. -/
+theorem isCoprime_two_pow_mul_three_pow {D : ℤ} (hD2 : D % 2 ≠ 0) (hD3 : D % 3 ≠ 0) (g a : ℕ) :
+    IsCoprime D ((2 : ℤ) ^ g * (3 : ℤ) ^ a) :=
+  IsCoprime.mul_right
+    (IsCoprime.pow_right (isCoprime_two_of_mod_two_ne_zero hD2).symm)
+    (IsCoprime.pow_right (isCoprime_three_of_mod_three_ne_zero hD3).symm)
+
+/-- **Combined Bi-Radix Peel (`ScalePeel.peel23`):** a single stage `r + c * D = 2^g * 3^a * r'`
+    strips a mixed `(2, 3)` scale factor (it factors as `peel2` followed by a shift-free `peel3`). -/
+theorem ScalePeel.peel23 {D : ℤ} (g a : ℕ) (c r r' : ℤ)
+    (h : r + c * D = (2 : ℤ) ^ g * (3 : ℤ) ^ a * r') (hD2 : D % 2 ≠ 0) (hD3 : D % 3 ≠ 0) :
+    ScalePeel D r r' :=
+  ScalePeel.trans
+    (ScalePeel.peel2 g c r ((3 : ℤ) ^ a * r') (by rw [h]; ring) hD2)
+    (ScalePeel.peel3 a 0 ((3 : ℤ) ^ a * r') r' (by ring) hD3)
+
+set_option exponentiation.threshold 30000 in
+/-- **Effective Rhin `κ = 14` Bi-Radix Cascade (`effective_rhin_kappa14_biradix_peel_no_cycle`):**
+    one bi-radix stage `wordC S w + c * D = 2^g * 3^a * R` with `R ≠ 0` and
+    `|R| * (11801^22890 * S^14) < 3^A` already excludes every `S`-periodic cycle with word `w`. -/
+theorem effective_rhin_kappa14_biradix_peel_no_cycle {S : ℕ} (hS : 1 ≤ S) (w : ℕ → Bool)
+    (hA11801 : 11801 ≤ onesTotal S w) (hratio : 3 ^ onesTotal S w < 2 ^ S) (g a : ℕ) (c R : ℤ)
+    (hpeel : (wordC S w : ℤ) + c * ((2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) =
+      (2 : ℤ) ^ g * (3 : ℤ) ^ a * R)
+    (hR_ne : R ≠ 0)
+    (hR_scale : |R| * ((11801 ^ 22890 : ℤ) * (S : ℤ) ^ 14) < (3 : ℤ) ^ onesTotal S w) :
+    ∀ (x : ℕ → ℕ), (∀ k, 1 ≤ x k) → (∀ k, x (k + S) = x k) →
+      (∀ k, IsCollatzStep (w k) (x k) (x (k + 1))) → False := by
+  have hD2 : ((2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) % 2 ≠ 0 := by
+    have h2 : (2 : ℤ) ∣ (2 : ℤ) ^ S := dvd_pow_self 2 (by omega)
+    have h3 : ((3 : ℤ) ^ onesTotal S w) % 2 = 1 := by
+      have : Odd ((3 : ℤ) ^ onesTotal S w) := Odd.pow (by decide)
+      exact Int.odd_iff.mp this
+    omega
+  have hD3 : ((2 : ℤ) ^ S - (3 : ℤ) ^ onesTotal S w) % 3 ≠ 0 := by
+    have h3 : (3 : ℤ) ∣ (3 : ℤ) ^ onesTotal S w := dvd_pow_self 3 (by omega)
+    have h2 : ¬ (3 : ℤ) ∣ (2 : ℤ) ^ S := by
+      intro hdvd
+      have := Int.Prime.dvd_pow' (by norm_num : Nat.Prime 3) hdvd
+      omega
+    omega
+  exact (effective_rhin_kappa14_cascade_no_cycle hS w hA11801 hratio R
+    (ScalePeel.peel23 g a c _ R hpeel hD2 hD3) hR_ne hR_scale).2
+
+/-- **5-Cluster 3-Stage Bi-Radix Peeling Witness (`w_cascade5`, `S = 16, A = 10, D = 6487`):**
+    ones at `{0}, {3}, {6}, {8..13}, {15}` (5 clusters), `wordC = 755,627`. With unit shifts
+    `c ∈ {-1, 0, 1}` no chain of length `≤ 2` reaches `|R| < D`; the 3-stage chain
+    `755627 - 6487 = 2^2 * 187285`, `187285 - 6487 = 2 * 3 * 30133`, `30133 - 6487 = 2 * 3 * 3941`
+    (two bi-radix `peel23` stages) ends at `0 < 3941 < 6487`, eliminating the cycle. -/
+private def w_cascade5 (k : ℕ) : Bool :=
+  k % 16 = 0 || k % 16 = 3 || k % 16 = 6 || k % 16 = 8 || k % 16 = 9 || k % 16 = 10 ||
+    k % 16 = 11 || k % 16 = 12 || k % 16 = 13 || k % 16 = 15
+
+theorem w_cascade5_three_stage_biradix_peel_no_cycle :
+    onesTotal 16 w_cascade5 = 10 ∧
+    wordC 16 w_cascade5 = 755627 ∧
+    ¬ ((6487 : ℤ) ∣ 755627) ∧
+    ∀ (x : ℕ → ℕ), (∀ k, 1 ≤ x k) → (∀ k, x (k + 16) = x k) →
+      (∀ k, IsCollatzStep (w_cascade5 k) (x k) (x (k + 1))) → False := by
+  have hA : onesTotal 16 w_cascade5 = 10 := by
+    rw [← onesTotalFast_eq]; decide
+  have hC : wordC 16 w_cascade5 = 755627 := by
+    rw [← wordCFast_eq]; decide
+  have hD : (2 : ℤ) ^ 16 - (3 : ℤ) ^ 10 = 6487 := by norm_num
+  have hcasc : ScalePeel ((2 : ℤ) ^ 16 - (3 : ℤ) ^ 10) (wordC 16 w_cascade5 : ℤ) 3941 := by
+    rw [hC, hD]
+    exact ScalePeel.trans
+      (ScalePeel.peel2 2 (-1) 755627 187285 (by norm_num) (by decide))
+      (ScalePeel.trans
+        (ScalePeel.peel23 1 1 (-1) 187285 30133 (by norm_num) (by decide) (by decide))
+        (ScalePeel.peel23 1 1 (-1) 30133 3941 (by norm_num) (by decide) (by decide)))
+  have hres := split_scale_cascade_no_cycle (S := 16) (by decide) w_cascade5 (by rw [hA]; decide)
+    3941 (by simpa [hA] using hcasc) (by decide) (by rw [hA]; norm_num)
+  have hndvd : ¬ ((6487 : ℤ) ∣ 755627) := by
+    have h1 := hres.1
+    rw [hA, hC, hD] at h1
+    exact h1
+  exact ⟨hA, hC, hndvd, hres.2⟩
+
 end CollatzAnalytic.EffectiveMultiTermSUnit

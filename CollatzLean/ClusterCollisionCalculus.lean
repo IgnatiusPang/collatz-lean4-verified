@@ -553,4 +553,117 @@ example :
   refine ⟨by decide, (clusterTape_stepExact_sound t).2.2.1, ?_⟩
   exact clusterTape_collision_erases_register 15 4 1 [(10, 3), (20, 5)] (by decide)
 
+/-!
+## Phase 64 Milestone 6 (Attack A2): Streak-Burnout Calculus & `ClusterTape.iterExact`
+-/
+
+/-- Length of the trailing run of `1` bits of `n` (`lsbOnesRun n = val2 (n + 1)`). -/
+def lsbOnesRun (n : Nat) : Nat := val2 (n + 1)
+
+theorem val2_three_mul (k : Nat) : val2 (3 * k) = val2 k := by
+  refine Nat.strongRecOn (motive := fun k => val2 (3 * k) = val2 k) k (fun k ih => ?_)
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · rfl
+  · rcases Nat.mod_two_eq_zero_or_one k with hev | hodd
+    · have h3 : (3 * k) / 2 = 3 * (k / 2) := by omega
+      rw [val2_step_even_63c (3 * k) (by omega) (by omega), val2_step_even_63c k hk hev, h3,
+        ih (k / 2) (by omega)]
+    · rw [val2_odd_63c (3 * k) (by omega), val2_odd_63c k hodd]
+
+/-- **Exact Rising-Streak Burnout (`rising_streak_burnout`):** on every odd `n` whose trailing
+    `1`-run has length `≥ 2`, the Syracuse step halves exactly once (a rising step) and burns
+    exactly one bit of the trailing run. -/
+theorem rising_streak_burnout (n : Nat) (hodd : n % 2 = 1) (hL : 2 ≤ lsbOnesRun n) :
+    syracuseVal n = 1 ∧ lsbOnesRun (syracuseStep n) = lsbOnesRun n - 1 := by
+  unfold lsbOnesRun at hL ⊢
+  have h1 : val2 (n + 1) = val2 ((n + 1) / 2) + 1 :=
+    val2_step_even_63c (n + 1) (by omega) (by omega)
+  have hhalf_even : ((n + 1) / 2) % 2 = 0 := by
+    rcases Nat.mod_two_eq_zero_or_one ((n + 1) / 2) with h | h
+    · exact h
+    · rw [h1, val2_odd_63c _ h] at hL
+      omega
+  have hmod4 : n % 4 = 3 := by omega
+  have hq_odd : ((3 * n + 1) / 2) % 2 = 1 := by omega
+  have hval : syracuseVal n = 1 := by
+    unfold syracuseVal
+    rw [val2_step_even_63c (3 * n + 1) (by omega) (by omega), val2_odd_63c _ hq_odd]
+  have hstep : syracuseStep n = (3 * n + 1) / 2 := by
+    unfold syracuseStep
+    rw [oddPart_step_even_63c (3 * n + 1) (by omega), oddPart_odd_63c _ hq_odd]
+  refine ⟨hval, ?_⟩
+  have h3 : (3 * n + 1) / 2 + 1 = 3 * ((n + 1) / 2) := by omega
+  rw [hstep, h3, val2_three_mul, h1]
+  omega
+
+theorem two_pow_mod_three (B : Nat) : 2 ^ B % 3 = 1 ∨ 2 ^ B % 3 = 2 := by
+  induction B with
+  | zero => left; rfl
+  | succ B ih =>
+    rw [Nat.pow_succ]
+    omega
+
+/-- **Mod-3 Mersenne Jump Shield (`mod3_mersenne_jump_shield`):** `3 * n + 1` is never twice a
+    Mersenne number, so no rising step (`syracuseVal n = 1`) can land on `2^B - 1`. -/
+theorem mod3_mersenne_jump_shield (n B : Nat) : 3 * n + 1 ≠ 2 * (2 ^ B - 1) := by
+  have hpos : 1 ≤ 2 ^ B := one_le_pow_pos 2 B (by decide)
+  have hmod := two_pow_mod_three B
+  omega
+
+theorem rising_step_never_lands_on_mersenne (n B : Nat) (hv : syracuseVal n = 1) :
+    syracuseStep n ≠ 2 ^ B - 1 := by
+  intro hstep
+  have hfact : 2 ^ syracuseVal n * syracuseStep n = 3 * n + 1 :=
+    two_pow_val2_mul_oddPart (3 * n + 1) (by omega)
+  rw [hv, hstep, Nat.pow_one] at hfact
+  exact mod3_mersenne_jump_shield n B hfact.symm
+
+/-- Multi-step exact tape evolution: `k` applications of `ClusterTape.stepExact`. -/
+def ClusterTape.iterExact : Nat → ClusterTape → ClusterTape
+  | 0, t => t
+  | k + 1, t => ClusterTape.iterExact k t.stepExact
+
+/-- **Multi-Step Total Tape Commutation (`clusterTape_iterExact_sound`):** for **every** tape and
+    every horizon `k`, `iterExact` commutes with `iterSyracuse` and never grows the register count. -/
+theorem clusterTape_iterExact_sound (k : Nat) (t : ClusterTape) :
+    (ClusterTape.iterExact k t).eval = iterSyracuse k t.eval ∧
+    (ClusterTape.iterExact k t).cells.length ≤ t.cells.length := by
+  induction k generalizing t with
+  | zero => exact ⟨rfl, Nat.le_refl _⟩
+  | succ k ih =>
+    obtain ⟨_, _, hev, hlen⟩ := clusterTape_stepExact_sound t
+    obtain ⟨ih_ev, ih_len⟩ := ih t.stepExact
+    refine ⟨?_, Nat.le_trans ih_len hlen⟩
+    show (ClusterTape.iterExact k t.stepExact).eval = iterSyracuse k (syracuseStep t.eval)
+    rw [ih_ev, hev]
+
+theorem lsbOnesRun_two_pow_mul_sub_one (B q : Nat) (hq : q % 2 = 1) :
+    lsbOnesRun (2 ^ B * q - 1) = B := by
+  unfold lsbOnesRun
+  have hpos : 1 ≤ 2 ^ B * q := Nat.mul_pos (one_le_pow_pos 2 B (by decide)) (by omega)
+  have hsub : 2 ^ B * q - 1 + 1 = 2 ^ B * q := by omega
+  rw [hsub]
+  induction B with
+  | zero => rw [Nat.pow_zero, Nat.one_mul]; exact val2_odd_63c q hq
+  | succ B ih =>
+    have hposB : 1 ≤ 2 ^ B * q := Nat.mul_pos (one_le_pow_pos 2 B (by decide)) (by omega)
+    have hmul : 2 ^ (B + 1) * q = 2 * (2 ^ B * q) := by
+      rw [Nat.pow_succ, Nat.mul_comm (2 ^ B) 2, Nat.mul_assoc]
+    rw [hmul, val2_step_even_63c _ (by omega) (by omega), Nat.mul_div_right _ (by decide),
+      ih hposB (by omega)]
+
+/-- **Streak-burnout non-vacuity above `2^27`:** the Mersenne state `2^29 - 1 > 2^27` has trailing
+    run `29`, rises (`syracuseVal = 1`), and burns down to run length `28`; and the 3-register tape
+    `⟨15, [(4, 1), (10, 3), (20, 5)]⟩` commutes with `iterSyracuse 5`. -/
+example :
+    134217728 < 2 ^ 29 - 1 ∧ lsbOnesRun (2 ^ 29 - 1) = 29 ∧ syracuseVal (2 ^ 29 - 1) = 1 ∧
+    lsbOnesRun (syracuseStep (2 ^ 29 - 1)) = 28 ∧
+    (let t := ClusterTape.mk 15 [(4, 1), (10, 3), (20, 5)]
+     134217728 < t.eval ∧ (ClusterTape.iterExact 5 t).eval = iterSyracuse 5 t.eval) := by
+  have hrun : lsbOnesRun (2 ^ 29 - 1) = 29 := by
+    have := lsbOnesRun_two_pow_mul_sub_one 29 1 (by decide)
+    rwa [Nat.mul_one] at this
+  have hb := rising_streak_burnout (2 ^ 29 - 1) (by decide) (by rw [hrun]; decide)
+  refine ⟨by decide, hrun, hb.1, by rw [hb.2, hrun], by decide, (clusterTape_iterExact_sound 5 _).1⟩
+
 end CollatzLean

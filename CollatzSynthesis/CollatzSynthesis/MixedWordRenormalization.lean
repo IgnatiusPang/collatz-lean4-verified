@@ -1,5 +1,6 @@
 import CollatzSynthesis.MultiScale23Renormalization
 import CollatzAnalytic.EffectiveMultiTermSUnit
+import CollatzAnalytic.GaloisCycleHeightBounds
 
 /-!
 # Phase 62 Object #2 v2: Arbitrary Mixed Odd/Even Word `(2 - X)` Renormalization & Carry Floor
@@ -568,6 +569,181 @@ example : 134217728 = 2 ^ 27 ∧ 3 ^ 17 < 2 ^ 27 ∧
       obtain ⟨ρ, hmem, hroot⟩ := exists_perron_cycle_root_Ioo_one_two 17 27 (by decide) (by decide) (by decide)
       exact ⟨ρ, hmem, hroot, perron_cycle_root_two_sided_sandwich 17 27 (by decide) (by decide) (by decide) hmem.1 hmem.2 hroot⟩)
   exact ⟨h27, hrat, ρ, hmem, hroot, hlo⟩
+
+
+/-! ### Phase 64 (Object #2 v4 / Attack B1 part 1): second Hasse moment & all-roots Galois equation -/
+
+/-- Binary quadratic bit-spread `∑_j j * (j - 1) * bit_j(n) = (binPoly n)''(1)`. -/
+def bitSpread (n : ℕ) : ℕ :=
+  if _hn : n = 0 then 0 else bitSpread (n / 2) + 2 * bitMoment (n / 2)
+termination_by n
+decreasing_by omega
+
+@[simp]
+theorem bitSpread_zero : bitSpread 0 = 0 := by
+  rw [bitSpread]; simp
+
+theorem derivative2_eval_one_binPoly (n : ℕ) :
+    (Polynomial.derivative (Polynomial.derivative (binPoly n))).eval 1 = (bitSpread n : ℤ) := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp
+    · have hm : n / 2 < n := Nat.div_lt_self hn (by decide)
+      have hne : n ≠ 0 := by omega
+      have hpoly : binPoly n = Polynomial.C ((n % 2 : ℕ) : ℤ) + Polynomial.X * binPoly (n / 2) :=
+        binPoly_step hn
+      have hsp : bitSpread n = bitSpread (n / 2) + 2 * bitMoment (n / 2) := by
+        rw [bitSpread]; simp [hne]
+      rw [hpoly, hsp]
+      simp only [map_add, Polynomial.derivative_C, zero_add, Polynomial.derivative_mul,
+        Polynomial.derivative_X, one_mul, Polynomial.eval_add, Polynomial.eval_mul,
+        Polynomial.eval_X, derivative_eval_one_binPoly, ih (n / 2) hm]
+      push_cast
+      ring
+
+private lemma eval_one_derivative2_mul (F G : Polynomial ℤ) :
+    (Polynomial.derivative (Polynomial.derivative (F * G))).eval 1 =
+      (Polynomial.derivative (Polynomial.derivative F)).eval 1 * G.eval 1 +
+        2 * (Polynomial.derivative F).eval 1 * (Polynomial.derivative G).eval 1 +
+        F.eval 1 * (Polynomial.derivative (Polynomial.derivative G)).eval 1 := by
+  simp only [Polynomial.derivative_mul, map_add, Polynomial.eval_add, Polynomial.eval_mul]
+  ring
+
+private lemma eval_one_derivative2_X_add_one_pow (A : ℕ) :
+    (Polynomial.derivative (Polynomial.derivative ((Polynomial.X + 1 : Polynomial ℤ) ^ A))).eval 1 =
+      (A : ℤ) * ((A - 1 : ℕ) : ℤ) * (2 : ℤ) ^ (A - 2) := by
+  have h1 : Polynomial.derivative ((Polynomial.X + 1 : Polynomial ℤ) ^ A) =
+      Polynomial.C (A : ℤ) * (Polynomial.X + 1) ^ (A - 1) := by
+    rw [Polynomial.derivative_pow]; simp
+  have h2 : Polynomial.derivative ((Polynomial.X + 1 : Polynomial ℤ) ^ (A - 1)) =
+      Polynomial.C ((A - 1 : ℕ) : ℤ) * (Polynomial.X + 1) ^ (A - 1 - 1) := by
+    rw [Polynomial.derivative_pow]; simp
+  rw [h1, Polynomial.derivative_C_mul, h2]
+  simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_add,
+    Polynomial.eval_X, Polynomial.eval_one]
+  have h : A - 1 - 1 = A - 2 := by omega
+  rw [h]
+  norm_num
+  ring
+
+private lemma eval_one_derivative2_X_pow (H : ℕ) :
+    (Polynomial.derivative (Polynomial.derivative ((Polynomial.X : Polynomial ℤ) ^ H))).eval 1 =
+      (H : ℤ) * ((H - 1 : ℕ) : ℤ) := by
+  rw [Polynomial.derivative_X_pow, Polynomial.derivative_C_mul, Polynomial.derivative_X_pow]
+  simp
+
+/-- **All-Word Second Hasse Derivative Bit-Spread Law (`mixed_word_bk_second_derivative_moment`):**
+    applying the second formal derivative at `X = 1` to `mixed_word_bk_renormalization` couples the
+    quadratic bit-position spread `bitSpread` (`= ∑ i (i - 1) b_i`) of `x 0` and `x H` with
+    `bitMoment`, `popcount`, `(wordCPolyX1 H w)''(1)` and the carry spread
+    `(mixedBkCarryPoly H w x)''(1) - 2 * (mixedBkCarryPoly H w x)'(1)`. -/
+theorem mixed_word_bk_second_derivative_moment (H : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (h_step : ∀ t < H, IsCollatzStep (w t) (x t) (x (t + 1))) :
+    (onesTotal H w : ℤ) * ((onesTotal H w - 1 : ℕ) : ℤ) * (2 : ℤ) ^ (onesTotal H w - 2) *
+          (popcount (x 0) : ℤ) +
+        2 * ((onesTotal H w : ℤ) * (2 : ℤ) ^ (onesTotal H w - 1)) * (bitMoment (x 0) : ℤ) +
+        (2 : ℤ) ^ onesTotal H w * (bitSpread (x 0) : ℤ) +
+        (Polynomial.derivative (Polynomial.derivative (wordCPolyX1 H w))).eval 1 -
+        ((H : ℤ) * ((H - 1 : ℕ) : ℤ) * (popcount (x H) : ℤ) +
+          2 * (H : ℤ) * (bitMoment (x H) : ℤ) + (bitSpread (x H) : ℤ)) =
+      (Polynomial.derivative (Polynomial.derivative (mixedBkCarryPoly H w x))).eval 1 -
+        2 * (Polynomial.derivative (mixedBkCarryPoly H w x)).eval 1 := by
+  have hid := mixed_word_bk_renormalization H w x h_step
+  have hder := congrArg
+    (fun P : Polynomial ℤ => (Polynomial.derivative (Polynomial.derivative P)).eval 1) hid
+  have hderL :
+      (Polynomial.derivative ((Polynomial.X + 1 : Polynomial ℤ) ^ onesTotal H w)).eval 1 =
+        (onesTotal H w : ℤ) * (2 : ℤ) ^ (onesTotal H w - 1) := by
+    rw [Polynomial.derivative_pow, Polynomial.derivative_add, Polynomial.derivative_X,
+      Polynomial.derivative_one, add_zero, mul_one]
+    simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_add, Polynomial.eval_X,
+      Polynomial.eval_one]
+    norm_num
+  have hderX :
+      (Polynomial.derivative ((Polynomial.X : Polynomial ℤ) ^ H)).eval 1 = (H : ℤ) := by
+    rw [Polynomial.derivative_X_pow]
+    simp
+  have h2X0 : ((2 : Polynomial ℤ) - Polynomial.X).eval 1 = 1 := by
+    simp
+  have hval1 : ((Polynomial.X + 1 : Polynomial ℤ) ^ onesTotal H w).eval 1 =
+      (2 : ℤ) ^ onesTotal H w := by
+    simp
+  have hvalX : ((Polynomial.X : Polynomial ℤ) ^ H).eval 1 = 1 := by simp
+  simp only [map_sub, map_add, Polynomial.eval_sub, Polynomial.eval_add,
+    eval_one_derivative2_mul, eval_one_derivative2_X_add_one_pow, eval_one_derivative2_X_pow,
+    hderL, hderX, h2X0, hval1, hvalX, Polynomial.derivative_ofNat, Polynomial.derivative_X,
+    Polynomial.derivative_one, map_zero, Polynomial.eval_zero, Polynomial.eval_one, eval_one_binPoly, derivative_eval_one_binPoly,
+    derivative2_eval_one_binPoly] at hder
+  linarith
+
+/-- **All-Roots Complex Galois Cycle Equation (`complex_galois_cycle_root_eval`):** evaluating
+    `closed_cycle_polynomial_eisenstein` at **any** complex root `ζ` of `(ζ + 1)^A = ζ^S`
+    (`A := onesTotal S w`) eliminates `binPoly (x 0)` simultaneously across all Galois roots:
+    `(2 - ζ) * C_loop(ζ) = wordCPolyX1(ζ)`. -/
+theorem complex_galois_cycle_root_eval (S : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (hcyc : x S = x 0) (h_step : ∀ t < S, IsCollatzStep (w t) (x t) (x (t + 1)))
+    (ζ : ℂ) (hroot : (ζ + 1) ^ onesTotal S w = ζ ^ S) :
+    (2 - ζ) * (mixedBkCarryPoly S w x).eval₂ (Int.castRingHom ℂ) ζ =
+      (wordCPolyX1 S w).eval₂ (Int.castRingHom ℂ) ζ := by
+  have hev := congrArg (Polynomial.eval₂ (Int.castRingHom ℂ) ζ)
+    (closed_cycle_polynomial_eisenstein S w x hcyc h_step)
+  simp only [Polynomial.eval₂_add, Polynomial.eval₂_mul, Polynomial.eval₂_sub,
+    Polynomial.eval₂_pow, Polynomial.eval₂_X, Polynomial.eval₂_one,
+    Polynomial.eval₂_ofNat] at hev
+  have hvan : (ζ + 1) ^ onesTotal S w - ζ ^ S = 0 := sub_eq_zero.mpr hroot
+  rw [hvan, zero_mul, zero_add] at hev
+  exact hev.symm
+
+/-- **Second-moment & Galois non-vacuity above `2^27`:** at `x_mixed4 0 = 134,217,755 > 2^27` the
+    second Hasse identity holds; and the closed trivial cycle `1 → 2 → 1` (`S = 2`, `A = 1`)
+    satisfies the complex Galois equation at every root of `ζ + 1 = ζ^2`. -/
+example :
+    134217728 < x_mixed4 0 ∧
+    ((onesTotal 4 w_mixed4 : ℤ) * ((onesTotal 4 w_mixed4 - 1 : ℕ) : ℤ) *
+          (2 : ℤ) ^ (onesTotal 4 w_mixed4 - 2) * (popcount (x_mixed4 0) : ℤ) +
+        2 * ((onesTotal 4 w_mixed4 : ℤ) * (2 : ℤ) ^ (onesTotal 4 w_mixed4 - 1)) *
+          (bitMoment (x_mixed4 0) : ℤ) +
+        (2 : ℤ) ^ onesTotal 4 w_mixed4 * (bitSpread (x_mixed4 0) : ℤ) +
+        (Polynomial.derivative (Polynomial.derivative (wordCPolyX1 4 w_mixed4))).eval 1 -
+        ((4 : ℤ) * ((4 - 1 : ℕ) : ℤ) * (popcount (x_mixed4 4) : ℤ) +
+          2 * (4 : ℤ) * (bitMoment (x_mixed4 4) : ℤ) + (bitSpread (x_mixed4 4) : ℤ)) =
+      (Polynomial.derivative (Polynomial.derivative (mixedBkCarryPoly 4 w_mixed4 x_mixed4))).eval 1 -
+        2 * (Polynomial.derivative (mixedBkCarryPoly 4 w_mixed4 x_mixed4)).eval 1) := by
+  have hstep : ∀ t < 4, IsCollatzStep (w_mixed4 t) (x_mixed4 t) (x_mixed4 (t + 1)) := by
+    intro t ht
+    interval_cases t <;> simp [IsCollatzStep, w_mixed4, x_mixed4] <;> decide
+  exact ⟨by decide, by
+    simpa using mixed_word_bk_second_derivative_moment 4 w_mixed4 x_mixed4 hstep⟩
+
+
+open CollatzAnalytic.GaloisCycleHeightBounds in
+/-- The accumulated Breuil–Kisin loop carry polynomial has non-negative coefficients. -/
+theorem mixedBkCarryPoly_nonnegCoeff (H : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ) :
+    NonnegCoeff (mixedBkCarryPoly H w x) := by
+  unfold mixedBkCarryPoly weightedMixedCarryPolyX1
+  refine NonnegCoeff.sum _ _ fun t _ => ?_
+  split
+  · refine ((NonnegCoeff.X.add NonnegCoeff.one).pow _ |>.mul (NonnegCoeff.X.pow _)).mul ?_
+    unfold bkCarryPoly
+    exact NonnegCoeff.add (fun k => bkAddCarry_coeff_nonneg _ _ k)
+      (fun k => bkAddCarry_coeff_nonneg _ _ k)
+  · exact NonnegCoeff.zero
+
+/-- **Complex Galois Height Bound (`closed_cycle_galois_height_bound`):** at **every** complex root
+    `ζ` of the cycle equation `(ζ + 1)^A = ζ^S` of an `S`-periodic trajectory, the word polynomial
+    is archimedeanly dominated by `‖2 - ζ‖` times the weighted cumulative loop carries
+    `C_loop(1) = (mixedBkCarryPoly S w x).eval 1` and the root height `max 1 ‖ζ‖ ^ deg C_loop`. -/
+theorem closed_cycle_galois_height_bound (S : ℕ) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (hcyc : x S = x 0) (h_step : ∀ t < S, IsCollatzStep (w t) (x t) (x (t + 1)))
+    (ζ : ℂ) (hroot : (ζ + 1) ^ onesTotal S w = ζ ^ S) :
+    ‖(wordCPolyX1 S w).eval₂ (Int.castRingHom ℂ) ζ‖ ≤
+      ‖2 - ζ‖ * ((((mixedBkCarryPoly S w x).eval 1 : ℤ) : ℝ) *
+        max 1 ‖ζ‖ ^ (mixedBkCarryPoly S w x).natDegree) := by
+  rw [← complex_galois_cycle_root_eval S w x hcyc h_step ζ hroot, norm_mul]
+  exact mul_le_mul_of_nonneg_left
+    (CollatzAnalytic.GaloisCycleHeightBounds.nonneg_coeff_eval₂_norm_le _
+      (mixedBkCarryPoly_nonnegCoeff S w x) ζ) (norm_nonneg _)
 
 end
 end CollatzSynthesis

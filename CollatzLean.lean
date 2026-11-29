@@ -168,6 +168,14 @@ import CollatzLean.ClusterCollisionCalculus
 import CollatzLean.TropicalV4Base
 import CollatzLean.WindowShieldedSieve16
 import CollatzLean.TropicalV4Cert11
+import CollatzLean.OverflowCarryTransducer
+import CollatzLean.AdaptiveCarrySieve20Cert
+import CollatzLean.AdaptiveCarrySieve20
+import CollatzLean.PreMersenneWhip
+import CollatzLean.ExcursionCascade28Cond
+import CollatzLean.OverflowTapeAncestorBridge
+import CollatzLean.CycleMinimumSurvivor20
+import CollatzLean.SieveFloor28
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -926,3 +934,41 @@ import CollatzLean.TropicalV4Cert11
 #print axioms CollatzLean.coalesceEven_spec
 #print axioms CollatzLean.clusterTape_stepExact_sound
 #print axioms CollatzLean.clusterTape_collision_erases_register
+#print axioms CollatzLean.le_sumSyracuseVal
+#print axioms CollatzLean.exists_first_overflow
+#print axioms CollatzLean.overflow_carry_transfer
+#print axioms CollatzLean.overflow_carry_transducer_total
+#print axioms CollatzLean.adaptive_sieve20_child_sound
+#print axioms CollatzLean.adaptive_sieve20_children_length
+#print axioms CollatzLean.adaptive_sieve20_children_sorted
+#print axioms CollatzLean.adaptive_sieve20_base_lift
+#print axioms CollatzLean.adaptive_sieve20_density
+#print axioms CollatzLean.rising_streak_burnout
+#print axioms CollatzLean.mod3_mersenne_jump_shield
+#print axioms CollatzLean.rising_step_never_lands_on_mersenne
+#print axioms CollatzLean.clusterTape_iterExact_sound
+#print axioms CollatzLean.preMersenne_whip
+#print axioms CollatzLean.preMersenne_whip_above_134m
+#print axioms CollatzLean.preMersenne_whip_14
+#print axioms CollatzLean.sieve2_28_circuits_le_29_odd_bound
+#print axioms CollatzLean.sieve2_28_laurent_no_nontrivial_cycles_le_29
+#print axioms CollatzLean.sieve2_28_scaledRhinForm_no_nontrivial_cycles_le_29
+#print axioms CollatzLean.sieve2_28_laurent_no_nontrivial_cycles_le_28
+#print axioms CollatzLean.sieve2_28_scaledRhinForm_no_nontrivial_cycles_le_28
+#print axioms CollatzLean.overflow_transducer_commutes_iterExact
+#print axioms CollatzLean.overflow_two_register_tape_handoff
+#print axioms CollatzLean.syracuse_ancestor_mod_three
+#print axioms CollatzLean.mersenne_ancestor_filter
+#print axioms CollatzLean.even_mersenne_has_no_syracuse_ancestor
+#print axioms CollatzLean.iterSyracuse_affine_eq
+#print axioms CollatzLean.iterSyracuse_ancestor_mod_three_pow
+#print axioms CollatzLean.mersenne_ancestor_mod_three_pow
+#print axioms CollatzLean.mersenne_two_step_ancestor_mod_nine
+#print axioms CollatzLean.mersenne_v2_two_orphan_mod_six
+#print axioms CollatzLean.mersenne_v2_two_v1_parity
+#print axioms CollatzLean.overflow_output_mod_three_pow_lock
+#print axioms CollatzLean.cycle_min_mod_two_pow_20_unshielded
+#print axioms CollatzLean.collatz_verified_up_to_268435456
+#print axioms CollatzLean.sieveFloor_two_pow_28
+#print axioms CollatzLean.laurent_implies_no_nontrivial_le_twenty_nine_circuits
+#print axioms CollatzLean.scaledRhinForm_implies_no_nontrivial_le_twenty_nine_circuits
