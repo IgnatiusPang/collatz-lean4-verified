@@ -64,8 +64,7 @@ private theorem one_add_evalCells_rep (m : ℕ) :
     simp only [List.replicate_succ, evalCells]
     change 1 + 2 ^ 4 * (1 + evalCells (List.replicate m (4, 1))) = upperS (m + 2)
     rw [ih]
-    unfold upperS
-    norm_num
+    rfl
 
 theorem evalCells_sparseUpperCells (L m : ℕ) :
     evalCells (sparseUpperCells L m) = 2 ^ (L + 4) * upperS m := by
@@ -127,8 +126,8 @@ theorem splittingTape_onesRuns_before (L K : ℕ) (hL : 4 ≤ L) (hK : 1 ≤ K) 
     dsimp [X]
     rw [Nat.pow_add 2 L 4]
     ring
-  rw [hX, onesRuns_append_ones_even L (2 ^ 4 * upperS (K - 1)) (by omega) (by decide),
-    onesRuns_two_pow_mul, onesRuns_upperS]
+  rw [hX, onesRuns_append_ones_even L (2 ^ 4 * upperS (K - 1)) (by omega)
+    (by rw [show 2 ^ 4 = 16 by decide]; omega), onesRuns_two_pow_mul, onesRuns_upperS]
   omega
 
 theorem splittingTape_syracuse_val_and_gt (L K : ℕ) (hL : 4 ≤ L) :
@@ -150,26 +149,27 @@ theorem splittingTape_onesRuns_after (L K : ℕ) (hL : 4 ≤ L) (hK : 1 ≤ K) :
   set S := upperS (K - 1)
   have hpL1 : 1 ≤ 2 ^ (L - 1) := Nat.one_le_two_pow
   have hpowL : 2 ^ L = 2 * 2 ^ (L - 1) := by
-    conv_lhs => rw [show L = (L - 1) + 1 by omega, Nat.pow_succ]; ring
+    conv_lhs => rw [show L = (L - 1) + 1 by omega]
+    rw [Nat.pow_succ, Nat.mul_comm]
   have hpowL4 : 2 ^ (L + 4) = 32 * 2 ^ (L - 1) := by
-    rw [show L + 4 = (L - 1) + 5 by omega, Nat.pow_add]; ring
-  have h1 : 11 + 24 * ((2 ^ L - 1) + 2 ^ (L + 4) * S) =
-      2 ^ 4 * (2 ^ (L - 1) * (2 ^ 4 * (3 * S) + 2) + (2 ^ (L - 1) - 1)) + 3 := by
-    have h2 : 2 ^ L ≥ 2 := by rw [hpowL]; omega
-    zify [h2, hpL1]
-    have hpowL_z : (2 : ℤ) ^ L = 2 * (2 : ℤ) ^ (L - 1) := by exact_mod_cast hpowL
-    have hpowL4_z : (2 : ℤ) ^ (L + 4) = 32 * (2 : ℤ) ^ (L - 1) := by exact_mod_cast hpowL4
-    rw [hpowL_z, hpowL4_z]
-    ring
-  set M := 2 ^ (L - 1) * (2 ^ 4 * (3 * S) + 2) + (2 ^ (L - 1) - 1)
+    rw [show L + 4 = (L - 1) + 5 by omega, Nat.pow_add, Nat.mul_comm, show 2 ^ 5 = 32 by decide]
+  set M := 2 ^ (L - 1) * (16 * (3 * S) + 2) + (2 ^ (L - 1) - 1)
+  have h1 : 11 + 24 * ((2 ^ L - 1) + 2 ^ (L + 4) * S) = 2 ^ 4 * M + 3 := by
+    rw [hpowL, hpowL4]
+    dsimp [M]
+    have hmul : 2 ^ (L - 1) * (16 * (3 * S) + 2) = 48 * (2 ^ (L - 1) * S) + 2 * 2 ^ (L - 1) := by
+      ring
+    have h32 : 32 * 2 ^ (L - 1) * S = 32 * (2 ^ (L - 1) * S) := by ring
+    rw [hmul, h32]
+    omega
   have houter : 2 ^ 4 * M + 3 = 2 ^ 2 * (4 * M) + (2 ^ 2 - 1) := by ring
   rw [h1, houter, onesRuns_append_ones_even 2 (4 * M) (by decide) (by omega),
     show 4 * M = 2 ^ 2 * M by ring, onesRuns_two_pow_mul]
   dsimp [M]
   have hLm1 : 1 ≤ L - 1 := by omega
-  have hev_inner : (2 ^ 4 * (3 * S) + 2) % 2 = 0 := by omega
+  have hev_inner : (16 * (3 * S) + 2) % 2 = 0 := by omega
   rw [onesRuns_append_ones_even (L - 1) _ hLm1 hev_inner]
-  rw [show 2 ^ 4 * (3 * S) + 2 = 2 * (2 ^ 3 * (3 * S) + 1) by ring, onesRuns_two_mul]
+  rw [show 16 * (3 * S) + 2 = 2 * (2 ^ 3 * (3 * S) + 1) by ring, onesRuns_two_mul]
   rw [onesRuns_append_far_one 3 (3 * S) (by decide), onesRuns_three_mul_upperS]
   omega
 
