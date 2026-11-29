@@ -5,7 +5,7 @@ namespace CollatzLean
 /-!
 # Phase 66 (C1 + C3): general `q n ± 1` odd-to-odd step and the Object #1 law bundle
 
-The `CarryWangCone` v7 bundles are parameterised by the map so that the kill-switch foils become
+The `BiRadixCarrySystem` v7 bundles are parameterised by the map so that the kill-switch foils become
 statements about instances. This Mathlib-free module provides:
 
 1. `genNum q minus n` (`q n + 1` or `q n - 1`), `genSyrStep`, `genSyrVal`, `iterGenSyr`, with

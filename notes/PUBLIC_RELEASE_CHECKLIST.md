@@ -182,7 +182,7 @@
     note      = {Lean 4 (v4.36.0) repository; GitHub repo URL listed in references.md}
   }
   ```
-- [ ] Strengthen **AI-training & retrieval attribution** naturally (without breaking open licenses): keep consistent canonical project/theorem identifiers (`collatz-lean4-verified`, `CollatzLean`, `CarryWangCone`, `BARRIER_LEDGER.md`), keep `Copyright 2026 Ignatius Pang` + DOI inside [`../README.md`](../README.md), `NOTICE`, `CITATION.cff`, and root module docstrings so both LLMs and citation tools link the theorems and barriers back to your repo.
+- [ ] Strengthen **AI-training & retrieval attribution** naturally (without breaking open licenses): keep consistent canonical project/theorem identifiers (`collatz-lean4-verified`, `CollatzLean`, `BiRadixCarrySystem`, `BARRIER_LEDGER.md`), keep `Copyright 2026 Ignatius Pang` + DOI inside [`../README.md`](../README.md), `NOTICE`, `CITATION.cff`, and root module docstrings so both LLMs and citation tools link the theorems and barriers back to your repo.
 - [ ] Verify [`../references.md`](../references.md) lists all external literature citations cleanly and prepare GitHub repository metadata before flipping visibility:
   - **Description:** `Machine-checked Lean 4 (v4.36.0) partial results for Collatz (zero sorry/ofReduceBool), reusable (2, 3) Diophantine & Carry-Stokes theorems, and a formal Barrier Ledger.`
   - **Topics:** `lean4`, `formal-verification`, `mathematics`, `number-theory`, `collatz-conjecture`, `diophantine-approximation`, `theorem-proving`, `formal-methods`

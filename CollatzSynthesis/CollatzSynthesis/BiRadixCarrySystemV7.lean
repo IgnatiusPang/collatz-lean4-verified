@@ -6,7 +6,7 @@ import CollatzAnalytic.GaloisResultantDivisibility
 import CollatzAnalytic.CycleSUnitNonDegeneracy
 
 /-!
-# Phase 66 (C5): `CarryWangCone` v7 — composed law bundles with named fields
+# Phase 66 (C5): `BiRadixCarrySystem` v7 — composed law bundles with named fields
 
 v3–v6 ended in one anonymous conjunction per version. v7 composes seven object bundles and one
 bridge bundle; every field has a name, so adding a law is one field and one proof.
@@ -19,7 +19,7 @@ bridge bundle; every field has a name, so adding a law is one field and one proo
 * `ConeBridges` holds the three cross-fiber bridges of Phase 64.
 * `audit` carries the four-foil verdict `ConeKillSwitchAudit`.
 
-`carryWangCone_two_pow_28` is the kernel-certified instance at floor `2^28`.
+`biRadixCarrySystem_two_pow_28` is the kernel-certified instance at floor `2^28`.
 
 **Scope:** organisation only. No field is a new theorem, and the cone excludes no cycle beyond
 what its fields already state. Constants and certificates live in the instance proofs.
@@ -66,8 +66,8 @@ structure ConeBridges : Prop where
   /-- Bridge 3 (#1 + #6): the overflow transducer commutes with the exact cluster tape. -/
   overflow_tape : type_of% @overflow_transducer_commutes_iterExact
 
-/-- **`CarryWangCone` v7** at verified floor `X`. -/
-structure CarryWangCone (X : ℕ) : Prop where
+/-- **`BiRadixCarrySystem` v7** at verified floor `X`. -/
+structure BiRadixCarrySystem (X : ℕ) : Prop where
   overflow : OverflowLaws 3 false
   renorm : RenormLaws
   galois : GaloisWordLaws
@@ -79,7 +79,7 @@ structure CarryWangCone (X : ℕ) : Prop where
   audit : ConeKillSwitchAudit
 
 /-- Any verified sieve floor yields the cone. -/
-theorem carryWangCone_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) : CarryWangCone X where
+theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) : BiRadixCarrySystem X where
   overflow := overflowLaws_three_plus
   renorm := ⟨@mixed_word_bk_second_derivative_moment, @mixedBkCarryPoly_nonnegCoeff⟩
   galois := ⟨@CollatzAnalytic.GaloisResultantDivisibility.galois_ideal_iff_dvd_wordC,
@@ -94,13 +94,13 @@ theorem carryWangCone_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) : CarryWan
   audit := cone_separates_all_four_foils
 
 /-- **The kernel-certified cone at floor `2^28`.** -/
-theorem carryWangCone_two_pow_28 : CarryWangCone (2 ^ 28) :=
-  carryWangCone_of_sieveFloor (2 ^ 28) sieveFloor_two_pow_28
+theorem biRadixCarrySystem_two_pow_28 : BiRadixCarrySystem (2 ^ 28) :=
+  biRadixCarrySystem_of_sieveFloor (2 ^ 28) sieveFloor_two_pow_28
 
 /-- Field access by name: the size object's floor applied through the cone, at a vertex above
     `2^27` (non-vacuity of the composed instance). -/
 example : 2 ^ 27 < 2 ^ 28 + 1 ∧
     genSyrStep 3 false (2 ^ 28 + 1) < 2 ^ 28 + 1 :=
-  ⟨by decide, carryWangCone_two_pow_28.overflow.mod4_drop _ (by decide) (by decide)⟩
+  ⟨by decide, biRadixCarrySystem_two_pow_28.overflow.mod4_drop _ (by decide) (by decide)⟩
 
 end CollatzSynthesis

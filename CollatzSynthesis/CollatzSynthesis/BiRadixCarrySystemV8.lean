@@ -2,7 +2,7 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
-import CollatzSynthesis.CarryWangConeV7
+import CollatzSynthesis.BiRadixCarrySystemV7
 import CollatzSynthesis.ConeKillSwitchAuditV8
 import CollatzAnalytic.UniformSpreadCycleExclusion
 import CollatzAnalytic.BoundedOnesRunsCycle
@@ -10,7 +10,7 @@ import CollatzAnalytic.SengeStrausTwoTwo
 import CollatzLean.OverflowDropShield20
 
 /-!
-# Phase 68–69: `CarryWangCone` v8 — v7 plus the Phase 67–69 laws and the five-case audit
+# Phase 68–69: `BiRadixCarrySystem` v8 — v7 plus the Phase 67–69 laws and the five-case audit
 
 v8 wraps the v7 cone without changing it and adds, from Phases 67–69:
 
@@ -50,10 +50,10 @@ structure TwoThreeLaws : Prop where
   senge_straus :
     type_of% @CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_iff
 
-/-- **`CarryWangCone` v8**: the v7 cone, the uniform cycle laws, the `(2, 3)` laws, the `W = 20`
+/-- **`BiRadixCarrySystem` v8**: the v7 cone, the uniform cycle laws, the `(2, 3)` laws, the `W = 20`
     shield, the odd-shift harness, and the five-case audit. -/
-structure CarryWangConeV8 (X : ℕ) : Prop where
-  base : CarryWangCone X
+structure BiRadixCarrySystemV8 (X : ℕ) : Prop where
+  base : BiRadixCarrySystem X
   uniform : UniformCycleLaws
   two_three : TwoThreeLaws
   shield20 : type_of% @cycle_min_mod_two_pow_20_overflow_unshielded
@@ -61,8 +61,8 @@ structure CarryWangConeV8 (X : ℕ) : Prop where
   audit5 : ConeKillSwitchAudit5
 
 /-- The v8 cone at any verified sieve floor. -/
-theorem carryWangConeV8_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) : CarryWangConeV8 X where
-  base := carryWangCone_of_sieveFloor X hfloor
+theorem biRadixCarrySystemV8_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) : BiRadixCarrySystemV8 X where
+  base := biRadixCarrySystem_of_sieveFloor X hfloor
   uniform :=
     ⟨@CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three,
       @CollatzAnalytic.BoundedOnesRunsCycle.no_nontrivial_syracuse_cycle_onesRuns_le_two⟩
@@ -74,16 +74,16 @@ theorem carryWangConeV8_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) : CarryW
   audit5 := cone_audit_five_cases
 
 /-- **The kernel-certified v8 cone at floor `2^28`.** -/
-theorem carryWangConeV8_two_pow_28 : CarryWangConeV8 (2 ^ 28) :=
-  carryWangConeV8_of_sieveFloor (2 ^ 28) sieveFloor_two_pow_28
+theorem biRadixCarrySystemV8_two_pow_28 : BiRadixCarrySystemV8 (2 ^ 28) :=
+  biRadixCarrySystemV8_of_sieveFloor (2 ^ 28) sieveFloor_two_pow_28
 
 /-- Field access by name at a vertex above `2^27`: the v7 overflow law through `base`, and the
     blind odd-shift bundle through `audit5`. -/
 example : 2 ^ 27 < 2 ^ 28 + 1 ∧
     genSyrStep 3 false (2 ^ 28 + 1) < 2 ^ 28 + 1 ∧
     genSyrStepD 3 13 false (2 ^ 28 + 1) < 2 ^ 28 + 1 :=
-  ⟨by decide, carryWangConeV8_two_pow_28.base.overflow.mod4_drop _ (by decide) (by decide),
-    carryWangConeV8_two_pow_28.audit5.odd_shift.object_one_blind.mod4_drop _ (by decide)
+  ⟨by decide, biRadixCarrySystemV8_two_pow_28.base.overflow.mod4_drop _ (by decide) (by decide),
+    biRadixCarrySystemV8_two_pow_28.audit5.odd_shift.object_one_blind.mod4_drop _ (by decide)
       (by decide)⟩
 
 /-- The uniform spread law used through the cone: a cycle whose vertices all lie within a
@@ -91,18 +91,18 @@ example : 2 ^ 27 < 2 ^ 28 + 1 ∧
 example (S x : ℕ) (hS : 1 ≤ S) (hx : 1 ≤ x) (hcyc : iterShortcut S x = x)
     (hspread : ∀ i j, iterShortcut i x ≤ 3 * iterShortcut j x) : x = 1 ∨ x = 2 := by
   by_contra hne
-  obtain ⟨i, j, hij⟩ := carryWangConeV8_two_pow_28.uniform.spread_gt_three S x hS hx hcyc hne
+  obtain ⟨i, j, hij⟩ := biRadixCarrySystemV8_two_pow_28.uniform.spread_gt_three S x hS hx hcyc hne
   exact absurd (hspread i j) (Nat.not_le.mpr hij)
 
 /-- The `(2, 3)` laws used through the cone: `36 = 2^5 + 2^2 = 3^3 + 3^2` is the largest number
     with at most two binary ones and base-3 digit sum at most two. -/
 example (n : ℕ) (h2 : popcount n ≤ 2) (h3 : base3Sum n ≤ 2) : n ≤ 36 := by
-  have h := (carryWangConeV8_two_pow_28.two_three.senge_straus n).mp ⟨h2, h3⟩
+  have h := (biRadixCarrySystemV8_two_pow_28.two_three.senge_straus n).mp ⟨h2, h3⟩
   revert h; unfold CollatzAnalytic.SengeStrausTwoTwo.sengeStrausDigitList; intro h
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
   omega
 
-#print axioms carryWangConeV8_of_sieveFloor
-#print axioms carryWangConeV8_two_pow_28
+#print axioms biRadixCarrySystemV8_of_sieveFloor
+#print axioms biRadixCarrySystemV8_two_pow_28
 
 end CollatzSynthesis

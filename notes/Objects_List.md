@@ -2,7 +2,7 @@
 
 I am trying to invent mathematical objects, kind of like how perfectoids was invented, to help solve problems. Of course the objects invented here is not as powerful as perfectoids, but these are no less inspired by it. 
 
-**Current object name: The Positive Non-Shrinking (2, 3) Carry–Wang Cone (code name: CarryWangCone / CarryWangSystem v7)** 
+**Current object name: The BiRadixCarrySystem** 
 
 **The 6 Component Engines (all built and merged into `CarryWangSystem` v6 — [CarryWangSystemV6.lean](../CollatzSynthesis/CollatzSynthesis/CarryWangSystemV6.lean)):**
 1. **Object #1 (`CarryWangSystem` / 2D Bivariate Carry–Stokes & Overflow Sieve):** `BivariateCarryStokes.lean`, `SignedBivariateCarryStokes.lean`, `OverflowCarryTransducer.lean`, `AdaptiveCarrySieve20.lean`
@@ -12,8 +12,8 @@ I am trying to invent mathematical objects, kind of like how perfectoids was inv
 5. **Object #5 (Bi-Radix `ScalePeel` & Effective `{2, 3}` $S$-Unit Engine):** `EffectiveMultiTermSUnit.lean`, `UnconditionalCycles.lean`, `ExcursionCascade28Cond.lean`
 6. **Object #6 (Bit-Cluster Collision Calculus & Streak-Burnout Tape):** `ClusterCollisionCalculus.lean`, `PreMersenneWhip.lean`, `PreMersenneWhipBarrier.lean`, `OverflowTapeAncestorBridge.lean`
 * **Object #7 (Phase 66, built): Excursion Envelope / size object** — `ExcursionEnvelopeLaws X` in `ExcursionEnvelopeObject.lean` (floor, ratio sign, squeeze, chain envelope, single-circuit and two-rise caps); its two-rise law at floor `2^28` gives the `m ≤ 34` record (`ExcursionCascade28Pairs.lean`).
-* **v7 in code:** `CarryWangCone X` (`CarryWangConeV7.lean`) composes seven object bundles and the three bridges with named fields; `OverflowLaws q minus` is parameterised by the map so the `3n − 1` and `5n + 1` foils are instance questions; `cone_separates_all_four_foils` is the machine-checked kill-switch audit.
-* **v8 in code:** `CarryWangConeV8 X` (`CarryWangConeV8.lean`) wraps v7 unchanged and adds `UniformCycleLaws` (spread `> 3` and `onesRuns ≤ 2`, both for every period) `TwoThreeLaws` (tight Pillai bound and the complete Senge–Straus `(2, 2)` classification), the `W = 20` shield, the odd-shift harness, and the five-case audit `cone_audit_five_cases` (`ConeKillSwitchAuditV8.lean`): the fifth case is `3n + 13`, where the Object #1 bundle holds and integrality (`13 ∤ 211`) is the law that breaks.
+* **v7 in code:** `BiRadixCarrySystem X` (`BiRadixCarrySystemV7.lean`) composes seven object bundles and the three bridges with named fields; `OverflowLaws q minus` is parameterised by the map so the `3n − 1` and `5n + 1` foils are instance questions; `cone_separates_all_four_foils` is the machine-checked kill-switch audit.
+* **v8 in code:** `BiRadixCarrySystemV8 X` (`BiRadixCarrySystemV8.lean`) wraps v7 unchanged and adds `UniformCycleLaws` (spread `> 3` and `onesRuns ≤ 2`, both for every period) `TwoThreeLaws` (tight Pillai bound and the complete Senge–Straus `(2, 2)` classification), the `W = 20` shield, the odd-shift harness, and the five-case audit `cone_audit_five_cases` (`ConeKillSwitchAuditV8.lean`): the fifth case is `3n + 13`, where the Object #1 bundle holds and integrality (`13 ∤ 211`) is the law that breaks.
 * **Tested and closed (Phase 65/66):** the bidirectional `(2, 3)` transfer automaton, with or without the size bound, prunes nothing (`B-31`, `B-34`).
 
 ---

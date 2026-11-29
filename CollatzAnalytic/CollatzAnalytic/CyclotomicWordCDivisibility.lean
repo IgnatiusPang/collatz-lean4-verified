@@ -21,13 +21,22 @@ When `gcd(S, A) = d > 1`, `S = d * S'`, `A = d * A'`, the cycle denominator fact
    `14 n`, weight `6 n`, positive sign `3^(6n) < 2^(14n)`, differing halves, and
    `(2^(7n) + 3^(3n)) ∣ wordC`, while neither `2^(7n) - 3^(3n)` nor `2^(14n) - 3^(6n)` divides it.
    So the growing algebraic factor `Φ_2` is as blind as a single prime in barrier `B-24`.
+5. **Witnesses, `d = 5` (`phi5_primitive_witness_55_a`, `phi5_primitive_witness_55_b`,
+   `cyclotomic_phi5_wordC_barrier_witnesses`), two explicit words, no family:** the two primitive
+   words of length `55` (weights `25` and `30`) with `Φ_5(2^11, 3^A') ∣ wordC`, `Φ_5 > 2^27`, while
+   neither `2^11 - 3^A'` nor `2^55 - 3^(5 A')` divides `wordC`. So `Φ_5 ∣ wordC` is not empty on
+   primitive words. These are finite existence witnesses checked by the kernel, not a `∀ n` family.
+   The lab `simulations/discovery/phi5_deficit_distribution_lab.py` finds no congruence
+   obstruction for `d = 5` (`wordC mod p` is uniform for the primes `p ∣ Φ_5` it tabulates), so no
+   obstruction lemma is formalised here; the shortfall of primitive hits against the counting
+   heuristic is a lab measurement only.
 
 Lab-only observations (`simulations/discovery/cyclotomic_wordC_divisibility_lab.py`), not theorems:
 * `d = 3`: no primitive word with `Φ_3 ∣ wordC` for `S ≤ 21`; one or two rotation orbits per shape
   for `S = 24, 27, 30`. Thin data, nothing formalised.
 * `d = 4`: primitive witnesses from `S = 12`. Nothing formalised.
-* `d = 5`: no primitive word with `Φ_5 ∣ wordC` for any shape with `S ≤ 45`. This is open: it is
-  neither claimed as a barrier nor as an obstruction.
+* `d = 5`: no primitive word with `Φ_5 ∣ wordC` for any shape with `S ≤ 50`; exactly two rotation
+  orbits for `S ≤ 60`, both at `S = 55`, recorded in item 5 below.
 * No primitive word in the scanned range has the full `2^S - 3^A` dividing `wordC`.
 -/
 
@@ -347,6 +356,86 @@ example : (2 : ℕ) ^ 27 < 2 ^ (7 * 4) + 3 ^ (3 * 4) ∧ ∃ w : ℕ → Bool,
   obtain ⟨w, h1, h2, h3, h4, -, h6⟩ := cyclotomic_phi2_wordC_barrier_family 4 (by norm_num)
   exact ⟨w, h1, h2, h3, h4, h6⟩
 
+/-! ### 5. `d = 5`: the two primitive `Φ_5` witnesses at `S = 55` -/
+
+/-- `Φ_5(X, Y) = X^4 + X^3 Y + X^2 Y^2 + X Y^3 + Y^4`. -/
+def phi5 (X Y : ℕ) : ℕ := X ^ 4 + X ^ 3 * Y + X ^ 2 * Y ^ 2 + X * Y ^ 3 + Y ^ 4
+
+theorem two_pow_sub_three_pow_factor_five (S' A' : ℕ) :
+    2 ^ (5 * S') - 3 ^ (5 * A') = (2 ^ S' - 3 ^ A') * phi5 (2 ^ S') (3 ^ A') := by
+  rw [pow_mul', pow_mul', phi5]
+  generalize 2 ^ S' = a
+  generalize 3 ^ A' = b
+  rcases le_total b a with h | h
+  · zify [h, Nat.pow_le_pow_left h 5]
+    ring
+  · rw [Nat.sub_eq_zero_of_le h, Nat.sub_eq_zero_of_le (Nat.pow_le_pow_left h 5), zero_mul]
+
+/-- Witness word `a`: length `55`, the `25` ones are the set bits of `0x5ae08de96e39`
+(positions `0, 3, 4, 5, 9, 10, 11, 13, 14, 16, 19, 21, 22, 23, 24, 26, 27, 31, 37, 38, 39, 41,
+43, 44, 46`). -/
+def phi5WordA (k : ℕ) : Bool := Nat.testBit 0x5ae08de96e39 k
+
+/-- Witness word `b`: length `55`, the `30` ones are the set bits of `0x8a473dcf4f793`
+(positions `0, 1, 4, 7, 8, 9, 10, 12, 13, 14, 15, 18, 20, 21, 22, 23, 26, 27, 28, 30, 31, 32, 33,
+36, 37, 38, 42, 45, 47, 51`). -/
+def phi5WordB (k : ℕ) : Bool := Nat.testBit 0x8a473dcf4f793 k
+
+/-- **Primitive `Φ_5` witness `a`, `(S, A) = (55, 25)`, `S' = 11`, `A' = 5`.** The word has weight
+`25`, positive sign, and `wordC = 25 * Φ_5(2^11, 3^5)`, so `Φ_5 ∣ wordC` with
+`Φ_5 = 19960082953105 > 2^27`; neither `Φ_1 = 2^11 - 3^5` nor `D = 2^55 - 3^25` divides `wordC`.
+Primitivity is stated twice: the word is not a `5`-fold repeat of a length-`11` block (third
+conjunct, the `d = 5` analogue of the differing-halves clause of the `d = 2` family), and no
+nontrivial cyclic rotation of the length-`55` word fixes it (fourth conjunct). -/
+theorem phi5_primitive_witness_55_a :
+    onesTotal 55 phi5WordA = 25 ∧
+    (3 : ℕ) ^ 25 < 2 ^ 55 ∧
+    (¬ ∀ k < 44, phi5WordA k = phi5WordA (k + 11)) ∧
+    (∀ p < 55, 0 < p → ¬ ∀ k < 55, phi5WordA ((k + p) % 55) = phi5WordA k) ∧
+    wordC 55 phi5WordA = 25 * phi5 (2 ^ 11) (3 ^ 5) ∧
+    phi5 (2 ^ 11) (3 ^ 5) ∣ wordC 55 phi5WordA ∧
+    ¬ (2 ^ 11 - 3 ^ 5) ∣ wordC 55 phi5WordA ∧
+    ¬ (2 ^ 55 - 3 ^ 25) ∣ wordC 55 phi5WordA ∧
+    2 ^ 27 < phi5 (2 ^ 11) (3 ^ 5) := by
+  decide +kernel
+
+/-- **Primitive `Φ_5` witness `b`, `(S, A) = (55, 30)`, `S' = 11`, `A' = 6`.** The word has weight
+`30`, positive sign, and `wordC = 197 * Φ_5(2^11, 3^6)`, so `Φ_5 ∣ wordC` with
+`Φ_5 = 27159140172001 > 2^27`; neither `Φ_1 = 2^11 - 3^6` nor `D = 2^55 - 3^30` divides `wordC`.
+Primitivity is stated in the same two forms as for witness `a`. -/
+theorem phi5_primitive_witness_55_b :
+    onesTotal 55 phi5WordB = 30 ∧
+    (3 : ℕ) ^ 30 < 2 ^ 55 ∧
+    (¬ ∀ k < 44, phi5WordB k = phi5WordB (k + 11)) ∧
+    (∀ p < 55, 0 < p → ¬ ∀ k < 55, phi5WordB ((k + p) % 55) = phi5WordB k) ∧
+    wordC 55 phi5WordB = 197 * phi5 (2 ^ 11) (3 ^ 6) ∧
+    phi5 (2 ^ 11) (3 ^ 6) ∣ wordC 55 phi5WordB ∧
+    ¬ (2 ^ 11 - 3 ^ 6) ∣ wordC 55 phi5WordB ∧
+    ¬ (2 ^ 55 - 3 ^ 30) ∣ wordC 55 phi5WordB ∧
+    2 ^ 27 < phi5 (2 ^ 11) (3 ^ 6) := by
+  decide +kernel
+
+/-- **`d = 5` companion of `cyclotomic_phi2_wordC_barrier_family` (finite witnesses, no family).**
+For `S' = 11` and each `A' ∈ {5, 6}` there is a word of length `5 * 11` and weight `5 * A'` with
+positive sign that is not a `5`-fold block repeat, whose `wordC` is divisible by
+`Φ_5(2^11, 3^A') > 2^27` but neither by `2^11 - 3^A'` nor by the full denominator
+`2^(5 * 11) - 3^(5 * A')`. Unlike the `d = 2` statement this is an existence statement at two
+shapes only: no uniform `∀ n` family is known for `d = 5`. -/
+theorem cyclotomic_phi5_wordC_barrier_witnesses :
+    ∀ A' : ℕ, A' = 5 ∨ A' = 6 → ∃ w : ℕ → Bool,
+      onesTotal (5 * 11) w = 5 * A' ∧
+      3 ^ (5 * A') < 2 ^ (5 * 11) ∧
+      (¬ ∀ k < 4 * 11, w k = w (k + 11)) ∧
+      phi5 (2 ^ 11) (3 ^ A') ∣ wordC (5 * 11) w ∧
+      ¬ (2 ^ 11 - 3 ^ A') ∣ wordC (5 * 11) w ∧
+      ¬ (2 ^ (5 * 11) - 3 ^ (5 * A')) ∣ wordC (5 * 11) w ∧
+      2 ^ 27 < phi5 (2 ^ 11) (3 ^ A') := by
+  rintro A' (rfl | rfl)
+  · obtain ⟨h1, h2, h3, -, -, h6, h7, h8, h9⟩ := phi5_primitive_witness_55_a
+    exact ⟨phi5WordA, h1, h2, h3, h6, h7, h8, h9⟩
+  · obtain ⟨h1, h2, h3, -, -, h6, h7, h8, h9⟩ := phi5_primitive_witness_55_b
+    exact ⟨phi5WordB, h1, h2, h3, h6, h7, h8, h9⟩
+
 end CollatzAnalytic.CyclotomicWordCDivisibility
 
 #print axioms CollatzAnalytic.CyclotomicWordCDivisibility.wordC_append
@@ -356,3 +445,7 @@ end CollatzAnalytic.CyclotomicWordCDivisibility
 #print axioms CollatzAnalytic.CyclotomicWordCDivisibility.phi2_dvd_wordC_iff
 #print axioms CollatzAnalytic.CyclotomicWordCDivisibility.phi1_dvd_wordC_iff
 #print axioms CollatzAnalytic.CyclotomicWordCDivisibility.cyclotomic_phi2_wordC_barrier_family
+#print axioms CollatzAnalytic.CyclotomicWordCDivisibility.two_pow_sub_three_pow_factor_five
+#print axioms CollatzAnalytic.CyclotomicWordCDivisibility.phi5_primitive_witness_55_a
+#print axioms CollatzAnalytic.CyclotomicWordCDivisibility.phi5_primitive_witness_55_b
+#print axioms CollatzAnalytic.CyclotomicWordCDivisibility.cyclotomic_phi5_wordC_barrier_witnesses

@@ -56,13 +56,14 @@ import CollatzSynthesis.ScalePeelCompletenessBarrier
 import CollatzSynthesis.OverflowBoundedValuationBarrier
 import CollatzSynthesis.BarrierRegistry
 import CollatzSynthesis.ConeKillSwitchAudit
-import CollatzSynthesis.CarryWangConeV7
+import CollatzSynthesis.BiRadixCarrySystemV7
 import CollatzSynthesis.ConeKillSwitchAuditV8
-import CollatzSynthesis.CarryWangConeV8
+import CollatzSynthesis.BiRadixCarrySystemV8
 import CollatzSynthesis.PolyConePositivityBarrier
 import CollatzSynthesis.ErdosFixedDepthTritBarrier
 import CollatzSynthesis.MahlerFiniteHorizonBarrier
 import CollatzSynthesis.MahlerTwoAdicItinerary
+import CollatzSynthesis.MahlerThreeHalvesCount
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -470,9 +471,9 @@ import CollatzSynthesis.MahlerTwoAdicItinerary
 #print axioms CollatzSynthesis.ScalePeelCompletenessBarrier.scalePeel_small_residual_iff_not_dvd
 #print axioms CollatzSynthesis.ScalePeelCompletenessBarrier.scalePeel_cascade_hypothesis_iff_not_dvd
 #print axioms CollatzSynthesis.cone_separates_all_four_foils
-#print axioms CollatzSynthesis.carryWangCone_two_pow_28
+#print axioms CollatzSynthesis.biRadixCarrySystem_two_pow_28
 #print axioms CollatzSynthesis.cone_audit_five_cases
-#print axioms CollatzSynthesis.carryWangConeV8_two_pow_28
+#print axioms CollatzSynthesis.biRadixCarrySystemV8_two_pow_28
 #print axioms CollatzSynthesis.overflow_bounded_valuation_residue_free
 #print axioms CollatzSynthesis.overflow_output_reaches_every_odd_mersenne
 #print axioms CollatzSynthesis.poly_cone_carry_nonneg_of_identity

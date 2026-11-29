@@ -39,7 +39,7 @@ A favourable surprise in the Track 2 or Track 3 lab (a cone inequality or a cycl
 - **Spread-to-discrepancy bridge:** spread `≤ 3^D₀` implies `HasWordDiscrepancy D₀` / `HasUpperDiscrepancy`, so the existing `k`-swap exclusions (`UnconditionalCycles.lean:93`, `QuasiBalancedKSwap.lean:428`) become spread-conditional corollaries.
 - Foil record: false on `3n − 1` (`{5, 7, 10}`), so `+1` is used; ghosts with mechanical words exist, so integrality is used.
 - Risk: the rank-rotation lemma is the heavy part. If it does not close, deliver the threshold lemma and the bridge and report the gap.
-- Optional: export the main theorem as a field of a `CarryWangCone` v8 wrapper; v7 file untouched.
+- Optional: export the main theorem as a field of a `BiRadixCarrySystem` v8 wrapper; v7 file untouched.
 
 ## Step 4 — Track 2 (`CollatzSynthesis/PolyConePositivityBarrier.lean`)
 
@@ -64,7 +64,7 @@ Formalise the lab outcome. Expected: `B-35`, "for every word with `3^A < 2^S` (o
 
 Executed and extended to eight tracks plus walls research; per-track results are in [`phase67_m_infinity_probe_plan.md`](phase67_m_infinity_probe_plan.md) (Results) and [`WALLS_RESEARCH_GUIDE.md`](WALLS_RESEARCH_GUIDE.md) §2a. Differences from this plan:
 
-- **Track 1** used a lighter proof than the rank-rotation lemma (adjacent-pair argument ending in `D ∣ 2^t`), with threshold `x_max ≤ 3·x_min`. The linear discrepancy bridge was not reached, so no `k`-swap corollary; no `CarryWangCone` v8 wrapper was made.
+- **Track 1** used a lighter proof than the rank-rotation lemma (adjacent-pair argument ending in `D ∣ 2^t`), with threshold `x_max ≤ 3·x_min`. The linear discrepancy bridge was not reached, so no `k`-swap corollary; no `BiRadixCarrySystem` v8 wrapper was made.
 - **Track 2** witness for "every word is admitted" is `B = wordC·X^wordC`, `M = D·2^wordC`, and the main statement holds for every solving `C`.
 - **Track 3** `B-36` is scoped to `d = 2`. `d = 5` was later settled by a complete search to `S ≤ 60`: two primitive rotation orbits with `Φ_5 ∣ wordC` at `S = 55` (lab only; see the Results table in the probe plan).
 - Ledger now runs `B-01`–`B-40`.

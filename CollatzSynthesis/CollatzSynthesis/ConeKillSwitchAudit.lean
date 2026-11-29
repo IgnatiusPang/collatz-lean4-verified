@@ -5,7 +5,7 @@ import CollatzSynthesis.AdelicLieCrossRatio
 import CollatzSynthesis.CarryWangSystemV6
 
 /-!
-# Phase 66 (C4): machine-checked kill-switch audit of the `CarryWangCone` v7 pilot
+# Phase 66 (C4): machine-checked kill-switch audit of the `BiRadixCarrySystem` v7 pilot
 
 The mandatory four-foil gate (`collatz-kill-switches`) is recorded here as one `Prop`-valued
 structure with a field per foil. Each field names the cone law that **breaks** on that foil:
