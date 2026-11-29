@@ -177,6 +177,8 @@ import CollatzLean.OverflowTapeAncestorBridge
 import CollatzLean.CycleMinimumSurvivor20
 import CollatzLean.SieveFloor28
 import CollatzLean.GenAffineStep
+import CollatzLean.GenAffineStepOddD
+import CollatzLean.OverflowDropShield20
 import CollatzLean.ExcursionEnvelopeObject
 import CollatzLean.HercherAllPairsCert28
 import CollatzLean.ExcursionCascade28Pairs
@@ -988,3 +990,22 @@ import CollatzLean.ExcursionCascade28Pairs
 #print axioms CollatzLean.sieve2_28_pairs_scaledRhinForm_no_nontrivial_cycles_le_34
 #print axioms CollatzLean.laurent_implies_no_nontrivial_le_twenty_nine_circuits
 #print axioms CollatzLean.scaledRhinForm_implies_no_nontrivial_le_twenty_nine_circuits
+#print axioms CollatzLean.overflowLawsD_one_iff
+#print axioms CollatzLean.overflowLawsD_three_plus_of_mod_twelve
+#print axioms CollatzLean.not_overflowLawsD_three_plus_five
+#print axioms CollatzLean.genSyrStepD_scale
+#print axioms CollatzLean.syracuse_cycle_scales
+#print axioms CollatzLean.genSyrD_cycle_equation_plus
+#print axioms CollatzLean.primitive_cycle_shift_dvd
+#print axioms CollatzLean.plus5_two_distinct_primitive_cycles
+#print axioms CollatzLean.ghost_correspondence_instances
+#print axioms CollatzLean.oddShift_regression
+#print axioms CollatzLean.overflow_drop_transfer20
+#print axioms CollatzLean.overflow_drop_entry_sound
+#print axioms CollatzLean.overflow_drop_shield20_sound
+#print axioms CollatzLean.overflow_drop_shield20_class_sound
+#print axioms CollatzLean.overflow_drop_shield20_length
+#print axioms CollatzLean.overflow_drop_shield20_disjoint
+#print axioms CollatzLean.overflow_drop_shield20_density
+#print axioms CollatzLean.cycle_min_mod_two_pow_20_overflow_unshielded
+#print axioms CollatzLean.overflow_drop_shield20_minus_foil

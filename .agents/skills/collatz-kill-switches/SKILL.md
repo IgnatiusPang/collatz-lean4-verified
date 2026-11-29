@@ -52,4 +52,8 @@ Before authoring Lean 4 modules or proposing a full-conjecture architecture, out
 
 If **any** cell fails to break the candidate construction, halt the proof attempt immediately: either refine the ansatz or record the counterexample as a new Lean 4 Barrier Theorem.
 
+### Fifth audit case (odd shift `3n + 13`)
+
+The Object #1 law bundle (`OverflowLawsD 3 d false`) holds for every `d ≡ 1 (mod 12)`, and `3n + 13` has primitive cycles through `211` and `131` (`CollatzLean/GenAffineStepOddD.lean`, `CollatzSynthesis/CollatzSynthesis/ConeKillSwitchAuditV8.lean`: `cone_audit_five_cases`). A candidate that uses only affine-step, window-transfer, `mod4_drop` and `mersenne_shield` facts therefore applies to `3n + 13` and cannot exclude cycles. After the four foils, check the candidate at `3n + 13` (`211`, `131`) and name the law that breaks there; for the current cone it is integrality (`13 ∤ 211`).
+
 <!-- APAF Bioinformatics | SKILL.md | Approved | 2026-11-28 -->

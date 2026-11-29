@@ -12,6 +12,8 @@ This directory holds Markdown research notes, scoping reports, and barrier evalu
 | [`Objects_List.md`](Objects_List.md) | 6-Object Architecture overview (`CarryWangSystem` v4), Open-Frontier boundaries & Popcount glossary |
 | [`WALLS_RESEARCH_GUIDE.md`](WALLS_RESEARCH_GUIDE.md) | Unified 7-wall research guide for `CarryWangCone` v7 (Walls 1–3 tested + Walls 4–7 generalization benchmarks & attack playbooks) |
 | [`PUBLIC_RELEASE_CHECKLIST.md`](PUBLIC_RELEASE_CHECKLIST.md) | Step-by-step pre-release verification, axiom audit, hygiene, citation, and clean-clone checklist before going public |
+| [`phase67_m_infinity_probe_plan.md`](phase67_m_infinity_probe_plan.md) | Phase 67–68 `/plan` and results: 8-track double-sided probe of the `m = ∞` cycle gap (`D ∣ wordC` × `{0, 1}` positivity × `CarryWangCone` v7) |
+| [`phase67_execution_plan_20261129_144358.md`](phase67_execution_plan_20261129_144358.md) | Phase 67 execution plan (`c42c195` baseline): Tracks 1–4 lab-first verification, Track 1 re-scoping (`x_max < 3·x_min`), and Lean 4 wiring steps |
 | [`carry_wang_system_v5_plan.md`](carry_wang_system_v5_plan.md) | Phase 63 (`CarryWangSystem` v5) 6-engine bottleneck triage, Four-Foil audit, and `/plan` blueprint |
 | [`carry_wang_system_v6_plan.md`](carry_wang_system_v6_plan.md) | Phase 64–65 (`CarryWangSystem` v6) cross-fiber bridges, Track A cycle record, and Track B three-wall plan |
 | [`wall1_erdos_base23_stokes_20261129_110913.md`](wall1_erdos_base23_stokes_20261129_110913.md) | Wall 1 guide: Erdős's $2^H$ in base 3 via Bridge 1 `(2, 3)` Stokes & south-boundary evaluations |

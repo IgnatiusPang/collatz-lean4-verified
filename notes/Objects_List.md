@@ -13,6 +13,7 @@ I am trying to invent mathematical objects, kind of like how perfectoids was inv
 6. **Object #6 (Bit-Cluster Collision Calculus & Streak-Burnout Tape):** `ClusterCollisionCalculus.lean`, `PreMersenneWhip.lean`, `PreMersenneWhipBarrier.lean`, `OverflowTapeAncestorBridge.lean`
 * **Object #7 (Phase 66, built): Excursion Envelope / size object** — `ExcursionEnvelopeLaws X` in `ExcursionEnvelopeObject.lean` (floor, ratio sign, squeeze, chain envelope, single-circuit and two-rise caps); its two-rise law at floor `2^28` gives the `m ≤ 34` record (`ExcursionCascade28Pairs.lean`).
 * **v7 in code:** `CarryWangCone X` (`CarryWangConeV7.lean`) composes seven object bundles and the three bridges with named fields; `OverflowLaws q minus` is parameterised by the map so the `3n − 1` and `5n + 1` foils are instance questions; `cone_separates_all_four_foils` is the machine-checked kill-switch audit.
+* **v8 in code:** `CarryWangConeV8 X` (`CarryWangConeV8.lean`) wraps v7 unchanged and adds `UniformCycleLaws` (spread `> 3` and `onesRuns ≤ 2`, both for every period) and the five-case audit `cone_audit_five_cases` (`ConeKillSwitchAuditV8.lean`): the fifth case is `3n + 13`, where the Object #1 bundle holds and integrality (`13 ∤ 211`) is the law that breaks.
 * **Tested and closed (Phase 65/66):** the bidirectional `(2, 3)` transfer automaton, with or without the size bound, prunes nothing (`B-31`, `B-34`).
 
 ---
@@ -30,7 +31,7 @@ Think of it as a **dual-base (base-2 and base-3) bookkeeping machine** that watc
 - **Tracks carries across both bases automatically:** proves that binary carries and ternary carries along any Collatz trajectory obey exact conservation laws — you cannot fake a loop without carries balancing in *both* bases simultaneously.
 - **Tests whether a loop is algebraically possible:** translates any repeating loop into polynomial root and divisibility checks that cleanly reject fake rational loops (like $-5/7$) and fake cousin rules (like $3n - 1$ or $5n + 1$).
 - **Proves automatic shrinkage on most numbers & filters dangerous paths:** splits any number into a bottom bit-window plus arbitrarily large upper bits, proving that **93.95%** of bottom patterns modulo $2^{20}$ shrink on their own no matter how huge the rest of the number is, while tracing backwards modulo $3^t$ to rule out impossible routes into long `1`-bit streaks.
-- **Maps dead ends rigorously:** pairs every positive tool with machine-checked impossibility theorems (`B-01`–`B-34`) proving which simple proof ideas can never work.
+- **Maps dead ends rigorously:** pairs every positive tool with machine-checked impossibility theorems (`B-01`–`B-40`) proving which simple proof ideas can never work.
 
 ### What Can It Be Used For?
 

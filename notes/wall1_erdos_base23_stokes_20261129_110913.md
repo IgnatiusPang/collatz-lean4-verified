@@ -9,7 +9,7 @@
 
 Erdős conjectured that for every $H > 8$, the base-$3$ representation of $2^H$ contains at least one digit `2`:
 $$\forall H > 8, \quad \operatorname{base3Count2}(2^H) \ge 1.$$
-Known sporadic solutions with `base3Count2(2^H) = 0` are $H \in \{0, 1, 2, 3, 4, 8\}$ ($2^8 = 256 = 100111_3$).
+Known sporadic solutions with `base3Count2(2^H) = 0` are $H \in \{0, 2, 8\}$ ($2^8 = 256 = 100111_3$).
 
 Why this wall matters for Collatz: it strips away the `+1` nonlinearity and even/odd parity switching while preserving the exact `(2 - X, 3Y - 1)` mixed-radix tension and positivity in $\mathbb{N}$.
 
@@ -35,7 +35,7 @@ Why this wall matters for Collatz: it strips away the `+1` nonlinearity and even
 
 Before formalizing anything in Lean:
 1. **Exact Python / SymPy lab first:** Use exact `int` / `Fraction` / `sympy` arithmetic (`simulations/` AST rules: loop-free `map`/`filter`/`reduce`).
-2. **Barrier & Foil Gate:** Check `BARRIER_LEDGER.md` (`B-01`–`B-29`), allow all true small exceptions $H \in \{0, 1, 2, 3, 4, 8\}$, and test against the `(2, 4)` base-power foil.
+2. **Barrier & Foil Gate:** Check `BARRIER_LEDGER.md` (`B-01`–`B-29`), allow all true small exceptions $H \in \{0, 2, 8\}$, and test against the `(2, 4)` base-power foil.
 3. **$\mathbb{N}$-Realizability Triage:** Distinguish true powers $2^H$ from synthetic `{0, 1}`-trit words that satisfy only truncated $3$-adic boundary congruences.
 4. **Two-Sided Lean Closure:** Either formalize a positive structure/obstruction theorem (with an explicit witness) or record a formal Barrier Theorem (`B-30+`) proving the probed invariant family cannot separate true $2^H$ from fake `{0, 1}`-trit words.
 
@@ -58,7 +58,7 @@ Before formalizing anything in Lean:
 
 ### Step C — 4-Foil & `(2, 4)` Sanity Check
 Verify any candidate inequality or divisibility condition:
-- **Does not rule out** $H \in \{0, 1, 2, 3, 4, 8\}$ (in particular $2^8 = 256 = [1, 1, 1, 0, 0, 1]_3$).
+- **Does not rule out** $H \in \{0, 2, 8\}$ (in particular $2^8 = 256 = [1, 1, 1, 0, 0, 1]_3$).
 - **Breaks cleanly** if base $3$ is replaced by base $4$ (`(2, 4)`), where $2^H$ is either $1\cdot 4^k$ or $2\cdot 4^k$.
 - Does not confuse asymptotic density of digit `2` (`base3Count2 ~ W / 3`) with pointwise non-existence for large $H$.
 

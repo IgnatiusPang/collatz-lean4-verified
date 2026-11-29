@@ -39,6 +39,19 @@ This directory houses the repository's standalone Python exploration, Farkas dua
 | [`few_low_hills_sunit_lab.py`](discovery/few_low_hills_sunit_lab.py) | Phase 65 A5: `⟨2, 3⟩`-orbit of `wordC mod D` for low-hill + giant-hill words; `ScalePeel` completeness (`B-33`; about 1 s) |
 | [`overflow_size_bridge_lab.py`](discovery/overflow_size_bridge_lab.py) | Phase 66 D2: envelope-bounded hand-off valuation, output classes mod `3^t`, completeness of the `e`-labelled residue graph, ghost-shadowing closed walks above `2^28` (`B-34`; about 6 s) |
 | [`sign_lock_cluster_gap_lab.py`](discovery/sign_lock_cluster_gap_lab.py) | Phase 66 D3: per-term size bounds of the sign-locked circuit equation; positive rational solutions for every word (about 1 s) |
+| [`pillai_stewart_kappa14_lab.py`](discovery/pillai_stewart_kappa14_lab.py) | Phase 67 Track 4 (Walls 4–5): closed-form Pillai bound from `κ = 14`, sparse `2^a + 2^b = 3^c + d` gap, `(2, 4)` foil (about 1 s) |
+| [`uniform_m_spread_lab.py`](discovery/uniform_m_spread_lab.py) | Phase 67 Track 1: spread `x_max / x_min` of every rational cycle with `S ≤ 14`; threshold 3 and the `3n - 1` foil `{5, 7, 10}` (under 1 s) |
+| [`poly_cone_ghost_pole_lab.py`](discovery/poly_cone_ghost_pole_lab.py) | Phase 67 Track 2: sign of the carry quotient `C` in `F·B + M·W = (2 - X)·C` over 32,115 `(word, B)` pairs (`B-35`) |
+| [`cyclotomic_wordC_divisibility_lab.py`](discovery/cyclotomic_wordC_divisibility_lab.py) | Phase 67 Track 3: primitive words with `Φ_d ∣ wordC` for `d = 2..5`, uniform `d = 2` family (`B-36`; `d = 5` open; about 17 s) |
+| [`sturmian_discrepancy_spread_lab.py`](discovery/sturmian_discrepancy_spread_lab.py) | Phase 68 Track 5: spread versus discrepancy and swap distance for `S ≤ 20`, phase-slip family approaching spread 3 (about 23 s) |
+| [`small_order_prime_power_wordC_lab.py`](discovery/small_order_prime_power_wordC_lab.py) | Phase 68 Track 6: `M ∣ D` with `M ∣ wordC` over 15 moduli to `S ≤ 100`, concatenation closure (`B-37`; about 1 s) |
+| [`bounded_ones_runs_cycle_lab.py`](discovery/bounded_ones_runs_cycle_lab.py) | Phase 68 Track 7: confinement time inside `onesRuns ≤ K` for `K = 1, 2, 3`, odd `n < 2^22` (about 3 s) |
+| [`kappa_scaling_meta_barrier_lab.py`](discovery/kappa_scaling_meta_barrier_lab.py) | Phase 68 Track 8: ceiling `m_max(X₀, κ)` of the plain size chain and balanced near-critical ghosts above the floor (`B-40`; about 90 s) |
+| [`senge_straus_22_lab.py`](discovery/senge_straus_22_lab.py) | Walls research, Wall 5: all `n` with `popcount ≤ 2` and base-3 digit sum `≤ 2` (exponents to 400) |
+| [`erdos_mod3k_even_H_lab.py`](discovery/erdos_mod3k_even_H_lab.py) | Walls research, Wall 1: surviving `{0,1}`-trit classes of `2^H mod 3^k`, `k ≤ 12` (`B-38`) |
+| [`mahler_z_number_window_lab.py`](discovery/mahler_z_number_window_lab.py) | Walls research, Wall 6: finite-horizon survivors of `{(3/2)^k ξ} < 1/2`, residue classes of `⌊ξ⌋` (`B-39`; about 18 s) |
+| [`overflow_drop_shield_w20_lab.py`](discovery/overflow_drop_shield_w20_lab.py) | Walls research, Wall 3: the 4,403 of 31,731 unshielded `W = 20` residues that drop at the overflow step for every upper block; `--emit-lean` regenerates the certificate shards (about 3 s) |
+| [`affine_odd_d_cycles_lab.py`](discovery/affine_odd_d_cycles_lab.py) | Walls research, Wall 7: cycles of `3n + d` for small odd `d` and their correspondence with rational `3n + 1` cycles of denominator `d` (about 2 s) |
 
 ### `barriers/`
 | Script | Purpose | Write-Up & Lean Validation |

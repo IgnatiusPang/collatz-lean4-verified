@@ -27,11 +27,17 @@ import CollatzSynthesis.OverflowOutputSurjectivityBarrier
 import CollatzSynthesis.ErdosBase3MomentBarrier
 import CollatzSynthesis.ScalePeelCompletenessBarrier
 import CollatzSynthesis.OverflowBoundedValuationBarrier
+import CollatzSynthesis.PolyConePositivityBarrier
+import CollatzSynthesis.ErdosFixedDepthTritBarrier
+import CollatzSynthesis.MahlerFiniteHorizonBarrier
+import CollatzAnalytic.CyclotomicWordCDivisibility
+import CollatzAnalytic.ModularWordCValuationBarrier
+import CollatzAnalytic.KappaScalingMetaBarrier
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
 
-One line per ledger row `B-01` … `B-34`, naming the row's primary Lean theorem. Renaming or
+One line per ledger row `B-01` … `B-40`, naming the row's primary Lean theorem. Renaming or
 deleting a barrier theorem breaks this file, so the ledger cannot silently drift from the code.
 `simulations/barriers/ledger_sync_check.py` checks that every ledger row has a line here and that
 the IDs are contiguous. **Append a line here in the same turn as any new ledger row.**
@@ -73,5 +79,11 @@ example := @CollatzSynthesis.overflow_output_surjective -- B-31
 example := @CollatzSynthesis.erdos_base3_stokes_moment_barrier -- B-32
 example := @CollatzSynthesis.ScalePeelCompletenessBarrier.scalePeel_small_residual_iff_not_dvd -- B-33
 example := @CollatzSynthesis.overflow_bounded_valuation_residue_free -- B-34
+example := @CollatzSynthesis.poly_cone_positivity_blind_to_integrality -- B-35
+example := @CollatzAnalytic.CyclotomicWordCDivisibility.cyclotomic_phi2_wordC_barrier_family -- B-36
+example := @CollatzAnalytic.ModularWordCValuationBarrier.f2_family_partial_modulus_barrier -- B-37
+example := @CollatzSynthesis.erdos_fixed_depth_trit_barrier -- B-38
+example := @CollatzSynthesis.no_finite_horizon_refutation -- B-39
+example := @CollatzAnalytic.KappaScalingMetaBarrier.kappa_scaling_meta_barrier_any_measure -- B-40
 
 end CollatzSynthesis.BarrierRegistry

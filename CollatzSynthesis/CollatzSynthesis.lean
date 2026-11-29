@@ -57,6 +57,11 @@ import CollatzSynthesis.OverflowBoundedValuationBarrier
 import CollatzSynthesis.BarrierRegistry
 import CollatzSynthesis.ConeKillSwitchAudit
 import CollatzSynthesis.CarryWangConeV7
+import CollatzSynthesis.ConeKillSwitchAuditV8
+import CollatzSynthesis.CarryWangConeV8
+import CollatzSynthesis.PolyConePositivityBarrier
+import CollatzSynthesis.ErdosFixedDepthTritBarrier
+import CollatzSynthesis.MahlerFiniteHorizonBarrier
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -465,5 +470,31 @@ import CollatzSynthesis.CarryWangConeV7
 #print axioms CollatzSynthesis.ScalePeelCompletenessBarrier.scalePeel_cascade_hypothesis_iff_not_dvd
 #print axioms CollatzSynthesis.cone_separates_all_four_foils
 #print axioms CollatzSynthesis.carryWangCone_two_pow_28
+#print axioms CollatzSynthesis.cone_audit_five_cases
+#print axioms CollatzSynthesis.carryWangConeV8_two_pow_28
 #print axioms CollatzSynthesis.overflow_bounded_valuation_residue_free
 #print axioms CollatzSynthesis.overflow_output_reaches_every_odd_mersenne
+#print axioms CollatzSynthesis.poly_cone_carry_nonneg_of_identity
+#print axioms CollatzSynthesis.poly_cone_carry_nonneg
+#print axioms CollatzSynthesis.poly_cone_relaxation_admits_every_word
+#print axioms CollatzSynthesis.poly_cone_identity_eval_perron
+#print axioms CollatzSynthesis.poly_cone_identity_eval_neg_one
+#print axioms CollatzSynthesis.poly_cone_positivity_blind_to_integrality
+#print axioms CollatzSynthesis.erdos_fixed_depth_trit_barrier
+#print axioms CollatzSynthesis.erdos_window_predicate_blind
+#print axioms CollatzSynthesis.erdos_window_predicate_blind_sporadic
+#print axioms CollatzSynthesis.erdos_fixed_depth_every_pattern_realised
+#print axioms CollatzSynthesis.erdos_fixed_depth_window_insufficient
+#print axioms CollatzSynthesis.erdos_fixed_depth_trit_barrier_above_two_pow_27
+#print axioms CollatzSynthesis.four_pow_base4_digit_ne_two
+#print axioms CollatzSynthesis.zHorizon_unbounded
+#print axioms CollatzSynthesis.zHorizonReal_unbounded
+#print axioms CollatzSynthesis.no_finite_horizon_consequence_refutes
+#print axioms CollatzSynthesis.no_finite_horizon_refutation
+#print axioms CollatzSynthesis.slopeHorizon_unbounded
+#print axioms CollatzSynthesis.oppositeWindow_unbounded
+#print axioms CollatzSynthesis.zHorizon_nonInteger_unbounded
+#print axioms CollatzSynthesis.zHorizon_floor_mod_three_pow_free
+#print axioms CollatzSynthesis.two_pow_horizon_exact
+#print axioms CollatzSynthesis.zHorizon_three_floor_mod_four
+#print axioms CollatzSynthesis.zHorizon_above_two_pow_27
