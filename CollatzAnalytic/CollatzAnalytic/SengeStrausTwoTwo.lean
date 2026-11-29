@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
 import CollatzAnalytic.SparseBase23DigitGap
 import CollatzLean.Base3KummerBorrow
 import Mathlib.NumberTheory.Multiplicity
@@ -25,8 +29,19 @@ Integers with at most two binary digits `1` and base-3 digit sum at most two:
   bridges `isBinarySparseTwo_of_popcount_le_two`, `isTernarySparseTwo_of_base3Sum_le_two`.
 * `(2, 4)` foil: `foil_24_single_digit_unbounded`.
 
-The main shape with `e ≥ 1` and `c ≥ e + 2` is bounded, not classified: no modular descent is
-known to this file for it, and the bound `a ≤ 320764` is far beyond kernel enumeration.
+With the `11801 ^ 22890` constant alone, the main shape with `e ≥ 1` and `c ≥ e + 2` is bounded
+(`a ≤ 320764`), not classified.  Phase 69A closes it with the tight constant `15 * 10 ^ 55`:
+
+* `two_two_main_bound_tight`: `a ≤ 326` (both bounds are instances of
+  `two_two_main_bound_of_gap`).
+* `residualCheck_207` (pure-kernel reflected check over `c < 207`, `e < 7`, `b < 3`) and
+  `two_two_residual_empty`: the shape `e ≥ 1`, `c ≥ e + 2` has no solution.
+* `two_two_main_classification`: the main shape has exactly the three solutions
+  `8 + 2 = 9 + 1`, `8 + 4 = 9 + 3`, `32 + 4 = 27 + 9`.
+* **Complete classification:** `senge_straus_two_two_iff`
+  (`IsBinarySparseTwo n ∧ IsTernarySparseTwo n ↔ n ∈ [1, 2, 3, 4, 6, 9, 10, 12, 18, 36]`) and
+  `senge_straus_popcount_base3Sum_iff`
+  (`popcount n ≤ 2 ∧ base3Sum n ≤ 2 ↔ n ∈ [0, 1, 2, 3, 4, 6, 9, 10, 12, 18, 36]`).
 -/
 
 namespace CollatzAnalytic.SengeStrausTwoTwo
@@ -186,7 +201,7 @@ theorem two_two_cross_dvd {a b c e : ℕ} (hab : b < a) (hec : e < c)
   exact ⟨hcop.dvd_of_dvd_mul_left (Dvd.intro _ h'),
     hcop.symm.dvd_of_dvd_mul_left (Dvd.intro _ h'.symm)⟩
 
-private lemma lin_lt_two_pow : ∀ L : ℕ, 20 ≤ L → 15 * L + 320479 < 2 ^ L := by
+private lemma lin_lt_two_pow : ∀ L : ℕ, 20 ≤ L → 15 * L + 320475 + 4 < 2 ^ L := by
   intro L hL
   induction L, hL using Nat.le_induction with
   | base => norm_num
@@ -194,12 +209,13 @@ private lemma lin_lt_two_pow : ∀ L : ℕ, 20 ≤ L → 15 * L + 320479 < 2 ^ L
     rw [pow_succ]
     omega
 
-/-- **Effective bound for the main shape.** Every solution of
-    `2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e` with `b < a`, `e < c` has `1 ≤ b ≤ 2`,
-    `3 ^ e ≤ 3 * (a - b)` and `a ≤ 320764`. -/
-theorem two_two_main_bound {a b c e : ℕ} (hab : b < a) (hec : e < c)
-    (h : 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e) :
-    1 ≤ b ∧ b ≤ 2 ∧ 3 ^ e ≤ 3 * (a - b) ∧ a ≤ 320764 := by
+/-- Generic form of the main-shape bound: a digit-gap bound with additive constant `G`, together
+    with `15 * L + G + 4 < 2 ^ L` from `L0` on, gives `a ≤ 15 * (L0 - 1) + G + 4`. -/
+theorem two_two_main_bound_of_gap {G L0 a b c e : ℕ} (hab : b < a) (hec : e < c)
+    (h : 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e)
+    (hg : a - b ≤ Nat.log 2 (max (3 ^ e) 1) + 14 * Nat.log 2 a + G)
+    (hlin : ∀ L : ℕ, L0 ≤ L → 15 * L + G + 4 < 2 ^ L) (hL0 : 1 ≤ L0) :
+    1 ≤ b ∧ b ≤ 2 ∧ 3 ^ e ≤ 3 * (a - b) ∧ a ≤ 15 * (L0 - 1) + G + 4 := by
   obtain ⟨hd2, hd3⟩ := two_two_cross_dvd hab hec h
   have hb2 : b ≤ 2 := two_pow_dvd_three_pow_add_one hd2
   have hb1 : 1 ≤ b := by
@@ -214,7 +230,6 @@ theorem two_two_main_bound {a b c e : ℕ} (hab : b < a) (hec : e < c)
     omega
   have h3e : 3 ^ e ≤ 3 * (a - b) := three_pow_le_of_dvd_two_pow_add_one (by omega) hd3
   refine ⟨hb1, hb2, h3e, ?_⟩
-  have hg := sparse_two_term_gap_le a b c (3 ^ e) h
   have ha0 : a ≠ 0 := by omega
   have hpow : 2 ^ Nat.log 2 a ≤ a := Nat.pow_log_le_self 2 ha0
   have hlt : a < 2 ^ (Nat.log 2 a + 1) := Nat.lt_pow_succ_log_self (by norm_num) a
@@ -232,12 +247,38 @@ theorem two_two_main_bound {a b c e : ℕ} (hab : b < a) (hec : e < c)
     omega
   generalize Nat.log 2 (max (3 ^ e) 1) = M at hg hlog
   generalize Nat.log 2 a = L at hg hlog hpow
-  have hL : L < 20 := by
+  have hL : L < L0 := by
     by_contra hL
     push Not at hL
-    have := lin_lt_two_pow L hL
+    have := hlin L hL
     omega
   omega
+
+/-- **Effective bound for the main shape.** Every solution of
+    `2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e` with `b < a`, `e < c` has `1 ≤ b ≤ 2`,
+    `3 ^ e ≤ 3 * (a - b)` and `a ≤ 320764`. -/
+theorem two_two_main_bound {a b c e : ℕ} (hab : b < a) (hec : e < c)
+    (h : 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e) :
+    1 ≤ b ∧ b ≤ 2 ∧ 3 ^ e ≤ 3 * (a - b) ∧ a ≤ 320764 :=
+  two_two_main_bound_of_gap (G := 320475) (L0 := 20) hab hec h
+    (sparse_two_term_gap_le a b c (3 ^ e) h) lin_lt_two_pow (by norm_num)
+
+private lemma lin_lt_two_pow_tight : ∀ L : ℕ, 9 ≤ L → 15 * L + 202 + 4 < 2 ^ L := by
+  intro L hL
+  induction L, hL using Nat.le_induction with
+  | base => norm_num
+  | succ n hn ih =>
+    rw [pow_succ]
+    omega
+
+/-- **Effective bound for the main shape, tight constant (Phase 69A).** Every solution of
+    `2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e` with `b < a`, `e < c` has `1 ≤ b ≤ 2`,
+    `3 ^ e ≤ 3 * (a - b)` and `a ≤ 326`. -/
+theorem two_two_main_bound_tight {a b c e : ℕ} (hab : b < a) (hec : e < c)
+    (h : 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e) :
+    1 ≤ b ∧ b ≤ 2 ∧ 3 ^ e ≤ 3 * (a - b) ∧ a ≤ 326 :=
+  two_two_main_bound_of_gap (G := 202) (L0 := 9) hab hec h
+    (sparse_two_term_gap_le_tight a b c (3 ^ e) h) lin_lt_two_pow_tight (by norm_num)
 
 /-- **Complete list for `e = 0`:** `2 ^ a + 2 ^ b = 3 ^ c + 1` with `b < a`, `0 < c` holds only
     for `8 + 2 = 9 + 1`. -/
@@ -275,6 +316,86 @@ theorem two_two_adjacent {a b e : ℕ} (hab : b < a) (h : 2 ^ a + 2 ^ b = 3 ^ (e
     rcases three_pow_eq_two_pow_add_one h3 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · exact Or.inl ⟨rfl, rfl, rfl⟩
     · exact Or.inr ⟨rfl, rfl, rfl⟩
+
+/-! ### The residual shape `e ≥ 1`, `c ≥ e + 2` (Phase 69A, kernel-decided) -/
+
+/-- Total `Bool` verifier for the residual shape: for all `c < C`, `1 ≤ e < 7`, `1 ≤ b < 3` with
+    `e + 2 ≤ c`, the number `3 ^ c + 3 ^ e - 2 ^ b` is not a power of two (tested against
+    `2 ^ Nat.log2 _`, a kernel-accelerated primitive). -/
+def residualCheck (C : ℕ) : Bool :=
+  (List.range C).all fun c => (List.range 7).all fun e => (List.range 3).all fun b =>
+    !(decide (1 ≤ e) && decide (e + 2 ≤ c) && decide (1 ≤ b)) ||
+      (2 ^ Nat.log2 (3 ^ c + 3 ^ e - 2 ^ b) != 3 ^ c + 3 ^ e - 2 ^ b)
+
+/-- Symbolic soundness of `residualCheck`. -/
+theorem residualCheck_sound {C a b c e : ℕ} (hC : residualCheck C = true) (hc : c < C)
+    (he7 : e < 7) (hb3 : b < 3) (he : 1 ≤ e) (hce : e + 2 ≤ c) (hb : 1 ≤ b) :
+    2 ^ a ≠ 3 ^ c + 3 ^ e - 2 ^ b := by
+  unfold residualCheck at hC
+  rw [List.all_eq_true] at hC
+  have h1 := hC c (List.mem_range.2 hc)
+  rw [List.all_eq_true] at h1
+  have h2 := h1 e (List.mem_range.2 he7)
+  rw [List.all_eq_true] at h2
+  have h3 := h2 b (List.mem_range.2 hb3)
+  simp only [he, hce, hb, decide_true, Bool.and_self, Bool.not_true, Bool.false_or, bne_iff_ne,
+    ne_eq] at h3
+  intro ha
+  rw [← ha, Nat.log2_two_pow] at h3
+  exact h3 rfl
+
+/-- Pure-kernel certificate: `c < 207` covers every `3 ^ c < 2 ^ 327`. -/
+theorem residualCheck_207 : residualCheck 207 = true := by decide +kernel
+
+set_option exponentiation.threshold 400 in
+private lemma two_pow_326_double_lt : 2 ^ 326 + 2 ^ 326 < 3 ^ 207 := by norm_num
+
+set_option exponentiation.threshold 400 in
+/-- **The residual shape is empty.** `2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e` has no solution with
+    `b < a`, `1 ≤ e` and `e + 2 ≤ c`. -/
+theorem two_two_residual_empty {a b c e : ℕ} (hab : b < a) (he : 1 ≤ e) (hce : e + 2 ≤ c) :
+    2 ^ a + 2 ^ b ≠ 3 ^ c + 3 ^ e := by
+  intro h
+  obtain ⟨hb1, hb2, h3e, ha⟩ := two_two_main_bound_tight hab (by omega) h
+  have he7 : e < 7 := by
+    by_contra hc
+    push Not at hc
+    have : 3 ^ 7 ≤ 3 ^ e := Nat.pow_le_pow_right (by norm_num) hc
+    omega
+  have hc207 : c < 207 := by
+    by_contra hc
+    push Not at hc
+    have h1 : 3 ^ 207 ≤ 3 ^ c := Nat.pow_le_pow_right (by norm_num) hc
+    have h2 : 2 ^ a ≤ 2 ^ 326 := Nat.pow_le_pow_right Nat.zero_lt_two ha
+    have h3 : 2 ^ b ≤ 2 ^ a := Nat.pow_le_pow_right (by norm_num) hab.le
+    have h5 : 3 ^ c < 2 ^ a + 2 ^ b := by
+      rw [h]
+      exact Nat.lt_add_of_pos_right (by positivity)
+    have h6 : (3 : ℕ) ^ 207 < 3 ^ 207 :=
+      calc 3 ^ 207 ≤ 3 ^ c := h1
+        _ < 2 ^ a + 2 ^ b := h5
+        _ ≤ 2 ^ 326 + 2 ^ 326 := Nat.add_le_add h2 (h3.trans h2)
+        _ < 3 ^ 207 := two_pow_326_double_lt
+    exact lt_irrefl _ h6
+  exact residualCheck_sound (a := a) residualCheck_207 hc207 he7 (by omega) he hce hb1
+    (Nat.eq_sub_of_add_eq h)
+
+/-- **Complete list for the main shape.** `2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e` with `b < a`, `e < c`
+    holds only for `8 + 2 = 9 + 1`, `8 + 4 = 9 + 3` and `32 + 4 = 27 + 9`. -/
+theorem two_two_main_classification {a b c e : ℕ} (hab : b < a) (hec : e < c)
+    (h : 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e) :
+    (a = 3 ∧ b = 1 ∧ c = 2 ∧ e = 0) ∨ (a = 3 ∧ b = 2 ∧ c = 2 ∧ e = 1) ∨
+      (a = 5 ∧ b = 2 ∧ c = 3 ∧ e = 2) := by
+  rcases Nat.eq_zero_or_pos e with rfl | he
+  · rw [pow_zero] at h
+    obtain ⟨rfl, rfl, rfl⟩ := two_two_e_zero hab hec h
+    exact Or.inl ⟨rfl, rfl, rfl, rfl⟩
+  · rcases Nat.eq_or_lt_of_le (Nat.succ_le_of_lt hec) with hce | hce
+    · subst hce
+      rcases two_two_adjacent hab h with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+      · exact Or.inr (Or.inl ⟨rfl, rfl, rfl, rfl⟩)
+      · exact Or.inr (Or.inr ⟨rfl, rfl, rfl, rfl⟩)
+    · exact absurd h (two_two_residual_empty hab he hce)
 
 /-! ## 4. Degenerate shapes: complete solution lists -/
 
@@ -409,6 +530,27 @@ theorem senge_straus_two_two_finite :
     {n : ℕ | IsBinarySparseTwo n ∧ IsTernarySparseTwo n}.Finite :=
   (Set.finite_Iic (2 ^ 320765)).subset fun _ hn => senge_straus_two_two_le hn.1 hn.2
 
+/-- The ten positive integers that are sparse in both bases. -/
+def sengeStrausList : List ℕ := [1, 2, 3, 4, 6, 9, 10, 12, 18, 36]
+
+/-- **Complete classification (Phase 69A).** A number sparse in both bases is one of
+    `1, 2, 3, 4, 6, 9, 10, 12, 18, 36`. -/
+theorem senge_straus_two_two_classification {n : ℕ} (h2 : IsBinarySparseTwo n)
+    (h3 : IsTernarySparseTwo n) : n ∈ sengeStrausList := by
+  rcases senge_straus_two_two_structure h2 h3 with
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    ⟨a, b, c, e, hab, he, hce, rfl, h, -, -, -, -⟩
+  all_goals first
+    | decide
+    | exact absurd h (two_two_residual_empty hab he hce)
+
+/-- **Explicit bound, sharp.** Every `n` sparse in both bases satisfies `n ≤ 36`. -/
+theorem senge_straus_two_two_le_tight {n : ℕ} (h2 : IsBinarySparseTwo n)
+    (h3 : IsTernarySparseTwo n) : n ≤ 36 := by
+  have h := senge_straus_two_two_classification h2 h3
+  simp only [sengeStrausList, List.mem_cons, List.not_mem_nil, or_false] at h
+  omega
+
 /-! ## 6. Bridges to the digit functions `CollatzLean.popcount`, `CollatzLean.base3Sum` -/
 
 private lemma popcount_forms : ∀ n : ℕ,
@@ -507,6 +649,49 @@ theorem senge_straus_popcount_base3Sum_finite :
     {n : ℕ | CollatzLean.popcount n ≤ 2 ∧ CollatzLean.base3Sum n ≤ 2}.Finite :=
   (Set.finite_Iic (2 ^ 320765)).subset fun _ hn => senge_straus_popcount_base3Sum_le hn.1 hn.2
 
+/-- The eleven naturals with `popcount ≤ 2` and `base3Sum ≤ 2` (`0` has both digit sums `0`). -/
+def sengeStrausDigitList : List ℕ := [0, 1, 2, 3, 4, 6, 9, 10, 12, 18, 36]
+
+/-- **Complete classification, digit-function form (Phase 69A).** -/
+theorem senge_straus_popcount_base3Sum_classification {n : ℕ} (h2 : CollatzLean.popcount n ≤ 2)
+    (h3 : CollatzLean.base3Sum n ≤ 2) : n ∈ sengeStrausDigitList := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · decide
+  · exact List.mem_cons_of_mem 0
+      (senge_straus_two_two_classification (isBinarySparseTwo_of_popcount_le_two hn.ne' h2)
+        (isTernarySparseTwo_of_base3Sum_le_two hn.ne' h3))
+
+/-- Converse (kernel-decided): every listed value has both digit sums at most two. -/
+theorem sengeStrausDigitList_sound :
+    ∀ n ∈ sengeStrausDigitList, CollatzLean.popcount n ≤ 2 ∧ CollatzLean.base3Sum n ≤ 2 := by
+  decide +kernel
+
+/-- **Senge–Straus `(2, 2)` for bases `(2, 3)`, complete.**
+    `popcount n ≤ 2 ∧ base3Sum n ≤ 2 ↔ n ∈ [0, 1, 2, 3, 4, 6, 9, 10, 12, 18, 36]`. -/
+theorem senge_straus_popcount_base3Sum_iff (n : ℕ) :
+    (CollatzLean.popcount n ≤ 2 ∧ CollatzLean.base3Sum n ≤ 2) ↔ n ∈ sengeStrausDigitList :=
+  ⟨fun h => senge_straus_popcount_base3Sum_classification h.1 h.2,
+    sengeStrausDigitList_sound n⟩
+
+/-- **Exponent-form classification, complete.**
+    `IsBinarySparseTwo n ∧ IsTernarySparseTwo n ↔ n ∈ [1, 2, 3, 4, 6, 9, 10, 12, 18, 36]`. -/
+theorem senge_straus_two_two_iff (n : ℕ) :
+    (IsBinarySparseTwo n ∧ IsTernarySparseTwo n) ↔ n ∈ sengeStrausList := by
+  refine ⟨fun h => senge_straus_two_two_classification h.1 h.2, fun h => ?_⟩
+  have hd := sengeStrausDigitList_sound n (List.mem_cons_of_mem 0 h)
+  have hn : n ≠ 0 := by
+    rintro rfl
+    exact absurd h (by decide)
+  exact ⟨isBinarySparseTwo_of_popcount_le_two hn hd.1,
+    isTernarySparseTwo_of_base3Sum_le_two hn hd.2⟩
+
+/-- **Sharp bound, digit-function form.** `popcount n ≤ 2` and `base3Sum n ≤ 2` force `n ≤ 36`. -/
+theorem senge_straus_popcount_base3Sum_le_tight {n : ℕ} (h2 : CollatzLean.popcount n ≤ 2)
+    (h3 : CollatzLean.base3Sum n ≤ 2) : n ≤ 36 := by
+  have h := senge_straus_popcount_base3Sum_classification h2 h3
+  simp only [sengeStrausDigitList, List.mem_cons, List.not_mem_nil, or_false] at h
+  omega
+
 /-! ## 7. The `(2, 4)` foil -/
 
 /-- **`(2, 4)` foil.** Unboundedly many `n` are a single digit `1` in base `2` and in base `4`
@@ -561,6 +746,44 @@ example : ∃ a b c e : ℕ, b < a ∧ e < c ∧ 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e �
     two_two_main_bound (a := 5) (b := 2) (c := 3) (e := 2) (by norm_num) (by norm_num)
       (by norm_num)⟩
 
+/-- The hypotheses of `two_two_main_bound_tight` and `two_two_main_classification` are
+    satisfiable (`32 + 4 = 27 + 9`), and the conclusions hold there. -/
+example : ∃ a b c e : ℕ, b < a ∧ e < c ∧ 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e ∧
+    (1 ≤ b ∧ b ≤ 2 ∧ 3 ^ e ≤ 3 * (a - b) ∧ a ≤ 326) ∧
+    ((a = 3 ∧ b = 1 ∧ c = 2 ∧ e = 0) ∨ (a = 3 ∧ b = 2 ∧ c = 2 ∧ e = 1) ∨
+      (a = 5 ∧ b = 2 ∧ c = 3 ∧ e = 2)) :=
+  ⟨5, 2, 3, 2, by norm_num, by norm_num, by norm_num,
+    two_two_main_bound_tight (a := 5) (b := 2) (c := 3) (e := 2) (by norm_num) (by norm_num)
+      (by norm_num),
+    two_two_main_classification (a := 5) (b := 2) (c := 3) (e := 2) (by norm_num) (by norm_num)
+      (by norm_num)⟩
+
+/-- The hypotheses of the generic `two_two_main_bound_of_gap` hold at the tight parameters. -/
+example : ∃ a b c e : ℕ, b < a ∧ e < c ∧ 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e ∧
+    a - b ≤ Nat.log 2 (max (3 ^ e) 1) + 14 * Nat.log 2 a + 202 ∧
+    (∀ L : ℕ, 9 ≤ L → 15 * L + 202 + 4 < 2 ^ L) :=
+  ⟨5, 2, 3, 2, by norm_num, by norm_num, by norm_num,
+    sparse_two_term_gap_le_tight 5 2 3 (3 ^ 2) (by norm_num), lin_lt_two_pow_tight⟩
+
+/-- The side conditions of `two_two_residual_empty` and `residualCheck_sound` are satisfiable
+    (the theorem asserts that the equation then fails, here `2 ^ 6 + 2 ^ 2 ≠ 3 ^ 3 + 3 ^ 1`),
+    and the checker is not vacuous: it rejects the box once the guard `e + 2 ≤ c` is dropped,
+    as `3 ^ 3 + 3 ^ 2 - 2 ^ 2 = 2 ^ 5`. -/
+example : (∃ a b c e : ℕ, b < a ∧ 1 ≤ e ∧ e + 2 ≤ c ∧ c < 207 ∧ e < 7 ∧ b < 3 ∧
+    2 ^ a + 2 ^ b ≠ 3 ^ c + 3 ^ e) ∧
+    2 ^ Nat.log2 (3 ^ 3 + 3 ^ 2 - 2 ^ 2) = 3 ^ 3 + 3 ^ 2 - 2 ^ 2 :=
+  ⟨⟨6, 2, 3, 1, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    two_two_residual_empty (by norm_num) (by norm_num) (by norm_num)⟩, by decide +kernel⟩
+
+/-- The classification theorems are attained at every listed value: the hypotheses hold exactly
+    on the lists (`36` is the largest member). -/
+example : (IsBinarySparseTwo 36 ∧ IsTernarySparseTwo 36) ∧
+    (CollatzLean.popcount 36 ≤ 2 ∧ CollatzLean.base3Sum 36 ≤ 2) ∧
+    (∀ n ∈ sengeStrausList, IsBinarySparseTwo n ∧ IsTernarySparseTwo n) :=
+  ⟨(senge_straus_two_two_iff 36).2 (by decide),
+    (senge_straus_popcount_base3Sum_iff 36).2 (by decide),
+    fun n hn => (senge_straus_two_two_iff n).2 hn⟩
+
 /-- No witness above `2 ^ 27` can exist for the main-shape or headline theorems: they prove
     `a ≤ 320764 < 2 ^ 27`.  The large witness is given on the intermediate valuation lemma:
     `k = 3 ^ 18 > 2 ^ 27` is odd and `3 ^ 19 ∣ 2 ^ (3 ^ 18) + 1`, where the size bound
@@ -597,3 +820,15 @@ end CollatzAnalytic.SengeStrausTwoTwo
 #print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_finite
 #print axioms CollatzAnalytic.SengeStrausTwoTwo.foil_24_single_digit_unbounded
 #print axioms CollatzAnalytic.SengeStrausTwoTwo.foil_24_not_bounded
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.two_two_main_bound_of_gap
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.two_two_main_bound_tight
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.residualCheck_207
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.two_two_residual_empty
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.two_two_main_classification
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_two_two_classification
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_two_two_le_tight
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_classification
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.sengeStrausDigitList_sound
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_iff
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_two_two_iff
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_le_tight

@@ -22,6 +22,7 @@ import CollatzAnalytic.CircularKSwapPigeonhole
 import CollatzAnalytic.KrasikovPowerLawReal
 import CollatzAnalytic.UnconditionalTwoSwapCycles
 import CollatzAnalytic.QuasiBalancedRhinGap
+import CollatzAnalytic.LcmBase291Cert
 import CollatzAnalytic.LcmBoundChebyshev
 import CollatzAnalytic.TwoLogMeasureSharp
 import CollatzAnalytic.NoThreeSwapDefect2Cycles
@@ -69,10 +70,17 @@ import CollatzAnalytic.KappaScalingMetaBarrier
 #print axioms CollatzAnalytic.QuasiBalancedRhinGap.k_swap_unconditional_gap
 #print axioms CollatzAnalytic.QuasiBalancedRhinGap.no_periodic_circular_k_swap_cycle_poly_cutoff_unconditional
 #print axioms CollatzAnalytic.lcmUpTo_le_291_div_100_pow
+#print axioms CollatzAnalytic.lcm291Depths_ok
+#print axioms CollatzAnalytic.lcmUpTo_le_291_pow_of_le
+#print axioms CollatzAnalytic.lcmUpTo_le_291_div_100_pow_tight
 #print axioms CollatzAnalytic.kernel_bound_3815
 #print axioms CollatzAnalytic.scaledRhinForm23_kappa14
 #print axioms CollatzAnalytic.scaledRhinForm23_kappa14_main
 #print axioms CollatzAnalytic.linear_form_kappa14_unconditional
+#print axioms CollatzAnalytic.scaledRhinForm23_kappa14_tight_small
+#print axioms CollatzAnalytic.scaledRhinForm23_kappa14_tight
+#print axioms CollatzAnalytic.linear_form_kappa14_tight_small
+#print axioms CollatzAnalytic.linear_form_kappa14_tight
 #print axioms CollatzAnalytic.QuasiBalancedRhinGap.k_swap_unconditional_gap_20k
 #print axioms CollatzAnalytic.QuasiBalancedRhinGap.no_periodic_circular_k_swap_cycle_20k_cutoff_unconditional
 #print axioms CollatzAnalytic.NoThreeSwapDefect2Cycles.three_swap_defect2_mid_gap
@@ -188,10 +196,14 @@ import CollatzAnalytic.KappaScalingMetaBarrier
 #print axioms CollatzAnalytic.EffectivePillai23.pillai_gap_lower
 #print axioms CollatzAnalytic.EffectivePillai23.pillai_effective_bound
 #print axioms CollatzAnalytic.EffectivePillai23.pillai_effective_max_le
+#print axioms CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight
+#print axioms CollatzAnalytic.EffectivePillai23.pillaiSmallCheck_381
+#print axioms CollatzAnalytic.EffectivePillai23.pillai_le_seven_classification
 #print axioms CollatzAnalytic.EffectivePillai23.pillai_one_classification
 #print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_term_pow_bound
 #print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_term_gap_bound
 #print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_term_gap_le
+#print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_term_gap_le_tight
 #print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_two_term_gap_bound
 #print axioms CollatzAnalytic.SparseBase23DigitGap.foil_24_gap_unbounded
 #print axioms CollatzAnalytic.SparseBase23DigitGap.foil_24_no_poly_gap_bound
@@ -230,6 +242,10 @@ import CollatzAnalytic.KappaScalingMetaBarrier
 #print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_two_two_finite
 #print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_le
 #print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_finite
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.residualCheck_207
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.two_two_main_classification
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_iff
+#print axioms CollatzAnalytic.SengeStrausTwoTwo.senge_straus_two_two_iff
 #print axioms CollatzAnalytic.SengeStrausTwoTwo.foil_24_not_bounded
 #print axioms CollatzAnalytic.KappaScalingMetaBarrier.three_pow_le_shortcutWordDrift_rotate_add
 #print axioms CollatzAnalytic.KappaScalingMetaBarrier.three_pow_le_christoffelC_add

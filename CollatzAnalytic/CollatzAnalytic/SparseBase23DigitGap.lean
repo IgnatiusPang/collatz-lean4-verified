@@ -11,6 +11,10 @@ A number with two binary digits that is a power of three up to a small error `d`
 * `sparse_two_term_gap_bound`: `2 ^ (a - b) ≤ max d 1 * (11801 ^ 22890 * a ^ 14 + 1)`.
 * `sparse_two_term_gap_le`: `a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + 320475`.
 * `sparse_two_two_term_gap_bound`: the instance `d = 3 ^ e`.
+* Phase 69A (tight constant `K = 15 * 10 ^ 55 ≤ 2 ^ 187`): `sparse_two_term_pow_bound_tight`,
+  `sparse_two_term_gap_bound_tight`, `sparse_two_two_term_gap_bound_tight` and
+  `sparse_two_term_gap_le_tight : a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + 202`,
+  all instances of the generic `sparse_two_term_gap_le_of_measure`.
 * `foil_24_gap_unbounded`, `foil_24_no_poly_gap_bound`: for the multiplicatively dependent
   pair `(2, 4)` the gap is unbounded at fixed `d = 2 ^ b` and no bound of this polynomial shape
   holds, so the `(2, 3)` statement genuinely uses the two-logarithm measure.
@@ -66,6 +70,14 @@ theorem sparse_two_term_gap_bound_of_measure {K κ : ℕ} (hK : LinearFormMeasur
         exact Nat.le_of_mul_le_mul_left hp (by positivity)
     exact le_trans hM (Nat.le_mul_of_pos_left M (lt_of_lt_of_le Nat.zero_lt_one (le_max_right d 1)))
 
+/-- Generic closed logarithmic form: a `κ = 14` measure with `K ≤ 2 ^ E` gives
+    `a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + (E + 15)`. -/
+theorem sparse_two_term_gap_le_of_measure {K E : ℕ} (hK : LinearFormMeasure23 K 14)
+    (hE : K ≤ 2 ^ E) {a b c d : ℕ} (h : 2 ^ a + 2 ^ b = 3 ^ c + d) :
+    a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + (E + 15) := by
+  have h0 := exponent_le_of_pillai_shape hE (sparse_two_term_gap_bound_of_measure hK h)
+  omega
+
 /-! ## 2. Unconditional `(2, 3)` digit-gap theorems -/
 
 /-- **Sparse two-term power bound.** `2 ^ a + 2 ^ b = 3 ^ c + d` gives
@@ -83,18 +95,38 @@ theorem sparse_two_term_gap_bound (a b c d : ℕ) (h : 2 ^ a + 2 ^ b = 3 ^ c + d
 /-- **Closed logarithmic digit-gap bound.**
     `a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + 320475`. -/
 theorem sparse_two_term_gap_le (a b c d : ℕ) (h : 2 ^ a + 2 ^ b = 3 ^ c + d) :
-    a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + 320475 := by
-  have h0 := exponent_le_of_pillai_shape kappa14_const_le (sparse_two_term_gap_bound a b c d h)
-  have hE : 14 * 22890 + 1 + 14 = 320475 := by norm_num
-  generalize 320475 = B at hE ⊢
-  generalize 14 * 22890 = E at h0 hE
-  omega
+    a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + 320475 :=
+  sparse_two_term_gap_le_of_measure linearFormMeasure23_kappa14 kappa14_const_le h
 
 /-- **Two-plus-two variant.** `2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e` gives
     `2 ^ (a - b) ≤ 3 ^ e * (11801 ^ 22890 * a ^ 14 + 1)`. -/
 theorem sparse_two_two_term_gap_bound (a b c e : ℕ) (h : 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e) :
     2 ^ (a - b) ≤ 3 ^ e * (11801 ^ 22890 * a ^ 14 + 1) := by
   have h1 := sparse_two_term_gap_bound a b c (3 ^ e) h
+  rwa [max_eq_left (Nat.one_le_pow _ _ (by norm_num))] at h1
+
+/-! ### Tight constant `15 * 10 ^ 55` (Phase 69A) -/
+
+/-- **Sparse two-term power bound, tight constant.** -/
+theorem sparse_two_term_pow_bound_tight (a b c d : ℕ) (h : 2 ^ a + 2 ^ b = 3 ^ c + d) :
+    2 ^ a ≤ max d (2 ^ b) * (15 * 10 ^ 55 * a ^ 14 + 1) :=
+  sparse_two_term_pow_bound_of_measure linearFormMeasure23_kappa14_tight h
+
+/-- **Sparse two-term digit-gap bound, tight constant.** -/
+theorem sparse_two_term_gap_bound_tight (a b c d : ℕ) (h : 2 ^ a + 2 ^ b = 3 ^ c + d) :
+    2 ^ (a - b) ≤ max d 1 * (15 * 10 ^ 55 * a ^ 14 + 1) :=
+  sparse_two_term_gap_bound_of_measure linearFormMeasure23_kappa14_tight h
+
+/-- **Closed logarithmic digit-gap bound, tight constant.**
+    `a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + 202`. -/
+theorem sparse_two_term_gap_le_tight (a b c d : ℕ) (h : 2 ^ a + 2 ^ b = 3 ^ c + d) :
+    a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + 202 :=
+  sparse_two_term_gap_le_of_measure linearFormMeasure23_kappa14_tight kappa14_tight_const_le h
+
+/-- **Two-plus-two variant, tight constant.** -/
+theorem sparse_two_two_term_gap_bound_tight (a b c e : ℕ) (h : 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e) :
+    2 ^ (a - b) ≤ 3 ^ e * (15 * 10 ^ 55 * a ^ 14 + 1) := by
+  have h1 := sparse_two_term_gap_bound_tight a b c (3 ^ e) h
   rwa [max_eq_left (Nat.one_le_pow _ _ (by norm_num))] at h1
 
 /-! ## 3. The `(2, 4)` foil: multiplicative independence is needed -/
@@ -225,6 +257,20 @@ example : ∃ a b c d : ℕ, 2 ^ 27 < d ∧ 2 ^ a + 2 ^ b = 3 ^ c + d ∧
   exact ⟨29, 3, 18, 149450431, by norm_num, h, sparse_two_term_pow_bound _ _ _ _ h,
     sparse_two_term_gap_bound _ _ _ _ h, sparse_two_term_gap_le _ _ _ _ h⟩
 
+/-- Non-vacuity of the tight-constant theorems at the same large witness (`d > 2 ^ 27`). -/
+example : ∃ a b c d : ℕ, 2 ^ 27 < d ∧ 2 ^ a + 2 ^ b = 3 ^ c + d ∧
+    2 ^ a ≤ max d (2 ^ b) * (15 * 10 ^ 55 * a ^ 14 + 1) ∧
+    2 ^ (a - b) ≤ max d 1 * (15 * 10 ^ 55 * a ^ 14 + 1) ∧
+    a - b ≤ Nat.log 2 (max d 1) + 14 * Nat.log 2 a + 202 := by
+  have h : 2 ^ 29 + 2 ^ 3 = 3 ^ 18 + 149450431 := by norm_num
+  exact ⟨29, 3, 18, 149450431, by norm_num, h, sparse_two_term_pow_bound_tight _ _ _ _ h,
+    sparse_two_term_gap_bound_tight _ _ _ _ h, sparse_two_term_gap_le_tight _ _ _ _ h⟩
+
+/-- The tight two-plus-two hypothesis is satisfiable (`2 ^ 5 + 2 ^ 2 = 3 ^ 3 + 3 ^ 2`). -/
+example : ∃ a b c e : ℕ, 2 ^ a + 2 ^ b = 3 ^ c + 3 ^ e ∧
+    2 ^ (a - b) ≤ 3 ^ e * (15 * 10 ^ 55 * a ^ 14 + 1) :=
+  ⟨5, 2, 3, 2, by norm_num, sparse_two_two_term_gap_bound_tight 5 2 3 2 (by norm_num)⟩
+
 /-- Same equation with the error below the low digit (`d < 2 ^ b`), values above `2 ^ 27`:
     `2 ^ 29 + 2 ^ 28 = 3 ^ 18 + 417885879` has `2 ^ 27 < d < 2 ^ 28 + 2 ^ 27`. -/
 example : ∃ a b c d : ℕ, 2 ^ 27 < d ∧ 2 ^ a + 2 ^ b = 3 ^ c + d ∧
@@ -252,3 +298,8 @@ end CollatzAnalytic.SparseBase23DigitGap
 #print axioms CollatzAnalytic.SparseBase23DigitGap.foil_24_no_poly_gap_bound
 #print axioms CollatzAnalytic.SparseBase23DigitGap.no_vanishing_subsum_of_pos_coeffs
 #print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_three_term_no_vanishing_subsum
+#print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_term_gap_le_of_measure
+#print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_term_pow_bound_tight
+#print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_term_gap_bound_tight
+#print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_term_gap_le_tight
+#print axioms CollatzAnalytic.SparseBase23DigitGap.sparse_two_two_term_gap_bound_tight

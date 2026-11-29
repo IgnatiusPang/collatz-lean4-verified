@@ -23,6 +23,9 @@ EMAX = 400
 KMAX = 2000
 GAP_CONST = 320475
 A_BOUND = 320764
+GAP_CONST_TIGHT = 202   # Phase 69A: K = 15 * 10^55 <= 2^187, so 187 + 1 + 14
+A_BOUND_TIGHT = 326
+C_BOUND_TIGHT = 207     # 3^c < 2^327 forces c < 207
 
 sys.setrecursionlimit(100000)
 
@@ -126,6 +129,27 @@ def part_e():
     return rows
 
 
+def residual_hits(ceb):
+    c, e, b = ceb
+    m = 3 ** c + 3 ** e - 2 ** b
+    return 1 <= e and e + 2 <= c and 1 <= b and m > 0 and m & (m - 1) == 0
+
+
+def part_f(rows):
+    # Phase 69A: the tight gap constant gives a <= 326, inside the exhaustive range of part (a),
+    # so the ten values are the complete list.  Mirror of the Lean checker `residualCheck 207`.
+    assert EMAX >= A_BOUND_TIGHT and EMAX >= C_BOUND_TIGHT
+    assert 15 * 10 ** 55 <= 2 ** 187
+    assert all(map(lambda t: 15 * t + GAP_CONST_TIGHT + 4 < 2 ** t, range(9, 400)))
+    assert 15 * 8 + GAP_CONST_TIGHT + 4 == A_BOUND_TIGHT
+    assert 2 * 2 ** A_BOUND_TIGHT < 3 ** C_BOUND_TIGHT and 3 * A_BOUND_TIGHT < 3 ** 7
+    hits = tuple(filter(residual_hits, product(range(C_BOUND_TIGHT), range(7), range(3))))
+    assert hits == ()
+    assert tuple(map(lambda r: r[0], rows)) == (1, 2, 3, 4, 6, 9, 10, 12, 18, 36)
+    print("(f) tight bound a <=", A_BOUND_TIGHT, "<= EMAX: part (a) is exhaustive;",
+          "residual shape (e >= 1, c >= e + 2) hits for c <", C_BOUND_TIGHT, ":", hits)
+
+
 def ast_gate():
     tree = ast.parse(pathlib.Path(__file__).read_text())
     bad = tuple(filter(lambda n: isinstance(n, (ast.For, ast.AsyncFor, ast.While, ast.ListComp,
@@ -143,6 +167,7 @@ def main():
     part_c()
     part_d()
     part_e()
+    part_f(rows)
     top = max(map(lambda r: r[0], rows))
     print("OUTCOME:", len(rows), "values of n up to exponent", EMAX, ", largest n =", top,
           "; main-shape solutions:", len(quads), "; prediction",

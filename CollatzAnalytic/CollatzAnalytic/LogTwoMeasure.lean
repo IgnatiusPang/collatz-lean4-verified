@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
 import Mathlib.NumberTheory.Real.Irrational
 import CollatzAnalytic.LogTwoIntegral
 import CollatzAnalytic.IrrationalityCriterion

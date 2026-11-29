@@ -4,6 +4,7 @@ import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 import CollatzAnalytic.LcmBoundSharp
+import CollatzAnalytic.LcmBase291Cert
 
 /-!
 # Phase 52A: Sharp Chebyshev `lcm(1..n)` Cascade (`2.91 ^ n`)
@@ -1025,4 +1026,43 @@ theorem lcmUpTo_le_291_div_100_pow (n : ℕ) :
         _ = (11801 ^ 1525 : ℝ) * (291 / 100 : ℝ) ^ n := by
             congr 2; omega
 
+/-- **Phase 69A Tight LCM Bound (`2.91 ^ n`, no prefactor):**
+For every `n : ℕ`, `lcm(1, …, n) ≤ (291 / 100) ^ n`. The base range `n ≤ 212940` is the kernel
+certificate `lcmUpTo_le_291_pow_of_le`; above it the Gear-2 Chebyshev step applies verbatim. -/
+theorem lcmUpTo_le_291_div_100_pow_tight (n : ℕ) :
+    (lcmUpTo n : ℝ) ≤ (291 / 100 : ℝ) ^ n := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rcases le_or_gt n 212940 with h_base | h_big
+    · rw [div_pow, le_div_iff₀ (by positivity)]
+      exact_mod_cast lcmUpTo_le_291_pow_of_le n h_base
+    · set T := (n + 1259) / 1260
+      have hT_ge : 170 ≤ T := by dsimp [T]; omega
+      have hsub_lt : 15 * T < n := by dsimp [T]; omega
+      have hn_le : n ≤ 1260 * T := by dsimp [T]; omega
+      have hexp_le : 1245 * T - 1259 ≤ n - 15 * T := by dsimp [T]; omega
+      have h_lcm_nat : lcmUpTo n ≤ lcmUpTo (15 * T) * ((1780 * T + 1) ^ 8 * R1260 ^ T) :=
+        le_trans (lcmUpTo_mono hn_le) (lcmUpTo_1260_mul_le T)
+      have h_dom_real : (((1780 * T + 1) ^ 8 * R1260 ^ T : ℕ) : ℝ) ≤
+          (291 / 100 : ℝ) ^ (1245 * T - 1259) := by
+        rw [div_pow, le_div_iff₀ (by positivity)]
+        exact_mod_cast cheb1260_dom_all hT_ge
+      have h_dom_n : (((1780 * T + 1) ^ 8 * R1260 ^ T : ℕ) : ℝ) ≤
+          (291 / 100 : ℝ) ^ (n - 15 * T) :=
+        le_trans h_dom_real (pow_le_pow_right₀ (by norm_num) hexp_le)
+      have h_ih := ih (15 * T) hsub_lt
+      calc (lcmUpTo n : ℝ)
+          ≤ (lcmUpTo (15 * T) : ℝ) * (((1780 * T + 1) ^ 8 * R1260 ^ T : ℕ) : ℝ) := by
+            exact_mod_cast h_lcm_nat
+        _ ≤ (291 / 100 : ℝ) ^ (15 * T) * (291 / 100 : ℝ) ^ (n - 15 * T) :=
+            mul_le_mul h_ih h_dom_n (by positivity) (by positivity)
+        _ = (291 / 100 : ℝ) ^ (15 * T + (n - 15 * T)) := by rw [← pow_add]
+        _ = (291 / 100 : ℝ) ^ n := by congr 1; omega
+
+/-- Non-vacuity above the certified base range. -/
+example : (lcmUpTo 1000000 : ℝ) ≤ (291 / 100 : ℝ) ^ 1000000 :=
+  lcmUpTo_le_291_div_100_pow_tight 1000000
+
 end CollatzAnalytic
+
+#print axioms CollatzAnalytic.lcmUpTo_le_291_div_100_pow_tight

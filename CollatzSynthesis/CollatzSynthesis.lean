@@ -62,6 +62,7 @@ import CollatzSynthesis.CarryWangConeV8
 import CollatzSynthesis.PolyConePositivityBarrier
 import CollatzSynthesis.ErdosFixedDepthTritBarrier
 import CollatzSynthesis.MahlerFiniteHorizonBarrier
+import CollatzSynthesis.MahlerTwoAdicItinerary
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -498,3 +499,9 @@ import CollatzSynthesis.MahlerFiniteHorizonBarrier
 #print axioms CollatzSynthesis.two_pow_horizon_exact
 #print axioms CollatzSynthesis.zHorizon_three_floor_mod_four
 #print axioms CollatzSynthesis.zHorizon_above_two_pow_27
+#print axioms CollatzSynthesis.zHorizon_floor_eq_iter
+#print axioms CollatzSynthesis.zHorizon_no_consecutive_odd
+#print axioms CollatzSynthesis.zHorizon_residue_ncard_le_fib
+#print axioms CollatzSynthesis.no_zHorizon_26_of_one_le_of_lt_64
+#print axioms CollatzSynthesis.no_twoAdic_class_filter_separates
+#print axioms CollatzSynthesis.fiveHalves_classes_card

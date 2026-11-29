@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
 import CollatzAnalytic.TwoLogMeasure
 import CollatzAnalytic.LcmBoundChebyshev
 
@@ -405,4 +409,150 @@ theorem linear_form_kappa14_unconditional (S A : ℕ) (hS : 1 ≤ S) (hAS : A �
     _ ≤ |(S : ℝ) * log 2 - (A : ℝ) * log 3| * ((11801 ^ 22890 : ℝ) * (S : ℝ) ^ 14) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hK hS14) (abs_nonneg _)
 
+/-! ## 4. Phase 69A: prefactor-free `κ = 14` measure
+
+`lcmUpTo_le_291_div_100_pow_tight` removes the `11801 ^ 1525` prefactor from the lcm bound, so the
+approximants satisfy `Approximants C0Sharp (1 / 4) QSharp σSharp` (the decay constant `c0Sharp`
+is below `1 / 4`, and `1 / 4` is the smallest value the criterion's side condition `1 ≤ 4 * c`
+admits). The resulting constant is `2 * C0Sharp * σSharp ^ 28 ≤ 15 * 10 ^ 55 < 11801 ^ 14`. -/
+
+theorem twoq_growth_tight (n : ℕ) : |(twoq n : ℝ)| ≤ C0Sharp * QSharp ^ n := by
+  unfold twoq
+  rw [abs_of_nonneg (by positivity)]
+  have h1 := lcmUpTo_le_291_div_100_pow_tight (6 * (2 * n + 1))
+  have h2 : (twoQ (2 * n + 1) : ℝ) ≤ (237081600 : ℝ) ^ (2 * n + 1) := by
+    exact_mod_cast twoQ_le (2 * n + 1)
+  push_cast
+  calc (lcmUpTo (6 * (2 * n + 1)) : ℝ) * (twoQ (2 * n + 1) : ℝ)
+      ≤ (291 / 100 : ℝ) ^ (6 * (2 * n + 1)) * (237081600 : ℝ) ^ (2 * n + 1) :=
+        mul_le_mul h1 h2 (by positivity) (by positivity)
+    _ = C0Sharp * QSharp ^ n := by
+        unfold QSharp C0Sharp D6Sharp
+        rw [pow_mul, ← mul_pow, ← pow_mul, pow_succ]
+        ring
+
+theorem two_err_bound_tight (ν : ℕ) (x m : ℝ) (hx : |x| ≤ m * (1 / 3815 : ℝ) ^ ν)
+    (hm : m ≤ 11 / 8) :
+    (lcmUpTo (6 * ν) : ℝ) * |x| ≤ 11 / 8 * (D6Sharp / 3815 : ℝ) ^ ν := by
+  have h1 := lcmUpTo_le_291_div_100_pow_tight (6 * ν)
+  have hp : (0 : ℝ) ≤ (1 / 3815 : ℝ) ^ ν := by positivity
+  have h2 : |x| ≤ 11 / 8 * (1 / 3815 : ℝ) ^ ν :=
+    le_trans hx (mul_le_mul_of_nonneg_right hm hp)
+  calc (lcmUpTo (6 * ν) : ℝ) * |x|
+      ≤ (291 / 100 : ℝ) ^ (6 * ν) * (11 / 8 * (1 / 3815 : ℝ) ^ ν) :=
+        mul_le_mul h1 h2 (abs_nonneg _) (by positivity)
+    _ = 11 / 8 * (D6Sharp / 3815 : ℝ) ^ ν := by
+        unfold D6Sharp
+        rw [pow_mul, show (291 / 100 : ℝ) ^ 6 / 3815 = (291 / 100 : ℝ) ^ 6 * (1 / 3815) by ring,
+          mul_pow]
+        ring
+
+theorem two_decay_form_tight (n : ℕ) (y : ℝ)
+    (hy : y ≤ 11 / 8 * (D6Sharp / 3815 : ℝ) ^ (2 * n + 1)) :
+    y ≤ (1 / 4 : ℝ) / σSharp ^ n := by
+  have hsig : σSharp ^ n = ((D6Sharp / 3815 : ℝ) ^ (2 * n))⁻¹ := by
+    unfold σSharp
+    rw [pow_mul, ← inv_pow]
+    congr 1
+    rw [← inv_pow, inv_div]
+  have hc : c0Sharp ≤ 1 / 4 := by unfold c0Sharp D6Sharp; norm_num
+  have hpow : (0 : ℝ) ≤ (D6Sharp / 3815 : ℝ) ^ (2 * n) := by unfold D6Sharp; positivity
+  rw [hsig, div_inv_eq_mul]
+  calc y ≤ 11 / 8 * (D6Sharp / 3815 : ℝ) ^ (2 * n + 1) := hy
+    _ = c0Sharp * (D6Sharp / 3815 : ℝ) ^ (2 * n) := by
+        unfold c0Sharp
+        rw [pow_succ]
+        ring
+    _ ≤ 1 / 4 * (D6Sharp / 3815 : ℝ) ^ (2 * n) := mul_le_mul_of_nonneg_right hc hpow
+
+theorem twop_decay_tight (n : ℕ) :
+    |(twoq n : ℝ) * log 2 - (twop n : ℝ)| ≤ (1 / 4 : ℝ) / σSharp ^ n := by
+  apply two_decay_form_tight
+  rw [twop_spec, abs_neg, abs_mul, abs_of_pos (lcm_cast_pos _)]
+  apply two_err_bound_tight (2 * n + 1) _ (7 / 8) _ (by norm_num)
+  have h1 := twoJ1_abs_le_3815 (2 * n + 1)
+  have h2 := twoJ2_abs_le_3815 (2 * n + 1)
+  have h3 := abs_add_le (twoJ1 (2 * n + 1)) (2 * twoJ2 (2 * n + 1))
+  rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)] at h3
+  linarith
+
+theorem twor_decay_tight (n : ℕ) :
+    |(twoq n : ℝ) * log 3 - (twor n : ℝ)| ≤ (1 / 4 : ℝ) / σSharp ^ n := by
+  apply two_decay_form_tight
+  rw [twor_spec, abs_neg, abs_mul, abs_of_pos (lcm_cast_pos _)]
+  apply two_err_bound_tight (2 * n + 1) _ (11 / 8) _ le_rfl
+  have h1 := twoJ1_abs_le_3815 (2 * n + 1)
+  have h2 := twoJ2_abs_le_3815 (2 * n + 1)
+  have h3 := abs_add_le (2 * twoJ1 (2 * n + 1)) (3 * twoJ2 (2 * n + 1))
+  rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2),
+    abs_of_pos (by norm_num : (0 : ℝ) < 3)] at h3
+  linarith
+
+/-- Prefactor-free simultaneous approximations of `log 2` and `log 3`. -/
+private noncomputable def twoLogApproximantsTight :
+    Approximants C0Sharp (1 / 4) QSharp σSharp where
+  q := twoq
+  p := twop
+  r := twor
+  growth := twoq_growth_tight
+  decay2 := twop_decay_tight
+  decay3 := twor_decay_tight
+  nondeg := two_nondeg
+
+private lemma hK_tight_bound :
+    2 * C0Sharp * (4 * (1 / 4 : ℝ) * σSharp ^ 2) ^ 14 ≤ ((15 * 10 ^ 55 : ℕ) : ℝ) := by
+  unfold C0Sharp σSharp D6Sharp; norm_num
+
+private lemma scaledRhinForm23_mono {K K' κ : ℕ} (hK : K ≤ K') (h : ScaledRhinForm23 K κ) :
+    ScaledRhinForm23 K' κ := fun A S hA hlt =>
+  le_trans (h A S hA hlt) (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hK))
+
+/-- **Phase 69A (`κ = 14`, smallest constant the construction gives):**
+`ScaledRhinForm23 (15 * 10 ^ 55) 14`. -/
+theorem scaledRhinForm23_kappa14_tight_small : ScaledRhinForm23 (15 * 10 ^ 55) 14 :=
+  scaledRhinForm_of_approximants twoLogApproximantsTight sigma_sharp_gt_one q_sharp_ge_one
+    c0_sharp_pos (by norm_num) 14 q_sharp_le_sigma_14 (15 * 10 ^ 55) hK_tight_bound
+
+/-- **Phase 69A:** `ScaledRhinForm23 (11801 ^ 14) 14`. -/
+theorem scaledRhinForm23_kappa14_tight_14 : ScaledRhinForm23 (11801 ^ 14) 14 :=
+  scaledRhinForm23_mono (by norm_num) scaledRhinForm23_kappa14_tight_small
+
+/-- **Phase 69A Main Result (`κ = 14`, constant `11801 ^ 15` instead of `11801 ^ 22890`):**
+For every `A ≥ 11801` and `3 ^ A < 2 ^ S`, `3 ^ A ≤ (2 ^ S - 3 ^ A) * (11801 ^ 15 * S ^ 14)`. -/
+theorem scaledRhinForm23_kappa14_tight : ScaledRhinForm23 (11801 ^ 15) 14 :=
+  scaledRhinForm23_mono (by norm_num) scaledRhinForm23_kappa14_tight_small
+
+/-- **Phase 69A linear form, smallest constant:** for `1 ≤ S` and `A ≤ S`,
+`1 ≤ |S * log 2 - A * log 3| * (15 * 10 ^ 55 * S ^ 14)`. -/
+theorem linear_form_kappa14_tight_small (S A : ℕ) (hS : 1 ≤ S) (hAS : A ≤ S) :
+    (1 : ℝ) ≤ |(S : ℝ) * log 2 - (A : ℝ) * log 3| * ((15 * 10 ^ 55 : ℝ) * (S : ℝ) ^ 14) := by
+  have h := linear_form_poly_bound twoLogApproximantsTight sigma_sharp_gt_one q_sharp_ge_one
+    c0_sharp_pos (by norm_num) 14 q_sharp_le_sigma_14 S A hS hAS
+  have hS14 : (0 : ℝ) ≤ (S : ℝ) ^ 14 := pow_nonneg (Nat.cast_nonneg S) 14
+  have hK : 2 * C0Sharp * (4 * (1 / 4 : ℝ) * σSharp ^ 2) ^ 14 ≤ (15 * 10 ^ 55 : ℝ) :=
+    le_trans hK_tight_bound (le_of_eq (by norm_num))
+  exact le_trans h
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hK hS14) (abs_nonneg _))
+
+/-- **Phase 69A linear form (`K = 11801 ^ 15`):** for `1 ≤ S` and `A ≤ S`,
+`1 ≤ |S * log 2 - A * log 3| * (11801 ^ 15 * S ^ 14)`. -/
+theorem linear_form_kappa14_tight (S A : ℕ) (hS : 1 ≤ S) (hAS : A ≤ S) :
+    (1 : ℝ) ≤ |(S : ℝ) * log 2 - (A : ℝ) * log 3| * ((11801 ^ 15 : ℝ) * (S : ℝ) ^ 14) := by
+  have h := linear_form_kappa14_tight_small S A hS hAS
+  have hS14 : (0 : ℝ) ≤ (S : ℝ) ^ 14 := pow_nonneg (Nat.cast_nonneg S) 14
+  have hK : (15 * 10 ^ 55 : ℝ) ≤ (11801 ^ 15 : ℝ) := by norm_num
+  exact le_trans h
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hK hS14) (abs_nonneg _))
+
+/-- Non-vacuity: `A = 11801`, `S = 18705` meets both hypotheses of `ScaledRhinForm23`
+(`3 ^ 11801 < 2 ^ 18705`), so the tight form has a concrete instance at the threshold. -/
+example : (3 : ℕ) ^ 11801 ≤ (2 ^ 18705 - 3 ^ 11801) * (11801 ^ 15 * 18705 ^ 14) :=
+  scaledRhinForm23_kappa14_tight 11801 18705 le_rfl (by decide +kernel)
+
 end CollatzAnalytic
+
+#print axioms CollatzAnalytic.scaledRhinForm23_kappa14_tight_small
+#print axioms CollatzAnalytic.scaledRhinForm23_kappa14_tight_14
+#print axioms CollatzAnalytic.scaledRhinForm23_kappa14_tight
+#print axioms CollatzAnalytic.linear_form_kappa14_tight_small
+#print axioms CollatzAnalytic.linear_form_kappa14_tight

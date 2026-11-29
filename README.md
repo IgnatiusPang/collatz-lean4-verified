@@ -2,7 +2,7 @@
 
 > **Note:** This is a personal hobby project (also used as a fun way to put unused AI tokens to good use) and does **not** prove the Collatz conjecture. It is a machine-checked Lean 4 (`v4.36.0`) formalization of unconditional partial results (no nontrivial cycles with `1 ≤ m ≤ 34` circuits, no nontrivial Christoffel/balanced cycles for arbitrary `m → ∞`, `2^28` kernel verification, the $\mathbb{F}_2[t]$ analogue) and formal barriers isolating why the full conjecture remains open.
 
-A multi-package Lean 4 (`v4.36.0`) formalization across **237 Mathlib-free modules** in `CollatzLean` (Phases 1–68), plus **48** in `CollatzAnalytic/` and **50** in `CollatzSynthesis/` (**335** library modules total, **338 `.lean` files** including package roots), unified under a $\text{GL}_2$ Borel representation in [notes/COLLATZ_LANGLANDS.md](notes/COLLATZ_LANGLANDS.md), tracked in [notes/COLLATZ_PLAN.md](notes/COLLATZ_PLAN.md), and guarded by [BARRIER_LEDGER.md](BARRIER_LEDGER.md).
+A multi-package Lean 4 (`v4.36.0`) formalization across **237 Mathlib-free modules** in `CollatzLean` (Phases 1–70), plus **49** in `CollatzAnalytic/` and **51** in `CollatzSynthesis/` (**337** library modules total, **340 `.lean` files** including package roots), unified under a $\text{GL}_2$ Borel representation in [notes/COLLATZ_LANGLANDS.md](notes/COLLATZ_LANGLANDS.md), tracked in [notes/COLLATZ_PLAN.md](notes/COLLATZ_PLAN.md), and guarded by [BARRIER_LEDGER.md](BARRIER_LEDGER.md).
 
 ## Reusable Standalone Theorems (Beyond Collatz)
 
@@ -11,10 +11,23 @@ A multi-package Lean 4 (`v4.36.0`) formalization across **237 Mathlib-free modul
 
 | Area | Highlight Result | Key Lean Theorems & Files | Standalone Use Cases |
 | :--- | :--- | :--- | :--- |
-| **$\log_2 3$ Irrationality Measure (`κ = 14`)** | Unconditional `3^A ≤ (2^S - 3^A) · (11801^22890 · S^14)` (`A ≥ 11801, 3^A < 2^S`) + Chebyshev `lcm(1..n) ≤ 11801^1525 · (291/100)^n` | `CollatzAnalytic.scaledRhinForm23_kappa14`, `linear_form_kappa14_unconditional` (`CollatzAnalytic/CollatzAnalytic/TwoLogMeasureSharp.lean`), `lcmUpTo_le_291_div_100_pow` (`CollatzAnalytic/CollatzAnalytic/LcmBoundChebyshev.lean`) | Drop-in unconditional replacement for external Baker/Rhin axioms in `S`-unit, Pillai, and cycle-bound formalizations |
+| **$\log_2 3$ Irrationality Measure (`κ = 14`)** | Unconditional `3^A ≤ (2^S - 3^A) · (15·10^55 · S^14)` (`A ≥ 11801, 3^A < 2^S`; Phase 69A, down from `11801^22890`) + Chebyshev `lcm(1..n) ≤ (291/100)^n` for every `n` (no prefactor) | `CollatzAnalytic.scaledRhinForm23_kappa14_tight_small`, `linear_form_kappa14_tight_small`, `linear_form_kappa14_tight` (`CollatzAnalytic/CollatzAnalytic/TwoLogMeasureSharp.lean`), `lcmUpTo_le_291_div_100_pow_tight` (`CollatzAnalytic/CollatzAnalytic/LcmBoundChebyshev.lean`), `lcmUpTo_le_291_pow_of_le` (`LcmBase291Cert.lean`) | Drop-in unconditional replacement for external Baker/Rhin axioms in `S`-unit, Pillai, and cycle-bound formalizations |
 | **`log 2` Irrationality Measure (`κ = 9`)** | Effective bound `1 ≤ \|M log 2 - N\| · (1000000 · M^9)` for all integers `M ≥ 1, N` (via `∫₁² (u-1)ⁿ(2-u)ⁿ / uⁿ⁺¹ du`) | `CollatzAnalytic.log_two_irrationality_measure`, `irrational_log_two` (`CollatzAnalytic/CollatzAnalytic/LogTwoMeasure.lean`) | Explicit rational-approximation lower bounds for `Real.log 2` missing from standard Mathlib |
 | **`CarryWangSystem` `(p, q)` Carries, NAF & Balanced Ternary** | Unifies `(2 - X)` Wang-tile carry generating polynomials, signed NAF `{-1, 0, +1}` congruences, 2D bivariate `(qY - 1, p - X)` Stokes identity for arbitrary `(p, q)`, and balanced ternary `(3 - X)` lifts | `three_mul_binPoly_sub_eq_wang_eisenstein`, `wangCarryPoly_eq_bkCarryPoly_add_binPoly` (`CollatzSynthesis/CollatzSynthesis/WangEisensteinDeformation.lean`), `binPoly_sub_nafPoly_eq_eisenstein`, `two_mul_nafWeight_le_nafLen_add_one` (`CollatzSynthesis/CollatzSynthesis/NAFEisensteinTransducer.lean`), `CarryWangSystemV3` (`CollatzSynthesis/CollatzSynthesis/CarryWangSystemV3.lean`), `bivariate_carry_stokes_identity`, `erdos_two_pow_base3_stokes_23`, `base3Poly_sub_balTernaryPoly_eq_three_sub_X` (`CollatzSynthesis/CollatzSynthesis/BivariateCarryStokes.lean`) | Erdős's `2^H`-in-base-`3` digit conjecture, multi-base digit-sum problems, and Lean verification of elliptic-curve NAF / Booth & carry-save arithmetic circuits |
-| **No-Go Barrier Atlas & Pure-Kernel LP Reflection** | 34 universally quantified impossibility theorems with exact integer/Farkas counter-witnesses + `0`-`native_decide` ternary `T3` & tropical LP certificates (`X^{0.85}`, `popcount ≤ 10`) | [BARRIER_LEDGER.md](BARRIER_LEDGER.md), `SmoothContinuationBarrier.lean`, `UnitCircleMahlerBarrier.lean`, `CoarseQuasiOrbitBarrier.lean`, `WangTileCylinderDischarging.lean`, `KrasikovLagariasPowerLaw.lean`, `TropicalV3Cert10.lean` | Formal-methods negative-knowledge benchmarks, Farkas barrier certification, and verified piecewise-linear termination certificates |
+| **No-Go Barrier Atlas & Pure-Kernel LP Reflection** | 41 universally quantified impossibility theorems with exact integer/Farkas counter-witnesses + `0`-`native_decide` ternary `T3` & tropical LP certificates (`X^{0.85}`, `popcount ≤ 10`) | [BARRIER_LEDGER.md](BARRIER_LEDGER.md), `SmoothContinuationBarrier.lean`, `UnitCircleMahlerBarrier.lean`, `CoarseQuasiOrbitBarrier.lean`, `WangTileCylinderDischarging.lean`, `KrasikovLagariasPowerLaw.lean`, `TropicalV3Cert10.lean` | Formal-methods negative-knowledge benchmarks, Farkas barrier certification, and verified piecewise-linear termination certificates |
+
+### Quick start for Lean users
+
+From a scratch file inside `CollatzAnalytic/` (check it with `lake env lean Scratch.lean` after `lake build`):
+
+```lean
+import CollatzAnalytic.UnconditionalCycles
+import CollatzAnalytic.EffectivePillai23
+
+#check @CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits
+#check @CollatzAnalytic.EffectivePillai23.pillai_effective_max_le
+#print axioms CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits
+```
 
 ## Repository Layout
 
@@ -32,9 +45,9 @@ A multi-package Lean 4 (`v4.36.0`) formalization across **237 Mathlib-free modul
 | **2. Density & Power Laws** | `TerrasDensity`, `ArbitrarySublinear`, `KrasikovGrid65Base`, `KrasikovLagariasPowerLaw`, `CollatzAnalytic.KrasikovPowerLawReal` | Terras density-1 stopping time, Korec `n^{0.793}` density-1 sublinear contraction, and Krasikov–Lagarias `Grid65` LP power law `reachesOneCount X ≥ C · X^0.85 > X^0.84`. |
 | **3. Function-Field & FRACTRAN Contrasts** | `FunctionField`, `CarrylessCollatz`, `NegativeCycles`, `MultiplierBarrier`, `LoopFreeFractran` | Full unconditional Global Collatz theorem in `𝔽₂[t]` (`poly_collatz_conjecture`), `3n - 1` / `5n + 1` counter-cycles, and surging loop-free FRACTRAN maps. |
 | **4. 2-Adic / 3-Adic & Profinite Borel Structure** | `UniversalMod3PowMixing`, `ProfiniteTowerMod3Pow`, `SixAdicBorelGroup`, `CollatzSynthesis` | Universal Dobrushin `(ℤ/3^kℤ)ˣ` contraction, `B₂(ℤ₆)ˣ` solvable Borel spectral theory, Bernstein–Lagarias conjugacy, and Breuil–Kisin / Witt $\delta_2$ / Fontaine $A_{\text{inf}}$ lifts. |
-| **5. Formal Barriers & Wall-Climbing Lab** | `ConwayFractran`, `UniversalHaarShift`, `LoopFreeFractran`, `PerfectoidFractalDim`, `Stage5BarriersAndControl`, `Stage6ExperimentalValidation`, `Stage7Gen2Validation`, `TwoBodyControlBarrier`, `CyclicShiftHornerResultant`, `CubicShiftHornerResultant`, `LaxHankelCycleOperator`, `InhomogeneousCycleElimination`, `MultiTermSUnitCluster`, `EffectiveMultiTermSUnit`, `NAFEisensteinTransducer`, `SmoothContinuationBarrier`, `Base6ChannelConservation`, `Base6DeBruijnBarrier`, `BreuilKisinGoldenSpectral`, `KoopmanMomentBarrier`, `EisensteinUnitaryScattering`, `UnitCircleMahlerBarrier`, `Base3KummerBorrow`, `Base3DeBruijnBarrier`, `CoarseQuasiOrbitBarrier`, `WangTileCylinderDischarging`, `TropicalTwoBodyControl`, `TropicalV2Control`, `WideTightGapPartition`, `TropicalV3Cert10`, `WindowLocalizedDrop`, `WindowShieldedSieve16`, `TropicalV4Base`, `TropicalV4Cert11`, `ClusterCollisionCalculus`, `WangEisensteinDeformation`, `EisensteinWangPrism`, `EisensteinWangPrismV2`, `MultiScale23Renormalization`, `CarryWangSystemV3`, `BivariateCarryStokes`, `SignedBivariateCarryStokes`, `MixedWordRenormalization`, `RadixCorrelationEnergy`, `CarryWangSystemV6`, `GenAffineStep`, `ExcursionEnvelopeObject`, `CarryWangConeV7`, `ConeKillSwitchAudit`, `ConeKillSwitchAuditV8`, `CarryWangConeV8`, `BarrierRegistry`, [BARRIER_LEDGER.md](BARRIER_LEDGER.md) | Conway undecidability reduction, universal $8 : 1$ Haar skew & multiplicative inhomogeneity (`B-14`), Hausdorff fractal-dimension & density-1 blindness (`B-04`, `B-06`), **`B-01`–`B-34`** machine-checked barriers + CI `BarrierRegistry`, `1 ≤ k ≤ 9` variable-horizon `tropicalV3Pot` closure up to **`popcount = 11`** (`201,334,303` & `218,104,767` hard walls), `91.14%` pure-kernel `W = 16` valuation-shielded sieve (`WindowShieldedSieve16`) & `93.95%` `W = 20` sieve (`AdaptiveCarrySieve20`), post-collision `ClusterTape.stepExact`, signed 2D `(p, q)` Carry–Stokes, slack-free `mixed_word_exact_unweighted_carry_conservation`, effective Perron sandwich + hierarchical `ScalePeel` cascade, the 7-object `CarryWangConeV7` with 4-foil audit (`cone_separates_all_four_foils`), and the `CarryWangConeV8` wrapper with the fifth audit case `3n + 13` (`cone_audit_five_cases`). |
+| **5. Formal Barriers & Wall-Climbing Lab** | `ConwayFractran`, `UniversalHaarShift`, `LoopFreeFractran`, `PerfectoidFractalDim`, `Stage5BarriersAndControl`, `Stage6ExperimentalValidation`, `Stage7Gen2Validation`, `TwoBodyControlBarrier`, `CyclicShiftHornerResultant`, `CubicShiftHornerResultant`, `LaxHankelCycleOperator`, `InhomogeneousCycleElimination`, `MultiTermSUnitCluster`, `EffectiveMultiTermSUnit`, `NAFEisensteinTransducer`, `SmoothContinuationBarrier`, `Base6ChannelConservation`, `Base6DeBruijnBarrier`, `BreuilKisinGoldenSpectral`, `KoopmanMomentBarrier`, `EisensteinUnitaryScattering`, `UnitCircleMahlerBarrier`, `Base3KummerBorrow`, `Base3DeBruijnBarrier`, `CoarseQuasiOrbitBarrier`, `WangTileCylinderDischarging`, `TropicalTwoBodyControl`, `TropicalV2Control`, `WideTightGapPartition`, `TropicalV3Cert10`, `WindowLocalizedDrop`, `WindowShieldedSieve16`, `TropicalV4Base`, `TropicalV4Cert11`, `ClusterCollisionCalculus`, `WangEisensteinDeformation`, `EisensteinWangPrism`, `EisensteinWangPrismV2`, `MultiScale23Renormalization`, `CarryWangSystemV3`, `BivariateCarryStokes`, `SignedBivariateCarryStokes`, `MixedWordRenormalization`, `RadixCorrelationEnergy`, `CarryWangSystemV6`, `GenAffineStep`, `ExcursionEnvelopeObject`, `CarryWangConeV7`, `ConeKillSwitchAudit`, `ConeKillSwitchAuditV8`, `CarryWangConeV8`, `BarrierRegistry`, [BARRIER_LEDGER.md](BARRIER_LEDGER.md) | Conway undecidability reduction, universal $8 : 1$ Haar skew & multiplicative inhomogeneity (`B-14`), Hausdorff fractal-dimension & density-1 blindness (`B-04`, `B-06`), **`B-01`–`B-41`** machine-checked barriers + CI `BarrierRegistry`, `1 ≤ k ≤ 9` variable-horizon `tropicalV3Pot` closure up to **`popcount = 11`** (`201,334,303` & `218,104,767` hard walls), `91.14%` pure-kernel `W = 16` valuation-shielded sieve (`WindowShieldedSieve16`) & `93.95%` `W = 20` sieve (`AdaptiveCarrySieve20`), post-collision `ClusterTape.stepExact`, signed 2D `(p, q)` Carry–Stokes, slack-free `mixed_word_exact_unweighted_carry_conservation`, effective Perron sandwich + hierarchical `ScalePeel` cascade, the 7-object `CarryWangConeV7` with 4-foil audit (`cone_separates_all_four_foils`), and the `CarryWangConeV8` wrapper with the fifth audit case `3n + 13` (`cone_audit_five_cases`). |
 
-## Atlas of Machine-Checked Barriers (`B-01`–`B-40`)
+## Atlas of Machine-Checked Barriers (`B-01`–`B-41`)
 
 All 40 machine-checked no-go theorems and explicit counter-witnesses are indexed in [BARRIER_LEDGER.md](BARRIER_LEDGER.md) (`CollatzSynthesis/`, `CollatzAnalytic/`, & `CollatzLean/`):
 
@@ -51,6 +64,7 @@ All 40 machine-checked no-go theorems and explicit counter-witnesses are indexed
 | **Phase 65 Walls (Galois, Overflow `3^t`, Erdős Stokes, `ScalePeel`)** | `B-30`–`B-33` | `all_roots_galois_divisibility_is_classical`, `overflow_output_surjective`, `erdos_base3_stokes_moment_barrier`, `scalePeel_small_residual_iff_not_dvd` | All-roots Galois resultant shortcuts, size-blind `(mod 2^W, mod 3^k)` overflow pruning, boundary-blind Erdős Stokes moments, and bare `ScalePeel` existence |
 | **Size-Aware Overflow Valuation** | `B-34` | `overflow_bounded_valuation_residue_free` | Envelope-bounded valuation `e` + `mod 3^t` lock pruning on the `mod 2^W` residue graph |
 | **Phase 67–68 `m = ∞` Gap & Walls Probes** | `B-35`–`B-40` | `poly_cone_positivity_blind_to_integrality`, `cyclotomic_phi2_wordC_barrier_family`, `f2_family_partial_modulus_barrier`, `erdos_fixed_depth_trit_barrier`, `no_finite_horizon_refutation`, `kappa_scaling_meta_barrier_any_measure` | Real coefficient-cone positivity of the `(2 - X)` identity, a single cyclotomic factor of `D`, bounded partial moduli `M ∣ D`, fixed-depth `mod 3^k` trit automata for Erdős's `2^H`, bounded-horizon refutation of Mahler `Z`-numbers, and sharpening the linear-form exponent `κ` alone |
+| **Phase 70 Mahler 2-adic Itinerary** | `B-41` | `no_twoAdic_class_filter_separates` | Class counts of `⌊ξ⌋ mod 2^W` at a fixed horizon cannot exclude large `Z`-number candidates (translation by `2^N`); positive side: itinerary law, no consecutive odd integer parts, at most `fib(W+2)` surviving classes |
 
 ## Mathematical Honesty
 
@@ -70,7 +84,7 @@ Every theorem proved in this repository passes Lean 4's kernel with:
 ## Unconditional cycle results (Phases 40, 47–52, `CollatzLean/` & `CollatzAnalytic/`)
 
 `CollatzAnalytic.scaledRhinForm23_kappa14` (`TwoLogMeasureSharp.lean`, Phase 52; upgrading `scaledRhinForm23_unconditional` from `κ = 85` down `6×` to **`κ = 14`**): for `A ≥ 11801` and `3^A < 2^S`,
-`3^A ≤ (2^S - 3^A) * (11801^22890 * S^14)` (matching Rhin 1987's exponent unconditionally). It is proved from the integrals
+`3^A ≤ (2^S - 3^A) * (15·10^55 * S^14)` (Phase 69A constant; the original `11801^22890` form is kept as `scaledRhinForm23_kappa14`; matching Rhin 1987's exponent unconditionally). It is proved from the integrals
 `∫ (t+8)^(2ν)(t+9)^(3ν)(t+12)^(6ν)/t^(6ν+1) dt`, the reflected 86-piece Padé kernel bound `3815`, and Chebyshev two-gear prime-power excision `lcm(1..n) ≤ 11801^1525 * (291/100)^n` (`LcmBoundChebyshev.lean`), with zero unproved hypotheses. Unconditional consequences (zero unproved hypotheses):
 
 - `CollatzAnalytic.no_nontrivial_one_circuit_cycles` (Steiner's theorem),
@@ -266,6 +280,7 @@ The main library `CollatzLean` stays Mathlib-free and keeps the two-logarithm bo
 | `CollatzLean.CycleMinimumSurvivor20`, `CollatzAnalytic.GaloisResultantDivisibility`, `CollatzAnalytic.CycleSUnitNonDegeneracy`, `CollatzSynthesis.OverflowOutputSurjectivityBarrier`, `CollatzSynthesis.ErdosBase3MomentBarrier`, & `CollatzSynthesis.ScalePeelCompletenessBarrier` | Phase 65: cycle-minimum `mod 2^20` survivor theorem (`cycle_min_mod_two_pow_20_unshielded`), mod-`3^t` overflow output lock (`overflow_output_mod_three_pow_lock`), sign-locked non-vanishing subsums for every genuine circuit cycle (`valid_circuit_cycle_sunit_no_vanishing_subsum`, uniform in `m`), a digit `2` in `2^H` base 3 on 14 of 18 classes of `H mod 18` (`two_pow_base3_digit_two_of_mod_eighteen`), and barriers `B-30`–`B-33` |
 | `CollatzLean.GenAffineStep`, `CollatzLean.ExcursionEnvelopeObject`, `CollatzLean.HercherAllPairsCert28`, `CollatzLean.ExcursionCascade28Pairs`, `CollatzSynthesis.ConeKillSwitchAudit`, `CollatzSynthesis.BarrierRegistry`, `CollatzSynthesis.CarryWangConeV7`, & `CollatzSynthesis.OverflowBoundedValuationBarrier` | Phase 66 (`CarryWangCone` v7): general `q n ± 1` step and the map-parameterised Object #1 bundle `OverflowLaws` (inhabited at `3n+1`, uninhabited at `3n−1` and `5n+1`); Object #7 size bundle `ExcursionEnvelopeLaws` with `cycle_start_envelope`; `allPairs39 : AllPairs 39 45` and the two-rise cascade giving **`m ≤ 34`**; four-foil audit `cone_separates_all_four_foils`; one-line-per-row barrier registry; composed `carryWangCone_two_pow_28` with named fields; barrier `B-34` |
 | `CollatzAnalytic.EffectivePillai23`, `SparseBase23DigitGap`, `SengeStrausTwoTwo`, `UniformSpreadCycleExclusion`, `BoundedOnesRunsCycle`, `SturmianDiscrepancyCycles`, `CyclotomicWordCDivisibility`, `ModularWordCValuationBarrier`, `KappaScalingMetaBarrier`, `CollatzSynthesis.PolyConePositivityBarrier`, `ErdosFixedDepthTritBarrier`, `MahlerFiniteHorizonBarrier`, `CollatzLean.OverflowDropShield20`, & `CollatzLean.GenAffineStepOddD` | Phase 67–68 (eight-track `m = ∞` probe + walls research): effective Pillai bound `max x y ≤ 2·log₂ c + 640922` and `c = 1` classification, sparse `2^a + 2^b = 3^c + d` gap bound, finiteness of `popcount ≤ 2 ∧ base3Sum ≤ 2`, all-`m` exclusions for spread `≤ 3` and `onesRuns ≤ 2`, sharpness witnesses just above spread 3, `wordC_append`, one-step overflow-drop shield (31,731 → 27,328 unshielded classes mod `2^20`), odd-`d` regression harness `oddShift_regression`, and barriers `B-35`–`B-40`; no change to the `m ≤ 34` record |
+| `CollatzAnalytic.LcmBase291Cert`, `LcmBoundChebyshev`, `TwoLogMeasureSharp`, `EffectivePillai23`, `SparseBase23DigitGap`, `SengeStrausTwoTwo`, `CollatzSynthesis.CarryWangConeV8`, `ConeKillSwitchAuditV8`, & `MahlerTwoAdicItinerary` | Phase 69–70: kernel certificate for `lcm(1..n) ≤ (291/100)^n` on `n ≤ 212940` and the prefactor-free bound for all `n`; `κ = 14` constant `15·10^55`; effective Pillai `max x y ≤ 2·⌊log₂ c⌋ + 376` and complete solution lists of `\|2^x − 3^y\| = c` for `c ≤ 7`; complete Senge–Straus `(2, 2)` classification (`popcount n ≤ 2 ∧ base3Sum n ≤ 2 ↔ n ∈ {0, 1, 2, 3, 4, 6, 9, 10, 12, 18, 36}`); `CarryWangConeV8` with five-case audit; Mahler itinerary law and barrier `B-41` |
 
 ## Build & Verify
 
@@ -289,6 +304,35 @@ python3 simulations/discovery/six_objects_v4_lab.py
 python3 simulations/discovery/six_objects_v5_lab.py
 python3 simulations/discovery/six_objects_v6_lab.py
 ```
+
+## How to Cite & Attribute
+
+Citation metadata lives in [`CITATION.cff`](CITATION.cff); the attribution notice that redistributors must retain is [`NOTICE`](NOTICE). Placeholders in angle brackets are filled in at release time.
+
+```bibtex
+@software{pang2026collatzlean,
+  author    = {Pang, Ignatius},
+  title     = {collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas},
+  year      = {2026},
+  version   = {1.0.0},
+  doi       = {<reserved-zenodo-doi>},
+  note      = {Lean 4 (v4.36.0) repository; ORCID <orcid-id>; GitHub repo URL listed in references.md}
+}
+```
+
+## Affiliation & Acknowledgements
+
+> **Pending owner sign-off.** The wording below is not final. One of the two options will be chosen after review against Macquarie University IP policy (see Phase 5D of [`notes/PUBLIC_RELEASE_CHECKLIST.md`](notes/PUBLIC_RELEASE_CHECKLIST.md)); the other will be deleted.
+
+**Option A (personal project acknowledging workplace):**
+
+> Authored by Ignatius Pang, **Australian Proteome Analysis Facility (APAF), Macquarie University**, Sydney, Australia.
+> This work is a personal research project undertaken independently outside core facility duties; views and any errors are the author's own and do not necessarily represent Macquarie University or APAF.
+
+**Option B (explicit workplace / facility contribution):**
+
+> Authored by Ignatius Pang at the **Australian Proteome Analysis Facility (APAF), Macquarie University**, Sydney, Australia.
+> We gratefully acknowledge support from APAF and Macquarie University <optional: and computational/AI resources used during development>.
 
 ## License
 

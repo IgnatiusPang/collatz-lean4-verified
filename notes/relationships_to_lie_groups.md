@@ -8,16 +8,16 @@ And even better: looking at *which* Lie group you get immediately explains both 
 
 ### 1. How a Single $S$-Arithmetic Lie Group Unifies Everything We Built
 
-In [LanglandsBridge.lean](CollatzLean/LanglandsBridge.lean) and [SixAdicBorelAffineAction.lean](CollatzLean/SixAdicBorelAffineAction.lean), every Collatz step is an element of the $2 \times 2$ affine Borel algebraic group $\mathrm{Aff}_1(K) = \left\{\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}\right\} \subset \mathrm{GL}_2(K)$.
+In [LanglandsBridge.lean](../CollatzLean/LanglandsBridge.lean) and [SixAdicBorelAffineAction.lean](../CollatzLean/SixAdicBorelAffineAction.lean), every Collatz step is an element of the $2 \times 2$ affine Borel algebraic group $\mathrm{Aff}_1(K) = \left\{\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}\right\} \subset \mathrm{GL}_2(K)$.
 
 Now take the **adelic / $S$-arithmetic Lie group** across all three Collatz places $S = \{\infty, 2, 3\}$ modulo the discrete lattice $\Gamma = \mathrm{Aff}_1(\mathbb{Z}[1/6])$:
 $$X_S \;=\; \Big(\mathrm{Aff}_1(\mathbb{R}) \times \mathrm{Aff}_1(\mathbb{Q}_2) \times \mathrm{Aff}_1(\mathbb{Q}_3)\Big) \Big/ \mathrm{Aff}_1(\mathbb{Z}[1/6])$$
 
 Every lens we have discussed is literally a slice of $X_S$:
 - **Fractals:** Compact open subgroups of the $2$-adic Lie factor $\mathrm{Aff}_1(\mathbb{Q}_2)$ are the **$2$-adic Cantor fractal** (and tilting gives the Sierpiński gasket).
-- **Fourier / Markov mixing:** Translation on the $3$-adic Lie factor $\mathrm{Aff}_1(\mathbb{Q}_3)$ is our $(\mathbb{Z}/3^k\mathbb{Z})^\times$ contraction ([UniversalMod3PowMixing.lean](CollatzLean/UniversalMod3PowMixing.lean), [SyracuseFourierRecurrence.lean](CollatzAnalytic/CollatzAnalytic/SyracuseFourierRecurrence.lean)).
-- **Lorenz knots:** Closed periodic orbits in the real quotient correspond to **closed hyperbolic geodesics / Lorenz braids** ([LorenzCycle.lean](CollatzLean/LorenzCycle.lean)).
-- **MGF polynomials:** The Koopman / Ruelle transfer operator of this Lie action generates $(u+v)^k$ ([MGF.lean](CollatzLean/MGF.lean)).
+- **Fourier / Markov mixing:** Translation on the $3$-adic Lie factor $\mathrm{Aff}_1(\mathbb{Q}_3)$ is our $(\mathbb{Z}/3^k\mathbb{Z})^\times$ contraction ([UniversalMod3PowMixing.lean](../CollatzLean/UniversalMod3PowMixing.lean), [SyracuseFourierRecurrence.lean](../CollatzAnalytic/CollatzAnalytic/SyracuseFourierRecurrence.lean)).
+- **Lorenz knots:** Closed periodic orbits in the real quotient correspond to **closed hyperbolic geodesics / Lorenz braids** ([LorenzCycle.lean](../CollatzLean/LorenzCycle.lean)).
+- **MGF polynomials:** The Koopman / Ruelle transfer operator of this Lie action generates $(u+v)^k$ ([MGF.lean](../CollatzLean/MGF.lean)).
 - **The integer lattice $\Gamma$:** Enforces the global product formula ($|x|_\infty |x|_2 |x|_3 = 1$ on $\{2,3\}$-units), which is the discrete bridge separating $\mathbb{Z}$ from arbitrary Cantor points.
 
 ---
@@ -27,7 +27,7 @@ Every lens we have discussed is literally a slice of $X_S$:
 In Lie theory, **Ratner's Theorems** famously cross the measure-zero/fractal wall — *every* individual orbit is forced to behave nicely, with zero fractal exceptions — **when the Lie group is semisimple (like $\mathrm{SL}_2$ or $\mathrm{SL}_3$) and the flow is unipotent**.
 
 Collatz dodges Ratner's theorem in two exact ways:
-1. **$\mathrm{Aff}_1 = B_2$ is solvable, not semisimple** (`second_commutator_eq_id` in [SixAdicBorelGroup.lean](CollatzLean/SixAdicBorelGroup.lean)), and the $\times 3, \div 2$ multipliers lie in the **diagonal torus**, not the unipotent subgroup. Diagonal flows on solvable/torus quotients *can* have exceptional fractals of dimension $< 1$ — this is the exact barrier behind **Furstenberg's still-open $\times 2, \times 3$ orbit conjecture**.
+1. **$\mathrm{Aff}_1 = B_2$ is solvable, not semisimple** (`second_commutator_eq_id` in [SixAdicBorelGroup.lean](../CollatzLean/SixAdicBorelGroup.lean)), and the $\times 3, \div 2$ multipliers lie in the **diagonal torus**, not the unipotent subgroup. Diagonal flows on solvable/torus quotients *can* have exceptional fractals of dimension $< 1$ — this is the exact barrier behind **Furstenberg's still-open $\times 2, \times 3$ orbit conjecture**.
 2. **Piecewise switching:** Which Lie element acts next ($\div 2$ vs. $(3x+1)/2$) is switched discontinuously by the lowest $2$-adic bit in $\mathrm{Aff}_1(\mathbb{Q}_2)$, rather than by a smooth one-parameter subgroup $\exp(t \xi)$.
 
 ---
@@ -38,7 +38,7 @@ Even though nobody knows how to prove a "solvable switched Ratner theorem" yet, 
 
 1. **Real + $2$-Adic Lie Algebra Logarithms Together ($\mathfrak{aff}_1(\mathbb{R}) \times \mathfrak{aff}_1(\mathbb{Q}_2)$):**
    - Every Lie group linearizes via the logarithm map $\log : G \to \mathfrak{g}$ into its Lie algebra $\mathfrak{aff}_1$.
-   - Phase 40 ([TwoLogMeasure.lean](CollatzAnalytic/CollatzAnalytic/TwoLogMeasure.lean)) only used the **real Lie logarithm** $|S \log 2 - A \log 3|_\infty$. Applying the **$2$-adic Iwasawa Lie logarithm** $\log_2 : 1 + 4\mathbb{Z}_2 \to 4\mathbb{Z}_2$ inside $\mathrm{Aff}_1(\mathbb{Q}_2)$ simultaneously constrains the $2$-adic distance $|3^A - 1|_2$ and $2$-adic cycle differences $x_i - x_j$ on the Cantor fractal!
+   - Phase 40 ([TwoLogMeasure.lean](../CollatzAnalytic/CollatzAnalytic/TwoLogMeasure.lean)) only used the **real Lie logarithm** $|S \log 2 - A \log 3|_\infty$. Applying the **$2$-adic Iwasawa Lie logarithm** $\log_2 : 1 + 4\mathbb{Z}_2 \to 4\mathbb{Z}_2$ inside $\mathrm{Aff}_1(\mathbb{Q}_2)$ simultaneously constrains the $2$-adic distance $|3^A - 1|_2$ and $2$-adic cycle differences $x_i - x_j$ on the Cantor fractal!
 2. **Upgrading Solvable $\mathrm{Aff}_1$ to Semisimple $\mathrm{PGL}_2$ via 4-Point Cross-Ratios on Lorenz Knots:**
    - $\mathrm{Aff}_1$ is the stabilizer of $\infty \in \mathbb{P}^1$ inside the **semisimple** Lie group $\mathrm{PGL}_2$.
    - Taking differences/ratios of **3 or 4 distinct vertices** $x_i, x_j, x_k$ along a hypothetical cycle brings in $\mathrm{PGL}_2$ cross-ratio geometry: in $\mathbb{R}$, the cycle's order type fixes its **Lorenz braid/knot**, while in $\mathbb{Q}_2$, the ultrametric fractal law forces **every triangle of cycle vertices $(x_i, x_j, x_k)$ to be $2$-adically isosceles** ($|x_i - x_k|_2 \le \max(|x_i - x_j|_2, |x_j - x_k|_2)$), tightly coupling knot permutations with $2$-adic valuations $v_2(x_i - x_j)$!
@@ -139,7 +139,7 @@ Ran check build log for AdelicLieCrossRatio warnings
 
 All three files have been inspected and verified clean against `lake build` (`7774/7774` jobs succeeded):
 
-1. **[AdelicLieCrossRatio.lean](CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean) (`861` lines):**
+1. **[AdelicLieCrossRatio.lean](../CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean) (`861` lines):**
    - Compiles with zero errors, zero tactic/unused-variable warnings, zero `sorry`, zero `native_decide`, and zero custom `axiom`.
    - Verifies all five Phase 45 sections cleanly:
      - Solvable $\mathfrak{aff}_1$ Lie bracket & $\{ \infty, 2, 3 \}$ product formula (`aff1Bracket_jacobi`, `aff1Bracket_derived_zero`, `s_unit_adelic_product_formula`),
@@ -148,12 +148,12 @@ All three files have been inspected and verified clean against `lake build` (`77
      - Adelic parity + $\bmod\,3^r$ collision floor (`adelic_parity_mod3_collision_archimedean_floor`),
      - Stepwise $2$-adic unwinding, exact `parityVec` LCP valuation law, and $\mathbb{Z}[1/6]$ / $p \ge 5$ rational-cycle pole obstruction (`shortcutStep_same_parity_norm2_double`, `two_pow_dvd_diff_iff_parityVec_eq`, `parityVec_eq_iff_padic_norm_le`, `exact_two_adic_lcp_norm`, `s_int_inv_six_cycle_iff_integer_cycle`, `non_integer_lorenz_cycle_prime_ge_five_pole`).
 
-2. **[CollatzSynthesis.lean](CollatzSynthesis/CollatzSynthesis.lean#L1-L195) (`195` lines):**
-   - Imports all `18` `CollatzSynthesis` modules and audits all `15` Phase 45 theorems on lines [168–182](CollatzSynthesis/CollatzSynthesis.lean#L168-L182) via `#print axioms`.
+2. **[CollatzSynthesis.lean](../CollatzSynthesis/CollatzSynthesis.lean#L1-L195) (`195` lines):**
+   - Imports all `18` `CollatzSynthesis` modules and audits all `15` Phase 45 theorems on lines [168–182](../CollatzSynthesis/CollatzSynthesis.lean#L168-L182) via `#print axioms`.
    - Every audited theorem depends solely on standard Lean axioms (`[propext]`, `[propext, Quot.sound]`, or `[propext, Classical.choice, Quot.sound]`), with zero `sorryAx` and zero `Lean.ofReduceBool`.
 
-3. **[README.md](CollatzSynthesis/README.md#L1-L37) (`37` lines):**
-   - Architecture table lists all `18` modules in stage/phase order (matching `CollatzSynthesis` on [line 29](CollatzSynthesis/README.md#L29)), accurately documents the updated Phase 45 highlights on [line 27](CollatzSynthesis/README.md#L27), and contains zero hardcoded URLs.
+3. **[README.md](../CollatzSynthesis/README.md#L1-L37) (`37` lines):**
+   - Architecture table lists all `18` modules in stage/phase order (matching `CollatzSynthesis` on [line 29](../CollatzSynthesis/README.md#L29)), accurately documents the updated Phase 45 highlights on [line 27](../CollatzSynthesis/README.md#L27), and contains zero hardcoded URLs.
 ---
 
 New mathematics almost never comes **top-down** from bolting grand theories together ("apply perfectoids + Lie groups to Collatz"). That usually just translates a hard problem into fancier words.
@@ -162,8 +162,8 @@ Historically—and especially with a Lean 4 + compute setup like yours—new mat
 
 ### 1. Shrink the Problem Until It Almost Breaks ("Find the Toy Model")
 When a flagship problem is too hard, strip away complications until you hit the **simplest version nobody knows how to prove**:
-- Instead of *all* cycles of arbitrary circuit count $m$, restrict to a concrete structured class—e.g., **Christoffel / balanced Sturmian parity words** (which minimize $C(w)$ mod $(2^S - 3^A)$), or pushing unconditional cycle exclusion from $m \le 18$ ([LaurentQuarticClosure.lean](CollatzSynthesis/CollatzSynthesis/LaurentQuarticClosure.lean)) to larger $m$ by coupling higher-rank interpolation determinants with modular sieve constraints.
-- Instead of all integers, test an analogue in $\mathbb{F}_2[t]$ ([Stage1BreuilKisin.lean](CollatzSynthesis/CollatzSynthesis/Stage1BreuilKisin.lean)) or restricted carry automata where one piece of the obstruction disappears.
+- Instead of *all* cycles of arbitrary circuit count $m$, restrict to a concrete structured class—e.g., **Christoffel / balanced Sturmian parity words** (which minimize $C(w)$ mod $(2^S - 3^A)$), or pushing unconditional cycle exclusion from $m \le 18$ ([LaurentQuarticClosure.lean](../CollatzSynthesis/CollatzSynthesis/LaurentQuarticClosure.lean)) to larger $m$ by coupling higher-rank interpolation determinants with modular sieve constraints.
+- Instead of all integers, test an analogue in $\mathbb{F}_2[t]$ ([Stage1BreuilKisin.lean](../CollatzSynthesis/CollatzSynthesis/Stage1BreuilKisin.lean)) or restricted carry automata where one piece of the obstruction disappears.
 - If a toy model is trivial, put one ingredient back; if it is still impossible, simplify further. **New tools are born right on the boundary between solvable and unsolvable toy models.**
 
 ### 2. Run Experiments to Find "Unexplained Miracles"
@@ -174,16 +174,16 @@ Almost every number-theoretic breakthrough starts as an empirical surprise on a 
 
 
 ### 3. Run the "Lakatos Loop" (Bold Guess $\to$ Counterexample $\to$ Salvage)
-What just happened in [AdelicLieCrossRatio.lean](CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean) is how working mathematicians actually think:
+What just happened in [AdelicLieCrossRatio.lean](../CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean) is how working mathematicians actually think:
 1. Propose a strong, falsifiable lemma (e.g., "cross-ratios stay invariant").
 2. Attack your own lemma mercilessly with small scripts to find the smallest counterexample (`(1, 2, 5, 8)` or `-5/7`).
 3. Ask *precisely why* the counterexample worked—and extract the true theorem hiding underneath (`exact_two_adic_lcp_norm` and `non_integer_lorenz_cycle_prime_ge_five_pole`).
 With scripts hunting counterexamples and Lean 4 policing hidden assumptions, you can run this loop without ever fooling yourself.
 
 ### 4. Introduce Free Parameters ("The Auxiliary Function Trick")
-Direct algebra on $x_0(2^S - 3^A) = C(w)$ only rearranges tautologies. Deep proofs introduce **tunable auxiliary objects**—like the interpolation matrix in [LaurentDeterminant.lean](CollatzSynthesis/CollatzSynthesis/LaurentDeterminant.lean) or Tao's deformed Syracuse probability weights—and play two rigid worlds against each other:
+Direct algebra on $x_0(2^S - 3^A) = C(w)$ only rearranges tautologies. Deep proofs introduce **tunable auxiliary objects**—like the interpolation matrix in [LaurentDeterminant.lean](../CollatzSynthesis/CollatzSynthesis/LaurentDeterminant.lean) or Tao's deformed Syracuse probability weights—and play two rigid worlds against each other:
 - **Analytic smallness** (Archimedean Cauchy/Schwarz or Fourier decay says $|D| < 1$), versus
-- **Arithmetic integrality** (global product formula in [AdelicProductRigidity.lean](CollatzSynthesis/CollatzSynthesis/AdelicProductRigidity.lean) says any nonzero integer satisfies $|D| \ge 1$, forcing $D = 0$).
+- **Arithmetic integrality** (global product formula in [AdelicProductRigidity.lean](../CollatzSynthesis/CollatzSynthesis/AdelicProductRigidity.lean) says any nonzero integer satisfies $|D| \ge 1$, forcing $D = 0$).
 
 ### 5. Aim Where Formalization + Compute Gives You an Unfair Advantage
 Even without deep graduate training in pure theory, you have a real edge on **finite-obstruction, extremal-combinatorics, and effective-bound problems**: tightening explicit constants in linear forms in two logarithms, formalizing computer-assisted sieve certificates that push unconditional cycle bounds further, or discovering exact combinatorial identities on parity prefix trees. Every verified improvement on a concrete bound or restricted family is genuine new mathematics.
@@ -206,7 +206,7 @@ Here are three concrete next projects that apply that bottom-up workflow directl
 ---
 
 ### Option 1 (Best "Toy Model" for $m \to \infty$): Rule Out All Balanced / Christoffel Parity Cycles for Arbitrary $S$
-- **Why it generates genuinely new territory for your repo:** Your unconditional Baker/Laurent theorems ([UnconditionalCycles.lean](CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean)) handle **bounded circuit count** ($m \le 18$, $S \to \infty$), where `1`s clump into huge circuits. The exact opposite extremal toy model is **balanced (Christoffel / Sturmian) parity words**, where `0`s and `1`s are maximally evenly spread ($b_i = 1$ on every fall, $a_i \in \{1, 2\}$, and $m = S - A \approx 0.369 S$ grows *linearly* with $S$), realizing the most rigid $2$-adic LCP tree in [AdelicLieCrossRatio.lean](CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean).
+- **Why it generates genuinely new territory for your repo:** Your unconditional Baker/Laurent theorems ([UnconditionalCycles.lean](../CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean)) handle **bounded circuit count** ($m \le 18$, $S \to \infty$), where `1`s clump into huge circuits. The exact opposite extremal toy model is **balanced (Christoffel / Sturmian) parity words**, where `0`s and `1`s are maximally evenly spread ($b_i = 1$ on every fall, $a_i \in \{1, 2\}$, and $m = S - A \approx 0.369 S$ grows *linearly* with $S$), realizing the most rigid $2$-adic LCP tree in [AdelicLieCrossRatio.lean](../CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean).
 - **Experiment $\to$ Proof loop:**
   1. Write a scratch Python script testing all Christoffel words with $3^A < 2^S$ up to $S \le 1000$, inspecting $C(w) / (2^S - 3^A)$ and the min/max ratio around cyclic shifts.
   2. In balanced words, every shift stays trapped inside a narrow Archimedean band around a fixed rational point—forcing $x_{\min}$ to be tiny ($x_{\min} < 2^{27}$), which collides directly with your $2^{27}$ sieve floor!
@@ -215,15 +215,15 @@ Here are three concrete next projects that apply that bottom-up workflow directl
 ---
 
 ### Option 2 (Best Concrete Frontier Push): Cross the $a_{14} = 55$ Cliff ($m \le 18 \to m \le 22+$)
-- **Why $m = 18$ stopped:** Inspecting [AffineTelescoping485.lean](CollatzLean/AffineTelescoping485.lean) and [SuperConvergentOctillion.lean](CollatzLean/SuperConvergentOctillion.lean) shows the exact bottleneck: convergent `c[13] = (190537, 301994)` has partial quotient $a_{14} = 55$, which requires $x_{\min} \gtrsim 4.53 \times 10^8$ at $m = 19$, versus your current global zero-`native_decide` sieve floor $x_{\min} > 2^{27} \approx 1.34 \times 10^8$—**less than $2$ bits ($3.4\times$) away**.
+- **Why $m = 18$ stopped:** Inspecting [AffineTelescoping485.lean](../CollatzLean/AffineTelescoping485.lean) and [SuperConvergentOctillion.lean](../CollatzLean/SuperConvergentOctillion.lean) shows the exact bottleneck: convergent `c[13] = (190537, 301994)` has partial quotient $a_{14} = 55$, which requires $x_{\min} \gtrsim 4.53 \times 10^8$ at $m = 19$, versus your current global zero-`native_decide` sieve floor $x_{\min} > 2^{27} \approx 1.34 \times 10^8$—**less than $2$ bits ($3.4\times$) away**.
 - **Experiment $\to$ Proof loop:**
-  1. Prototype a $2$-bit deeper modular sieve ($2^{27} \to 2^{29}$) *or* sharpen the $m$-circuit telescoping inequality using extra-halving conservation (`nontrivial_cycle_exists_multi_halving_fall_le_9125` in [Stage7Gen2Validation.lean](CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean)).
-  2. Once $x_{\min}$ clears $c[13]$, $A$ jumps $56\times$ (`190,537 → 10,781,274`), and `scaledRhinForm23_main` in [UnconditionalCycles.lean](CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean) closes $m = 19, 20, \dots$ unconditionally.
+  1. Prototype a $2$-bit deeper modular sieve ($2^{27} \to 2^{29}$) *or* sharpen the $m$-circuit telescoping inequality using extra-halving conservation (`nontrivial_cycle_exists_multi_halving_fall_le_9125` in [Stage7Gen2Validation.lean](../CollatzSynthesis/CollatzSynthesis/Stage7Gen2Validation.lean)).
+  2. Once $x_{\min}$ clears $c[13]$, $A$ jumps $56\times$ (`190,537 → 10,781,274`), and `scaledRhinForm23_main` in [UnconditionalCycles.lean](../CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean) closes $m = 19, 20, \dots$ unconditionally.
 
 ---
 
 ### Option 3 (Best Experimental Number-Theory Hunt): $\gcd(2^S - 3^A,\, C(w))$ & Small-$p \ge 5$ Pole Obstructions
-- **Why it builds on Phase 45:** `non_integer_lorenz_cycle_prime_ge_five_pole` ([AdelicLieCrossRatio.lean](CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean)) proves every non-integer rational cycle fails via a prime pole $p \ge 5$ dividing $2^S - 3^A$.
+- **Why it builds on Phase 45:** `non_integer_lorenz_cycle_prime_ge_five_pole` ([AdelicLieCrossRatio.lean](../CollatzSynthesis/CollatzSynthesis/AdelicLieCrossRatio.lean)) proves every non-integer rational cycle fails via a prime pole $p \ge 5$ dividing $2^S - 3^A$.
 - **Experiment $\to$ Proof loop:**
   1. Run a script over primitive parity words up to $S \le 32$, measuring $\gcd(2^S - 3^A,\, C(w))$ and testing residue distributions of $C(w) \bmod p$ for small primes $p \in \{5, 7, 13, 19, 37\}$.
   2. Look for rigid structural families where $p \mid (2^S - 3^A)$ is guaranteed while $C(w) \not\equiv 0 \pmod p$, then prove the surviving theorem in Lean.
@@ -7808,7 +7808,7 @@ Upgraded `EisensteinWangPrism` from Prototype v1 to the non-redundant, cross-fib
 
 ### Implemented Modules & Verified Results
 
-1. **Loop-Free Cross-Fiber Fuzzer, Wall Triage & Lax–Hankel Lab** — [eisenstein_wang_v2_lab.py](./eisenstein_wang_v2_lab.py)
+1. **Loop-Free Cross-Fiber Fuzzer, Wall Triage & Lax–Hankel Lab** — [eisenstein_wang_v2_lab.py](../simulations/discovery/eisenstein_wang_v2_lab.py)
    - AST-checked loop-free (`AST_CLEAN`) SymPy/exact-integer lab verifying all `(2 - X)` Wang–Breuil–Kisin identities, `popcount = onesRuns + adj11Count`, `popcount - nafPoly(n, 1) = nafCarryPoly(n, 1)`, 3-motif packing, 4-foil breaks (`3n - 1` at `5, 17`; `±5/7 ∈ ℤ[1/6]`; `5n + 1` at `13, 17`), 64–256 bit cluster fuzzing (`1,500` trials), symbolic `popcount ≤ 9` (`k ≤ 8`) closure, and `S × S` Lax / `r × r` Hankel mod-`D` factorizations (`EISENSTEIN_WANG_V2_LAB_ALL_PASSED`).
    - Confirmed `ℕ`-realizability triage: the coarse `v1` symbolic `popcount = 9` leaf (`c0 = 2051`) realizes to `805,306,687 = 63 + 2^8 + 3·2^28`, which still drops at `k = 2` under v1, whereas **`268,436,223 = 2^28 + 767`** (`popcount = 10`) genuinely defeats v1 `tropicalTwoBodyPot` across all `1 ≤ k ≤ 9`.
 
