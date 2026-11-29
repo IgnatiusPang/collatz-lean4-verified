@@ -147,11 +147,8 @@ Sources are listed in `references.md`. From secondary sources only (the 1987 pap
    project, not started). First milestone: an effective irrationality measure for `log 2`.
 6. **Optional**: merge the three lag-credit automaton modules into one table-parametric theorem.
 
-## Machine state
+## Build notes
 
-- Disk: about 21 GB free. Use narrow Mathlib imports; a bare `import Mathlib` build was killed.
-- `~/.claude/settings.json` now turns off 13 unused claude.ai-synced skills via
-  `skillOverrides`; whether the prefixed key names take effect is unconfirmed until a new
-  session starts.
+- Use narrow Mathlib imports; a bare `import Mathlib` build can exceed available RAM and be killed.
 
 <!-- APAF Bioinformatics | R_is_for_Robot | Approved -->

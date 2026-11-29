@@ -65,9 +65,9 @@
   ```bash
   git grep -nE '/[U]sers/|[C]:\\\\Users\\\\|/home/[a-zA-Z0-9_-]+/' -- ':!*.lake*' ':!__pycache__'
   ```
-- [ ] Confirm zero raw external URLs outside [`../references.md`](../references.md), `lake-manifest.json`, and [`../LICENSE`](../LICENSE):
+- [ ] Confirm zero raw external URLs outside [`../references.md`](../references.md), `lake-manifest.json`, [`../LICENSE`](../LICENSE), [`../CITATION.cff`](../CITATION.cff), and [`../NOTICE`](../NOTICE):
   ```bash
-  git grep -nE '[h]ttps?://' -- ':!references.md' ':!*lake-manifest.json' ':!LICENSE'
+  git grep -nE '[h]ttps?://' -- ':!references.md' ':!*lake-manifest.json' ':!LICENSE' ':!CITATION.cff' ':!NOTICE'
   ```
 - [ ] Verify every local Markdown relative link across [`../README.md`](../README.md), [`../BARRIER_LEDGER.md`](../BARRIER_LEDGER.md), and [`notes/`](README.md) resolves to an existing file on disk:
   ```bash

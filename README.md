@@ -322,17 +322,8 @@ Citation metadata lives in [`CITATION.cff`](CITATION.cff); the attribution notic
 
 ## Affiliation & Acknowledgements
 
-> **Pending owner sign-off.** The wording below is not final. One of the two options will be chosen after review against Macquarie University IP policy (see Phase 5D of [`notes/PUBLIC_RELEASE_CHECKLIST.md`](notes/PUBLIC_RELEASE_CHECKLIST.md)); the other will be deleted.
-
-**Option A (personal project acknowledging workplace):**
-
-> Authored by Ignatius Pang, **Australian Proteome Analysis Facility (APAF), Macquarie University**, Sydney, Australia.
-> This work is a personal research project undertaken independently outside core facility duties; views and any errors are the author's own and do not necessarily represent Macquarie University or APAF.
-
-**Option B (explicit workplace / facility contribution):**
-
-> Authored by Ignatius Pang at the **Australian Proteome Analysis Facility (APAF), Macquarie University**, Sydney, Australia.
-> We gratefully acknowledge support from APAF and Macquarie University <optional: and computational/AI resources used during development>.
+Authored by Ignatius Pang at the **Australian Proteome Analysis Facility (APAF), Macquarie University**, Sydney, Australia.
+We gratefully acknowledge support from APAF and Macquarie University (alongside computational and AI resources used during development). Copyright remains with the author as recorded in [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE); final institutional wording is pending confirmation against Macquarie University IP policy before public release (see Phase 5D of [`notes/PUBLIC_RELEASE_CHECKLIST.md`](notes/PUBLIC_RELEASE_CHECKLIST.md)).
 
 ## License
 

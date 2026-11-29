@@ -16,6 +16,7 @@ This directory holds Markdown research notes, scoping reports, and barrier evalu
 | [`phase67_execution_plan_20261129_144358.md`](phase67_execution_plan_20261129_144358.md) | Phase 67 execution plan (`c42c195` baseline): Tracks 1–4 lab-first verification, Track 1 re-scoping (`x_max < 3·x_min`), and Lean 4 wiring steps |
 | [`carry_wang_system_v5_plan.md`](carry_wang_system_v5_plan.md) | Phase 63 (`CarryWangSystem` v5) 6-engine bottleneck triage, Four-Foil audit, and `/plan` blueprint |
 | [`carry_wang_system_v6_plan.md`](carry_wang_system_v6_plan.md) | Phase 64–65 (`CarryWangSystem` v6) cross-fiber bridges, Track A cycle record, and Track B three-wall plan |
+| [`phase65_combined_plan.md`](phase65_combined_plan.md) | Phase 65 combined Track A (`m ≤ 29`) and Track B three-wall research plan |
 | [`wall1_erdos_base23_stokes_20261129_110913.md`](wall1_erdos_base23_stokes_20261129_110913.md) | Wall 1 guide: Erdős's $2^H$ in base 3 via Bridge 1 `(2, 3)` Stokes & south-boundary evaluations |
 | [`wall2_galois_resultant_sunit_20261129_110913.md`](wall2_galois_resultant_sunit_20261129_110913.md) | Wall 2 guide: All-roots Galois resultant + `{0, 1}` positivity vs. Baker/Rhin linear forms |
 | [`wall3_bidirectional_23_automaton_20261129_110913.md`](wall3_bidirectional_23_automaton_20261129_110913.md) | Wall 3 guide: Bidirectional `(2, 3)` overflow automaton + backward $3^t$-adic ancestor filter |

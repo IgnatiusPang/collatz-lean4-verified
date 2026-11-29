@@ -83,7 +83,7 @@ A2's kernel builds run in the background while the labs proceed. After each item
 
 ## Verification
 
-- Every generator self-checks against known data before emitting; every new script passes the loop-free AST gate (labs need `~/anaconda3/bin/python` for `sympy`).
+- Every generator self-checks against known data before emitting; every new script passes the loop-free AST gate (labs require a Python environment with `sympy` installed).
 - `lake build` in root, `CollatzAnalytic/`, `CollatzSynthesis/` (never `lake clean`); `lake env lean <Root>.lean | grep -E "sorryAx|ofReduceBool"` empty for all three.
 - `#print axioms` on `sieveFloor_two_pow_28`, `no_nontrivial_cycles_le_twenty_nine_circuits` and each new barrier shows only `[propext, Classical.choice, Quot.sound]`.
 - Ledger row in the same turn as any barrier; `README.md`, `notes/COLLATZ_PLAN.md`, `notes/Objects_List.md`, `simulations/README.md` updated.

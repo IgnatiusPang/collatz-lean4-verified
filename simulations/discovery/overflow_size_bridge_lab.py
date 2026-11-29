@@ -17,7 +17,7 @@ integer n = r (mod 2^W), u >= 1, has overflow valuation e in E(r, R) and output 
 Questions: (1) how small is E and the set of output classes mod 3^t; (2) do closed walks survive
 (prediction: yes, CRT freedom); (3) foils 3n-1, 5n+1, ghost, density; (4) does iteration compound.
 
-Run from the repository root:  ~/anaconda3/bin/python simulations/discovery/overflow_size_bridge_lab.py
+Run from the repository root:  python3 simulations/discovery/overflow_size_bridge_lab.py
 """
 
 import ast
