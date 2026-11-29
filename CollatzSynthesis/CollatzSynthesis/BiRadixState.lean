@@ -6,6 +6,7 @@ import CollatzLean.ClusterCollisionCalculus
 import CollatzLean.FunctionField
 import CollatzLean.CycleCarryLaw
 import CollatzSynthesis.Stage1BreuilKisin
+import CollatzAnalytic.EffectivePillai23
 
 /-!
 # `BiRadixState`: the data layer of `BiRadixCarrySystem` (formerly `CarryWangStateV4`), and the Phase 62 record
@@ -61,6 +62,7 @@ structure BiRadixState where
   balTernaryCarryGenPoly : Polynomial ℤ
   ternaryCount2 : ℕ
   ternaryDoubleCarries : ℕ
+  tritHeight : ℕ
 
 /-- Canonical lift `ℕ → BiRadixState`. -/
 def BiRadixState.ofNat (n : ℕ) : BiRadixState where
@@ -69,6 +71,7 @@ def BiRadixState.ofNat (n : ℕ) : BiRadixState where
   balTernaryCarryGenPoly := balTernaryCarryPoly n
   ternaryCount2 := base3Count2 n
   ternaryDoubleCarries := base3DoubleCarries n
+  tritHeight := base3Len n
 
 /-- Forgetful projection to the binary component (`BinaryCarryState`). -/
 def BiRadixState.toBinary (s : BiRadixState) : BinaryCarryState := s.core
@@ -455,7 +458,19 @@ def affine (s : BiRadixState) : BiRadixState := ofNat (3 * s.value + 1)
 /-- The Syracuse orbit of `n` as a sequence of states. -/
 def orbit (n k : ℕ) : BiRadixState := ofNat (iterSyracuse k n)
 
+/-- Binary bit-length (`bitHeight`). -/
+def bitHeight (s : BiRadixState) : ℕ := s.core.bitHeight
+
+/-- Binary runs of ones (`onesRuns`). -/
+def onesRunsCount (s : BiRadixState) : ℕ := s.core.oneRunCount
+
 @[simp] theorem value_ofNat (n : ℕ) : (ofNat n).value = n := rfl
+
+@[simp] theorem bitHeight_ofNat (n : ℕ) : (ofNat n).bitHeight = bitLen n := rfl
+
+@[simp] theorem tritHeight_ofNat (n : ℕ) : (ofNat n).tritHeight = base3Len n := rfl
+
+@[simp] theorem onesRunsCount_ofNat (n : ℕ) : (ofNat n).onesRunsCount = onesRuns n := rfl
 
 theorem ofNat_injective : Function.Injective ofNat := fun a b h => by
   simpa using congrArg value h
@@ -474,7 +489,46 @@ theorem orbit_succ (n k : ℕ) : orbit n (k + 1) = (orbit n k).syr := by
   rw [value_ofNat, iterSyracuse_add]
   rfl
 
-/-- **Class invariant.** The fibres agree with the value they encode. -/
+/-- Upper ternary height bracket: `n < 3 ^ base3Len n` for all `n : ℕ`. -/
+theorem lt_three_pow_base3Len (n : ℕ) : n < 3 ^ base3Len n := by
+  refine Nat.strongRecOn (motive := fun z => z < 3 ^ base3Len z) n ?_
+  intro z ih
+  rcases Nat.eq_zero_or_pos z with rfl | hz
+  · unfold base3Len; simp
+  · have hstep : base3Len z = base3Len (z / 3) + 1 := by
+      unfold base3Len
+      rw [base3Digits_step hz, List.length_cons]
+    have ih' := ih (z / 3) (by omega)
+    rw [hstep, pow_succ]
+    omega
+
+/-- Lower ternary height bracket: `3 ^ (base3Len n - 1) ≤ n` for all `1 ≤ n`. -/
+theorem three_pow_base3Len_sub_one_le {n : ℕ} (hn : 1 ≤ n) : 3 ^ (base3Len n - 1) ≤ n := by
+  refine Nat.strongRecOn (motive := fun z => 1 ≤ z → 3 ^ (base3Len z - 1) ≤ z) n ?_ hn
+  intro z ih hz
+  rcases Nat.lt_or_ge z 3 with hz3 | hz3
+  · have hdiv0 : z / 3 = 0 := Nat.div_eq_of_lt hz3
+    have hstep : base3Len z = 1 := by
+      unfold base3Len
+      rw [base3Digits_step hz, hdiv0, base3Digits_zero]
+      rfl
+    rw [hstep]
+    norm_num
+    exact hz
+  · have hpos3 : 1 ≤ z / 3 := by omega
+    have ih' := ih (z / 3) (by omega) hpos3
+    have hlen_pos : 1 ≤ base3Len (z / 3) := by
+      unfold base3Len
+      rw [base3Digits_step hpos3, List.length_cons]
+      omega
+    have hstep : base3Len z = base3Len (z / 3) + 1 := by
+      unfold base3Len
+      rw [base3Digits_step hz, List.length_cons]
+    rw [hstep, show base3Len (z / 3) + 1 - 1 = (base3Len (z / 3) - 1) + 1 by omega, pow_succ]
+    omega
+
+/-- **Class invariant.** The fibres agree with the value they encode and obey the `{2, 3, ∞}`
+archimedean top-digit brackets. -/
 structure Coherent (s : BiRadixState) : Prop where
   binary : s.binaryFibre = binPoly s.value
   binary_carry : s.binaryCarry = bkCarryPoly s.value
@@ -482,16 +536,73 @@ structure Coherent (s : BiRadixState) : Prop where
   ternary : base3Poly s.value - s.ternaryFibre = (3 - Polynomial.X) * s.ternaryCarry
   untilt2_eq : s.untilt2 = s.value
   untilt3_eq : s.untilt3 = s.value
+  bitHeight_eq : s.bitHeight = bitLen s.value
+  tritHeight_eq : s.tritHeight = base3Len s.value
+  runs_eq : s.onesRunsCount = onesRuns s.value
+  archimedean2 : 1 ≤ s.value → 2 ^ (s.bitHeight - 1) ≤ s.value ∧ s.value < 2 ^ s.bitHeight
+  archimedean3 : 1 ≤ s.value → 3 ^ (s.tritHeight - 1) ≤ s.value ∧ s.value < 3 ^ s.tritHeight
 
 /-- Every constructed state is coherent. -/
 theorem ofNat_coherent (n : ℕ) : (ofNat n).Coherent := by
   have hent := toEisensteinWangPrismV2_cross_fiber_entanglement n
   have hbin : (ofNat n).binaryFibre = binPoly n := hent.1
   refine ⟨hbin, hent.2.1, hent.2.2.1, base3Poly_sub_balTernaryPoly_eq_three_sub_X n, ?_,
-    eval_three_balTernaryPoly n⟩
-  unfold untilt2
-  rw [hbin]
-  exact eval_two_binPoly n
+    eval_three_balTernaryPoly n, rfl, rfl, rfl, ?_, ?_⟩
+  · unfold untilt2
+    rw [hbin]
+    exact eval_two_binPoly n
+  · intro hn
+    exact ⟨two_pow_bitLen_sub_one_le n hn, lt_two_pow_bitLen n⟩
+  · intro hn
+    exact ⟨three_pow_base3Len_sub_one_le hn, lt_three_pow_base3Len n⟩
+
+/-- **`{2, 3, ∞}` Top–Bottom Clamping on any Coherent State:**
+bracketing `s.value` between powers of `2` and `3` couples `bitHeight` and `tritHeight` with
+the unconditional `κ = 14` (`15 · 10^55`) two-logarithm gap bound. -/
+theorem Coherent.archimedean_23_clamp {s : BiRadixState} (hs : s.Coherent) (hpos : 1 ≤ s.value) :
+    1 ≤ s.bitHeight ∧ 1 ≤ s.tritHeight ∧
+    2 ^ (s.bitHeight - 1) < 3 ^ s.tritHeight ∧ 3 ^ (s.tritHeight - 1) < 2 ^ s.bitHeight ∧
+    2 ^ s.bitHeight ≤
+      Int.natAbs ((2 : ℤ) ^ s.bitHeight - (3 : ℤ) ^ s.tritHeight) *
+        (15 * 10 ^ 55 * s.bitHeight ^ 14 + 1) := by
+  have ⟨h2lo, h2hi⟩ := hs.archimedean2 hpos
+  have ⟨h3lo, h3hi⟩ := hs.archimedean3 hpos
+  have hb_pos : 1 ≤ s.bitHeight := by
+    rw [hs.bitHeight_eq]
+    have hne : s.value ≠ 0 := by omega
+    rw [bitLen]
+    simp only [hne, ↓reduceDIte]
+    omega
+  have ht_pos : 1 ≤ s.tritHeight := by
+    rw [hs.tritHeight_eq]
+    unfold base3Len
+    rw [base3Digits_step hpos, List.length_cons]
+    omega
+  have h23_a : 2 ^ (s.bitHeight - 1) < 3 ^ s.tritHeight := by omega
+  have h23_b : 3 ^ (s.tritHeight - 1) < 2 ^ s.bitHeight := by omega
+  set c := Int.natAbs ((2 : ℤ) ^ s.bitHeight - (3 : ℤ) ^ s.tritHeight)
+  have hc_pos : 1 ≤ c := by
+    dsimp [c]
+    by_contra h0
+    have h0' : Int.natAbs ((2 : ℤ) ^ s.bitHeight - (3 : ℤ) ^ s.tritHeight) = 0 := by omega
+    have heq : (2 : ℤ) ^ s.bitHeight = (3 : ℤ) ^ s.tritHeight := by
+      have := Int.natAbs_eq_zero.mp h0'
+      linarith
+    have heqN : 2 ^ s.bitHeight = 3 ^ s.tritHeight := by exact_mod_cast heq
+    have h2ev : 2 ^ s.bitHeight % 2 = 0 := by
+      rw [show s.bitHeight = (s.bitHeight - 1) + 1 by omega, pow_succ]
+      omega
+    have h3od : 3 ^ s.tritHeight % 2 = 1 := by
+      induction s.tritHeight with
+      | zero => decide
+      | succ k ih => rw [pow_succ]; omega
+    omega
+  have h_abs : |(2 : ℤ) ^ s.bitHeight - (3 : ℤ) ^ s.tritHeight| = (c : ℤ) := by
+    dsimp [c]
+    exact Int.abs_eq_natAbs _
+  have h_pillai := (CollatzAnalytic.EffectivePillai23.pillai_effective_bound_tight c hc_pos
+    s.bitHeight s.tritHeight h_abs).1
+  exact ⟨hb_pos, ht_pos, h23_a, h23_b, h_pillai⟩
 
 /-- **Gluing.** The binary and ternary untilts of a coherent state are the same integer. -/
 theorem Coherent.untilt_glue {s : BiRadixState} (h : s.Coherent) : s.untilt2 = s.untilt3 := by

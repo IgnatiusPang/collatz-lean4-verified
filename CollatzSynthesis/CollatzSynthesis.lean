@@ -57,6 +57,7 @@ import CollatzSynthesis.OverflowBoundedValuationBarrier
 import CollatzSynthesis.BarrierRegistry
 import CollatzSynthesis.ConeKillSwitchAudit
 import CollatzSynthesis.BiRadixCarrySystem
+import CollatzSynthesis.BiRadixCycleEngine
 import CollatzSynthesis.BiRadixTiltCarrier
 import CollatzSynthesis.ConeKillSwitchAuditV8
 import CollatzSynthesis.PolyConePositivityBarrier
@@ -474,7 +475,12 @@ import CollatzSynthesis.MahlerThreeHalvesCount
 #print axioms CollatzSynthesis.biRadixCarrySystem_two_pow_28
 #print axioms CollatzSynthesis.cone_audit_five_cases
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
+#print axioms CollatzSynthesis.BiRadixState.Coherent.archimedean_23_clamp
+#print axioms CollatzSynthesis.BiRadixCycleOrbit.ofShortcutCycle
+#print axioms CollatzSynthesis.BiRadixCycleOrbit.circShift2_sq_dvd_and_pos
+#print axioms CollatzSynthesis.BiRadixCycleOrbit.circShift3_dichotomy
 #print axioms CollatzSynthesis.BiRadixCarrySystem.nontrivial_cycle_profile
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_long_runs
 #print axioms CollatzSynthesis.parametricFieldAudit
 #print axioms CollatzSynthesis.tilt_fibre_sign_blind_barrier
 #print axioms CollatzSynthesis.overflow_bounded_valuation_residue_free

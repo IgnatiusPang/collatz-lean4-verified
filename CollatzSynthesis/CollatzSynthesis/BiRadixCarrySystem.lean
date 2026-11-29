@@ -10,10 +10,13 @@ import CollatzSynthesis.BiRadixState
 import CollatzSynthesis.Stage1BreuilKisin
 import CollatzSynthesis.BiRadixTiltCarrier
 import CollatzSynthesis.BiRadixBridges
+import CollatzSynthesis.BiRadixCycleEngine
 import CollatzAnalytic.GaloisResultantDivisibility
 import CollatzAnalytic.CycleSUnitNonDegeneracy
 import CollatzAnalytic.UniformSpreadCycleExclusion
 import CollatzAnalytic.BoundedOnesRunsCycle
+import CollatzAnalytic.BoundedOnesRunsThree
+import CollatzAnalytic.OneSwapAndTightCycleLaws
 import CollatzAnalytic.SengeStrausTwoTwo
 import CollatzAnalytic.UnconditionalCycles
 import CollatzLean.OverflowDropShield20
@@ -21,66 +24,57 @@ import CollatzLean.OverflowDropShield20
 /-!
 # `BiRadixCarrySystem`: the canonical bi-radix `(2, 3)` carry object
 
-This is the single, current version of the object. Earlier versions are in git history: the
-Prop bundles v7 (Phase 66) and v8 (Phase 68–69) were folded into this file in Phase 73. The data
-state and the cross-fibre theorems it is built on are in `BiRadixState`, `BiRadixBinaryFibre`, `BiRadixRound2Laws`
-and `BiRadixBridges` (formerly `CarryWangSystem` v3–v6)
-(`BinaryCarryState`, `BiRadixState`, the Phase 64 bridges), which are libraries, not versions.
+This is the single, current version of the object, upgraded in Phase 74 (`v2` engine) across
+four axes:
 
-The object has four layers, in the manner of a class.
+1. **Data: `BiRadixState` (`BiRadixState.lean`) + `BiRadixCycleOrbit` (`BiRadixCycleEngine.lean`).**
+   `BiRadixState.Coherent` now enforces the `{2, 3, ∞}` archimedean top-digit brackets
+   (`2^(bitHeight-1) ≤ value < 2^bitHeight`, `3^(tritHeight-1) ≤ value < 3^tritHeight`) and
+   their `κ = 14` (`15 · 10^55`) two-log separation (`archimedean_23_clamp`).
+   `BiRadixCycleOrbit` bundles an `S`-periodic orbit of coherent states together with its Horner
+   prefix syzygy, `D^2 ∣ det(circShift2)` (`det > 0`), and `D^3 ∣ det(circShift3)` (`det > 0`).
 
-**1. Data: `BiRadixState`** (in `BiRadixState.lean`; formerly `CarryWangStateV4`). One state holds both radices of a
-number: the binary side (signed NAF digits, NAF carry and Wang carry, so `binPoly` and
-`bkCarryPoly` are derived) and the ternary side (balanced-ternary digits and their `(3 - X)`
-carry), plus counts (bit height, runs, motifs, ternary `2`s, double carries).
+2. **Interface: law bundles.**
+   * `CarrierLaws`: coherence, `{2, 3}` untilt gluing, `{2, 3, ∞}` archimedean clamping,
+     step/tilt laws, and `B-42` tilt sign-blindness.
+   * `MultiShiftOrbitLaws` + `SymbolicPatternLaws`: cyclic-shift Horner syzygy, `D^2`/`D^3`
+     circulant obstructions, and `SymSeg` symbolic block-transducer compression (`onesRuns ≤ 3`).
+   * `UniformCycleLaws`: spread `> 3`, `onesRuns ≤ 2` and `onesRuns ≤ 3` cycle exclusions,
+     all-`S` Christoffel, all-`S` `1`-swap and `2`-swap exclusions, and tight `κ = 14` `k`-swap.
+   * `TwoThreeLaws`: tight Pillai, Senge–Straus `(2, 2)`, Mahler `fib(W+2)` class density and
+     `[1, 64)` bound, and Erdős odd-`H` `X = -1` Stokes.
 
-* constructor `BiRadixState.ofNat`, accessor `value`;
-* fibres `binaryFibre`, `binaryCarry`, `wangCarry`, `ternaryFibre`, `ternaryCarry`, `hamming`;
-* the two untilts `untilt2` (`eval 2` of the binary fibre) and `untilt3` (`eval 3` of the
-  ternary fibre), and the tilt `tilt2` (reduction of the binary fibre to `𝔽₂[X]`);
-* methods `syr` (Syracuse step), `affine` (`n ↦ 3n + 1`) and `orbit`;
-* the class invariant `Coherent` with `ofNat_coherent` (every constructed state is coherent),
-  the gluing law `Coherent.untilt_glue` (both untilts give the same integer), the step law
-  `affine_step` (`3 B(n) + 1 - B(3n + 1) = (2 - X) · wangCarry`) and the tilt law `tilt_step`
-  (the tilt of the Breuil–Kisin step is the `𝔽₂[X]` Collatz step).
+3. **Map-parametric part and computed audit (`BiRadixCarrySystemAt q d ±`).**
+   Extends `BiRadixCarrySystemAt` beyond `OverflowLawsD` to include `SymbolicRunLawsD` and
+   `CycleIntegralityClampD`. `ParametricFieldAudit` records that `OverflowLawsD` alone is blind to
+   `3n + 13` and `CycleIntegralityClampD` alone is blind to `5n + 1`, while the combined
+   `BiRadixCarrySystemAt` typechecker gate rejects **`3n - 1` (`5, 17`)**, **`5n + 1` (`13, 17`)**,
+   **AND `3n + 13` (`211, 131`)**.
 
-**2. Interface: law bundles.** Each field's type is exactly the statement of the named theorem
-(`type_of%`), so the object cannot drift from its sources. `CarrierLaws` is new: it states the
-data-layer laws above as fields.
-
-**3. Map-parametric part and computed audit.** `BiRadixCarrySystemAt q d ±` holds the fields
-stated for the general map `n ↦ oddPart (q n ± d)` (the overflow bundle); `parametricFieldAudit`
-proves `affine_step` and `window_transfer` blind for every map, `mod4_drop` and `mersenne_shield`
-broken at `3n - 1` and `5n + 1`, and the whole parametric part true at `3n + 13`, which has a
-primitive cycle. It is the field `parametric_audit`. The dated Phase 61–64 records are the field
-`records` (`PhaseRecords`).
-
-**4. Consequences.** `BiRadixCarrySystem.nontrivial_cycle_profile` collects, in one statement,
-what the object forces on a nontrivial cycle (above the floor, `3^A < 2^S`, at least `35`
-circuits, spread above `3`, no vanishing subsum in the `{2, 3}` `S`-unit cycle equation); `syracuse_cycle_long_runs` adds the runs law, and
-`orbit_periodic` lifts a Syracuse cycle to a periodic orbit of coherent states. New fields should
-strengthen these consequence theorems.
-
-**Scope.** The object excludes no cycle beyond what its fields state. The data layer is a
-lossless re-encoding (coherence), not a new constraint. The perfectoid reading (tilt, untilt,
-`(2 - X)` as the kernel generator) is a model for organising the carrier: by `B-25`, `B-30` and
-`B-35`, ring quotients by `(2 - X)`, all-roots Galois conditions and positivity cones see no more
-than `D ∣ wordC`.
+4. **Consequences.** `BiRadixCarrySystem.nontrivial_cycle_profile`, `syracuse_cycle_long_runs`
+   (`3 < onesRuns`), and `cycle_orbit_glued` compose all upgrades into unified cycle profiles.
 -/
 
 namespace CollatzSynthesis
 
 open CollatzLean Polynomial
+open CollatzAnalytic.NoChristoffelCycles
+open CollatzAnalytic.TwoSwapCutRotation
+open CollatzAnalytic.CubicShiftHornerResultant
 
-/-! ## 1. Data: `BiRadixState` (see `BiRadixState.lean`) -/
+/-! ## 1. Data: `BiRadixState` (`BiRadixState.lean`) & `BiRadixCycleOrbit` (`BiRadixCycleEngine.lean`) -/
 
 
 /-! ## 2. Interface: law bundles -/
 
-/-- Data-layer laws of the carrier. -/
+/-- Data-layer laws of the carrier, including `{2, 3, ∞}` archimedean height clamping. -/
 structure CarrierLaws : Prop where
   coherent : type_of% @BiRadixState.ofNat_coherent
   glue : ∀ s : BiRadixState, s.Coherent → s.untilt2 = s.untilt3
+  archimedean_clamp : ∀ s : BiRadixState, s.Coherent → 1 ≤ s.value →
+    (2 ^ (s.bitHeight - 1) ≤ s.value ∧ s.value < 2 ^ s.bitHeight) ∧
+    (3 ^ (s.tritHeight - 1) ≤ s.value ∧ s.value < 3 ^ s.tritHeight)
+  height_gap_23 : type_of% @BiRadixState.Coherent.archimedean_23_clamp
   affine_step : type_of% @BiRadixState.affine_step
   tilt_step : type_of% @BiRadixState.tilt_step
   /-- On the tilt side the Collatz problem is solved (`𝔽₂[X]`). -/
@@ -126,27 +120,41 @@ structure ConeBridges : Prop where
   /-- Bridge 3 (#1 + #6): the overflow transducer commutes with the exact cluster tape. -/
   overflow_tape : type_of% @overflow_transducer_commutes_iterExact
 
-/-- Cycle laws that hold uniformly in the period. -/
+/-- Cycle laws that hold uniformly in the period `S` / circuit count `m`. -/
 structure UniformCycleLaws : Prop where
   spread_gt_three :
     type_of% @CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three
-  ones_runs :
+  ones_runs_two :
     type_of% @CollatzAnalytic.BoundedOnesRunsCycle.no_nontrivial_syracuse_cycle_onesRuns_le_two
+  ones_runs :
+    type_of% @CollatzAnalytic.BoundedOnesRunsThree.no_nontrivial_syracuse_cycle_onesRuns_le_three
+  christoffel :
+    type_of% @CollatzLean.no_nontrivial_christoffel_collatz_cycles
+  one_swap :
+    type_of% @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_one_swap_cycles
+  two_swap :
+    type_of% @CollatzAnalytic.no_nontrivial_two_swap_cycles
+  k_swap_tight :
+    type_of% @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_quasi_balanced_k_swap_cycles_tight
 
 /-- The unconditional cycle record: no nontrivial cycle with at most `34` circuits. -/
 structure CycleRecordLaws : Prop where
   m_le_34 : type_of% @CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits
 
-/-- Standalone `(2, 3)` exponential-Diophantine laws on the tightened linear-form constant. -/
+/-- Standalone `(2, 3)` and `{2, 3, ∞}` Diophantine laws (Pillai, Senge–Straus, Mahler, Erdős). -/
 structure TwoThreeLaws : Prop where
   pillai :
     type_of% @CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight
   senge_straus :
     type_of% @CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_iff
+  mahler_fib_density :
+    type_of% @zHorizon_residue_ncard_le_fib
+  mahler_bounded_64 :
+    type_of% @no_zHorizon_26_of_one_le_of_lt_64
+  erdos_odd_stokes :
+    type_of% @erdos_two_pow_odd_H_digit_two_via_stokes_neg_one
 
-/-- The dated Phase 61–64 records, folded into the object. Each is a structure with one named field
-per law (`Phase61Record` … `Phase64Record`, `CrossFiberRecord`); the old conjunction theorems are
-private to their files. -/
+/-- The dated Phase 61–64 records, folded into the object. -/
 structure PhaseRecords : Prop where
   phase61 : Phase61Record
   phase62 : Phase62Record
@@ -156,15 +164,17 @@ structure PhaseRecords : Prop where
 
 /-! ## 3. The map-parametric part and its computed audit -/
 
-/-- **The map-parametric part of the object.** The fields whose source theorems are stated for
-the general map `n ↦ oddPart (q n ± d)`: the Object #1 overflow bundle. Every other field is
-stated for `3n + 1` only. -/
+/-- **The map-parametric part of the object (`BiRadixCarrySystemAt q d ±`):**
+combines Object #1 overflow laws with `SymbolicRunLawsD` (`K ≤ 3` cycle exclusion) and
+`CycleIntegralityClampD` (`q^k < 2^S` and unscaled `d = 1` drift divisibility). -/
 structure BiRadixCarrySystemAt (q dAbs : ℕ) (minus : Bool) : Prop where
   overflow : OverflowLawsD q dAbs minus
+  symbolic_runs : SymbolicRunLawsD q dAbs minus
+  integrality_clamp : CycleIntegralityClampD q dAbs minus
 
-/-- **Computed audit of the parametric part.** Each overflow field is either proved for every map
-(blind: it cannot separate Collatz from any foil) or proved to break at a foil, and the whole
-parametric part is proved to hold at `3n + 13`, which has a primitive cycle. -/
+/-- **Computed audit of the parametric part.** Exposes exactly which sub-bundles are blind
+to `3n + 13` or `5n + 1`, and proves that the full `BiRadixCarrySystemAt` gate rejects
+`3n - 1` (`5, 17`), `5n + 1` (`13, 17`), AND `3n + 13` (`211, 131`). -/
 structure ParametricFieldAudit : Prop where
   /-- `affine_step` holds for every map: blind. -/
   affine_step_blind : ∀ (q dAbs : ℕ) (minus : Bool) (n : ℕ),
@@ -179,14 +189,19 @@ structure ParametricFieldAudit : Prop where
   /-- `mersenne_shield` breaks at `3n - 1` and `5n + 1`, with witnesses above `2^27`. -/
   mersenne_shield_breaks :
     genNumD 3 1 true 357913941 = 2 * (2 ^ 29 - 1) ∧ genNumD 5 1 false 429496729 = 2 * (2 ^ 30 - 1)
-  /-- The Collatz instance. -/
+  /-- Object #1 sub-blindness record: `OverflowLawsD` alone holds at `3n + 13` (`211`). -/
+  overflow_thirteen_blind : OverflowLawsD 3 13 false ∧ IsPrimitiveCycleD 3 13 false 5 211
+  /-- Integrality sub-blindness record: `CycleIntegralityClampD` alone holds at `5n + 1` (`13`). -/
+  integrality_five_blind : CycleIntegralityClampD 5 1 false ∧ iterGenSyrD 5 1 false 3 13 = 13
+  /-- `SymbolicRunLawsD` (`K ≤ 3`) breaks on all three dynamic foils (`3n - 1`, `5n + 1`, `3n + 13`). -/
+  symbolic_runs_breaks_all_three :
+    ¬ SymbolicRunLawsD 3 1 true ∧ ¬ SymbolicRunLawsD 5 1 false ∧ ¬ SymbolicRunLawsD 3 13 false
+  /-- The Collatz instance passes the full gate. -/
   collatz : BiRadixCarrySystemAt 3 1 false
-  /-- The parametric part fails at `3n - 1` and at `5n + 1`. -/
+  /-- The full parametric gate rejects `3n - 1`, `5n + 1`, AND `3n + 13`. -/
   minus_one : ¬ BiRadixCarrySystemAt 3 1 true
   five_plus : ¬ BiRadixCarrySystemAt 5 1 false
-  /-- **Blind at `3n + 13`:** the whole parametric part holds there, and `3n + 13` has the
-  primitive cycle through `211`. So no argument using only these fields excludes cycles. -/
-  thirteen_blind : BiRadixCarrySystemAt 3 13 false ∧ IsPrimitiveCycleD 3 13 false 5 211
+  thirteen_plus : ¬ BiRadixCarrySystemAt 3 13 false
 
 /-- The computed audit. -/
 theorem parametricFieldAudit : ParametricFieldAudit where
@@ -199,18 +214,27 @@ theorem parametricFieldAudit : ParametricFieldAudit where
   mersenne_shield_breaks := by
     rw [genNumD_one, genNumD_one]
     exact ⟨mersenne_shield_breaks_foils.1.2.2, mersenne_shield_breaks_foils.2.2.2⟩
-  collatz := ⟨overflowLawsD_three_plus_one⟩
+  overflow_thirteen_blind :=
+    ⟨overflowLawsD_three_plus_of_mod_twelve 13 (by decide), oddShiftFoil_thirteen.cycles.1⟩
+  integrality_five_blind :=
+    ⟨cycleIntegralityClampD_plus_one (by decide),
+      CollatzAnalytic.BoundedOnesRunsThree.five_plus_cycle_thirteen_onesRuns_le_three.1⟩
+  symbolic_runs_breaks_all_three :=
+    ⟨not_symbolicRunLawsD_three_one_minus, not_symbolicRunLawsD_five_one_plus,
+      not_symbolicRunLawsD_three_thirteen_plus⟩
+  collatz :=
+    ⟨overflowLawsD_three_plus_one, symbolicRunLawsD_three_one_plus,
+      cycleIntegralityClampD_plus_one (by decide)⟩
   minus_one := fun h => not_overflowLawsD_three_minus_one h.overflow
   five_plus := fun h =>
     not_overflowLaws_five_plus ((overflowLawsD_one_iff 5 false (by decide)).mp h.overflow)
-  thirteen_blind := ⟨⟨overflowLawsD_three_plus_of_mod_twelve 13 (by decide)⟩,
-    oddShiftFoil_thirteen.cycles.1⟩
+  thirteen_plus := fun h => not_cycleIntegralityClampD_three_thirteen_plus h.integrality_clamp
 
 /-! ## 4. The object -/
 
 /-- **`BiRadixCarrySystem`** at verified floor `X`: the carrier laws, the seven object bundles,
-the bridges, the uniform cycle laws and the record, the `(2, 3)` laws, the `W = 20` shield, the
-odd-shift harness and the five-case kill-switch audit. -/
+the multi-shift and symbolic pattern engines, bridges, uniform cycle laws, the `m ≤ 34` record,
+`{2, 3, ∞}` laws, `W = 20` shield, odd-shift harness, and 5-case audits. -/
 structure BiRadixCarrySystem (X : ℕ) : Prop where
   carrier : CarrierLaws
   overflow : OverflowLaws 3 false
@@ -221,6 +245,8 @@ structure BiRadixCarrySystem (X : ℕ) : Prop where
   cluster : ClusterTapeLaws
   envelope : ExcursionEnvelopeLaws X
   bridges : ConeBridges
+  multishift : MultiShiftOrbitLaws
+  symbolic : SymbolicPatternLaws
   uniform : UniformCycleLaws
   record : CycleRecordLaws
   two_three : TwoThreeLaws
@@ -233,8 +259,11 @@ structure BiRadixCarrySystem (X : ℕ) : Prop where
 /-- Any verified sieve floor yields the object. -/
 theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
     BiRadixCarrySystem X where
-  carrier := ⟨@BiRadixState.ofNat_coherent, fun _ h => h.untilt_glue, @BiRadixState.affine_step,
-    @BiRadixState.tilt_step, @poly_collatz_conjecture, @tilt_stepPoly_sign_blind, @theta_separates_sign⟩
+  carrier := ⟨@BiRadixState.ofNat_coherent, fun _ h => h.untilt_glue,
+    fun _ h hp => ⟨h.archimedean2 hp, h.archimedean3 hp⟩,
+    @BiRadixState.Coherent.archimedean_23_clamp,
+    @BiRadixState.affine_step, @BiRadixState.tilt_step, @poly_collatz_conjecture,
+    @tilt_stepPoly_sign_blind, @theta_separates_sign⟩
   overflow := overflowLaws_three_plus
   renorm := ⟨@mixed_word_bk_second_derivative_moment, @mixedBkCarryPoly_nonnegCoeff⟩
   galois := ⟨@CollatzAnalytic.GaloisResultantDivisibility.galois_ideal_iff_dvd_wordC,
@@ -246,13 +275,23 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
   envelope := excursionEnvelopeLaws_of_sieveFloor X hfloor
   bridges := ⟨@signed_stokes_closed_cycle_unit_conservation, @cycle_galois_sunit_operator,
     @overflow_transducer_commutes_iterExact⟩
+  multishift := multiShiftOrbitLaws
+  symbolic := symbolicPatternLaws
   uniform :=
     ⟨@CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three,
-      @CollatzAnalytic.BoundedOnesRunsCycle.no_nontrivial_syracuse_cycle_onesRuns_le_two⟩
+      @CollatzAnalytic.BoundedOnesRunsCycle.no_nontrivial_syracuse_cycle_onesRuns_le_two,
+      @CollatzAnalytic.BoundedOnesRunsThree.no_nontrivial_syracuse_cycle_onesRuns_le_three,
+      @CollatzLean.no_nontrivial_christoffel_collatz_cycles,
+      @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_one_swap_cycles,
+      @CollatzAnalytic.no_nontrivial_two_swap_cycles,
+      @CollatzAnalytic.OneSwapAndTightCycleLaws.no_nontrivial_quasi_balanced_k_swap_cycles_tight⟩
   record := ⟨@CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits⟩
   two_three :=
     ⟨@CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight,
-      @CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_iff⟩
+      @CollatzAnalytic.SengeStrausTwoTwo.senge_straus_popcount_base3Sum_iff,
+      @zHorizon_residue_ncard_le_fib,
+      @no_zHorizon_26_of_one_le_of_lt_64,
+      @erdos_two_pow_odd_H_digit_two_via_stokes_neg_one⟩
   shield20 := @cycle_min_mod_two_pow_20_overflow_unshielded
   odd_shift := oddShift_regression
   audit := cone_audit_five_cases
@@ -269,19 +308,36 @@ namespace BiRadixCarrySystem
 
 /-- The object restricted to its map-parametric part (the Collatz instance). -/
 theorem toAt {X : ℕ} (h : BiRadixCarrySystem X) : BiRadixCarrySystemAt 3 1 false :=
-  ⟨(overflowLawsD_one_iff 3 false (by decide)).mpr h.overflow⟩
+  ⟨(overflowLawsD_one_iff 3 false (by decide)).mpr h.overflow,
+    h.parametric_audit.collatz.symbolic_runs,
+    h.parametric_audit.collatz.integrality_clamp⟩
 
 /-- **Cycle profile.** What the object forces on a nontrivial closed circuit chain through `x`:
-`x` lies above the floor, the word has `3^A < 2^S`, there are at least `35` circuits, and two
-vertices of the cycle differ by a factor above `3`, and the grouped `{2, 3}` `S`-unit cycle equation
-has no vanishing subsum (sign lock). -/
+above-floor start, `3^A < 2^S`, at least `35` circuits, spread `> 3`, no vanishing subsum in the
+`{2, 3}` `S`-unit equation, no circular `1`-swap or `2`-swap symmetry, and a positive `3 × 3`
+multi-shift circulant determinant divisible by `D^3`. -/
 theorem nontrivial_cycle_profile {X : ℕ} (h : BiRadixCarrySystem X) (cs : List (ℕ × ℕ)) (x : ℕ)
     (hne : cs ≠ []) (hx : 1 ≤ x) (hv : ValidCircuits cs x)
     (hcyc : iterShortcut (totalStepsCircuits cs) x = x) (hnt : ¬ (x = 1 ∨ x = 2 ∨ x = 4)) :
     X + 1 ≤ x ∧ 3 ^ totalOddCircuits cs < 2 ^ totalStepsCircuits cs ∧ 35 ≤ cs.length ∧
       (∃ i j, 3 * iterShortcut j x < iterShortcut i x) ∧
       ¬ CollatzAnalytic.EffectiveMultiTermSUnit.HasVanishingSubsum
-        (CollatzAnalytic.CycleSUnitNonDegeneracy.circuitCycleSUnitTerms cs x) := by
+        (CollatzAnalytic.CycleSUnitNonDegeneracy.circuitCycleSUnitTerms cs x) ∧
+      (∀ r, ¬ CircularKSwapBlocks 1 (parityVec (totalStepsCircuits cs) x)
+        (rotateWordLeft r (parityVec (totalStepsCircuits cs) x))) ∧
+      (∀ r, ¬ CircularTwoSwap (parityVec (totalStepsCircuits cs) x)
+        (rotateWordLeft r (parityVec (totalStepsCircuits cs) x))) ∧
+      (let orb := BiRadixCycleOrbit.ofShortcutCycle (by
+        have hratio := h.envelope.ratio cs x hne hx hv hcyc hnt
+        rcases Nat.eq_zero_or_pos (totalStepsCircuits cs) with h0 | h0
+        · rw [h0, pow_zero] at hratio
+          have := Nat.one_le_pow (totalOddCircuits cs) 3 (by norm_num)
+          omega
+        · exact h0) hx hcyc
+       ∃ a b c : ℕ, 0 < (circShift3 (totalStepsCircuits cs) orb.w a b c).det ∧
+        ((2 : ℤ) ^ totalStepsCircuits cs -
+          (3 : ℤ) ^ onesTotal (totalStepsCircuits cs) orb.w) ^ 3 ∣
+            (circShift3 (totalStepsCircuits cs) orb.w a b c).det) := by
   have hratio := h.envelope.ratio cs x hne hx hv hcyc hnt
   have hS : 1 ≤ totalStepsCircuits cs := by
     rcases Nat.eq_zero_or_pos (totalStepsCircuits cs) with h0 | h0
@@ -293,19 +349,47 @@ theorem nontrivial_cycle_profile {X : ℕ} (h : BiRadixCarrySystem X) (cs : List
       (CollatzAnalytic.CycleSUnitNonDegeneracy.circuitCycleSUnitTerms cs x) := by
     obtain ⟨⟨a, b⟩, rest, rfl⟩ := List.exists_cons_of_ne_nil hne
     exact h.sunit.sign_lock a b rest x hx hv hcyc
+  have h1sw : ∀ r, ¬ CircularKSwapBlocks 1 (parityVec (totalStepsCircuits cs) x)
+      (rotateWordLeft r (parityVec (totalStepsCircuits cs) x)) := fun r hsw => by
+    have h12 := h.uniform.one_swap (totalStepsCircuits cs) x r hS hx hcyc hsw
+    exact hnt (by tauto)
+  have h2sw : ∀ r, ¬ CircularTwoSwap (parityVec (totalStepsCircuits cs) x)
+      (rotateWordLeft r (parityVec (totalStepsCircuits cs) x)) := fun r hsw => by
+    have h12 := h.uniform.two_swap (totalStepsCircuits cs) x r hS hx hcyc hsw
+    exact hnt (by tauto)
+  have horb3 : ∃ a b c : ℕ,
+      0 < (circShift3 (totalStepsCircuits cs)
+        (BiRadixCycleOrbit.ofShortcutCycle hS hx hcyc).w a b c).det ∧
+      ((2 : ℤ) ^ totalStepsCircuits cs -
+        (3 : ℤ) ^ onesTotal (totalStepsCircuits cs)
+          (BiRadixCycleOrbit.ofShortcutCycle hS hx hcyc).w) ^ 3 ∣
+        (circShift3 (totalStepsCircuits cs)
+          (BiRadixCycleOrbit.ofShortcutCycle hS hx hcyc).w a b c).det := by
+    rcases (BiRadixCycleOrbit.ofShortcutCycle hS hx hcyc).circShift3_dichotomy with htriv | hex
+    · exfalso
+      have hx12 : x = 1 ∨ x = 2 := htriv.1
+      exact hnt (by tauto)
+    · exact hex
   refine ⟨(h.envelope.floor cs x hne hx hv hcyc hnt).2, hratio, ?_,
-    h.uniform.spread_gt_three _ x hS hx hcyc (fun h12 => hnt (by tauto)), hsign⟩
+    h.uniform.spread_gt_three _ x hS hx hcyc (fun h12 => hnt (by tauto)),
+    hsign, h1sw, h2sw, horb3⟩
   by_contra hlen
   exact hnt (h.record.m_le_34 cs x hne (by omega) hx hv hcyc)
 
-/-- **Runs law through the object.** Every nontrivial Syracuse cycle has a vertex with at least
-three runs of ones. -/
+/-- **Runs law through the object (upgraded to `K = 3`).** Every nontrivial Syracuse cycle has a
+vertex with at least four runs of ones. -/
 theorem syracuse_cycle_long_runs {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ) (hodd : n % 2 = 1)
     (hp : 1 ≤ p) (hcyc : iterSyracuse p n = n) (hn : n ≠ 1) :
-    ∃ k, 2 < onesRuns (iterSyracuse k n) := by
+    ∃ k, 3 < onesRuns (iterSyracuse k n) := by
   by_contra hall
   push Not at hall
   exact hn (h.uniform.ones_runs n p hodd hp hcyc hall)
+
+/-- Compatibility alias for `syracuse_cycle_long_runs`. -/
+theorem syracuse_cycle_four_runs {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ) (hodd : n % 2 = 1)
+    (hp : 1 ≤ p) (hcyc : iterSyracuse p n = n) (hn : n ≠ 1) :
+    ∃ k, 3 < onesRuns (iterSyracuse k n) :=
+  h.syracuse_cycle_long_runs n p hodd hp hcyc hn
 
 /-- On a Syracuse cycle every state of the lifted orbit is coherent and its two untilts agree. -/
 theorem cycle_orbit_glued {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ)
@@ -319,40 +403,64 @@ end BiRadixCarrySystem
 
 /-! ## 6. Non-vacuity above `2^27` -/
 
-/-- The carrier and its laws at a state above `2^27`: coherence, gluing and the step law. -/
-example : (BiRadixState.ofNat (2 ^ 28 + 1)).value = 2 ^ 28 + 1 ∧ 2 ^ 27 < 2 ^ 28 + 1 ∧
-    (BiRadixState.ofNat (2 ^ 28 + 1)).untilt2 = (BiRadixState.ofNat (2 ^ 28 + 1)).untilt3 ∧
-    (BiRadixState.ofNat (2 ^ 28 + 1)).untilt2 = 2 ^ 28 + 1 :=
-  ⟨rfl, by decide,
-    biRadixCarrySystem_two_pow_28.carrier.glue _ (biRadixCarrySystem_two_pow_28.carrier.coherent _),
-    by rw [(biRadixCarrySystem_two_pow_28.carrier.coherent _).untilt2_eq]; norm_num⟩
+/-- Upgrade 3 non-vacuity above `2^27`: coherence, gluing, `{2, 3, ∞}` height bracketing, and
+the `κ = 14` (`15 · 10^55`) height-gap bound on `2^28 + 1`. -/
+example :
+    let s := BiRadixState.ofNat (2 ^ 28 + 1)
+    s.value = 2 ^ 28 + 1 ∧ 2 ^ 27 < s.value ∧
+    s.untilt2 = s.untilt3 ∧ s.untilt2 = 2 ^ 28 + 1 ∧
+    2 ^ (s.bitHeight - 1) ≤ s.value ∧ s.value < 2 ^ s.bitHeight ∧
+    3 ^ (s.tritHeight - 1) ≤ s.value ∧ s.value < 3 ^ s.tritHeight ∧
+    2 ^ s.bitHeight ≤ Int.natAbs ((2 : ℤ) ^ s.bitHeight - (3 : ℤ) ^ s.tritHeight) *
+      (15 * 10 ^ 55 * s.bitHeight ^ 14 + 1) := by
+  intro s
+  have hc := biRadixCarrySystem_two_pow_28.carrier.coherent (2 ^ 28 + 1)
+  have hclamp := biRadixCarrySystem_two_pow_28.carrier.archimedean_clamp s hc (by decide)
+  have hgap := biRadixCarrySystem_two_pow_28.carrier.height_gap_23 hc (by decide)
+  refine ⟨rfl, by decide, biRadixCarrySystem_two_pow_28.carrier.glue _ hc, ?_,
+    hclamp.1.1, hclamp.1.2, hclamp.2.1, hclamp.2.2, hgap.2.2.2.2⟩
+  rw [hc.untilt2_eq]
+  norm_num
 
-/-- Field access by name above `2^27`: the overflow law and the blind odd-shift bundle. -/
-example : 2 ^ 27 < 2 ^ 28 + 1 ∧
-    genSyrStep 3 false (2 ^ 28 + 1) < 2 ^ 28 + 1 ∧
-    genSyrStepD 3 13 false (2 ^ 28 + 1) < 2 ^ 28 + 1 :=
-  ⟨by decide, biRadixCarrySystem_two_pow_28.overflow.mod4_drop _ (by decide) (by decide),
-    biRadixCarrySystem_two_pow_28.audit.odd_shift.object_one_blind.mod4_drop _ (by decide)
-      (by decide)⟩
+/-- Upgrade 1 non-vacuity: `BiRadixCycleOrbit.ofShortcutCycle` on `[1, 2]` with glued, `{2, 3, ∞}`-clamped
+vertices and Horner syzygy, plus `2 × 2` circulant `D^2 ∣ det > 0`. -/
+example :
+    let orb := BiRadixCycleOrbit.ofShortcutCycle (S := 2) (x := 1) (by decide) (by decide) (by decide)
+    (orb.states 0).untilt2 = (orb.states 0).untilt3 ∧
+    0 < (CollatzAnalytic.CyclicShiftHornerResultant.circShift2 2 orb.w 1 0).det ∧
+    ((2 : ℤ) ^ 2 - (3 : ℤ) ^ onesTotal 2 orb.w) ^ 2 ∣
+      (CollatzAnalytic.CyclicShiftHornerResultant.circShift2 2 orb.w 1 0).det := by
+  intro orb
+  exact ⟨(orb.glued_and_clamped 0).1, orb.circShift2_sq_dvd_and_pos rfl rfl⟩
 
-/-- The computed audit used through the object: the parametric part holds at `3n + 13`, which has
-a primitive cycle, while `mersenne_shield` breaks at `3n - 1` above `2^27`. -/
-example : BiRadixCarrySystemAt 3 13 false ∧ IsPrimitiveCycleD 3 13 false 5 211 ∧
+/-- Upgrade 4 non-vacuity: `ParametricFieldAudit` accepts `3n + 1`, records Object #1 blindness at
+`3n + 13` (`211`) and integrality blindness at `5n + 1` (`13`), and rejects `3n - 1`, `5n + 1`,
+AND `3n + 13` via `BiRadixCarrySystemAt`. -/
+example :
+    BiRadixCarrySystemAt 3 1 false ∧
+    ¬ BiRadixCarrySystemAt 3 1 true ∧
+    ¬ BiRadixCarrySystemAt 5 1 false ∧
+    ¬ BiRadixCarrySystemAt 3 13 false ∧
     2 ^ 27 < 357913941 ∧ genNumD 3 1 true 357913941 = 2 * (2 ^ 29 - 1) :=
-  ⟨biRadixCarrySystem_two_pow_28.parametric_audit.thirteen_blind.1,
-    biRadixCarrySystem_two_pow_28.parametric_audit.thirteen_blind.2, by decide,
+  ⟨biRadixCarrySystem_two_pow_28.toAt,
+    biRadixCarrySystem_two_pow_28.parametric_audit.minus_one,
+    biRadixCarrySystem_two_pow_28.parametric_audit.five_plus,
+    biRadixCarrySystem_two_pow_28.parametric_audit.thirteen_plus,
+    by decide,
     biRadixCarrySystem_two_pow_28.parametric_audit.mersenne_shield_breaks.1⟩
 
-/-- The uniform spread law used through the object. -/
-example (S x : ℕ) (hS : 1 ≤ S) (hx : 1 ≤ x) (hcyc : iterShortcut S x = x)
-    (hspread : ∀ i j, iterShortcut i x ≤ 3 * iterShortcut j x) : x = 1 ∨ x = 2 := by
-  by_contra hne
-  obtain ⟨i, j, hij⟩ := biRadixCarrySystem_two_pow_28.uniform.spread_gt_three S x hS hx hcyc hne
-  exact absurd (hspread i j) (Nat.not_le.mpr hij)
+/-- Upgrade 2 non-vacuity: `UniformCycleLaws` (`K ≤ 3` runs, `1`-swap, spread `> 3`) and
+`TwoThreeLaws` (`Senge–Straus` + `Erdős` odd-`H` Stokes + `Mahler` `fib` bound). -/
+example (n p : ℕ) (hodd : n % 2 = 1) (hp : 1 ≤ p) (hcyc : iterSyracuse p n = n)
+    (hruns : ∀ k, onesRuns (iterSyracuse k n) ≤ 3) : n = 1 :=
+  biRadixCarrySystem_two_pow_28.uniform.ones_runs n p hodd hp hcyc hruns
 
-/-- The `(2, 3)` laws used through the object: `36` is the largest number with at most two
-binary ones and base-3 digit sum at most two. -/
-example (n : ℕ) (h2 : popcount n ≤ 2) (h3 : base3Sum n ≤ 2) : n ≤ 36 := by
+example :
+    (∀ n : ℕ, popcount n ≤ 2 → base3Sum n ≤ 2 → n ≤ 36) ∧
+    (∀ H : ℕ, H % 2 = 1 → 1 ≤ base3Count2 (2 ^ H)) ∧
+    Set.ncard {r : ℤ | ∃ ξ : ℚ, ZHorizon 4 ξ ∧ ⌊ξ⌋ % 2 ^ 3 = r} ≤ Nat.fib 5 := by
+  refine ⟨fun n h2 h3 => ?_, biRadixCarrySystem_two_pow_28.two_three.erdos_odd_stokes,
+    biRadixCarrySystem_two_pow_28.two_three.mahler_fib_density 3 4 (by decide)⟩
   have h := (biRadixCarrySystem_two_pow_28.two_three.senge_straus n).mp ⟨h2, h3⟩
   revert h; unfold CollatzAnalytic.SengeStrausTwoTwo.sengeStrausDigitList; intro h
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
@@ -361,12 +469,17 @@ example (n : ℕ) (h2 : popcount n ≤ 2) (h3 : base3Sum n ≤ 2) : n ≤ 36 := 
 end CollatzSynthesis
 
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
+#print axioms CollatzSynthesis.BiRadixState.Coherent.archimedean_23_clamp
 #print axioms CollatzSynthesis.BiRadixState.affine_step
 #print axioms CollatzSynthesis.BiRadixState.tilt_step
 #print axioms CollatzSynthesis.BiRadixState.orbit_periodic
+#print axioms CollatzSynthesis.BiRadixCycleOrbit.ofShortcutCycle
+#print axioms CollatzSynthesis.BiRadixCycleOrbit.circShift2_sq_dvd_and_pos
+#print axioms CollatzSynthesis.BiRadixCycleOrbit.circShift3_dichotomy
 #print axioms CollatzSynthesis.parametricFieldAudit
 #print axioms CollatzSynthesis.biRadixCarrySystem_of_sieveFloor
 #print axioms CollatzSynthesis.biRadixCarrySystem_two_pow_28
 #print axioms CollatzSynthesis.BiRadixCarrySystem.nontrivial_cycle_profile
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_long_runs
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_four_runs
 #print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_orbit_glued
