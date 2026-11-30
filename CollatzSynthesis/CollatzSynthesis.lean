@@ -70,6 +70,7 @@ import CollatzSynthesis.SymbolicConveyorBeltBarrier
 import CollatzSynthesis.NarrowSpreadSwapBarrier
 import CollatzSynthesis.MacroClusterSplittingBarrier
 import CollatzSynthesis.TopJacobsthalUnzipBarrier
+import CollatzSynthesis.PeriodicTopGapLoopBarrier
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -533,5 +534,9 @@ import CollatzSynthesis.TopJacobsthalUnzipBarrier
 #print axioms CollatzSynthesis.NarrowSpreadSwapBarrier.narrow_spread_unbounded_swap_barrier
 #print axioms CollatzSynthesis.MacroClusterSplittingBarrier.clusterTape_erasure_blind_to_onesRuns_splitting_barrier
 #print axioms CollatzSynthesis.TopJacobsthalUnzipBarrier.top_jacobsthal_carry_unzip_gapSum_barrier
+#print axioms CollatzSynthesis.PeriodicTopGapLoopBarrier.periodic_top_and_gapSum_nonabsorbing_barrier
 #print axioms CollatzSynthesis.BiRadixCarrySystem.two_scale_step_monotone
 #print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_min_disjoint_gapSum_lt_bitHeight
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_reSeparate_dichotomy
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_multiCluster_gap_lt_500
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_high_l1_ratio_lt_five

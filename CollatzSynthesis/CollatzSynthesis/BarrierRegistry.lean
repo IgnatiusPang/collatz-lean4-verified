@@ -46,6 +46,7 @@ import CollatzAnalytic.SengeStrausThreeTwo
 import CollatzSynthesis.NarrowSpreadSwapBarrier
 import CollatzSynthesis.MacroClusterSplittingBarrier
 import CollatzSynthesis.TopJacobsthalUnzipBarrier
+import CollatzSynthesis.PeriodicTopGapLoopBarrier
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
@@ -107,5 +108,6 @@ example := @CollatzAnalytic.SengeStrausThreeTwo.five_term_senge_straus_dual_lte_
 example := @CollatzSynthesis.NarrowSpreadSwapBarrier.narrow_spread_unbounded_swap_barrier -- B-47
 example := @CollatzSynthesis.MacroClusterSplittingBarrier.clusterTape_erasure_blind_to_onesRuns_splitting_barrier -- B-48
 example := @CollatzSynthesis.TopJacobsthalUnzipBarrier.top_jacobsthal_carry_unzip_gapSum_barrier -- B-49
+example := @CollatzSynthesis.PeriodicTopGapLoopBarrier.periodic_top_and_gapSum_nonabsorbing_barrier -- B-50
 
 end CollatzSynthesis.BarrierRegistry

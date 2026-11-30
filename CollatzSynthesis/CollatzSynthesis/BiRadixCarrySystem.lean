@@ -28,8 +28,11 @@ import CollatzAnalytic.UnconditionalCycles
 import CollatzAnalytic.PostThreeSpreadCycles
 import CollatzAnalytic.MacroClusterCycleExclusion
 import CollatzAnalytic.ClusterSymCrossFiber
+import CollatzAnalytic.ClosedCycleGapStokes
+import CollatzAnalytic.HighStreakCycleMinBounds
 import CollatzSynthesis.MacroClusterSplittingBarrier
 import CollatzSynthesis.TopJacobsthalUnzipBarrier
+import CollatzSynthesis.PeriodicTopGapLoopBarrier
 import CollatzLean.OverflowDropShield20
 
 /-!
@@ -129,6 +132,13 @@ structure ClusterTapeLaws : Prop where
   /-- Barrier `B-48`: coarse `stepExact` register erasure is blind to `onesRuns` splitting. -/
   erasure_splits_runs :
     type_of% @CollatzSynthesis.MacroClusterSplittingBarrier.clusterTape_erasure_blind_to_onesRuns_splitting_barrier
+  /-- Phase 78 Direction 1 Side A: closed-cycle re-separation pigeonhole dichotomy (`cells = []`
+  vs. periodic `DisjointTape` orbit with `3^N < 2^S < 4^N` and mixed `{0, 2}`/`{1}` carries). -/
+  closed_cycle_dichotomy :
+    type_of% @CollatzAnalytic.ClosedCycleGapStokes.closed_cycle_reSeparate_dichotomy
+  /-- Barrier `B-50`: non-absorbing periodic `(cells.length, topCell, gapSum)` traps on `ℕ`. -/
+  periodic_top_gap_barrier :
+    type_of% @CollatzSynthesis.PeriodicTopGapLoopBarrier.periodic_top_and_gapSum_nonabsorbing_barrier
 
 /-- The four cross-fibre bridges (Phases 64 & 77). -/
 structure ConeBridges : Prop where
@@ -196,6 +206,10 @@ structure UniformCycleLaws : Prop where
     type_of% @CollatzAnalytic.MacroClusterCycleExclusion.no_syracuse_cycle_min_multiCluster_le_64
   multi_cluster_gap_lt_266 :
     type_of% @CollatzAnalytic.MacroClusterCycleExclusion.cycle_min_multiCluster_gap_lt_266
+  multi_cluster_gap_lt_500 :
+    type_of% @CollatzAnalytic.HighStreakCycleMinBounds.cycle_min_multiCluster_gap_lt_500_le_128
+  high_l1_ratio_lt_five :
+    type_of% @CollatzAnalytic.HighStreakCycleMinBounds.cycle_min_high_l1_ratio_lt_five_65_128
 
 /-- The unconditional cycle record: no nontrivial cycle with at most `34` circuits. -/
 structure CycleRecordLaws : Prop where
@@ -349,7 +363,9 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
     ⟨@rising_streak_burnout, @clusterTape_iterExact_sound,
       @CollatzAnalytic.ClusterSymCrossFiber.stepReSeparate_sound,
       @CollatzAnalytic.ClusterSymCrossFiber.stepReSeparate_gapSum_telescopes,
-      @CollatzSynthesis.MacroClusterSplittingBarrier.clusterTape_erasure_blind_to_onesRuns_splitting_barrier⟩
+      @CollatzSynthesis.MacroClusterSplittingBarrier.clusterTape_erasure_blind_to_onesRuns_splitting_barrier,
+      @CollatzAnalytic.ClosedCycleGapStokes.closed_cycle_reSeparate_dichotomy,
+      @CollatzSynthesis.PeriodicTopGapLoopBarrier.periodic_top_and_gapSum_nonabsorbing_barrier⟩
   envelope := excursionEnvelopeLaws_of_sieveFloor X hfloor
   bridges :=
     ⟨@signed_stokes_closed_cycle_unit_conservation, @cycle_galois_sunit_operator,
@@ -383,7 +399,9 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
       @CollatzAnalytic.PostThreeSpreadCycles.no_nontrivial_consec_double_phase_slip_cycle,
       @CollatzAnalytic.PostThreeSpreadCycles.no_nontrivial_cycle_of_image_separated_zero_inversion,
       @CollatzAnalytic.MacroClusterCycleExclusion.no_syracuse_cycle_min_multiCluster_le_64,
-      @CollatzAnalytic.MacroClusterCycleExclusion.cycle_min_multiCluster_gap_lt_266⟩
+      @CollatzAnalytic.MacroClusterCycleExclusion.cycle_min_multiCluster_gap_lt_266,
+      @CollatzAnalytic.HighStreakCycleMinBounds.cycle_min_multiCluster_gap_lt_500_le_128,
+      @CollatzAnalytic.HighStreakCycleMinBounds.cycle_min_high_l1_ratio_lt_five_65_128⟩
   record := ⟨@CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits⟩
   two_three :=
     ⟨@CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight,
@@ -582,6 +600,44 @@ theorem cycle_min_disjoint_gapSum_lt_bitHeight {X : ℕ} (h : BiRadixCarrySystem
     hbnds.2.1 (BiRadixState.ofNat x0).bitHeight (by simpa [hval] using hclamp.1.2)
   exact ⟨hlt, lt_of_le_of_lt hbnds.2.2.1 hlt⟩
 
+/-- **Closed-cycle re-separation dichotomy through the object (Phase 78 Direction 1):**
+any initial `DisjointTape t0` on a nontrivial closed Syracuse cycle either absorbs down to `cells = []`
+or enters an exact periodic `DisjointTape` orbit `u0` with `3^N < 2^S < 4^N` and mixed carries. -/
+theorem syracuse_cycle_reSeparate_dichotomy {X : ℕ} (h : BiRadixCarrySystem X)
+    (x0 p : ℕ) (t0 : ClusterTape)
+    (ht0 : CollatzAnalytic.ClusterSymCrossFiber.DisjointTape t0) (heval : t0.eval = x0)
+    (hx_gt : 1 < x0) (hp : 1 ≤ p) (hcyc : iterSyracuse p x0 = x0) :
+    (∃ m : ℕ, (CollatzAnalytic.ClosedCycleGapStokes.iterReSeparate (m * p) t0).cells = []) ∨
+    (∃ u0 : ClusterTape, ∃ b : ℕ, 1 ≤ b ∧
+      CollatzAnalytic.ClusterSymCrossFiber.DisjointTape u0 ∧
+      u0.eval = x0 ∧
+      1 ≤ u0.cells.length ∧
+      CollatzAnalytic.ClosedCycleGapStokes.iterReSeparate (b * p) u0 = u0 ∧
+      CollatzAnalytic.ClosedCycleGapStokes.sumTopCarryVal (b * p) u0 = sumSyracuseVal (b * p) x0 ∧
+      3 ^ (b * p) < 2 ^ sumSyracuseVal (b * p) x0 ∧
+      sumSyracuseVal (b * p) x0 < 2 * (b * p) ∧
+      (∃ r < b * p, 1 ≤ (CollatzAnalytic.ClosedCycleGapStokes.iterReSeparate r u0).topCarryVal) ∧
+      (∃ r < b * p, (CollatzAnalytic.ClosedCycleGapStokes.iterReSeparate r u0).topCarryVal ≤ 1)) :=
+  h.cluster.closed_cycle_dichotomy x0 p t0 ht0 heval hx_gt hp hcyc
+
+/-- **Extended multi-cluster gap cap (`1 ≤ l1 ≤ 128`, Phase 78 Direction 3):**
+every multi-cluster Syracuse cycle minimum with `1 ≤ l1 ≤ 128` satisfies `G < 500`. -/
+theorem syracuse_cycle_multiCluster_gap_lt_500 {X : ℕ} (h : BiRadixCarrySystem X)
+    (l1 G U p : ℕ) (hl1 : 1 ≤ l1) (hl128 : l1 ≤ 128) (hU : 1 ≤ U) (hp : 1 ≤ p)
+    (hcyc : iterSyracuse p ((2 ^ l1 - 1) + 2 ^ G * U) = (2 ^ l1 - 1) + 2 ^ G * U)
+    (hmin : ∀ k, (2 ^ l1 - 1) + 2 ^ G * U ≤ iterSyracuse k ((2 ^ l1 - 1) + 2 ^ G * U)) :
+    G < 500 :=
+  h.uniform.multi_cluster_gap_lt_500 l1 G U p hl1 hl128 hU hp hcyc hmin
+
+/-- **High-`l1` gap-to-streak ratio cap (`65 ≤ l1 ≤ 128`, Phase 78 Direction 3):**
+every multi-cluster Syracuse cycle minimum with `65 ≤ l1 ≤ 128` satisfies `G < 5 * l1` (`g1 < 4 * l1`). -/
+theorem syracuse_cycle_high_l1_ratio_lt_five {X : ℕ} (h : BiRadixCarrySystem X)
+    (l1 G U p : ℕ) (hl65 : 65 ≤ l1) (hl128 : l1 ≤ 128) (hU : 1 ≤ U) (hp : 1 ≤ p)
+    (hcyc : iterSyracuse p ((2 ^ l1 - 1) + 2 ^ G * U) = (2 ^ l1 - 1) + 2 ^ G * U)
+    (hmin : ∀ k, (2 ^ l1 - 1) + 2 ^ G * U ≤ iterSyracuse k ((2 ^ l1 - 1) + 2 ^ G * U)) :
+    G < 5 * l1 :=
+  h.uniform.high_l1_ratio_lt_five l1 G U p hl65 hl128 hU hp hcyc hmin
+
 end BiRadixCarrySystem
 
 /-! ## 6. Non-vacuity above `2^27` -/
@@ -694,6 +750,27 @@ example :
     omega
   exact ⟨rfl, lt_of_lt_of_le hpow hge, hrec.2.2.2.2.2.1, hrec.2.2.2.2.2.2.2.1⟩
 
+/-- Phase 78 non-vacuity (`> 2^27`): exercises `B-50` through `biRadixCarrySystem_two_pow_28.cluster`
+and `syracuse_cycle_high_l1_ratio_lt_five` at `l1 = 65`. -/
+example :
+    (∃ t0 : ClusterTape,
+      CollatzAnalytic.ClusterSymCrossFiber.DisjointTape t0 ∧
+      t0.cells.length = 1 ∧ 2 ^ 27 < t0.eval ∧
+      (CollatzAnalytic.ClosedCycleGapStokes.iterReSeparate 3 t0).cells.length = t0.cells.length ∧
+      (CollatzAnalytic.ClosedCycleGapStokes.iterReSeparate 3 t0).topCell = t0.topCell ∧
+      (CollatzAnalytic.ClosedCycleGapStokes.iterReSeparate 3 t0).gapSum = t0.gapSum ∧
+      3 ^ 3 < 2 ^ 5) ∧
+    (∀ G U p : ℕ, 1 ≤ U → 1 ≤ p →
+      iterSyracuse p ((2 ^ 65 - 1) + 2 ^ G * U) = (2 ^ 65 - 1) + 2 ^ G * U →
+      (∀ k, (2 ^ 65 - 1) + 2 ^ G * U ≤ iterSyracuse k ((2 ^ 65 - 1) + 2 ^ G * U)) →
+      G < 5 * 65) := by
+  obtain ⟨_, ⟨t0, hd, hlen, hev, hlen3, htop3, hgap3, _, _, hratio⟩⟩ :=
+    biRadixCarrySystem_two_pow_28.cluster.periodic_top_gap_barrier 27
+  exact ⟨⟨t0, hd, hlen, hev, hlen3, htop3, hgap3, hratio⟩,
+    fun G U p hU hp hcyc hmin =>
+      biRadixCarrySystem_two_pow_28.syracuse_cycle_high_l1_ratio_lt_five 65 G U p
+        (by decide) (by decide) hU hp hcyc hmin⟩
+
 end CollatzSynthesis
 
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
@@ -718,3 +795,6 @@ end CollatzSynthesis
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_multiCluster_gap_lt_266
 #print axioms CollatzSynthesis.BiRadixCarrySystem.two_scale_step_monotone
 #print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_min_disjoint_gapSum_lt_bitHeight
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_reSeparate_dichotomy
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_multiCluster_gap_lt_500
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_high_l1_ratio_lt_five
