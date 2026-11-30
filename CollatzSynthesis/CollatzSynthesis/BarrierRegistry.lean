@@ -41,11 +41,20 @@ import CollatzAnalytic.ModularWordCValuationBarrier
 import CollatzAnalytic.KappaScalingMetaBarrier
 import CollatzSynthesis.OverflowWalkRepetitionBarrier
 import CollatzAnalytic.HigherOrderHornerSyzygyBarrier
+import CollatzSynthesis.SymbolicConveyorBeltBarrier
+import CollatzAnalytic.SengeStrausThreeTwo
+import CollatzSynthesis.NarrowSpreadSwapBarrier
+import CollatzSynthesis.MacroClusterSplittingBarrier
+import CollatzSynthesis.TopJacobsthalUnzipBarrier
+import CollatzSynthesis.PeriodicTopGapLoopBarrier
+import CollatzSynthesis.BooleanHenselPrefixBarrier
+import CollatzSynthesis.RungeMiddleDesertClamp
+import CollatzSynthesis.KarpCycleSlopeBarrier
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
 
-One line per ledger row `B-01` … `B-44`, naming the row's primary Lean theorem. Renaming or
+One line per ledger row `B-01` … `B-49`, naming the row's primary Lean theorem. Renaming or
 deleting a barrier theorem breaks this file, so the ledger cannot silently drift from the code.
 `simulations/barriers/ledger_sync_check.py` checks that every ledger row has a line here and that
 the IDs are contiguous. **Append a line here in the same turn as any new ledger row.**
@@ -97,5 +106,14 @@ example := @CollatzSynthesis.no_twoAdic_class_filter_separates -- B-41
 example := @CollatzSynthesis.tilt_fibre_sign_blind_barrier -- B-42
 example := @CollatzSynthesis.overflow_multi_walk_realizable -- B-43
 example := @CollatzAnalytic.HigherOrderHornerSyzygyBarrier.horner_multishift_pade_amplification_barrier -- B-44
+example := @CollatzSynthesis.SymbolicConveyorBeltBarrier.conveyor_belt_no_monotone_runs_window_lyapunov -- B-45
+example := @CollatzAnalytic.SengeStrausThreeTwo.five_term_senge_straus_dual_lte_unbounded_barrier -- B-46
+example := @CollatzSynthesis.NarrowSpreadSwapBarrier.narrow_spread_unbounded_swap_barrier -- B-47
+example := @CollatzSynthesis.MacroClusterSplittingBarrier.clusterTape_erasure_blind_to_onesRuns_splitting_barrier -- B-48
+example := @CollatzSynthesis.TopJacobsthalUnzipBarrier.top_jacobsthal_carry_unzip_gapSum_barrier -- B-49
+example := @CollatzSynthesis.PeriodicTopGapLoopBarrier.periodic_top_and_gapSum_nonabsorbing_barrier -- B-50
+example := @CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier -- B-51
+example := @CollatzSynthesis.RungeMiddleDesertClamp.runge_middle_desert_ghost_telescoping_barrier -- B-52
+example := @CollatzSynthesis.KarpCycleSlopeBarrier.karp_cycle_slope_kirchhoff_barrier -- B-53
 
 end CollatzSynthesis.BarrierRegistry
