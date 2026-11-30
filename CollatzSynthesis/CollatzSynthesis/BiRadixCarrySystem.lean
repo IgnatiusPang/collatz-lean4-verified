@@ -27,6 +27,9 @@ import CollatzAnalytic.SengeStrausThreeTwo
 import CollatzAnalytic.UnconditionalCycles
 import CollatzAnalytic.PostThreeSpreadCycles
 import CollatzAnalytic.MacroClusterCycleExclusion
+import CollatzAnalytic.ClusterSymCrossFiber
+import CollatzSynthesis.MacroClusterSplittingBarrier
+import CollatzSynthesis.TopJacobsthalUnzipBarrier
 import CollatzLean.OverflowDropShield20
 
 /-!
@@ -114,12 +117,20 @@ structure SUnitLaws : Prop where
   sign_lock : type_of%
     @CollatzAnalytic.CycleSUnitNonDegeneracy.valid_circuit_cycle_sunit_no_vanishing_subsum
 
-/-- Object #6: bit-cluster collision calculus. -/
+/-- Object #6: bit-cluster collision calculus, `{0, 1, 2}` carry-transfer re-separation,
+and `B-48` coarse-erasure boundary. -/
 structure ClusterTapeLaws : Prop where
   streak_burnout : type_of% @rising_streak_burnout
   tape_sound : type_of% @clusterTape_iterExact_sound
+  re_separate_sound :
+    type_of% @CollatzAnalytic.ClusterSymCrossFiber.stepReSeparate_sound
+  gap_stokes_telescopes :
+    type_of% @CollatzAnalytic.ClusterSymCrossFiber.stepReSeparate_gapSum_telescopes
+  /-- Barrier `B-48`: coarse `stepExact` register erasure is blind to `onesRuns` splitting. -/
+  erasure_splits_runs :
+    type_of% @CollatzSynthesis.MacroClusterSplittingBarrier.clusterTape_erasure_blind_to_onesRuns_splitting_barrier
 
-/-- The three cross-fibre bridges (Phase 64). -/
+/-- The four cross-fibre bridges (Phases 64 & 77). -/
 structure ConeBridges : Prop where
   /-- Bridge 1 (#1 + #4): signed Stokes unit conservation on closed cycles. -/
   stokes_conservation : type_of% @signed_stokes_closed_cycle_unit_conservation
@@ -127,6 +138,13 @@ structure ConeBridges : Prop where
   galois_sunit : type_of% @cycle_galois_sunit_operator
   /-- Bridge 3 (#1 + #6): the overflow transducer commutes with the exact cluster tape. -/
   overflow_tape : type_of% @overflow_transducer_commutes_iterExact
+  /-- Bridge 4 (#1 + #6 + `SymSeg`): `{0, 1, 2}` carry-transfer re-separation preserves both
+  macroscopic register count and microscopic `SymSeg` `varCount`, recovers `mod4_drop` on `B-48`,
+  and records the `B-49` top-Jacobsthal gap-unzipping boundary. -/
+  cluster_sym_two_scale :
+    type_of% @CollatzAnalytic.ClusterSymCrossFiber.clusterSymTape_stepReSeparate_exists ∧
+    type_of% @CollatzAnalytic.ClusterSymCrossFiber.splittingTape_reSeparate_three_step_mod4_drop ∧
+    type_of% @CollatzSynthesis.TopJacobsthalUnzipBarrier.top_jacobsthal_carry_unzip_gapSum_barrier
 
 /-- Cycle laws that hold uniformly in the period `S` / circuit count `m`. -/
 structure UniformCycleLaws : Prop where
@@ -327,10 +345,18 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
   energy := ⟨@foil_complete_joint_23_cycle_rigidity, @carry_deficiency_cycle_exclusion⟩
   sunit := ⟨@CollatzAnalytic.EffectiveMultiTermSUnit.scalePeel_dvd_iff,
     @CollatzAnalytic.CycleSUnitNonDegeneracy.valid_circuit_cycle_sunit_no_vanishing_subsum⟩
-  cluster := ⟨@rising_streak_burnout, @clusterTape_iterExact_sound⟩
+  cluster :=
+    ⟨@rising_streak_burnout, @clusterTape_iterExact_sound,
+      @CollatzAnalytic.ClusterSymCrossFiber.stepReSeparate_sound,
+      @CollatzAnalytic.ClusterSymCrossFiber.stepReSeparate_gapSum_telescopes,
+      @CollatzSynthesis.MacroClusterSplittingBarrier.clusterTape_erasure_blind_to_onesRuns_splitting_barrier⟩
   envelope := excursionEnvelopeLaws_of_sieveFloor X hfloor
-  bridges := ⟨@signed_stokes_closed_cycle_unit_conservation, @cycle_galois_sunit_operator,
-    @overflow_transducer_commutes_iterExact⟩
+  bridges :=
+    ⟨@signed_stokes_closed_cycle_unit_conservation, @cycle_galois_sunit_operator,
+      @overflow_transducer_commutes_iterExact,
+      ⟨@CollatzAnalytic.ClusterSymCrossFiber.clusterSymTape_stepReSeparate_exists,
+        @CollatzAnalytic.ClusterSymCrossFiber.splittingTape_reSeparate_three_step_mod4_drop,
+        @CollatzSynthesis.TopJacobsthalUnzipBarrier.top_jacobsthal_carry_unzip_gapSum_barrier⟩⟩
   multishift := multiShiftOrbitLaws
   symbolic := symbolicPatternLaws
   uniform :=
@@ -519,6 +545,43 @@ theorem syracuse_cycle_multiCluster_gap_lt_266 {X : ℕ} (h : BiRadixCarrySystem
     G < 266 :=
   h.uniform.multi_cluster_gap_lt_266 l1 G U p hl1 hl64 hU hp hcyc hmin
 
+/-- **Cross-fiber two-scale step monotonicity through the object (Phase 77 Bridge 4):**
+`stepReSeparate` preserves `DisjointTape` and `SymSeg` matching while keeping macroscopic
+`cells.length` and microscopic `totalVarCount` / `maxVarCount` monotonically non-increasing. -/
+theorem two_scale_step_monotone {X : ℕ} (h : BiRadixCarrySystem X)
+    (st : CollatzAnalytic.ClusterSymCrossFiber.ClusterSymTape) (hst : st.Valid) :
+    ∃ st' : CollatzAnalytic.ClusterSymCrossFiber.ClusterSymTape,
+      st'.tape = st.tape.stepReSeparate ∧
+      st'.Valid ∧
+      syracuseStep st.tape.eval = st'.tape.eval ∧
+      st'.tape.cells.length ≤ st.tape.cells.length ∧
+      st'.totalVarCount ≤ st.totalVarCount ∧
+      st'.maxVarCount ≤ st.maxVarCount :=
+  h.bridges.cluster_sym_two_scale.1 st hst
+
+/-- **`{2, 3, ∞}` cycle-minimum gap-budget clamp (Phase 77 Bridge 4):**
+Composes `CarrierLaws.archimedean_clamp` with `cycle_min_disjointTape_gap_bounds` to clamp the
+total zero-gap budget `t.gapSum` strictly below `(BiRadixState.ofNat x0).bitHeight` (closing
+`B-49`'s unbounded gap expansion on closed cycles). -/
+theorem cycle_min_disjoint_gapSum_lt_bitHeight {X : ℕ} (h : BiRadixCarrySystem X)
+    (x0 p : ℕ) (t : ClusterTape)
+    (ht : CollatzAnalytic.ClusterSymCrossFiber.DisjointTape t)
+    (heval : t.eval = x0) (hp : 1 ≤ p)
+    (hcyc : iterSyracuse p x0 = x0) (hmin : ∀ k, x0 ≤ iterSyracuse k x0) :
+    t.gapSum < (BiRadixState.ofNat x0).bitHeight ∧
+    (t.cells.filter (fun gc => decide (266 ≤ gc.1))).length * 266 <
+      (BiRadixState.ofNat x0).bitHeight := by
+  have hx0_pos : 1 ≤ x0 := by
+    rw [← heval]; exact (CollatzAnalytic.ClusterSymCrossFiber.disjointTape_eval_pos_odd ht).1
+  have hc := h.carrier.coherent x0
+  have hval : (BiRadixState.ofNat x0).value = x0 := rfl
+  have hclamp := h.carrier.archimedean_clamp (BiRadixState.ofNat x0) hc (by rw [hval]; exact hx0_pos)
+  have hbnds := CollatzAnalytic.ClusterSymCrossFiber.cycle_min_disjointTape_gap_bounds
+    x0 p t ht heval hp hcyc hmin
+  have hlt : t.gapSum < (BiRadixState.ofNat x0).bitHeight :=
+    hbnds.2.1 (BiRadixState.ofNat x0).bitHeight (by simpa [hval] using hclamp.1.2)
+  exact ⟨hlt, lt_of_le_of_lt hbnds.2.2.1 hlt⟩
+
 end BiRadixCarrySystem
 
 /-! ## 6. Non-vacuity above `2^27` -/
@@ -612,6 +675,25 @@ example (S r : ℕ) (x : ℕ → ℕ) (hx_nontriv : ∃ n, 2 < x n) (hx_pos : �
   biRadixCarrySystem_two_pow_28.uniform.k_swap_tight S r x hx_nontriv hx_pos h_per_x w h_per_w h_step
     h_mode
 
+/-- Phase 77 Bridge 4 non-vacuity (`> 2^27`): `splittingTapeA 30 3 = splittingTape 30 3`
+preserves all `3` disjoint registers through steps `1` and `2`, then recovers `v = 3 ≥ 2`
+absorption on step `3` via `biRadixCarrySystem_two_pow_28.bridges.cluster_sym_two_scale`. -/
+example :
+    CollatzAnalytic.ClusterSymCrossFiber.splittingTapeA 30 3 =
+      CollatzSynthesis.MacroClusterSplittingBarrier.splittingTape 30 3 ∧
+    2 ^ 27 < (CollatzAnalytic.ClusterSymCrossFiber.splittingTapeA 30 3).eval ∧
+    (CollatzAnalytic.ClusterSymCrossFiber.splittingTapeA 30 3).stepReSeparate.stepReSeparate.c0 = 5 ∧
+    syracuseVal (CollatzAnalytic.ClusterSymCrossFiber.splittingTapeA 30 3).stepReSeparate.stepReSeparate.eval = 3 := by
+  have hrec := biRadixCarrySystem_two_pow_28.bridges.cluster_sym_two_scale.2.1 30 3 (by decide) (by decide)
+  have hpow : 2 ^ 27 < 2 ^ 28 := Nat.pow_lt_pow_right (by decide) (by decide)
+  have hge : 2 ^ 28 ≤ (CollatzAnalytic.ClusterSymCrossFiber.splittingTapeA 30 3).eval := by
+    have hpow30 : 2 ^ 28 ≤ 2 ^ 30 := Nat.pow_le_pow_right (by decide) (by decide)
+    have hge_pow : 16 * (2 ^ 30 - 1) ≤ (CollatzAnalytic.ClusterSymCrossFiber.splittingTapeA 30 3).eval := by
+      unfold CollatzAnalytic.ClusterSymCrossFiber.splittingTapeA ClusterTape.eval evalCells
+      omega
+    omega
+  exact ⟨rfl, lt_of_lt_of_le hpow hge, hrec.2.2.2.2.2.1, hrec.2.2.2.2.2.2.2.1⟩
+
 end CollatzSynthesis
 
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
@@ -634,3 +716,5 @@ end CollatzSynthesis
 #print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_orbit_glued
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_gt_two_mul_min
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_multiCluster_gap_lt_266
+#print axioms CollatzSynthesis.BiRadixCarrySystem.two_scale_step_monotone
+#print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_min_disjoint_gapSum_lt_bitHeight
