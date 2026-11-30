@@ -34,12 +34,17 @@ import CollatzAnalytic.BooleanStepanovCycleClamp
 import CollatzAnalytic.StammeringSubwordCycles
 import CollatzAnalytic.BiRadixWindowPincher
 import CollatzAnalytic.KarpCycleDischarging
+import CollatzAnalytic.BroxFewDescentsCycles
 import CollatzSynthesis.MacroClusterSplittingBarrier
 import CollatzSynthesis.TopJacobsthalUnzipBarrier
 import CollatzSynthesis.PeriodicTopGapLoopBarrier
 import CollatzSynthesis.BooleanHenselPrefixBarrier
 import CollatzSynthesis.RungeMiddleDesertClamp
 import CollatzSynthesis.KarpCycleSlopeBarrier
+import CollatzSynthesis.StagedValuationMirrorBarrier
+import CollatzLean.AndaloroCoalescence
+import CollatzAnalytic.PositiveBroxSteinerClosure
+import CollatzSynthesis.SubhorizonBiRadixPincherBarrier
 import CollatzLean.OverflowDropShield20
 import CollatzSynthesis.TaoAlmostBoundedProof
 
@@ -107,6 +112,9 @@ structure CarrierLaws : Prop where
   /-- Barrier `B-51`: single-vertex Boolean Hensel `mod 2^L` camouflage (`L ≤ S`). -/
   boolean_hensel_barrier :
     type_of% @CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier
+  /-- Barrier `B-55`: subhorizon single-vertex `(2^L, 3^M)` bi-radix pincher ghost barrier above `2^28`. -/
+  subhorizon_biradix_pincher_barrier :
+    type_of% @CollatzSynthesis.SubhorizonBiRadixPincherBarrier.subhorizon_single_vertex_biradix_pincher_barrier
 
 /-- Object #2: mixed-word `(2 - X)` renormalisation / Hasse calculus. -/
 structure RenormLaws : Prop where
@@ -136,6 +144,9 @@ structure RadixEnergyLaws : Prop where
   /-- Barrier `B-53`: 14-feature radix + 24-state Karp Kirchhoff conservation at `24727 / 15601`. -/
   karp_kirchhoff_barrier :
     type_of% @CollatzSynthesis.KarpCycleSlopeBarrier.karp_cycle_slope_kirchhoff_barrier
+  /-- Barrier `B-54`: Nashida–Merle finite-stage valuation + log mirror barrier above `2^28`. -/
+  staged_valuation_mirror_barrier :
+    type_of% @CollatzSynthesis.StagedValuationMirrorBarrier.staged_valuation_mirror_barrier
 
 /-- Object #5: `{2, 3}` `S`-unit engine (peel invariance and sign lock). -/
 structure SUnitLaws : Prop where
@@ -263,6 +274,24 @@ structure UniformCycleLaws : Prop where
   /-- Phase 80 Side A: universal `{5 mod 8, 1 mod 32}` closed-cycle hitting-set exclusion. -/
   karp_avoid_5mod8_1mod32 :
     type_of% @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_5mod8_1mod32
+  /-- Phase 81 (`[brox2000]`): any `ℤ`-cycle with `δ(C) < 2 * log |oddPart C|` satisfies `|oddPart C| < 2^300`. -/
+  brox_few_descents_bound :
+    type_of% @CollatzAnalytic.BroxFewDescentsCycles.brox_odd_card_lt_of_descents_lt_two_log
+  /-- Phase 81 (`[brox2000]`): finiteness of `ℤ`-cycles satisfying `δ(C) < 2 * log |oddPart C|`. -/
+  brox_few_descents_finite :
+    type_of% @CollatzAnalytic.BroxFewDescentsCycles.brox_finite_cycles_descents_lt_two_log
+  /-- Phase 82 (`[andaloro2000]`): all-`m` closed-cycle anti-coalescence (`¬ (x ∈ C ∧ 4x + 1 ∈ C)`). -/
+  andaloro_anti_coalescence :
+    type_of% @CollatzLean.syracuse_cycle_not_both_x_and_four_mul_add_one
+  /-- Phase 82 (`[brox2000]`, `[steiner1977]`, `[simons2005]`): positive `ℤ`-cycles with `δ(C) ≤ 34` equal `{1, 2}`. -/
+  positive_brox_le_34 :
+    type_of% @CollatzAnalytic.PositiveBroxSteinerClosure.no_nontrivial_positive_cycle_descents_le_34
+  /-- Phase 82 (`[brox2000]`): unconditional all-`m` positive logarithmic-descent exclusion `δ(C) ≤ (6/5) log |oddPart C|`. -/
+  positive_brox_six_fifths_log :
+    type_of% @CollatzAnalytic.PositiveBroxSteinerClosure.no_nontrivial_positive_cycle_descents_le_six_fifths_log
+  /-- Phase 82 Side A: full-horizon `(S, A)` bi-radix CRT integrality equivalence. -/
+  biradix_full_crt_iff :
+    type_of% @CollatzSynthesis.SubhorizonBiRadixPincherBarrier.biradix_full_crt_iff_integer_cycle
 
 /-- The unconditional cycle record: no nontrivial cycle with at most `34` circuits. -/
 structure CycleRecordLaws : Prop where
@@ -412,7 +441,8 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
     @BiRadixState.Coherent.archimedean_23_clamp,
     @BiRadixState.affine_step, @BiRadixState.tilt_step, @poly_collatz_conjecture,
     @tilt_stepPoly_sign_blind, @theta_separates_sign,
-    @CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier⟩
+    @CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier,
+    @CollatzSynthesis.SubhorizonBiRadixPincherBarrier.subhorizon_single_vertex_biradix_pincher_barrier⟩
   overflow := overflowLaws_three_plus
   renorm := ⟨@mixed_word_bk_second_derivative_moment, @mixedBkCarryPoly_nonnegCoeff,
     @CollatzSynthesis.RungeMiddleDesertClamp.cycle_min_middle_desert_disjoint_support,
@@ -421,7 +451,8 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
   galois := ⟨@CollatzAnalytic.GaloisResultantDivisibility.galois_ideal_iff_dvd_wordC,
     @CollatzAnalytic.GaloisCycleHeightBounds.galois_cycle_roots_off_unit_circle⟩
   energy := ⟨@foil_complete_joint_23_cycle_rigidity, @carry_deficiency_cycle_exclusion,
-    @CollatzSynthesis.KarpCycleSlopeBarrier.karp_cycle_slope_kirchhoff_barrier⟩
+    @CollatzSynthesis.KarpCycleSlopeBarrier.karp_cycle_slope_kirchhoff_barrier,
+    @CollatzSynthesis.StagedValuationMirrorBarrier.staged_valuation_mirror_barrier⟩
   sunit := ⟨@CollatzAnalytic.EffectiveMultiTermSUnit.scalePeel_dvd_iff,
     @CollatzAnalytic.CycleSUnitNonDegeneracy.valid_circuit_cycle_sunit_no_vanishing_subsum⟩
   cluster :=
@@ -476,7 +507,13 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
       @CollatzAnalytic.KarpCycleDischarging.closed_cycle_msbCarry_sum_eq_sub,
       @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_9_15_mod16,
       @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_11_15_mod16,
-      @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_5mod8_1mod32⟩
+      @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_5mod8_1mod32,
+      @CollatzAnalytic.BroxFewDescentsCycles.brox_odd_card_lt_of_descents_lt_two_log,
+      @CollatzAnalytic.BroxFewDescentsCycles.brox_finite_cycles_descents_lt_two_log,
+      @CollatzLean.syracuse_cycle_not_both_x_and_four_mul_add_one,
+      @CollatzAnalytic.PositiveBroxSteinerClosure.no_nontrivial_positive_cycle_descents_le_34,
+      @CollatzAnalytic.PositiveBroxSteinerClosure.no_nontrivial_positive_cycle_descents_le_six_fifths_log,
+      @CollatzSynthesis.SubhorizonBiRadixPincherBarrier.biradix_full_crt_iff_integer_cycle⟩
   record := ⟨@CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits⟩
   two_three :=
     ⟨@CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight,
@@ -799,9 +836,79 @@ theorem syracuse_cycle_hits_5mod8_or_1mod32 {X : ℕ} (h : BiRadixCarrySystem X)
     False :=
   h.uniform.karp_avoid_5mod8_1mod32 hA hx₀ hodd hcyc havoid
 
+/-- **Phase 81 (`[brox2000]`):** any `ℤ`-cycle with `δ(C) < 2 * log |oddPart C|` has
+`(oddPart C).card < 2 ^ 300` via the `κ = 14` bridge. -/
+theorem int_cycle_few_descents_odd_lt_two_pow_300 {X : ℕ} (h : BiRadixCarrySystem X)
+    {C : Finset ℤ} (hC : CollatzAnalytic.BroxFewDescentsCycles.IsIntShortcutCycle C)
+    (hdesc : ((CollatzAnalytic.BroxFewDescentsCycles.descentPart C).card : ℝ) <
+      2 * Real.log ((CollatzAnalytic.BroxFewDescentsCycles.oddPart C).card : ℝ)) :
+    (CollatzAnalytic.BroxFewDescentsCycles.oddPart C).card < 2 ^ 300 :=
+  h.uniform.brox_few_descents_bound hC hdesc
+
+/-- **Phase 81 (`[brox2000]`):** only finitely many `ℤ`-cycles satisfy
+`δ(C) < 2 * log |oddPart C|`. -/
+theorem int_cycles_few_descents_finite {X : ℕ} (h : BiRadixCarrySystem X) :
+    {C : Finset ℤ | CollatzAnalytic.BroxFewDescentsCycles.IsIntShortcutCycle C ∧
+      ((CollatzAnalytic.BroxFewDescentsCycles.descentPart C).card : ℝ) <
+        2 * Real.log ((CollatzAnalytic.BroxFewDescentsCycles.oddPart C).card : ℝ)}.Finite :=
+  h.uniform.brox_few_descents_finite
+
+/-- **Phase 81 (`[nashida2026]`, `[merle-mirror2026]`, Barrier `B-54`):** no finite-stage
+`p`-adic valuation + logarithm ranking certificate holds above `2 ^ 28`. -/
+theorem no_staged_valuation_cert_above_two_pow_28 {X : ℕ} (h : BiRadixCarrySystem X)
+    (R : ℕ) (hR : 1 ≤ R)
+    (probes : List (ℕ × ℤ)) (hprimes : ∀ e ∈ probes, Nat.Prime e.1)
+    (stage : ℕ → Fin R) (α : Fin R → ℝ) (β : Fin R → Fin probes.length → ℝ)
+    (g : Fin R → ℕ → ℝ) (B : ℝ) (hB : ∀ s n, |g s n| ≤ B)
+    (ε : ℝ) (hε : 0 < ε) :
+    ¬ CollatzSynthesis.StagedValuationMirrorBarrier.IsValidStagedCertAbove
+        (2 ^ 28) R probes stage α β g ε :=
+  h.energy.staged_valuation_mirror_barrier R hR probes hprimes stage α β g B hB ε hε
+
 /-- **Almost-bounded Collatz orbits (`tao2019`) through the object.** -/
 theorem almost_bounded_orbits {X : ℕ} (h : BiRadixCarrySystem X) : TaoAlmostBoundedOrbits :=
   h.log_density.almost_bounded_orbits
+
+/-- **Andaloro all-`m` cycle anti-coalescence (`[andaloro2000]`):** no closed Syracuse cycle can
+simultaneously contain `x` and `4x + 1`. -/
+theorem no_cycle_both_x_and_four_mul_add_one {X : ℕ} (h : BiRadixCarrySystem X)
+    {p x₀ x j₁ j₂ : ℕ} (hp : 1 ≤ p) (hcyc : iterSyracuse p x₀ = x₀)
+    (hj1 : iterSyracuse j₁ x₀ = x) (hj2 : iterSyracuse j₂ x₀ = 4 * x + 1) : False :=
+  h.uniform.andaloro_anti_coalescence hp hcyc hj1 hj2
+
+/-- **Positive Brox–Steiner closure (`δ(C) ≤ 34`):** any positive `ℤ`-cycle with at most `34`
+descending elements equals `{1, 2}`. -/
+theorem positive_int_cycle_descents_le_34_trivial {X : ℕ} (h : BiRadixCarrySystem X)
+    {C : Finset ℤ} (hC : CollatzAnalytic.BroxFewDescentsCycles.IsIntShortcutCycle C)
+    (hpos : ∀ x ∈ C, 0 < x)
+    (hdesc : (CollatzAnalytic.BroxFewDescentsCycles.descentPart C).card ≤ 34) :
+    C = ({1, 2} : Finset ℤ) :=
+  h.uniform.positive_brox_le_34 hC hpos hdesc
+
+/-- **Unconditional all-`m` positive logarithmic-descent exclusion (`[brox2000]`):** every
+positive `ℤ`-cycle with `δ(C) ≤ (6/5) log |oddPart C|` equals `{1, 2}`. -/
+theorem positive_int_cycle_no_six_fifths_log_descents {X : ℕ} (h : BiRadixCarrySystem X)
+    {C : Finset ℤ} (hC : CollatzAnalytic.BroxFewDescentsCycles.IsIntShortcutCycle C)
+    (hpos : ∀ x ∈ C, 0 < x)
+    (hdesc : ((CollatzAnalytic.BroxFewDescentsCycles.descentPart C).card : ℝ) ≤
+      (6 / 5 : ℝ) * Real.log ((CollatzAnalytic.BroxFewDescentsCycles.oddPart C).card : ℝ)) :
+    C = ({1, 2} : Finset ℤ) :=
+  h.uniform.positive_brox_six_fifths_log hC hpos hdesc
+
+/-- **Barrier `B-55` projection:** any single-vertex subhorizon `(2^L, 3^M)` pincher above
+`2^28` admits a spliced `ℤ[1/6]` ghost word matching both local windows while `D ∤ wordC S w`. -/
+theorem subhorizon_biradix_pincher_ghost_exists {X : ℕ} (h : BiRadixCarrySystem X)
+    (L M u : ℕ) (hu_gt : 2 ^ 28 < u) (hu_odd : u % 2 = 1) (hu_mod3 : u % 3 ≠ 0)
+    (huL : u < 2 ^ L) (huM : u < 3 ^ M) :
+    ∃ (S T : ℕ) (w : ℕ → Bool),
+      L + 2 + T ≤ S ∧
+      3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w < 2 ^ S ∧
+      2 ^ 28 < 2 ^ S - 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w ∧
+      CollatzAnalytic.BiRadixWindowPincher.localWindowVal L w = u ∧
+      CollatzAnalytic.BiRadixWindowPincher.tailWindowVal3 M T (fun j => w (S - T + j)) = u ∧
+      ¬ ((2 ^ S - 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w) ∣
+          CollatzAnalytic.TwoSwapCutRotation.wordC S w) :=
+  h.carrier.subhorizon_biradix_pincher_barrier L M u hu_gt hu_odd hu_mod3 huL huM
 
 end BiRadixCarrySystem
 
@@ -980,6 +1087,60 @@ example :
 example : 2 ^ 27 < 2 ^ 28 + 1 ∧ TaoAlmostBoundedOrbits :=
   ⟨by decide, biRadixCarrySystem_two_pow_28.almost_bounded_orbits⟩
 
+/-- Phase 81 non-vacuity (`> 2^27`): exercises Brox's few-descents bound (`[brox2000]`) and
+Nashida–Merle's `B-54` staged valuation mirror barrier (`[nashida2026]`, `[merle-mirror2026]`)
+directly through `biRadixCarrySystem_two_pow_28`. -/
+example : 134217728 = 2 ^ 27 ∧ 2 ^ 27 < 2 ^ 28 ∧
+    (CollatzAnalytic.BroxFewDescentsCycles.oddPart ({-5, -7, -10} : Finset ℤ)).card < 2 ^ 300 ∧
+    {C : Finset ℤ | CollatzAnalytic.BroxFewDescentsCycles.IsIntShortcutCycle C ∧
+      ((CollatzAnalytic.BroxFewDescentsCycles.descentPart C).card : ℝ) <
+        2 * Real.log ((CollatzAnalytic.BroxFewDescentsCycles.oddPart C).card : ℝ)}.Finite ∧
+    ¬ CollatzSynthesis.StagedValuationMirrorBarrier.IsValidStagedCertAbove
+        (2 ^ 28) 2 [(2, -1), (3, 1), (5, 0)]
+        (fun n => if n % 8 = 5 then 0 else 1)
+        (fun s => if s = 0 then 1 else -1)
+        (fun _ _ => 1) (fun _ _ => 0) (1 / 10) := by
+  refine ⟨rfl, by decide,
+    biRadixCarrySystem_two_pow_28.int_cycle_few_descents_odd_lt_two_pow_300
+      CollatzAnalytic.BroxFewDescentsCycles.negative_cycle_5_7_10 ?_,
+    biRadixCarrySystem_two_pow_28.int_cycles_few_descents_finite,
+    biRadixCarrySystem_two_pow_28.no_staged_valuation_cert_above_two_pow_28
+      2 (by decide) [(2, -1), (3, 1), (5, 0)] ?_ _ _ _ _ 0 (fun _ _ => by simp) (1 / 10) (by norm_num)⟩
+  · have hd : (CollatzAnalytic.BroxFewDescentsCycles.descentPart ({-5, -7, -10} : Finset ℤ)).card = 1 := by decide
+    have ho : (CollatzAnalytic.BroxFewDescentsCycles.oddPart ({-5, -7, -10} : Finset ℤ)).card = 2 := by decide
+    rw [hd, ho]
+    push_cast
+    have he4 : Real.exp 1 < 4 := lt_trans Real.exp_one_lt_d9 (by norm_num)
+    calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
+      _ < Real.log ((2 : ℝ) ^ 2) := Real.log_lt_log (Real.exp_pos 1) (by norm_num [he4])
+      _ = 2 * Real.log 2 := by rw [Real.log_pow]; ring
+  · intro e he
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl | rfl <;> decide
+
+/-- Phase 82 non-vacuity (`> 2^27`): exercises positive Brox–Steiner closure (`{1, 2}` has
+`δ = 1 ≤ 34`) and `B-55` subhorizon bi-radix pincher ghost witness at `u = 2^28 + 1, L = 30, M = 19`
+directly through `biRadixCarrySystem_two_pow_28`. -/
+example : 134217728 = 2 ^ 27 ∧ 2 ^ 27 < 2 ^ 28 ∧
+    (({1, 2} : Finset ℤ) = ({1, 2} : Finset ℤ)) ∧
+    ∃ (S T : ℕ) (w : ℕ → Bool),
+      30 + 2 + T ≤ S ∧
+      3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w < 2 ^ S ∧
+      2 ^ 28 < 2 ^ S - 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w ∧
+      CollatzAnalytic.BiRadixWindowPincher.localWindowVal 30 w = 2 ^ 28 + 1 ∧
+      CollatzAnalytic.BiRadixWindowPincher.tailWindowVal3 19 T (fun j => w (S - T + j)) = 2 ^ 28 + 1 ∧
+      ¬ ((2 ^ S - 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w) ∣
+          CollatzAnalytic.TwoSwapCutRotation.wordC S w) := by
+  have h12 : ({1, 2} : Finset ℤ) = ({1, 2} : Finset ℤ) :=
+    biRadixCarrySystem_two_pow_28.positive_int_cycle_descents_le_34_trivial
+      CollatzAnalytic.BroxFewDescentsCycles.positive_cycle_1_2
+      (fun x hx => by
+        rcases (by simpa using hx : x = 1 ∨ x = 2) with rfl | rfl <;> omega)
+      (by decide)
+  exact ⟨rfl, by decide, h12,
+    biRadixCarrySystem_two_pow_28.subhorizon_biradix_pincher_ghost_exists
+      30 19 (2 ^ 28 + 1) (by decide) (by decide) (by decide) (by decide) (by decide)⟩
+
 end CollatzSynthesis
 
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
@@ -1016,4 +1177,11 @@ end CollatzSynthesis
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_hits_9_or_15_mod16
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_hits_11_or_15_mod16
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_hits_5mod8_or_1mod32
+#print axioms CollatzSynthesis.BiRadixCarrySystem.int_cycle_few_descents_odd_lt_two_pow_300
+#print axioms CollatzSynthesis.BiRadixCarrySystem.int_cycles_few_descents_finite
+#print axioms CollatzSynthesis.BiRadixCarrySystem.no_staged_valuation_cert_above_two_pow_28
 #print axioms CollatzSynthesis.BiRadixCarrySystem.almost_bounded_orbits
+#print axioms CollatzSynthesis.BiRadixCarrySystem.no_cycle_both_x_and_four_mul_add_one
+#print axioms CollatzSynthesis.BiRadixCarrySystem.positive_int_cycle_descents_le_34_trivial
+#print axioms CollatzSynthesis.BiRadixCarrySystem.positive_int_cycle_no_six_fifths_log_descents
+#print axioms CollatzSynthesis.BiRadixCarrySystem.subhorizon_biradix_pincher_ghost_exists

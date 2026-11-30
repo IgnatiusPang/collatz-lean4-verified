@@ -8,7 +8,7 @@ External sources cited by this project. Cite these entries by key; do not hardco
 | `simons-deweger2005` | J. Simons and B. de Weger, "Theoretical and computational bounds for m-cycles of the 3n+1 problem", Acta Arithmetica 117 (2005), 51–70 | (not fetched; cited via the entries below) |
 | `simons2008` | J. Simons, "On the (non-)existence of m-cycles for generalized Syracuse sequences", Acta Arithmetica 131.3 (2008) | https://www.impan.pl/shop/en/publication/transaction/download/product/82891 |
 | `paradoxical2025` | "Paradoxical behavior in Collatz sequences" (quotes Rhin's bound with `H = max(|u₁|, |u₂|) ≥ 2`) | https://arxiv.org/html/2502.00948v4 |
-| `hercher2022` | C. Hercher, "There are no Collatz m-Cycles with m ≤ 91" | https://arxiv.org/abs/2201.00406 |
+| `hercher2022` | C. Hercher, "There are no Collatz m-Cycles with m ≤ 91" (*J. Integer Seq.* **26** (2023), Art. 23.3.5; corrigendum 2026-06-14 repairs the proof of Theorem 21 while leaving `K > 7.94 · 10^21` and `m ≤ 91` unchanged, cross-checked in `merle-ootf2026` / `sdw2005/` v1.8 DOI `10.5281/zenodo.24049927`) | https://arxiv.org/abs/2201.00406 |
 | `alick-lean` | Lean 4 formalization of an m-cycle bound that assumes Rhin's bound on `log₂ 3` | https://github.com/justinalick/collatz-m-cycles-101-lean |
 | `log-irrationality-essay` | "An essay on irrationality measures of pi and other logarithms" (irrationality exponent `< 8.616` for nonzero elements of `ℚ log 2 + ℚ log 3`) | https://arxiv.org/pdf/math/0404523 |
 | `hmyz2008` | K. Hicks, G. Mullen, J. Yucas, R. Zavislak, "A polynomial analogue of the 3n+1 problem", American Mathematical Monthly 115 (2008), 615–622 | (cited from memory; not fetched) |
@@ -20,11 +20,20 @@ External sources cited by this project. Cite these entries by key; do not hardco
 | `krasikov-lagarias2003` | I. Krasikov and J. C. Lagarias, "Bounds for the 3x+1 problem using difference inequalities", *Acta Arithmetica* 109 (2003), 237–258 | https://arxiv.org/abs/math/0205002 |
 | `sharpe-collatz` | M. Sharpe, "Machine-verified results on the 3x+1 problem (Lean 4)" (MIT License; `Grid50.lean` / `Krasikov50` `X^{0.8676}` density exponent, `NoGo.lean`, `Sturmian.lean`) | https://github.com/msharpe248/collatz |
 | `marshall-m-cycles` | L. Marshall, Lean 4 formalization of Collatz $m$-cycle bounds extending Hercher's chain-of-minima method (`m ≤ 111`) | https://github.com/LeeMarshall1113/collatz-m-cycles |
-| `barina2021` | D. Barina, "Convergence verification of the Collatz problem", *The Journal of Supercomputing* 77 (2021), 2681–2688 | https://doi.org/10.1007/s11227-020-03368-x |
+| `barina2021` | D. Barina, "Convergence verification of the Collatz problem" (`2^68` verification), *The Journal of Supercomputing* 77 (2021), 2681–2688 | https://doi.org/10.1007/s11227-020-03368-x |
+| `barina2025` | D. Bařina, "Improved verification limit for the convergence of the Collatz conjecture" (`2^71` verification), *The Journal of Supercomputing* 81 (2025), Art. 810 | (cited via `merle-errata2026`; `2^71` limit) |
 | `mazur-terras` | L. Mazur, Lean 4 formalization of Terras's finite-stopping-time density-one theorem | https://github.com/lechmazur/terras_density_one |
 | `borgatta-shadowing` | P. Borgatta, Lean 4 + Mathlib formalization of Collatz phantom-shadowing core (`sorry`-free) | https://github.com/PieroBorgatta/CollatzShadowing |
 | `chamberland1996` | M. Chamberland, "An update on the 3x+1 problem", *Butlletí de la Societat Catalana de Matemàtiques* 11 (1996), 19–45 | (cited from memory; not fetched) |
+| `andaloro2000` | P. Andaloro, "On Total Stopping Times Under 3x + 1 Iteration", *The Fibonacci Quarterly* **38** (2000), no. 1, 73–78 | https://www.fq.math.ca/Scanned/38-1/andaloro.pdf |
 | `collatz-lean4-verified` | I. Pang, "collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas", Apache-2.0 (`v1.0.0`, reserved DOI `10.5281/zenodo.24649155`) | https://github.com/IgnatiusPang/collatz-lean4-verified |
+| `brox2000` | T. Brox, "Collatz cycles with few descents", *Acta Arithmetica* **92** (2000), no. 2, 181–188 (DOI `10.4064/aa-92-2-181-188`) | https://eudml.org/doc/207381 |
+| `halbeisen-hungerbuhler1997` | L. Halbeisen and N. Hungerbühler, "Optimal bounds for the length of rational Collatz cycles", *Acta Arithmetica* **78** (1997), no. 3, 227–239 (DOI `10.4064/aa-78-3-227-239`) | https://eudml.org/doc/206944 |
+| `nashida2026` | H. Nashida, "Expanding cycles are not enough", Zenodo preprint (2026; Definition 3.3 & Corollary 9.1 on generalized staged valuation termination certificates) | https://doi.org/10.5281/zenodo.23081448 |
+| `merle-ootf2026` | É. Merle (ORCID `0009-0008-7940-402X`), "one-obstruction-three-faces-lean: Lean 4 formalisations of classical work on Collatz cycles" (Release v1.9, 8 Nov 2026, CC-BY-4.0; concept DOI `10.5281/zenodo.23498095`; `brox2000/` v1.9 DOI `10.5281/zenodo.24052983`, `sdw2005/` v1.8 DOI `10.5281/zenodo.24049927`, `hh1997/` v1.7 DOI `10.5281/zenodo.24041065`; clean-room reference only, zero source copied) | https://doi.org/10.5281/zenodo.24052983 |
+| `merle-ootf-github` | É. Merle (ORCID `0009-0008-7940-402X`), `one-obstruction-three-faces-lean` (GitHub repository matching `merle-ootf2026`, CC-BY-4.0) | https://github.com/ericmerle3789/one-obstruction-three-faces-lean |
+| `merle-mirror2026` | É. Merle, "A mirror barrier: without a lower bound, staged valuation certificates still cannot rule out cycles of the 3x+1 map", 8-page Zenodo technical note (8 Nov 2026, CC-BY-4.0; extends `nashida2026` by dropping the negative-slope lower bound; first Lean 4 mechanization in clean-room Apache-2.0 via `StagedValuationMirrorBarrier.lean`) | https://doi.org/10.5281/zenodo.24059253 |
+| `merle-errata2026` | É. Merle (ORCID `0009-0008-7940-402X`), "Collatz / Syracuse Conditional Cycles — Lean 4 formalization" (`collatz-lab.org`, 2026; literature errata note DOIs `10.5281/zenodo.23535498` v1 & `10.5281/zenodo.24043129` v2; April 2026 preprint v4 erratum DOI `10.5281/zenodo.23496480`) | https://collatz-lab.org/ |
 
 ## What was checked on 2026-11-26
 
@@ -40,3 +49,19 @@ External sources cited by this project. Cite these entries by key; do not hardco
   pages confirmed against the EuDML record; the full text was not read.
 - **Phase 37 sources** (`hmyz2008`, `bernstein-lagarias1996`, `tao2019`) were cited from memory
   and not re-read; the Lean statements are self-contained and do not depend on them.
+- **Phase 81 sources** (`brox2000`, `halbeisen-hungerbuhler1997`, `nashida2026`, `merle-ootf2026`,
+  `merle-ootf-github`, `merle-mirror2026`, `merle-errata2026`, checked 2026-11-30): all formalizations in
+  `CollatzAnalytic/CollatzAnalytic/BroxFewDescentsCycles.lean` and
+  `CollatzSynthesis/CollatzSynthesis/StagedValuationMirrorBarrier.lean` were written in a strict
+  clean-room Apache-2.0 implementation directly against `CollatzLean` without reading or copying
+  external `.lean` source files. Dual attribution records both the primary literature (`brox2000`,
+  `nashida2026`) and É. Merle's CC-BY-4.0 Zenodo archives/notes (`merle-ootf2026`, concept DOI
+  `10.5281/zenodo.23498095`; `merle-ootf-github`; `merle-mirror2026`; `merle-errata2026`).
+  Separately reviewed and intentionally **not imported**: (a) Merle's April 2026
+  `collatz-conditional-cycles` preprint (Zenodo v4 erratum DOI `10.5281/zenodo.23496480`
+  documents circularity in `H3 = DerivedLargeKBound` / `ProductBoundThreshold`, while its
+  non-circular `no_cycle_k_le_1322` under `H1`/`H2` is already superseded unconditionally in
+  `CollatzAnalytic.UnconditionalCycles`); and (b) S. Hamaji's `collatz-proof-lean4` GitHub
+  repository (no license file, no published peer-reviewed article, tree/normalizer modules do not
+  encode `3n + 1`, and its `MersenneOrder` trailing-ones burnout lemma is already covered in
+  stronger closed form in `CollatzLean.Steiner` and Barrier `B-29`).

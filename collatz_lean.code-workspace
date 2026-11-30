@@ -3,6 +3,9 @@
 		{
 			"name": "CollatzLean (Core)",
 			"path": "."
+		},
+		{
+			"path": "../collatz-ccchallenge"
 		}
 	],
 	"settings": {

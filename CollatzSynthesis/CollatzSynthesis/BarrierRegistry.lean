@@ -50,11 +50,19 @@ import CollatzSynthesis.PeriodicTopGapLoopBarrier
 import CollatzSynthesis.BooleanHenselPrefixBarrier
 import CollatzSynthesis.RungeMiddleDesertClamp
 import CollatzSynthesis.KarpCycleSlopeBarrier
+import CollatzSynthesis.StagedValuationMirrorBarrier
+import CollatzSynthesis.MyhillWindowGhostBarrier
+import CollatzSynthesis.PauliBooleanCarryBarrier
+import CollatzSynthesis.CausalConeLPBarrier
+import CollatzSynthesis.DharBurningCoreBarrier
+import CollatzSynthesis.KrawtchoukReversalBarrier
+import CollatzSynthesis.SubFullBiRadixGhostBarrier
+import CollatzSynthesis.SubhorizonBiRadixPincherBarrier
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
 
-One line per ledger row `B-01` … `B-49`, naming the row's primary Lean theorem. Renaming or
+One line per ledger row `B-01` … `B-55`, naming the row's primary Lean theorem. Renaming or
 deleting a barrier theorem breaks this file, so the ledger cannot silently drift from the code.
 `simulations/barriers/ledger_sync_check.py` checks that every ledger row has a line here and that
 the IDs are contiguous. **Append a line here in the same turn as any new ledger row.**
@@ -115,5 +123,13 @@ example := @CollatzSynthesis.PeriodicTopGapLoopBarrier.periodic_top_and_gapSum_n
 example := @CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier -- B-51
 example := @CollatzSynthesis.RungeMiddleDesertClamp.runge_middle_desert_ghost_telescoping_barrier -- B-52
 example := @CollatzSynthesis.KarpCycleSlopeBarrier.karp_cycle_slope_kirchhoff_barrier -- B-53
+example := @CollatzSynthesis.StagedValuationMirrorBarrier.staged_valuation_mirror_barrier -- B-54
+example := @CollatzSynthesis.SubhorizonBiRadixPincherBarrier.subhorizon_single_vertex_biradix_pincher_barrier -- B-55
+example := @CollatzSynthesis.MyhillWindowGhostBarrier.myhill_dissonance_partial_window_ghost_barrier -- B-56
+example := @CollatzSynthesis.PauliBooleanCarryBarrier.pauli_degree2_mccormick_and_nullstellensatz_barrier -- B-57
+example := @CollatzSynthesis.CausalConeLPBarrier.causal_cone_lp_fractional_mimic_barrier -- B-58
+example := @CollatzSynthesis.DharBurningCoreBarrier.dhar_burning_recurrent_core_above_2_28 -- B-59
+example := @CollatzSynthesis.KrawtchoukReversalBarrier.krawtchouk_reversal_blind_to_integrality_barrier -- B-60
+example := @CollatzSynthesis.SubFullBiRadixGhostBarrier.subfull_biradix_above_den_ghost_barrier -- B-61
 
 end CollatzSynthesis.BarrierRegistry

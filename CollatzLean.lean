@@ -182,6 +182,7 @@ import CollatzLean.OverflowDropShield20
 import CollatzLean.ExcursionEnvelopeObject
 import CollatzLean.HercherAllPairsCert28
 import CollatzLean.ExcursionCascade28Pairs
+import CollatzLean.AndaloroCoalescence
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`).
 #print axioms CollatzLean.collatz_iff_stopping_time
@@ -1009,3 +1010,8 @@ import CollatzLean.ExcursionCascade28Pairs
 #print axioms CollatzLean.overflow_drop_shield20_density
 #print axioms CollatzLean.cycle_min_mod_two_pow_20_overflow_unshielded
 #print axioms CollatzLean.overflow_drop_shield20_minus_foil
+#print axioms CollatzLean.syracuseStep_four_mul_add_one
+#print axioms CollatzLean.syracuse_cycle_not_both_x_and_four_mul_add_one
+#print axioms CollatzLean.syracuse_cycle_not_both_x_and_andaloroTower
+#print axioms CollatzLean.collatz_conjecture_iff_mod_sixteen_eq_one
+#print axioms CollatzLean.andaloro_lemma4_boundary_at_five
