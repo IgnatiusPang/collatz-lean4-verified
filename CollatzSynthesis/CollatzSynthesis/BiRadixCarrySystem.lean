@@ -23,6 +23,7 @@ import CollatzAnalytic.SengeStrausTwoTwo
 import CollatzAnalytic.SengeStrausPopcountThree
 import CollatzAnalytic.UnconditionalCycles
 import CollatzLean.OverflowDropShield20
+import CollatzSynthesis.TaoAlmostBoundedProof
 
 /-!
 # `BiRadixCarrySystem`: the canonical bi-radix `(2, 3)` carry object
@@ -245,9 +246,15 @@ theorem parametricFieldAudit : ParametricFieldAudit where
 
 /-! ## 4. The object -/
 
+/-- **Logarithmic density & fine-scale stabilization laws (Tao 2019, `B-06` calibrated).** -/
+structure LogDensityLaws : Prop where
+  almost_bounded_orbits : type_of% @tao_almost_bounded_orbits
+  first_passage_stabilization : type_of% @syracuse_first_passage_stabilization
+  fine_scale_osc_decay : type_of% @CollatzAnalytic.syracIterDist_fine_scale_osc_decay
+
 /-- **`BiRadixCarrySystem`** at verified floor `X`: the carrier laws, the seven object bundles,
 the multi-shift and symbolic pattern engines, bridges, uniform cycle laws, the `m ≤ 34` record,
-`{2, 3, ∞}` laws, `W = 20` shield, odd-shift harness, and 5-case audits. -/
+`{2, 3, ∞}` laws, `W = 20` shield, odd-shift harness, 5-case audits, and Tao (2019) `LogDensityLaws`. -/
 structure BiRadixCarrySystem (X : ℕ) : Prop where
   carrier : CarrierLaws
   overflow : OverflowLaws 3 false
@@ -263,6 +270,7 @@ structure BiRadixCarrySystem (X : ℕ) : Prop where
   uniform : UniformCycleLaws
   record : CycleRecordLaws
   two_three : TwoThreeLaws
+  log_density : LogDensityLaws
   shield20 : type_of% @cycle_min_mod_two_pow_20_overflow_unshielded
   odd_shift : OddShiftRegression
   audit : ConeKillSwitchAudit5
@@ -310,6 +318,10 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
       @zHorizon_residue_ncard_le_fib,
       @no_zHorizon_26_of_one_le_of_lt_64,
       @erdos_two_pow_odd_H_digit_two_via_stokes_neg_one⟩
+  log_density :=
+    ⟨@tao_almost_bounded_orbits,
+      @syracuse_first_passage_stabilization,
+      @CollatzAnalytic.syracIterDist_fine_scale_osc_decay⟩
   shield20 := @cycle_min_mod_two_pow_20_overflow_unshielded
   odd_shift := oddShift_regression
   audit := cone_audit_five_cases
@@ -434,6 +446,10 @@ theorem cycle_orbit_glued {X : ℕ} (h : BiRadixCarrySystem X) (n p : ℕ)
   ⟨BiRadixState.orbit_periodic n p hcyc k,
     h.carrier.glue _ (h.carrier.coherent (iterSyracuse k n))⟩
 
+/-- **Almost-bounded Collatz orbits (`tao2019`) through the object.** -/
+theorem almost_bounded_orbits {X : ℕ} (h : BiRadixCarrySystem X) : TaoAlmostBoundedOrbits :=
+  h.log_density.almost_bounded_orbits
+
 end BiRadixCarrySystem
 
 /-! ## 6. Non-vacuity above `2^27` -/
@@ -527,6 +543,11 @@ example (S r : ℕ) (x : ℕ → ℕ) (hx_nontriv : ∃ n, 2 < x n) (hx_pos : �
   biRadixCarrySystem_two_pow_28.uniform.k_swap_tight S r x hx_nontriv hx_pos h_per_x w h_per_w h_step
     h_mode
 
+/-- Tao (2019) non-vacuity above `2^27`: unconditional logarithmic-density-`1` bounded orbits via
+`BiRadixCarrySystem.almost_bounded_orbits`. -/
+example : 2 ^ 27 < 2 ^ 28 + 1 ∧ TaoAlmostBoundedOrbits :=
+  ⟨by decide, biRadixCarrySystem_two_pow_28.almost_bounded_orbits⟩
+
 end CollatzSynthesis
 
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
@@ -546,3 +567,4 @@ end CollatzSynthesis
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_five_runs
 #print axioms CollatzSynthesis.BiRadixCarrySystem.periodic_k_swap_tight
 #print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_orbit_glued
+#print axioms CollatzSynthesis.BiRadixCarrySystem.almost_bounded_orbits

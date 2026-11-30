@@ -64,6 +64,7 @@ This directory houses the repository's standalone Python exploration, Farkas dua
 | [`biradix_tilt_carrier_lab.py`](discovery/biradix_tilt_carrier_lab.py) | Phase 73 Track B: tilt–untilt carrier around real cycles, ghosts (`5/7`, `19/5`), `3n − 1`, `5n + 1`, `3n + 13`; tilt-defect cycle sum integral exactly when `D ∣ wordC`, finite support adds only `D > 0`, conserved combinations are the two Stokes laws and `ΣbitLen = 0`; verdict `B-42` (about 1 s) |
 | [`overflow_drop_shield_w20_lab.py`](discovery/overflow_drop_shield_w20_lab.py) | Walls research, Wall 3: the 4,403 of 31,731 unshielded `W = 20` residues that drop at the overflow step for every upper block; `--emit-lean` regenerates the certificate shards (about 3 s) |
 | [`affine_odd_d_cycles_lab.py`](discovery/affine_odd_d_cycles_lab.py) | Walls research, Wall 7: cycles of `3n + d` for small odd `d` and their correspondence with rational `3n + 1` cycles of denominator `d` (about 2 s) |
+| [`tao_fourier_level_decay_lab.py`](discovery/tao_fourier_level_decay_lab.py) | Tao (2019) `M2–M5`: loop-free exact Rational/complex verification of `Syrac(ℤ/3^Nℤ)` distributions, `max_{3 ∤ ξ} |χ|²`, width-4 white moat & no-small-jump triangle separation, `𝔼[2^{-A_s} scaledNat] = s/3`, and `3n+1`/`5n+1`/`(2,4)` foils (under 2 s) | [`SyracuseAllLevelFourierDecay.lean`](../CollatzAnalytic/CollatzAnalytic/SyracuseAllLevelFourierDecay.lean), [`TaoTriangleRenewal.lean`](../CollatzAnalytic/CollatzAnalytic/TaoTriangleRenewal.lean) |
 
 ### `barriers/`
 | Script | Purpose | Write-Up & Lean Validation |

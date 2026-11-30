@@ -1,5 +1,7 @@
 # Step 5 Scoping Study: Formalizing `tao2019` (`TaoAlmostBoundedOrbits`)
 
+> **Completion Status (2026-11-30):** **SUPERSEDED & COMPLETED** by [`tao_2019_formalization_plan.md`](tao_2019_formalization_plan.md) (`M1–M6`). Unconditional `theorem tao_almost_bounded_orbits : TaoAlmostBoundedOrbits` is now formally verified in [`../CollatzSynthesis/CollatzSynthesis/TaoAlmostBoundedProof.lean`](../CollatzSynthesis/CollatzSynthesis/TaoAlmostBoundedProof.lean) (paired with barrier `B-06` and wired into [`../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystem.lean`](../CollatzSynthesis/CollatzSynthesis/BiRadixCarrySystem.lean)). The original earlier-phase scoping text below is retained for historical context.
+
 > **Target Reference:** `tao2019` in `references.md`  
 > **Verdict:** **No-Go for full formalization right now** (~6,500–9,500 LOC of specialized harmonic/entropy/renewal analysis on top of missing prerequisite infrastructure; furthermore, by `Stage5BarriersAndControl.tao_almost_bounded_blind_to_bounded_exceptions`, it leaves both global Collatz frontiers open). A scoped ~400-LOC characteristic-function intermediate milestone is identified below if ever prioritized.
 
@@ -48,5 +50,7 @@
 
 - **Full `TaoAlmostBoundedOrbits`:** **NO-GO** for immediate implementation (6.5k–9.5k LOC; cannot close `NoNontrivialCycles` or `NoDivergentOrbits` due to `tao_almost_bounded_blind_to_bounded_exceptions`).
 - **Recommended Bounded Sub-Milestone (if ever resumed later):** Prove the exact inductive recurrence for the characteristic function `χ_n(ξ) = 𝔼[e(ξ · syracOffset(a₁..a_n) / 3^n)]` in `CollatzAnalytic/SyracuseMeasure.lean` (~350–450 LOC) and check exponential decay numerically/inductively at `n = 2, 3, 4` before committing to Component C.
+
+<!-- APAF Bioinformatics | TAO_2019_SCOPING.md | Approved | 2026-11-30 -->
 
 <!-- APAF Bioinformatics | R_is_for_Robot | Approved -->

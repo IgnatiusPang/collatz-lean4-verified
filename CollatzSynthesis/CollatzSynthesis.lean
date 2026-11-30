@@ -66,6 +66,8 @@ import CollatzSynthesis.MahlerFiniteHorizonBarrier
 import CollatzSynthesis.MahlerTwoAdicItinerary
 import CollatzSynthesis.MahlerThreeHalvesCount
 import CollatzSynthesis.OverflowWalkRepetitionBarrier
+import CollatzSynthesis.TaoLogAveragingReduction
+import CollatzSynthesis.TaoAlmostBoundedProof
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -523,3 +525,8 @@ import CollatzSynthesis.OverflowWalkRepetitionBarrier
 #print axioms CollatzSynthesis.overflow_step_27_w16_rising_bound
 #print axioms CollatzSynthesis.overflow_multi_walk_realizable
 #print axioms CollatzSynthesis.alternating_two_walk_envelope_evasion_above_2_28
+#print axioms CollatzSynthesis.firstPassageStabilization_implies_taoAlmostBoundedOrbits
+#print axioms CollatzSynthesis.syracuse_first_passage_stabilization
+#print axioms CollatzSynthesis.tao_almost_bounded_orbits
+#print axioms CollatzSynthesis.tao_almost_bounded_and_barrier_b06
+#print axioms CollatzSynthesis.BiRadixCarrySystem.almost_bounded_orbits
