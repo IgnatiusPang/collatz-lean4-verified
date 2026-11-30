@@ -58,6 +58,12 @@ import CollatzSynthesis.DharBurningCoreBarrier
 import CollatzSynthesis.KrawtchoukReversalBarrier
 import CollatzSynthesis.SubFullBiRadixGhostBarrier
 import CollatzSynthesis.SubhorizonBiRadixPincherBarrier
+import CollatzSynthesis.SingleExcursionPlateauBarrier
+import CollatzSynthesis.CylinderPauliRLTLift
+import CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier
+import CollatzSynthesis.BiRadixBroxCascadeBarrier
+import CollatzSynthesis.PositiveEntropyDeltaTwoBarrier
+import CollatzSynthesis.AsyncSmoothDetEvaderBarrier
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
@@ -131,5 +137,11 @@ example := @CollatzSynthesis.CausalConeLPBarrier.causal_cone_lp_fractional_mimic
 example := @CollatzSynthesis.DharBurningCoreBarrier.dhar_burning_recurrent_core_above_2_28 -- B-59
 example := @CollatzSynthesis.KrawtchoukReversalBarrier.krawtchouk_reversal_blind_to_integrality_barrier -- B-60
 example := @CollatzSynthesis.SubFullBiRadixGhostBarrier.subfull_biradix_above_den_ghost_barrier -- B-61
+example := @CollatzSynthesis.SingleExcursionPlateauBarrier.single_excursion_plateau_log_area_barrier -- B-62
+example := @CollatzSynthesis.CylinderPauliRLTLift.free_word_level2_sherali_adams_cylinder_barrier -- B-63
+example := @CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.aperiodic_delta_two_spread_lt_four_ghost_barrier -- B-64
+example := @CollatzSynthesis.BiRadixBroxCascadeBarrier.biradix_crt_brox_cascade_realizability_barrier -- B-65
+example := @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.positive_entropy_delta_two_self_shift_barrier -- B-66
+example := @CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submodulus_evader_barrier -- B-67
 
 end CollatzSynthesis.BarrierRegistry
