@@ -73,6 +73,7 @@ import CollatzSynthesis.TopJacobsthalUnzipBarrier
 import CollatzSynthesis.PeriodicTopGapLoopBarrier
 import CollatzSynthesis.BooleanHenselPrefixBarrier
 import CollatzSynthesis.RungeMiddleDesertClamp
+import CollatzSynthesis.KarpCycleSlopeBarrier
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -551,3 +552,9 @@ import CollatzSynthesis.RungeMiddleDesertClamp
 #print axioms CollatzSynthesis.BiRadixCarrySystem.all_shift_local_window_cycle_iff
 #print axioms CollatzSynthesis.BiRadixCarrySystem.biradix_head_tail_pincher
 #print axioms CollatzSynthesis.BiRadixCarrySystem.kummer_eval_one_carry_sum
+#print axioms CollatzSynthesis.KarpCycleSlopeBarrier.karp_cycle_slope_kirchhoff_barrier
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_convergent_sandwich_28
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_msbCarry_sum
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_hits_9_or_15_mod16
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_hits_11_or_15_mod16
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_hits_5mod8_or_1mod32

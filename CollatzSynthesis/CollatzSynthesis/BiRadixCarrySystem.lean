@@ -33,11 +33,13 @@ import CollatzAnalytic.HighStreakCycleMinBounds
 import CollatzAnalytic.BooleanStepanovCycleClamp
 import CollatzAnalytic.StammeringSubwordCycles
 import CollatzAnalytic.BiRadixWindowPincher
+import CollatzAnalytic.KarpCycleDischarging
 import CollatzSynthesis.MacroClusterSplittingBarrier
 import CollatzSynthesis.TopJacobsthalUnzipBarrier
 import CollatzSynthesis.PeriodicTopGapLoopBarrier
 import CollatzSynthesis.BooleanHenselPrefixBarrier
 import CollatzSynthesis.RungeMiddleDesertClamp
+import CollatzSynthesis.KarpCycleSlopeBarrier
 import CollatzLean.OverflowDropShield20
 
 /-!
@@ -130,6 +132,9 @@ structure GaloisWordLaws : Prop where
 structure RadixEnergyLaws : Prop where
   cycle_rigidity : type_of% @foil_complete_joint_23_cycle_rigidity
   deficiency_exclusion : type_of% @carry_deficiency_cycle_exclusion
+  /-- Barrier `B-53`: 14-feature radix + 24-state Karp Kirchhoff conservation at `24727 / 15601`. -/
+  karp_kirchhoff_barrier :
+    type_of% @CollatzSynthesis.KarpCycleSlopeBarrier.karp_cycle_slope_kirchhoff_barrier
 
 /-- Object #5: `{2, 3}` `S`-unit engine (peel invariance and sign lock). -/
 structure SUnitLaws : Prop where
@@ -242,6 +247,21 @@ structure UniformCycleLaws : Prop where
   /-- Phase 79 Track 2: Adamczewski–Bugeaud stammering subword determinant cutoff exclusion. -/
   stammering_cutoff_exclusion :
     type_of% @CollatzAnalytic.StammeringSubwordCycles.no_stammering_collatz_cycle_of_det_ne_zero
+  /-- Phase 80 Side A: closed-cycle `(1054/665, 485/306)` convergent sandwich above `2^28`. -/
+  cycle_convergent_sandwich_28 :
+    type_of% @CollatzAnalytic.KarpCycleDischarging.closed_cycle_convergent_sandwich_28
+  /-- Phase 80 Side A: exact closed-cycle Karp MSB-overflow conservation `∑ msbCarryBit = S - A`. -/
+  cycle_msbCarry_sum :
+    type_of% @CollatzAnalytic.KarpCycleDischarging.closed_cycle_msbCarry_sum_eq_sub
+  /-- Phase 80 Side A: Karp `{9, 15} mod 16` closed-cycle hitting-set exclusion (`x_i ≥ 7`). -/
+  karp_avoid_9_15_mod16 :
+    type_of% @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_9_15_mod16
+  /-- Phase 80 Side A: Karp `{11, 15} mod 16` closed-cycle hitting-set exclusion (`x_i ≥ 7`). -/
+  karp_avoid_11_15_mod16 :
+    type_of% @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_11_15_mod16
+  /-- Phase 80 Side A: universal `{5 mod 8, 1 mod 32}` closed-cycle hitting-set exclusion. -/
+  karp_avoid_5mod8_1mod32 :
+    type_of% @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_5mod8_1mod32
 
 /-- The unconditional cycle record: no nontrivial cycle with at most `34` circuits. -/
 structure CycleRecordLaws : Prop where
@@ -392,7 +412,8 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
     @CollatzSynthesis.RungeMiddleDesertClamp.runge_middle_desert_ghost_telescoping_barrier⟩
   galois := ⟨@CollatzAnalytic.GaloisResultantDivisibility.galois_ideal_iff_dvd_wordC,
     @CollatzAnalytic.GaloisCycleHeightBounds.galois_cycle_roots_off_unit_circle⟩
-  energy := ⟨@foil_complete_joint_23_cycle_rigidity, @carry_deficiency_cycle_exclusion⟩
+  energy := ⟨@foil_complete_joint_23_cycle_rigidity, @carry_deficiency_cycle_exclusion,
+    @CollatzSynthesis.KarpCycleSlopeBarrier.karp_cycle_slope_kirchhoff_barrier⟩
   sunit := ⟨@CollatzAnalytic.EffectiveMultiTermSUnit.scalePeel_dvd_iff,
     @CollatzAnalytic.CycleSUnitNonDegeneracy.valid_circuit_cycle_sunit_no_vanishing_subsum⟩
   cluster :=
@@ -442,7 +463,12 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
       @CollatzAnalytic.BooleanStepanovCycleClamp.stepanov_boolean_discrepancy_zero,
       @CollatzAnalytic.BiRadixWindowPincher.all_shift_local_window_iff_integer_cycle,
       @CollatzAnalytic.BiRadixWindowPincher.biradix_head_tail_pincher_eq,
-      @CollatzAnalytic.StammeringSubwordCycles.no_stammering_collatz_cycle_of_det_ne_zero⟩
+      @CollatzAnalytic.StammeringSubwordCycles.no_stammering_collatz_cycle_of_det_ne_zero,
+      @CollatzAnalytic.KarpCycleDischarging.closed_cycle_convergent_sandwich_28,
+      @CollatzAnalytic.KarpCycleDischarging.closed_cycle_msbCarry_sum_eq_sub,
+      @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_9_15_mod16,
+      @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_11_15_mod16,
+      @CollatzAnalytic.KarpCycleDischarging.karp_no_cycle_avoiding_5mod8_1mod32⟩
   record := ⟨@CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits⟩
   two_three :=
     ⟨@CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight,
@@ -722,6 +748,45 @@ theorem kummer_eval_one_carry_sum {X : ℕ} (h : BiRadixCarrySystem X)
     C.eval 1 = ((2 : ℤ) ^ A - 1) * B.eval 1 + (M : ℤ) * W.eval 1 :=
   h.renorm.kummer_carry_sum A S M B W C hid
 
+/-- **Phase 80 Side A:** closed-cycle convergent sandwich `(1054/665, 485/306)` above `2^28`. -/
+theorem syracuse_cycle_convergent_sandwich_28 {X : ℕ} (h : BiRadixCarrySystem X)
+    {A x₀ : ℕ} (hA : 1 ≤ A) (hcyc : iterSyracuse A x₀ = x₀)
+    (hmin : ∀ i < A, 2 ^ 28 ≤ iterSyracuse i x₀) :
+    let S := ∑ i ∈ Finset.range A, syracuseVal (iterSyracuse i x₀)
+    1054 * A < 665 * S ∧ 306 * S < 485 * A :=
+  h.uniform.cycle_convergent_sandwich_28 hA hcyc hmin
+
+/-- **Phase 80 Side A:** exact closed-cycle Karp MSB-overflow conservation (`∑ msbCarryBit = S - A`). -/
+theorem syracuse_cycle_msbCarry_sum {X : ℕ} (h : BiRadixCarrySystem X)
+    {A x₀ : ℕ} (hx₀ : 1 ≤ x₀) (hcyc : iterSyracuse A x₀ = x₀) :
+    (∑ i ∈ Finset.range A,
+        CollatzAnalytic.KarpCycleDischarging.msbCarryBit (iterSyracuse i x₀)) + A =
+      ∑ i ∈ Finset.range A, syracuseVal (iterSyracuse i x₀) :=
+  h.uniform.cycle_msbCarry_sum hx₀ hcyc
+
+/-- **Phase 80 Side A:** every closed Syracuse cycle (`x_i ≥ 7`) hits `{9, 15} mod 16`. -/
+theorem syracuse_cycle_hits_9_or_15_mod16 {X : ℕ} (h : BiRadixCarrySystem X)
+    {A x₀ : ℕ} (hA : 1 ≤ A) (hodd : x₀ % 2 = 1) (hcyc : iterSyracuse A x₀ = x₀)
+    (hmin : ∀ i < A, 7 ≤ iterSyracuse i x₀)
+    (havoid : ∀ i, iterSyracuse i x₀ % 16 ≠ 9 ∧ iterSyracuse i x₀ % 16 ≠ 15) :
+    False :=
+  h.uniform.karp_avoid_9_15_mod16 hA hodd hcyc hmin havoid
+
+/-- **Phase 80 Side A:** every closed Syracuse cycle (`x_i ≥ 7`) hits `{11, 15} mod 16`. -/
+theorem syracuse_cycle_hits_11_or_15_mod16 {X : ℕ} (h : BiRadixCarrySystem X)
+    {A x₀ : ℕ} (hA : 1 ≤ A) (hodd : x₀ % 2 = 1) (hcyc : iterSyracuse A x₀ = x₀)
+    (hmin : ∀ i < A, 7 ≤ iterSyracuse i x₀)
+    (havoid : ∀ i, iterSyracuse i x₀ % 16 ≠ 11 ∧ iterSyracuse i x₀ % 16 ≠ 15) :
+    False :=
+  h.uniform.karp_avoid_11_15_mod16 hA hodd hcyc hmin havoid
+
+/-- **Phase 80 Side A:** every closed Syracuse cycle (`x₀ ≥ 1`) hits `5 mod 8` or `1 mod 32`. -/
+theorem syracuse_cycle_hits_5mod8_or_1mod32 {X : ℕ} (h : BiRadixCarrySystem X)
+    {A x₀ : ℕ} (hA : 1 ≤ A) (hx₀ : 1 ≤ x₀) (hodd : x₀ % 2 = 1) (hcyc : iterSyracuse A x₀ = x₀)
+    (havoid : ∀ i, iterSyracuse i x₀ % 8 ≠ 5 ∧ iterSyracuse i x₀ % 32 ≠ 1) :
+    False :=
+  h.uniform.karp_avoid_5mod8_1mod32 hA hx₀ hodd hcyc havoid
+
 end BiRadixCarrySystem
 
 /-! ## 6. Non-vacuity above `2^27` -/
@@ -873,6 +938,27 @@ example :
   have h65 := CollatzAnalytic.BiRadixWindowPincher.b40_balanced_ghost_65_41_refuted
   refine ⟨hb51.1, hb51.2.1, h65.2.2.2.1, h65.2.2.2.2.1⟩
 
+/-- Phase 80 non-vacuity (`> 2^27`): exercises Side B `B-53` (`karp_kirchhoff_barrier`) and
+Side A (`cycle_msbCarry_sum` + Karp hitting-set exclusions) via `biRadixCarrySystem_two_pow_28`. -/
+example :
+    ((3 : ℕ) ^ 15601 < 2 ^ 24727 ∧
+      (2 : ℕ) ^ 24727 * (2 ^ 28) ^ 15601 < (3 * 2 ^ 28 + 1) ^ 15601) ∧
+    (2 ^ 27 < CollatzSynthesis.KarpCycleSlopeBarrier.b53Seeds 0 ∧
+      2 ^ 28 < CollatzSynthesis.KarpCycleSlopeBarrier.b53Seeds 0) ∧
+    (CollatzAnalytic.KarpCycleDischarging.msbCarryBit 1 + 1 = syracuseVal 1) := by
+  have hb53 := biRadixCarrySystem_two_pow_28.energy.karp_kirchhoff_barrier.1
+  have hs1 : iterSyracuse 1 1 = 1 := by
+    change syracuseStep 1 = 1
+    unfold syracuseStep
+    have h4 : 3 * 1 + 1 = 2 ^ 2 * 1 := rfl
+    rw [h4, CollatzAnalytic.KarpCycleDischarging.oddPart_two_pow_mul_odd 2 1 rfl]
+  have hmsb := biRadixCarrySystem_two_pow_28.syracuse_cycle_msbCarry_sum (A := 1) (x₀ := 1)
+    (by decide) hs1
+  simp only [Finset.range_one, Finset.sum_singleton, iterSyracuse] at hmsb
+  have hpow : (2 : ℕ) ^ 27 < 2 ^ 28 := by decide
+  have hs0 := (CollatzSynthesis.KarpCycleSlopeBarrier.b53_seeds_spec 0).1
+  exact ⟨hb53, ⟨lt_trans hpow hs0, hs0⟩, hmsb⟩
+
 end CollatzSynthesis
 
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
@@ -904,3 +990,8 @@ end CollatzSynthesis
 #print axioms CollatzSynthesis.BiRadixCarrySystem.all_shift_local_window_cycle_iff
 #print axioms CollatzSynthesis.BiRadixCarrySystem.biradix_head_tail_pincher
 #print axioms CollatzSynthesis.BiRadixCarrySystem.kummer_eval_one_carry_sum
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_convergent_sandwich_28
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_msbCarry_sum
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_hits_9_or_15_mod16
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_hits_11_or_15_mod16
+#print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_hits_5mod8_or_1mod32

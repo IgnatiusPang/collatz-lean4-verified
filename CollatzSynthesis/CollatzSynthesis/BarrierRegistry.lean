@@ -49,6 +49,7 @@ import CollatzSynthesis.TopJacobsthalUnzipBarrier
 import CollatzSynthesis.PeriodicTopGapLoopBarrier
 import CollatzSynthesis.BooleanHenselPrefixBarrier
 import CollatzSynthesis.RungeMiddleDesertClamp
+import CollatzSynthesis.KarpCycleSlopeBarrier
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
@@ -113,5 +114,6 @@ example := @CollatzSynthesis.TopJacobsthalUnzipBarrier.top_jacobsthal_carry_unzi
 example := @CollatzSynthesis.PeriodicTopGapLoopBarrier.periodic_top_and_gapSum_nonabsorbing_barrier -- B-50
 example := @CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier -- B-51
 example := @CollatzSynthesis.RungeMiddleDesertClamp.runge_middle_desert_ghost_telescoping_barrier -- B-52
+example := @CollatzSynthesis.KarpCycleSlopeBarrier.karp_cycle_slope_kirchhoff_barrier -- B-53
 
 end CollatzSynthesis.BarrierRegistry
