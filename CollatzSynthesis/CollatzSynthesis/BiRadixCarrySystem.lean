@@ -30,9 +30,14 @@ import CollatzAnalytic.MacroClusterCycleExclusion
 import CollatzAnalytic.ClusterSymCrossFiber
 import CollatzAnalytic.ClosedCycleGapStokes
 import CollatzAnalytic.HighStreakCycleMinBounds
+import CollatzAnalytic.BooleanStepanovCycleClamp
+import CollatzAnalytic.StammeringSubwordCycles
+import CollatzAnalytic.BiRadixWindowPincher
 import CollatzSynthesis.MacroClusterSplittingBarrier
 import CollatzSynthesis.TopJacobsthalUnzipBarrier
 import CollatzSynthesis.PeriodicTopGapLoopBarrier
+import CollatzSynthesis.BooleanHenselPrefixBarrier
+import CollatzSynthesis.RungeMiddleDesertClamp
 import CollatzLean.OverflowDropShield20
 
 /-!
@@ -96,11 +101,23 @@ structure CarrierLaws : Prop where
   /-- The tilt forgets the sign of the `+1`; only `θ` sees it (barrier `B-42`). -/
   tilt_sign_blind : type_of% @tilt_stepPoly_sign_blind
   theta_sign : type_of% @theta_separates_sign
+  /-- Barrier `B-51`: single-vertex Boolean Hensel `mod 2^L` camouflage (`L ≤ S`). -/
+  boolean_hensel_barrier :
+    type_of% @CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier
 
 /-- Object #2: mixed-word `(2 - X)` renormalisation / Hasse calculus. -/
 structure RenormLaws : Prop where
   second_moment : type_of% @mixed_word_bk_second_derivative_moment
   carry_nonneg : type_of% @mixedBkCarryPoly_nonnegCoeff
+  /-- Phase 79 Track 3 Side A: disjoint middle-desert support on cycle minima (`S ≥ 897`). -/
+  middle_desert_support :
+    type_of% @CollatzSynthesis.RungeMiddleDesertClamp.cycle_min_middle_desert_disjoint_support
+  /-- Phase 79 Counter-Strategy #4: exact `X = 1` Kummer total carry sum (`popcount` non-telescoping). -/
+  kummer_carry_sum :
+    type_of% @CollatzSynthesis.RungeMiddleDesertClamp.kummer_eval_one_carry_sum_identity
+  /-- Barrier `B-52`: `2^(m + 1)` middle-desert Runge telescoping on `ℤ[1/6]` ghosts. -/
+  middle_desert_barrier :
+    type_of% @CollatzSynthesis.RungeMiddleDesertClamp.runge_middle_desert_ghost_telescoping_barrier
 
 /-- Object #3: Galois–Eisenstein cycle operator (word level). -/
 structure GaloisWordLaws : Prop where
@@ -210,6 +227,21 @@ structure UniformCycleLaws : Prop where
     type_of% @CollatzAnalytic.HighStreakCycleMinBounds.cycle_min_multiCluster_gap_lt_500_le_128
   high_l1_ratio_lt_five :
     type_of% @CollatzAnalytic.HighStreakCycleMinBounds.cycle_min_high_l1_ratio_lt_five_65_128
+  /-- Phase 79 Track 1/3: unconditional `S ≥ 897` cycle-minimum bit clamp `x_min < 2^(S - A)`. -/
+  cycle_min_lt_two_pow_ge_897 :
+    type_of% @CollatzAnalytic.BooleanStepanovCycleClamp.cycle_min_lt_two_pow_sub_ones_of_ge_897
+  /-- Phase 79 Track 1: Stepanov Boolean `{0, 1}^L` zero-discrepancy annihilation (`mod 2^L`). -/
+  stepanov_boolean_zero :
+    type_of% @CollatzAnalytic.BooleanStepanovCycleClamp.stepanov_boolean_discrepancy_zero
+  /-- Phase 79 Counter-Strategy #1: all-shift `(B + 2)`-window equivalence over `ℕ`. -/
+  all_shift_local_window_iff :
+    type_of% @CollatzAnalytic.BiRadixWindowPincher.all_shift_local_window_iff_integer_cycle
+  /-- Phase 79 Counter-Strategy #2: `2`-adic head vs. `3`-adic tail exact integer pincher. -/
+  biradix_head_tail_pincher :
+    type_of% @CollatzAnalytic.BiRadixWindowPincher.biradix_head_tail_pincher_eq
+  /-- Phase 79 Track 2: Adamczewski–Bugeaud stammering subword determinant cutoff exclusion. -/
+  stammering_cutoff_exclusion :
+    type_of% @CollatzAnalytic.StammeringSubwordCycles.no_stammering_collatz_cycle_of_det_ne_zero
 
 /-- The unconditional cycle record: no nontrivial cycle with at most `34` circuits. -/
 structure CycleRecordLaws : Prop where
@@ -351,9 +383,13 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
     fun _ h hp => ⟨h.archimedean2 hp, h.archimedean3 hp⟩,
     @BiRadixState.Coherent.archimedean_23_clamp,
     @BiRadixState.affine_step, @BiRadixState.tilt_step, @poly_collatz_conjecture,
-    @tilt_stepPoly_sign_blind, @theta_separates_sign⟩
+    @tilt_stepPoly_sign_blind, @theta_separates_sign,
+    @CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier⟩
   overflow := overflowLaws_three_plus
-  renorm := ⟨@mixed_word_bk_second_derivative_moment, @mixedBkCarryPoly_nonnegCoeff⟩
+  renorm := ⟨@mixed_word_bk_second_derivative_moment, @mixedBkCarryPoly_nonnegCoeff,
+    @CollatzSynthesis.RungeMiddleDesertClamp.cycle_min_middle_desert_disjoint_support,
+    @CollatzSynthesis.RungeMiddleDesertClamp.kummer_eval_one_carry_sum_identity,
+    @CollatzSynthesis.RungeMiddleDesertClamp.runge_middle_desert_ghost_telescoping_barrier⟩
   galois := ⟨@CollatzAnalytic.GaloisResultantDivisibility.galois_ideal_iff_dvd_wordC,
     @CollatzAnalytic.GaloisCycleHeightBounds.galois_cycle_roots_off_unit_circle⟩
   energy := ⟨@foil_complete_joint_23_cycle_rigidity, @carry_deficiency_cycle_exclusion⟩
@@ -401,7 +437,12 @@ theorem biRadixCarrySystem_of_sieveFloor (X : ℕ) (hfloor : SieveFloor X) :
       @CollatzAnalytic.MacroClusterCycleExclusion.no_syracuse_cycle_min_multiCluster_le_64,
       @CollatzAnalytic.MacroClusterCycleExclusion.cycle_min_multiCluster_gap_lt_266,
       @CollatzAnalytic.HighStreakCycleMinBounds.cycle_min_multiCluster_gap_lt_500_le_128,
-      @CollatzAnalytic.HighStreakCycleMinBounds.cycle_min_high_l1_ratio_lt_five_65_128⟩
+      @CollatzAnalytic.HighStreakCycleMinBounds.cycle_min_high_l1_ratio_lt_five_65_128,
+      @CollatzAnalytic.BooleanStepanovCycleClamp.cycle_min_lt_two_pow_sub_ones_of_ge_897,
+      @CollatzAnalytic.BooleanStepanovCycleClamp.stepanov_boolean_discrepancy_zero,
+      @CollatzAnalytic.BiRadixWindowPincher.all_shift_local_window_iff_integer_cycle,
+      @CollatzAnalytic.BiRadixWindowPincher.biradix_head_tail_pincher_eq,
+      @CollatzAnalytic.StammeringSubwordCycles.no_stammering_collatz_cycle_of_det_ne_zero⟩
   record := ⟨@CollatzAnalytic.no_nontrivial_cycles_le_thirty_four_circuits⟩
   two_three :=
     ⟨@CollatzAnalytic.EffectivePillai23.pillai_effective_max_le_tight,
@@ -638,6 +679,49 @@ theorem syracuse_cycle_high_l1_ratio_lt_five {X : ℕ} (h : BiRadixCarrySystem X
     G < 5 * l1 :=
   h.uniform.high_l1_ratio_lt_five l1 G U p hl65 hl128 hU hp hcyc hmin
 
+/-- **Unconditional `S ≥ 897` cycle-minimum bit clamp (`Phase 79 Track 1/3`):**
+`x_min < 2 ^ (S - onesTotal S w)` via `2^84 < 3^53` and Rhin `κ = 14`. -/
+theorem cycle_min_lt_two_pow_sub_ones_ge_897 {X : ℕ} (h : BiRadixCarrySystem X)
+    {S : ℕ} (hS : 897 ≤ S) (w : ℕ → Bool) (x : ℕ → ℕ) (x_min : ℕ)
+    (hx_per : ∀ k, x (k + S) = x k) (hmin : ∀ k, x_min ≤ x k) (hmin_pos : 1 ≤ x_min)
+    (hstep : ∀ k, CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w k) (x k) (x (k + 1)))
+    (hratio : 3 ^ onesTotal S w < 2 ^ S) :
+    x_min < 2 ^ (S - onesTotal S w) :=
+  h.uniform.cycle_min_lt_two_pow_ge_897 hS w x x_min hx_per hmin hmin_pos hstep hratio
+
+/-- **All-Shift `(B + 2)`-Window Cycle Equivalence (`Phase 79 Counter-Strategy #1`):**
+kills single-vertex `2`-adic camouflage (`B-51`) and `B-40`'s `(65, 41)` balanced ghosts. -/
+theorem all_shift_local_window_cycle_iff {X : ℕ} (h : BiRadixCarrySystem X)
+    (S : ℕ) (w : ℕ → Bool) (hw_per : ∀ k, w (k + S) = w k) (B : ℕ) :
+    (∃ x : ℕ → ℕ, (∀ k, x (k + S) = x k) ∧
+      (∀ k, CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w k) (x k) (x (k + 1))) ∧
+      (∀ k, x k < 2 ^ B)) ↔
+    (∀ r, CollatzAnalytic.BiRadixWindowPincher.localWindowVal (B + 2) (fun k => w (r + k)) < 2 ^ B) :=
+  h.uniform.all_shift_local_window_iff S w hw_per B
+
+/-- **Bi-Radix Head-`mod 2^L` vs. Tail-`mod 3^M` Pincher (`Phase 79 Counter-Strategy #2`):**
+couples leading binary steps with trailing odd steps directly at `x 0`. -/
+theorem biradix_head_tail_pincher {X : ℕ} (h : BiRadixCarrySystem X)
+    (S L M T : ℕ) (hTS : T ≤ S) (w : ℕ → Bool) (x : ℕ → ℕ)
+    (hx_per : ∀ k, x (k + S) = x k)
+    (hstep : ∀ k, CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w k) (x k) (x (k + 1)))
+    (hsuf_ones : M ≤ onesTotal T (fun k => w (S - T + k)))
+    (hx_lt2 : x 0 < 2 ^ L) (hx_lt3 : x 0 < 3 ^ M) :
+    CollatzAnalytic.BiRadixWindowPincher.localWindowVal L w = x 0 ∧
+      CollatzAnalytic.BiRadixWindowPincher.tailWindowVal3 M T (fun k => w (S - T + k)) = x 0 ∧
+      CollatzAnalytic.BiRadixWindowPincher.localWindowVal L w =
+        CollatzAnalytic.BiRadixWindowPincher.tailWindowVal3 M T (fun k => w (S - T + k)) :=
+  h.uniform.biradix_head_tail_pincher S L M T hTS w x hx_per hstep hsuf_ones hx_lt2 hx_lt3
+
+/-- **`X = 1` Kummer Carry Sum Identity (`Phase 79 Counter-Strategy #4`):**
+breaks `X = 2` Runge telescoping at `X = 1` cleanly against Boolean `popcount`. -/
+theorem kummer_eval_one_carry_sum {X : ℕ} (h : BiRadixCarrySystem X)
+    (A S M : ℕ) (B W C : ℤ[X])
+    (hid : ((Polynomial.X + 1 : ℤ[X]) ^ A - Polynomial.X ^ S) * B + Polynomial.C (M : ℤ) * W =
+      (2 - Polynomial.X) * C) :
+    C.eval 1 = ((2 : ℤ) ^ A - 1) * B.eval 1 + (M : ℤ) * W.eval 1 :=
+  h.renorm.kummer_carry_sum A S M B W C hid
+
 end BiRadixCarrySystem
 
 /-! ## 6. Non-vacuity above `2^27` -/
@@ -771,6 +855,24 @@ example :
       biRadixCarrySystem_two_pow_28.syracuse_cycle_high_l1_ratio_lt_five 65 G U p
         (by decide) (by decide) hU hp hcyc hmin⟩
 
+/-- Phase 79 non-vacuity (`> 2^27`): exercises `B-51`, `B-52`, and `S ≥ 897` clamp through
+`biRadixCarrySystem_two_pow_28` together with `B-40`'s `(65, 41)` balanced ghost kill
+(`3067 ≠ 2548`). -/
+example :
+    ((2 : ℤ) ^ 27 < CollatzAnalytic.HigherOrderHornerSyzygyBarrier.D_of 28
+      CollatzAnalytic.HigherOrderHornerSyzygyBarrier.ghostWord28) ∧
+    (¬ CollatzAnalytic.HigherOrderHornerSyzygyBarrier.D_of 28
+      CollatzAnalytic.HigherOrderHornerSyzygyBarrier.ghostWord28 ∣
+      (CollatzAnalytic.TwoSwapCutRotation.wordC 28
+        CollatzAnalytic.HigherOrderHornerSyzygyBarrier.ghostWord28 : ℤ)) ∧
+    CollatzAnalytic.BiRadixWindowPincher.localWindowVal 12
+      (fun k => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne 41 65 0 (k % 65))) = 3067 ∧
+    CollatzAnalytic.BiRadixWindowPincher.tailWindowVal3 8 13
+      (fun k => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne 41 65 0 ((52 + k) % 65))) = 2548 := by
+  have hb51 := biRadixCarrySystem_two_pow_28.carrier.boolean_hensel_barrier.2
+  have h65 := CollatzAnalytic.BiRadixWindowPincher.b40_balanced_ghost_65_41_refuted
+  refine ⟨hb51.1, hb51.2.1, h65.2.2.2.1, h65.2.2.2.2.1⟩
+
 end CollatzSynthesis
 
 #print axioms CollatzSynthesis.BiRadixState.ofNat_coherent
@@ -798,3 +900,7 @@ end CollatzSynthesis
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_reSeparate_dichotomy
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_multiCluster_gap_lt_500
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_high_l1_ratio_lt_five
+#print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_min_lt_two_pow_sub_ones_ge_897
+#print axioms CollatzSynthesis.BiRadixCarrySystem.all_shift_local_window_cycle_iff
+#print axioms CollatzSynthesis.BiRadixCarrySystem.biradix_head_tail_pincher
+#print axioms CollatzSynthesis.BiRadixCarrySystem.kummer_eval_one_carry_sum

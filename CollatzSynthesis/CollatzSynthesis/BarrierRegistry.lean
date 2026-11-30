@@ -47,6 +47,8 @@ import CollatzSynthesis.NarrowSpreadSwapBarrier
 import CollatzSynthesis.MacroClusterSplittingBarrier
 import CollatzSynthesis.TopJacobsthalUnzipBarrier
 import CollatzSynthesis.PeriodicTopGapLoopBarrier
+import CollatzSynthesis.BooleanHenselPrefixBarrier
+import CollatzSynthesis.RungeMiddleDesertClamp
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
@@ -109,5 +111,7 @@ example := @CollatzSynthesis.NarrowSpreadSwapBarrier.narrow_spread_unbounded_swa
 example := @CollatzSynthesis.MacroClusterSplittingBarrier.clusterTape_erasure_blind_to_onesRuns_splitting_barrier -- B-48
 example := @CollatzSynthesis.TopJacobsthalUnzipBarrier.top_jacobsthal_carry_unzip_gapSum_barrier -- B-49
 example := @CollatzSynthesis.PeriodicTopGapLoopBarrier.periodic_top_and_gapSum_nonabsorbing_barrier -- B-50
+example := @CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier -- B-51
+example := @CollatzSynthesis.RungeMiddleDesertClamp.runge_middle_desert_ghost_telescoping_barrier -- B-52
 
 end CollatzSynthesis.BarrierRegistry

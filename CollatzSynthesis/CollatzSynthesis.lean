@@ -71,6 +71,8 @@ import CollatzSynthesis.NarrowSpreadSwapBarrier
 import CollatzSynthesis.MacroClusterSplittingBarrier
 import CollatzSynthesis.TopJacobsthalUnzipBarrier
 import CollatzSynthesis.PeriodicTopGapLoopBarrier
+import CollatzSynthesis.BooleanHenselPrefixBarrier
+import CollatzSynthesis.RungeMiddleDesertClamp
 
 -- Compile-time axiom audit: confirms zero `sorryAx` and zero custom axioms.
 #print axioms CollatzSynthesis.eval_two_binPoly
@@ -540,3 +542,12 @@ import CollatzSynthesis.PeriodicTopGapLoopBarrier
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_reSeparate_dichotomy
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_multiCluster_gap_lt_500
 #print axioms CollatzSynthesis.BiRadixCarrySystem.syracuse_cycle_high_l1_ratio_lt_five
+#print axioms CollatzSynthesis.BooleanHenselPrefixBarrier.boolean_hensel_subhorizon_indistinguishability_barrier
+#print axioms CollatzSynthesis.RungeMiddleDesertClamp.cycle_min_middle_desert_disjoint_support
+#print axioms CollatzSynthesis.RungeMiddleDesertClamp.runge_middle_desert_coeff_formula
+#print axioms CollatzSynthesis.RungeMiddleDesertClamp.kummer_eval_one_carry_sum_identity
+#print axioms CollatzSynthesis.RungeMiddleDesertClamp.runge_middle_desert_ghost_telescoping_barrier
+#print axioms CollatzSynthesis.BiRadixCarrySystem.cycle_min_lt_two_pow_sub_ones_ge_897
+#print axioms CollatzSynthesis.BiRadixCarrySystem.all_shift_local_window_cycle_iff
+#print axioms CollatzSynthesis.BiRadixCarrySystem.biradix_head_tail_pincher
+#print axioms CollatzSynthesis.BiRadixCarrySystem.kummer_eval_one_carry_sum
