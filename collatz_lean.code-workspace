@@ -6,6 +6,9 @@
 		},
 		{
 			"path": "../collatz-ccchallenge"
+		},
+		{
+			"path": "../collatz-lean4-draft-manuscripts"
 		}
 	],
 	"settings": {
