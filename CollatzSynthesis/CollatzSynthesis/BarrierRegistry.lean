@@ -64,6 +64,9 @@ import CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier
 import CollatzSynthesis.BiRadixBroxCascadeBarrier
 import CollatzSynthesis.PositiveEntropyDeltaTwoBarrier
 import CollatzSynthesis.AsyncSmoothDetEvaderBarrier
+import CollatzSynthesis.CFTowerRenormBarrier
+import CollatzSynthesis.CylinderLasserre2SDPBarrier
+import CollatzSynthesis.MahlerDyadicShellAndClusterBarrier
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
@@ -143,5 +146,8 @@ example := @CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.aperiodic_delta_two_
 example := @CollatzSynthesis.BiRadixBroxCascadeBarrier.biradix_crt_brox_cascade_realizability_barrier -- B-65
 example := @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.positive_entropy_delta_two_self_shift_barrier -- B-66
 example := @CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submodulus_evader_barrier -- B-67
+example := @CollatzSynthesis.CFTowerRenormBarrier.cf_tower_renorm_and_high_multiplier_evader_barrier -- B-68
+example := @CollatzSynthesis.CylinderLasserre2SDPBarrier.free_word_lasserre_level2_sdp_cylinder_barrier_28_3_16 -- B-69
+example := @CollatzSynthesis.MahlerDyadicShellAndClusterBarrier.fixed_lookahead_mahler_shift_pigeonhole_barrier -- B-70
 
 end CollatzSynthesis.BarrierRegistry

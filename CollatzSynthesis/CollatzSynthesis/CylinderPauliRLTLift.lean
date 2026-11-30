@@ -436,10 +436,14 @@ private lemma list_sum_range28_eq (f : ℕ → Int) :
       simp
   exact hsum_range 28
 
-/-- Symbolic soundness of `checkCylinderSA2Cert`: constructs the real `CausalCylinderLevel2SA 28 4 17 M`
-pseudodistribution directly from the kernel-verified `Int` certificate. -/
-theorem checkCylinderSA2Cert_sound (hc : checkCylinderSA2Cert = true) :
-    ∃ M : CylVar 28 4 → CylVar 28 4 → ℝ, CausalCylinderLevel2SA 28 4 17 M := by
+/-- Explicit `28 × 4` Level-2 Sherali–Adams moment matrix `M_sa` constructed from `certSA2_28_17_4`. -/
+noncomputable def sa2Moment : CylVar 28 4 → CylVar 28 4 → ℝ := fun p q =>
+  (sa2Lookup ((q.1.1 + 28 - p.1.1) % 28) (locIdx p.2) (locIdx q.2) : ℝ) / (denSA2 : ℝ)
+
+/-- Symbolic soundness of `checkCylinderSA2Cert`: proves `CausalCylinderLevel2SA 28 4 17 sa2Moment`
+directly for the explicit certificate matrix `sa2Moment`. -/
+theorem checkCylinderSA2Cert_witness_sound (hc : checkCylinderSA2Cert = true) :
+    CausalCylinderLevel2SA 28 4 17 sa2Moment := by
   unfold checkCylinderSA2Cert at hc
   simp only [Bool.and_eq_true] at hc
   rcases hc with ⟨⟨⟨⟨hb_chk, hmc_chk⟩, hmar_chk⟩, hrlt_chk⟩, hwt_chk⟩
@@ -487,7 +491,8 @@ theorem checkCylinderSA2Cert_sound (hc : checkCylinderSA2Cert = true) :
     · rw [sa2Lookup_bucket h2 h26]
       exact ⟨(hmc_chk 2 (by simp) a ha b hb).1.1.1, (hmc_chk 2 (by simp) a ha b hb).1.1.2,
         (hmc_chk 2 (by simp) a ha b hb).1.2, (hmc_chk 2 (by simp) a ha b hb).2⟩
-  refine ⟨M, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  change CausalCylinderLevel2SA 28 4 17 M
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- Symmetry
     intro p q
     dsimp [M]
@@ -791,6 +796,11 @@ theorem checkCylinderSA2Cert_sound (hc : checkCylinderSA2Cert = true) :
     rw [hwr]
     push_cast
     ring
+
+/-- Existential wrapper preserving backwards-compatible signature for `B-63`. -/
+theorem checkCylinderSA2Cert_sound (hc : checkCylinderSA2Cert = true) :
+    ∃ M : CylVar 28 4 → CylVar 28 4 → ℝ, CausalCylinderLevel2SA 28 4 17 M :=
+  ⟨sa2Moment, checkCylinderSA2Cert_witness_sound hc⟩
 
 /-- **Barrier `B-63` (`free_word_level2_sherali_adams_cylinder_barrier`):**
 for `(S = 28, A = 17, B = 4)` (`D = 2^28 - 3^17 = 139,295,293 > 2^27`, `gcd(28, 17) = 1`, where
