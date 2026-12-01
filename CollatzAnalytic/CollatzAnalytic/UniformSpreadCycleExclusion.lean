@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import CollatzLean.ChristoffelCycles
+import CollatzLean.TwoSwapCycles
 import CollatzLean.CycleCarryLaw
 import CollatzLean.GenAffineStepOddD
 import CollatzAnalytic.NoChristoffelCycles
@@ -345,6 +346,45 @@ theorem nontrivial_cycle_spread_gt_three (S x : ℕ)
   push Not at hne
   exact hnontriv (no_nontrivial_cycle_of_orbit_spread_le_three S x hS hx hcyc hne)
 
+private theorem isCollatzStep_eq_shortcutStep {b : Bool} {u v : ℕ}
+    (h : IsCollatzStep b u v) : v = shortcutStep u := by
+  unfold IsCollatzStep at h
+  unfold shortcutStep
+  cases b
+  · simp only [Bool.false_eq_true, ↓reduceIte] at h
+    rcases h with ⟨⟨t, ht⟩, hmul⟩
+    have hmod : u % 2 = 0 := by omega
+    simp only [hmod, ↓reduceIte]
+    omega
+  · simp only [↓reduceIte] at h
+    rcases h with ⟨⟨t, ht⟩, hmul⟩
+    have hmod : u % 2 = 1 := by omega
+    have hne : u % 2 ≠ 0 := by omega
+    simp only [hne, ↓reduceIte]
+    omega
+
+/-- **`IsCollatzStep` Spread-`≤ 3` Bridge:**
+every positive `w.length`-periodic `IsCollatzStep` trajectory with `∀ i j, x i ≤ 3 * x j`
+collapses to the trivial `{1, 2}` orbit (`∀ k, x k = 1 ∨ x k = 2`). -/
+theorem no_nontrivial_isCollatzStep_cycle_of_spread_le_three (w : List Bool) (hw_len : 1 ≤ w.length)
+    (x : ℕ → ℕ) (hx_pos : ∀ k, 1 ≤ x k) (hx_per : ∀ k, x (k + w.length) = x k)
+    (hstep : ∀ k, IsCollatzStep (wordAt w (k % w.length)) (x k) (x (k + 1)))
+    (hspread : ∀ i j, x i ≤ 3 * x j) :
+    ∀ k, x k = 1 ∨ x k = 2 := by
+  have hiter : ∀ t r, iterShortcut t (x r) = x (r + t) := by
+    intro t
+    induction t with
+    | zero => intro r; rfl
+    | succ t ih =>
+      intro r
+      rw [iterShortcut_succ_right, ih r, ← isCollatzStep_eq_shortcutStep (hstep (r + t))]
+      ring_nf
+  intro k
+  have hcyc : iterShortcut w.length (x k) = x k := by
+    rw [hiter w.length k, hx_per k]
+  exact no_nontrivial_cycle_of_orbit_spread_le_three w.length (x k) hw_len (hx_pos k) hcyc
+    (fun i j => by rw [hiter i k, hiter j k]; exact hspread (k + i) (k + j))
+
 /-! ### Non-vacuity and foils -/
 
 private theorem iter_one_two : ∀ k n : ℕ, n = 1 ∨ n = 2 →
@@ -669,6 +709,7 @@ end CollatzAnalytic.UniformSpreadCycleExclusion
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.no_nontrivial_cycle_of_spread_le_three
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.no_nontrivial_cycle_of_orbit_spread_le_three
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three
+#print axioms CollatzAnalytic.UniformSpreadCycleExclusion.no_nontrivial_isCollatzStep_cycle_of_spread_le_three
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.minus_foil
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.three_pow_window_le
 #print axioms CollatzAnalytic.UniformSpreadCycleExclusion.spread_three_pow_window_le
