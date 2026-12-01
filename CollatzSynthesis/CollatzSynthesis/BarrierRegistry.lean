@@ -67,6 +67,10 @@ import CollatzSynthesis.AsyncSmoothDetEvaderBarrier
 import CollatzSynthesis.CFTowerRenormBarrier
 import CollatzSynthesis.CylinderLasserre2SDPBarrier
 import CollatzSynthesis.MahlerDyadicShellAndClusterBarrier
+import CollatzSynthesis.GL3FrozenPivotBarrier
+import CollatzSynthesis.DifferenceDispersionBarrier
+import CollatzSynthesis.CircularDeltaTwoSparseSeedBarrier
+import CollatzSynthesis.CylinderDegree3AdderBarrier
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
@@ -149,5 +153,9 @@ example := @CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submod
 example := @CollatzSynthesis.CFTowerRenormBarrier.cf_tower_renorm_and_high_multiplier_evader_barrier -- B-68
 example := @CollatzSynthesis.CylinderLasserre2SDPBarrier.free_word_lasserre_level2_sdp_cylinder_barrier_28_3_16 -- B-69
 example := @CollatzSynthesis.MahlerDyadicShellAndClusterBarrier.fixed_lookahead_mahler_shift_pigeonhole_barrier -- B-70
+example := @CollatzSynthesis.GL3FrozenPivotBarrier.gl3_frozen_pivot_non_smooth_and_syzygy_barrier -- B-71
+example := @CollatzSynthesis.DifferenceDispersionBarrier.matched_difference_short_chain_barrier -- B-72
+example := @CollatzSynthesis.CircularDeltaTwoSparseSeedBarrier.circular_delta_two_single_seed_sparsity_barrier -- B-73
+example := @CollatzSynthesis.CylinderDegree3AdderBarrier.free_word_degree3_local_adder_cylinder_barrier -- B-74
 
 end CollatzSynthesis.BarrierRegistry

@@ -821,7 +821,7 @@ private theorem wordAt_append_middle (pref u suf : List Bool) {k : ℕ} (hk : k 
   rw [List.append_assoc, wordAt_append_ge (by omega),
     show pref.length + k - pref.length = k by omega, wordAt_append_lt hk]
 
-private theorem baker_rhin_async_smooth_det_lt
+theorem baker_rhin_async_smooth_det_lt
     (U V : List Bool) (a b : ℕ)
     (hU_len_pos : 1 ≤ U.length) (hV_len_pos : 1 ≤ V.length)
     (hU_ones : 1 ≤ shortcutOnes U) (hV_ones : 1 ≤ shortcutOnes V)
