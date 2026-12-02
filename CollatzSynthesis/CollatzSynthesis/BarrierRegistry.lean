@@ -72,6 +72,7 @@ import CollatzSynthesis.DifferenceDispersionBarrier
 import CollatzSynthesis.CircularDeltaTwoSparseSeedBarrier
 import CollatzSynthesis.CylinderDegree3AdderBarrier
 import CollatzAnalytic.GenSynchronousCycleBoundary
+import CollatzAnalytic.GenAPSufficiencyDichotomy
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
@@ -159,5 +160,6 @@ example := @CollatzSynthesis.DifferenceDispersionBarrier.matched_difference_shor
 example := @CollatzSynthesis.CircularDeltaTwoSparseSeedBarrier.circular_delta_two_single_seed_sparsity_barrier -- B-73
 example := @CollatzSynthesis.CylinderDegree3AdderBarrier.free_word_degree3_local_adder_cylinder_barrier -- B-74
 example := @CollatzAnalytic.GenSynchronousCycleBoundary.three_x_plus_seven_nonconstant_synchronous_cycle -- B-75
+example := @CollatzAnalytic.GenAPSufficiencyDichotomy.three_x_plus_five_stratum_cycle_separation -- B-76
 
 end CollatzSynthesis.BarrierRegistry

@@ -1,6 +1,7 @@
 # Known Formalisation & Original Research Plan: Six-Track Collatz Programme (`K1–K3` + `N1–N3`)
 
 **Timestamp:** `2026-12-02 15:27 AEDT`  
+**Status:** 100% Complete — Frozen (2026-12-02)  
 **Scope:** Top three **first-in-world Lean 4 (`v4.36.0`) formalisations** of peer-reviewed landmark theorems (`K1–K3`), followed by three **genuinely original, publishable mathematical and formalisation tracks** (`N1–N3`), all engineered to obey `collatz-anti-treadmill`, `BARRIER_LEDGER.md` (`B-01..B-75`), zero `sorryAx`, and zero `Lean.ofReduceBool` (`native_decide`).
 
 ---
@@ -99,7 +100,7 @@
 * **Deliverables:**
   1. **`strict_pow_two_spread_run_bounds` ($\forall k \ge 1$):** Every positive periodic $T_{2,3,1}$ shortcut orbit confined to $[m, M]$ with strict spread $M < 2^k m$ forbids $k$ consecutive even steps (`0^k` absent cyclically) and bounds every maximal `1`-run length $r$ by $3^r < 2^{r+k}$ (recovering $k = 1 \Rightarrow z = 0, r \le 1$ and $k = 2 \Rightarrow \{10, 110, 1110\}$ without finite case enumeration). *(Verify carefully against $k = 2$ `x_min` corner steps before coding: e.g. $M < 2^k m$ vs. $T_{2,3,1}^k(M)$ monotonicity.)*
   2. **`strict_pow_two_spread_window_discrepancy`:** Combines $M < 2^k m$ with `gen_abc_window_discrepancy_spread_bound` to derive a universal pure-integer bound on circular $L$-window discrepancy $\Delta_L(w)$ for **every** $k \ge 1$ and **every** window length $L \le S$.
-  3. **`unbounded_discrepancy_realised_by_three_x_plus_c`:** Explicit primitive word family $w_K = \texttt{1}\texttt{0}^{K+1}\texttt{1}^K\texttt{0}$ ($S = 2K + 2, A = K + 1, 3^{K+1} < 2^{2K+2}$) proving that for **every** $K \ge 1$, setting $c_K = 2^{2K+2} - 3^{K+1}$ (with $\gcd(c_K, 6) = 1$) gives a genuine positive primitive $T_{2,3,c_K}$ cycle of circular discrepancy $\Delta(w_K) \ge K$ — contrasted cleanly with Mersenne $1$-circuits $\texttt{1}\texttt{0}^K$ of $T_{2,2^{K+1}-1,1}$, where spread grows as $2^K \to \infty$ while $\Delta = 1$ stays minimal.
+  3. **`unbounded_discrepancy_realised_by_three_x_plus_c`:** Explicit closed-form primitive block family $w_K = \texttt{1}^K\texttt{0}^{K+1}$ ($S_K = 2K + 1, A_K = K, 3^K < 2^{2K+1}$) proving that for **every** $K \ge 1$, setting $c_K = 2^{2K+1} - 3^K$ (with $\gcd(c_K, 6) = 1$) gives a genuine positive primitive $T_{2,3,c_K}$ cycle starting at $x_0(K) = 3^K - 2^K$ with exact spread $2^{K+1}$ and circular $K$-window discrepancy $\Delta_K(w_K) = K$ — contrasted cleanly with Mersenne $1$-circuits $\texttt{1}\texttt{0}^K$ of $T_{2,2^{K+1}-1,1}$, where spread grows as $2^K \to \infty$ while $\Delta = 1$ stays minimal.
 
 ---
 
@@ -108,7 +109,7 @@
 * **Mathematical Discovery (Original Computability Boundary):** Closes the gap between partial FRACTRAN (`Option ℕ`, $b_r = 0$) in `ConwayFractran.lean` and **total** natural affine Collatz maps $g(n) = (a_{n \bmod P}\, n + b_{n \bmod P}) / d_{n \bmod P} : \mathbb{N} \to \mathbb{N}$, proving both a universal decidable contraction boundary and total positive-shift Minsky universality.
 * **Deliverables:**
   1. **`NaturalAffineCollatz P` Total Structure:** Clean modular specification requiring $P \ge 1$, $d_r \ge 1$, $d_r \mid P$, and $d_r \mid (a_r r + b_r)$ for every $r < P$, guaranteeing $g : \mathbb{N} \to \mathbb{N}$ is total with zero rounding/truncation defects.
-  2. **`decideUniformSubcriticalAffine_iff` (Sharp Decidable Subclass):** Prove that whenever there exists a finite horizon $K \ge 1$ such that every $K$-step residue walk $(r_0, \dots, r_{K-1})$ satisfies $\prod_{j=0}^{K-1} a_{r_j} < \prod_{j=0}^{K-1} d_{r_j}$, there is an explicit computable threshold $N_{\max}(g, K)$ above which every orbit strictly drops below itself within $\le K$ steps — yielding a kernel-verified `Bool` decision procedure (`decideTotalTermination g K`) certifying `∀ n ≥ 1, ∃ t, g^[t](n) = 1` and enumerating all integer cycles.
+  2. **`decideUniformSubcriticalAffine_iff` (Sharp Decidable Subclass):** Prove that whenever there exists a finite horizon $K \ge 1$ such that every $K$-step residue walk indexed by `s < P^K` satisfies $A_K(s) < D_K(s)$, there is an explicit computable threshold $N_{\max}(g, K)$ above which every orbit strictly drops below itself within $\le K$ steps — yielding a kernel-verified `Bool` decision procedure (`decideTotalReachesOne g K`) certifying `∀ n ≥ 1, ∃ t, g.eval^[t] n = 1` and enumerating all integer cycles.
   3. **`totalAffineCollatz_reaches_one_iff_minsky_halts` (Total Positive-Shift Universality):** Construct an explicit compiler from any Minsky $2$-counter machine $M$ into a **total** `NaturalAffineCollatz P` map $g_M : \mathbb{N} \to \mathbb{N}$ (routing halting and ill-formed states via positive affine shifts $b_r \ge 1$ straight into the sink cycle at `1`, inspired by `kurtz-simon2007`), proving unconditionally that $M$ halts from $(c_1, c_2)$ **if and only if** $\exists t,\, g_M^{[t]}(\text{enc}(M, c_1, c_2)) = 1$.
 
 ---

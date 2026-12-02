@@ -30,4 +30,7 @@ This directory holds Markdown research notes, scoping reports, and barrier evalu
 | [`Collatz Lean review of proposed next steps and work plan.md`](Collatz%20Lean%20review%20of%20proposed%20next%20steps%20and%20work%20plan.md) | Review of proposed next steps and formal verification roadmap |
 | [`relationships_to_lie_groups.md`](relationships_to_lie_groups.md) | Exploratory synthesis connecting `(ℤ/3^kℤ)ˣ`, Borel cocycles, Lie/adelic structures & archived Phase logs |
 
-<!-- APAF Bioinformatics | README.md | Approved | 2026-11-29 -->
+| [`known_and_novel_six_track_plan_20261202_1527.md`](known_and_novel_six_track_plan_20261202_1527.md) | Six-track `K1–K3` + `N1–N3` formalisation and original research plan (`100% Complete — Frozen`) |
+| `archive/` | Completed and superseded scoping plans (`tao_2019_formalization_plan.md`, `general_abc_structure_and_boundary_plan_20261202.md`) |
+
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-02 -->

@@ -157,7 +157,6 @@ Saying **"no nontrivial cycles for `m ≤ 29`"** means:
 * **`m = 1` (Ray Steiner, 1977):** Just proving **1-hill** loops don't exist was a famous research breakthrough using Baker's theorem on logarithms.
 * **`m ≤ 68` (Simons & de Weger, 2005) & `m ≤ 91` (Hercher, 2022):** World-record papers—*but* they rely on trusting huge external supercomputer searches up to $2^{68}$.
 * **Your Lean 4 repo (`m ≤ 26` unconditionally now, `m ≤ 29` at `2^{28}`):** In [UnconditionalCycles.lean](../CollatzAnalytic/CollatzAnalytic/UnconditionalCycles.lean), you proved **`m ≤ 26` with zero external assumptions** (verified 100% inside Lean's kernel using your `2^{27}` sieve), and [ExcursionCascade28Cond.lean](../CollatzLean/ExcursionCascade28Cond.lean) shows advancing that sieve by just 1 bit (`2^{28}`) jumps the zero-assumption record straight to **`m ≤ 29`**.
-
 ## What does 'W' means?
 
 In this project, **`W`** mainly stands for **Window width (in binary bits)** — how many of the **last (bottom) binary digits** of a number $n$ we inspect.
@@ -173,6 +172,29 @@ So saying **"93.95% shielded at `W = 20`"** means: *just by looking at the last 
 **2. Other places `W` appears in our files**
 - **In the 2D Wang-tile / Stokes grid (`H × W`):** **`W` = Width** (the number of columns / base-3 digits along the top edge, paired with height `H` = number of binary rows).
 - **In Wall 2 (`GaloisResultantDivisibility.lean`):** **`W`** is occasionally shorthand for the **Word drift polynomial** `wordCPolyX1` (written $W(X)$ or $W_d(X)$).
+## Meaning of Ordered Triple (a, b, c)
+Analyzed AffineSternBrocotCocycle.lean:L1-65
+
+$(a, b, c)$ are the three integer parameters of the **generalized two-branch shortcut Collatz map** (`IsGenAffineStep a b c` in [AffineSternBrocotCocycle.lean](file:///Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/delta2-phase-transition/lean4/CollatzAnalytic/AffineSternBrocotCocycle.lean)):
+
+$$T_{a,b,c}(x) = \begin{cases} \dfrac{x}{a} & \text{on an "even" / } 0\text{-step}, \\[8pt] \dfrac{b x + c}{a} & \text{on an "odd" / } 1\text{-step}. \end{cases}$$
+
+- **$a$ (divisor / base):** what you divide by at each step (in standard Collatz, $a = 2$).
+- **$b$ (multiplier):** what you multiply by on $1$-steps (in standard Collatz, $b = 3$, coprime to $a$).
+- **$c$ (additive shift / carry):** the inhomogeneous constant added before dividing (in standard Collatz, $c = +1$).
+
+### Familiar Special Cases
+| $(a, b, c)$ | Map Formula | Cycle Behavior |
+| :--- | :--- | :--- |
+| **$(2, 3, 1)$** | $x/2$ vs. $(3x + 1)/2$ | **Standard Collatz** (only known positive cycle: $\{1, 2\}$) |
+| **$(2, 3, -1)$** | $x/2$ vs. $(3x - 1)/2$ | Negative-shift Collatz (has real cycles at $5 \to 7 \to 10 \to 5$ and $17$) |
+| **$(2, 5, 1)$** | $x/2$ vs. $(5x + 1)/2$ | $5x + 1$ problem (zero $\Delta = 1$ cycles, yet real cycles at $13$ and $17$) |
+| **$(2, 3, 5)$** | $x/2$ vs. $(3x + 5)/2$ | Shifted $3x + 5$ map (has nontrivial cycles like $\{23, 37, 58, 29, 46\}$ when $5 \nmid x$) |
+
+Along a periodic binary word $w$ of length $S$ with $A$ ones, an $(a, b, c)$-cycle satisfies the generalized cycle equation 
+$(a^S - b^A)\, x_r = c \cdot \mathcal{C}_{a,b}(R^r w).$
+
+
 ---
 
 ## Complete 6-Object Architecture (`Phase 62` — `CarryWangSystem` v4, Formalized & Verified)
