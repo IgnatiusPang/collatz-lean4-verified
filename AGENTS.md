@@ -14,6 +14,10 @@ Specifically, every candidate construction **must** be explicitly tested against
 - Before proposing, designing, or testing any new invariant, Lyapunov potential, transducer, or cycle-exclusion mechanism, **read [`BARRIER_LEDGER.md`](BARRIER_LEDGER.md)** to confirm the exact universally quantified function space is not already proved dead—and inspect the live escape directions (trusting the exact Lean `∀` theorem signature, never over-reading prose).
 - Whenever an experiment produces a new machine-checked Lean Barrier Theorem, **append a row to [`BARRIER_LEDGER.md`](BARRIER_LEDGER.md)** in the same turn.
 
+## Anti-Treadmill Structural Gate (`collatz-anti-treadmill`)
+
+Before proposing, planning, or implementing any research track or Lean module, read and enforce [`.agents/skills/collatz-anti-treadmill/SKILL.md`](.agents/skills/collatz-anti-treadmill/SKILL.md): strictly reject incremental finite-`m` Hercher bumps, `+1`/`+k`-bit `SieveFloor` or `popcount` extensions, and bounded-`S` brute-force `decide` tables in favor of universal (`m → ∞`, `∀ S`, `∀ n`, `∀ p`) algebraic, Diophantine, or formal-barrier theorems.
+
 ## Two-Sided Lean Kernel Audit (Zero False Positives & Zero False Negatives)
 
 Treat all Python, SymPy, and LP solver outputs (`feasible` or `infeasible`) strictly as untrusted rumors until both directions are kernel-verified directly against `CollatzLean` (`collatz`, `syracuseStep`, `iterSyracuse`):

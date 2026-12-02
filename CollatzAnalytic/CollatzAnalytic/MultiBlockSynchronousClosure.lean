@@ -814,7 +814,7 @@ def genSelPoly2b (b P Q : ℕ) : List Bool → ℕ
   | [] => 0
   | bit :: bs => (if bit then b ^ (Q * bs.length) else 0) + 2 ^ P * genSelPoly2b b P Q bs
 
-private theorem dPQ_mul_genGeom2b (b P Q N : ℕ) (hle : b ^ Q ≤ 2 ^ P) :
+theorem dPQ_mul_genGeom2b (b P Q N : ℕ) (hle : b ^ Q ≤ 2 ^ P) :
     (2 ^ P - b ^ Q) * genGeom2b b P Q N = 2 ^ (P * N) - b ^ (Q * N) := by
   have hleN : ∀ n : ℕ, b ^ (Q * n) ≤ 2 ^ (P * n) := fun n => by
     rw [Nat.pow_mul, Nat.pow_mul]
@@ -832,7 +832,7 @@ private theorem dPQ_mul_genGeom2b (b P Q N : ℕ) (hle : b ^ Q ≤ 2 ^ P) :
     rw [pow_add, pow_add]
     linear_combination (2 : ℤ) ^ P * ih
 
-private theorem genHornerDrift_genBlocksWord_two_b (b P Q : ℕ) (B₀ B₁ : List Bool)
+theorem genHornerDrift_genBlocksWord_two_b (b P Q : ℕ) (B₀ B₁ : List Bool)
     (h₀_len : B₀.length = P) (h₁_len : B₁.length = P)
     (h₀_ones : shortcutOnes B₀ = Q) (h₁_ones : shortcutOnes B₁ = Q)
     (s : List Bool) :
@@ -854,7 +854,7 @@ private theorem genHornerDrift_genBlocksWord_two_b (b P Q : ℕ) (B₀ B₁ : Li
       simp only [blk, Bool.false_eq_true, ↓reduceIte, genGeom2b, genSelPoly2b] <;>
       push_cast <;> ring
 
-private theorem genSelPoly2b_le_genGeom2b (b P Q : ℕ) (s : List Bool) :
+theorem genSelPoly2b_le_genGeom2b (b P Q : ℕ) (s : List Bool) :
     genSelPoly2b b P Q s ≤ genGeom2b b P Q s.length := by
   induction s with
   | nil => simp [genSelPoly2b, genGeom2b]
@@ -868,7 +868,7 @@ private theorem genSelPoly2b_le_genGeom2b (b P Q : ℕ) (s : List Bool) :
       have h2 := Nat.mul_le_mul_left (2 ^ P) ih
       omega
 
-private theorem genSelPoly2b_pos_of_true_mem (b P Q : ℕ) (hb : 1 ≤ b) (s : List Bool)
+theorem genSelPoly2b_pos_of_true_mem (b P Q : ℕ) (hb : 1 ≤ b) (s : List Bool)
     (ht : true ∈ s) :
     0 < genSelPoly2b b P Q s := by
   induction s with
@@ -883,7 +883,7 @@ private theorem genSelPoly2b_pos_of_true_mem (b P Q : ℕ) (hb : 1 ≤ b) (s : L
         Nat.mul_pos (pow_pos (by decide) P) ih'
       cases bit <;> simp only [genSelPoly2b, Bool.false_eq_true, ↓reduceIte] <;> omega
 
-private theorem genSelPoly2b_lt_genGeom2b_of_false_mem (b P Q : ℕ) (hb : 1 ≤ b) (s : List Bool)
+theorem genSelPoly2b_lt_genGeom2b_of_false_mem (b P Q : ℕ) (hb : 1 ≤ b) (s : List Bool)
     (hf : false ∈ s) :
     genSelPoly2b b P Q s < genGeom2b b P Q s.length := by
   induction s with
@@ -904,7 +904,7 @@ private theorem genSelPoly2b_lt_genGeom2b_of_false_mem (b P Q : ℕ) (hb : 1 ≤
         simp only [genSelPoly2b, Bool.false_eq_true, ↓reduceIte, zero_add,
           List.length_cons, genGeom2b] <;> omega
 
-private theorem genGeom2b_coprime_two_b_pow {b P Q N e f : ℕ}
+theorem genGeom2b_coprime_two_b_pow {b P Q N e f : ℕ}
     (hb_odd : Odd b) (hQ : 1 ≤ Q) (hlt : b ^ Q < 2 ^ P) (hN : 1 ≤ N) :
     Nat.Coprime (genGeom2b b P Q N) (2 ^ e * b ^ f) := by
   have hltN : b ^ (Q * N) < 2 ^ (P * N) := by

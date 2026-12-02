@@ -71,6 +71,7 @@ import CollatzSynthesis.GL3FrozenPivotBarrier
 import CollatzSynthesis.DifferenceDispersionBarrier
 import CollatzSynthesis.CircularDeltaTwoSparseSeedBarrier
 import CollatzSynthesis.CylinderDegree3AdderBarrier
+import CollatzAnalytic.GenSynchronousCycleBoundary
 
 /-!
 # Phase 66 (C4): machine-checked registry of `BARRIER_LEDGER.md`
@@ -157,5 +158,6 @@ example := @CollatzSynthesis.GL3FrozenPivotBarrier.gl3_frozen_pivot_non_smooth_a
 example := @CollatzSynthesis.DifferenceDispersionBarrier.matched_difference_short_chain_barrier -- B-72
 example := @CollatzSynthesis.CircularDeltaTwoSparseSeedBarrier.circular_delta_two_single_seed_sparsity_barrier -- B-73
 example := @CollatzSynthesis.CylinderDegree3AdderBarrier.free_word_degree3_local_adder_cylinder_barrier -- B-74
+example := @CollatzAnalytic.GenSynchronousCycleBoundary.three_x_plus_seven_nonconstant_synchronous_cycle -- B-75
 
 end CollatzSynthesis.BarrierRegistry

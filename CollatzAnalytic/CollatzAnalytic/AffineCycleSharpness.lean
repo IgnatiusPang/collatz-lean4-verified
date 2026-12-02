@@ -1303,6 +1303,606 @@ theorem balanced_two_b_drift_coprime
     _ = (g : ℤ) := hbez.symm
     _ = 1 := by rw [hg_eq1]; norm_num
 
+/-! ## 5. Complete `(2, b, c)` Balanced Classification & Elementary Fermat-Prime Pillai Solvers -/
+
+private theorem rotateWordLeft_succ_right (r : ℕ) (w : List Bool) :
+    rotateWordLeft (r + 1) w = rotateWordLeft1 (rotateWordLeft r w) := by
+  induction r generalizing w with
+  | zero => rfl
+  | succ r ih =>
+    simp only [rotateWordLeft]
+    exact ih (rotateWordLeft1 w)
+
+private theorem rotateWordLeft_length_self (w : List Bool) :
+    rotateWordLeft w.length w = w := by
+  apply list_eq_of_wordAt_eq
+  · exact rotateWordLeft_length w.length w
+  · intro i hi
+    have hi' : i < w.length := by rwa [rotateWordLeft_length] at hi
+    rw [wordAt_rotateWordLeft w.length hi', Nat.add_mod_right, Nat.mod_eq_of_lt hi']
+
+private theorem genHornerDrift_nonneg {a b : ℕ} (w : List Bool) :
+    (0 : ℤ) ≤ genHornerDrift (a : ℤ) (b : ℤ) w := by
+  induction w with
+  | nil => simp [genHornerDrift]
+  | cons bit xs ih =>
+    cases bit
+    · simp only [genHornerDrift]; positivity
+    · simp only [genHornerDrift]; positivity
+
+private theorem genHornerDrift_pos_of_ones_pos {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (w : List Bool) (hw : 1 ≤ shortcutOnes w) :
+    (1 : ℤ) ≤ genHornerDrift (a : ℤ) (b : ℤ) w := by
+  induction w with
+  | nil => simp [shortcutOnes] at hw
+  | cons bit xs ih =>
+    cases bit
+    · simp only [shortcutOnes, Bool.false_eq_true, ↓reduceIte, zero_add] at hw
+      simp only [genHornerDrift]
+      have := ih hw
+      have haZ : (1 : ℤ) ≤ (a : ℤ) := by exact_mod_cast ha
+      nlinarith
+    · simp only [genHornerDrift]
+      have h0 : (0 : ℤ) ≤ genHornerDrift (a : ℤ) (b : ℤ) xs := genHornerDrift_nonneg xs
+      have hbpow : (1 : ℤ) ≤ (b : ℤ) ^ shortcutOnes xs := by
+        have : 1 ≤ b ^ shortcutOnes xs := Nat.one_le_pow _ b hb
+        exact_mod_cast this
+      have haZ : (0 : ℤ) ≤ (a : ℤ) := by omega
+      nlinarith
+
+private theorem shortcutOnes_rotateWordLeft (r : ℕ) (w : List Bool) :
+    shortcutOnes (rotateWordLeft r w) = shortcutOnes w := by
+  induction r generalizing w with
+  | zero => rfl
+  | succ r ih =>
+    simp only [rotateWordLeft]
+    rw [ih, shortcutOnes_rotateWordLeft1]
+
+private theorem dvd_mul_genHornerDrift_rotateWordLeft {b : ℕ} (hb_odd : Odd b) (r : ℕ)
+    (w : List Bool) (hw_len : 1 ≤ w.length) (hw_ones : 1 ≤ shortcutOnes w) (c : ℤ)
+    (hdiv : ((2 : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w) ∣
+      c * genHornerDrift (2 : ℤ) (b : ℤ) w) :
+    ((2 : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w) ∣
+      c * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft r w) := by
+  set D : ℤ := (2 : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w
+  obtain ⟨hcop2, _⟩ := isCoprime_two_b_of_dvd_den hb_odd hw_len hw_ones (dvd_refl D)
+  induction r with
+  | zero => simpa [rotateWordLeft] using hdiv
+  | succ r ih =>
+    rw [rotateWordLeft_succ_right]
+    set u := rotateWordLeft r w
+    have hu_len : u.length = w.length := rotateWordLeft_length r w
+    have hu_ones : shortcutOnes u = shortcutOnes w := shortcutOnes_rotateWordLeft r w
+    have hu_pos : 1 ≤ u.length := by rw [hu_len]; exact hw_len
+    cases hu : u with
+    | nil => simp [hu] at hu_pos
+    | cons bit xs =>
+      have hD_u : D = (2 : ℤ) ^ u.length - (b : ℤ) ^ shortcutOnes u := by
+        rw [hu_len, hu_ones]
+      cases bit
+      · have hrot := genHornerDrift_rotateWordLeft1_false b xs
+        rw [← hu] at hrot
+        have hmul : D ∣ 2 * (c * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u)) := by
+          calc D ∣ c * genHornerDrift (2 : ℤ) (b : ℤ) u := ih
+            _ = 2 * (c * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u)) := by
+                rw [hrot]; ring
+        rw [← hu]
+        exact hcop2.symm.dvd_of_dvd_mul_left hmul
+      · have hrot := genHornerDrift_rotateWordLeft1_true b xs
+        rw [← hu, ← hD_u] at hrot
+        have hmul : D ∣ 2 * (c * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u)) := by
+          have hdb : D ∣ (b : ℤ) * (c * genHornerDrift (2 : ℤ) (b : ℤ) u) :=
+            dvd_mul_of_dvd_right ih (b : ℤ)
+          have hcD : D ∣ c * D := dvd_mul_left D c
+          have hadd := dvd_add hdb hcD
+          have hrot2 : 2 * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u) =
+              (b : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) u + D := by linarith [hrot]
+          calc D ∣ (b : ℤ) * (c * genHornerDrift (2 : ℤ) (b : ℤ) u) + c * D := hadd
+            _ = c * ((b : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) u + D) := by ring
+            _ = c * (2 * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u)) := by rw [← hrot2]
+            _ = 2 * (c * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u)) := by ring
+        rw [← hu]
+        exact hcop2.symm.dvd_of_dvd_mul_left hmul
+
+/-- Canonical positive `|w|`-periodic `IsGenAffineStep 2 b c` trajectory constructed from divisibility
+`(2^|w| - b^|w|₁) ∣ c * C_{2,b}(w)` when `b^|w|₁ < 2^|w|` and `1 ≤ c`. -/
+theorem exists_pos_periodic_genAffineStep_of_den_dvd
+    (b c : ℕ) (hb_odd : Odd b) (hb1 : 1 ≤ b) (hc_pos : 1 ≤ c) (w : List Bool)
+    (hw_len : 1 ≤ w.length) (hw_ones : 1 ≤ shortcutOnes w)
+    (hlt : b ^ shortcutOnes w < 2 ^ w.length)
+    (hdiv : ((2 : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w) ∣
+      (c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) w) :
+    ∃ x : ℕ → ℕ, (∀ k, 1 ≤ x k) ∧ (∀ k, x (k + w.length) = x k) ∧
+      (∀ k, IsGenAffineStep 2 b (c : ℤ) (wordAt w (k % w.length)) (x k : ℤ) (x (k + 1) : ℤ)) := by
+  set D : ℤ := (2 : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w
+  have hD_pos : (1 : ℤ) ≤ D := by
+    have : ((b ^ shortcutOnes w : ℕ) : ℤ) < ((2 ^ w.length : ℕ) : ℤ) := Int.ofNat_lt.mpr hlt
+    dsimp [D]; push_cast at this ⊢; omega
+  have hD_ne : D ≠ 0 := by omega
+  let xZ : ℕ → ℤ := fun k =>
+    ((c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft (k % w.length) w)) / D
+  have hxZ_pos : ∀ k, 1 ≤ xZ k := by
+    intro k
+    have hdiv_r := dvd_mul_genHornerDrift_rotateWordLeft hb_odd (k % w.length) w hw_len hw_ones
+      (c : ℤ) hdiv
+    have hmul := Int.mul_ediv_cancel' hdiv_r
+    have hC1 : (1 : ℤ) ≤ genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft (k % w.length) w) :=
+      genHornerDrift_pos_of_ones_pos (by decide) hb1 _
+        (by rw [shortcutOnes_rotateWordLeft]; exact hw_ones)
+    have hcZ : (1 : ℤ) ≤ (c : ℤ) := by exact_mod_cast hc_pos
+    have hprod : (1 : ℤ) ≤ D * xZ k := by
+      dsimp [xZ] at *
+      rw [hmul]
+      nlinarith
+    nlinarith
+  let x : ℕ → ℕ := fun k => (xZ k).toNat
+  have hx_cast : ∀ k, (x k : ℤ) = xZ k := fun k => Int.toNat_of_nonneg (by have := hxZ_pos k; omega)
+  refine ⟨x, ?_, ?_, ?_⟩
+  · intro k
+    have h1 := hxZ_pos k
+    have h2 := hx_cast k
+    omega
+  · intro k
+    have h1 := hx_cast (k + w.length)
+    have h2 := hx_cast k
+    have h3 : xZ (k + w.length) = xZ k := by simp only [xZ, Nat.add_mod_right]
+    omega
+  · intro k
+    rw [hx_cast k, hx_cast (k + 1)]
+    set r := k % w.length
+    have hr_lt : r < w.length := Nat.mod_lt k (by omega)
+    set u := rotateWordLeft r w
+    have hu_len : u.length = w.length := rotateWordLeft_length r w
+    have hu_ones : shortcutOnes u = shortcutOnes w := shortcutOnes_rotateWordLeft r w
+    have hdiv_u : D ∣ (c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) u :=
+      dvd_mul_genHornerDrift_rotateWordLeft hb_odd r w hw_len hw_ones (c : ℤ) hdiv
+    have hnext_word : rotateWordLeft ((k + 1) % w.length) w = rotateWordLeft1 u := by
+      by_cases hlast : r + 1 = w.length
+      · have hk1 : (k + 1) % w.length = 0 := by
+          by_cases hw1 : w.length = 1
+          · rw [hw1, Nat.mod_one]
+          · have hadd : (k + 1) % w.length = (k % w.length + 1 % w.length) % w.length :=
+              Nat.add_mod k 1 w.length
+            rw [Nat.mod_eq_of_lt (by omega : 1 < w.length)] at hadd
+            change (k + 1) % w.length = (r + 1) % w.length at hadd
+            rw [hlast, Nat.mod_self] at hadd
+            exact hadd
+        rw [hk1, rotateWordLeft]
+        calc w = rotateWordLeft w.length w := (rotateWordLeft_length_self w).symm
+          _ = rotateWordLeft (r + 1) w := by rw [hlast]
+          _ = rotateWordLeft1 u := rotateWordLeft_succ_right r w
+      · have hr1_lt : r + 1 < w.length := by omega
+        have hk1 : (k + 1) % w.length = r + 1 := by
+          have hadd : (k + 1) % w.length = (k % w.length + 1 % w.length) % w.length :=
+            Nat.add_mod k 1 w.length
+          rw [Nat.mod_eq_of_lt (by omega : 1 < w.length)] at hadd
+          change (k + 1) % w.length = (r + 1) % w.length at hadd
+          rw [Nat.mod_eq_of_lt hr1_lt] at hadd
+          exact hadd
+        rw [hk1, rotateWordLeft_succ_right]
+    have hdiv_u1 : D ∣ (c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u) :=
+      hnext_word ▸ dvd_mul_genHornerDrift_rotateWordLeft hb_odd ((k + 1) % w.length) w hw_len hw_ones (c : ℤ) hdiv
+    have hDxk : D * xZ k = (c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) u :=
+      Int.mul_ediv_cancel' hdiv_u
+    have hDxk1 : D * xZ (k + 1) = (c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u) := by
+      dsimp [xZ]
+      rw [hnext_word]
+      exact Int.mul_ediv_cancel' hdiv_u1
+    have hhead_pos : 0 < u.length := by rw [hu_len]; exact hw_len
+    cases hu : u with
+    | nil => rw [hu] at hhead_pos; simp at hhead_pos
+    | cons bit xs =>
+      have hbit : wordAt w r = bit := by
+        have hw0 : wordAt (rotateWordLeft r w) 0 = wordAt w ((0 + r) % w.length) :=
+          wordAt_rotateWordLeft r (by omega)
+        change wordAt u 0 = wordAt w ((0 + r) % w.length) at hw0
+        rw [zero_add, Nat.mod_eq_of_lt hr_lt, hu] at hw0
+        exact hw0.symm
+      rw [hbit]
+      cases bit
+      · simp only [IsGenAffineStep, Bool.false_eq_true, ↓reduceIte]
+        have hrot := genHornerDrift_rotateWordLeft1_false b xs
+        rw [← hu] at hrot
+        apply mul_left_cancel₀ hD_ne
+        calc D * (2 * xZ (k + 1)) = 2 * (D * xZ (k + 1)) := by ring
+          _ = 2 * ((c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u)) := by rw [hDxk1]
+          _ = (c : ℤ) * (2 * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u)) := by ring
+          _ = (c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) u := by rw [hrot]
+          _ = D * xZ k := hDxk.symm
+      · simp only [IsGenAffineStep, ↓reduceIte]
+        have hD_u : D = (2 : ℤ) ^ u.length - (b : ℤ) ^ shortcutOnes u := by rw [hu_len, hu_ones]
+        have hrot := genHornerDrift_rotateWordLeft1_true b xs
+        rw [← hu, ← hD_u] at hrot
+        have hrot2 : 2 * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u) =
+            (b : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) u + D := by linarith [hrot]
+        apply mul_left_cancel₀ hD_ne
+        calc D * (2 * xZ (k + 1)) = 2 * (D * xZ (k + 1)) := by ring
+          _ = 2 * ((c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u)) := by rw [hDxk1]
+          _ = (c : ℤ) * (2 * genHornerDrift (2 : ℤ) (b : ℤ) (rotateWordLeft1 u)) := by ring
+          _ = (c : ℤ) * ((b : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) u + D) := by rw [hrot2]
+          _ = (b : ℤ) * ((c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) u) + (c : ℤ) * D := by ring
+          _ = (b : ℤ) * (D * xZ k) + D * (c : ℤ) := by rw [hDxk]; ring
+          _ = D * ((b : ℤ) * xZ k + (c : ℤ)) := by ring
+
+/-- **If-and-Only-If Balanced `(2, b, c)` Periodic Existence (`(2^S - b^A) ∣ c`):**
+For every odd `b ≥ 3`, positive `c ≥ 1`, coprime `1 ≤ A < S` with `b ^ A < 2 ^ S`, and rotation
+`w = R^r(mechList S A)`, a positive `S`-periodic `IsGenAffineStep 2 b c` trajectory along `w`
+exists if and only if `(2 ^ S - b ^ A) ∣ c`. -/
+theorem balanced_two_b_c_cycle_iff_den_dvd_shift
+    (b c A S : ℕ) (hb_odd : Odd b) (hb3 : 3 ≤ b) (hc_pos : 1 ≤ c)
+    (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S) (hlt : b ^ A < 2 ^ S) (r : ℕ) :
+    let w := rotateWordLeft r (mechList S A)
+    (∃ x : ℕ → ℕ, (∀ k, 1 ≤ x k) ∧ (∀ k, x (k + S) = x k) ∧
+      (∀ k, IsGenAffineStep 2 b (c : ℤ) (wordAt w (k % S)) (x k : ℤ) (x (k + 1) : ℤ)))
+    ↔ (2 ^ S - b ^ A) ∣ c := by
+  intro w
+  have hm_len : (mechList S A).length = S := by simp [mechList]
+  have hm_ones : shortcutOnes (mechList S A) = A := by
+    rw [mechList_eq_mechWordList hA hAS]
+    exact shortcutOnes_mechWordList hA hAS.le (by omega)
+  have hw_len : w.length = S := by dsimp [w]; rw [rotateWordLeft_length, hm_len]
+  have hw_ones : shortcutOnes w = A := by
+    dsimp [w]; rw [shortcutOnes_rotateWordLeft, hm_ones]
+  constructor
+  · rintro ⟨x, _, hx_per, hstep⟩
+    have hcyc := periodic_genAffineStep_cycle_eq (a := 2) (b := b) (c := (c : ℤ))
+      w (fun k => (x k : ℤ)) (fun k => by rw [hw_len]; exact_mod_cast hx_per k)
+      (fun k => by rw [hw_len]; exact hstep k) 0
+    rw [hw_len, hw_ones, rotateWordLeft] at hcyc
+    have hdvd_Z : ((2 : ℤ) ^ S - (b : ℤ) ^ A) ∣
+        (c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) w := by
+      refine ⟨(x 0 : ℤ), ?_⟩
+      simpa using hcyc.symm
+    have hcop := (balanced_two_b_drift_coprime b A S hb_odd hA hAS h_cop r).2
+    have hdvd_cZ : ((2 : ℤ) ^ S - (b : ℤ) ^ A) ∣ (c : ℤ) := by
+      have hm : ((2 : ℤ) ^ S - (b : ℤ) ^ A) ∣
+          genHornerDrift (2 : ℤ) (b : ℤ) w * (c : ℤ) := by
+        simpa [mul_comm] using hdvd_Z
+      exact hcop.dvd_of_dvd_mul_left hm
+    have hsubZ : ((2 ^ S - b ^ A : ℕ) : ℤ) = (2 : ℤ) ^ S - (b : ℤ) ^ A := by
+      rw [Nat.cast_sub hlt.le]; push_cast; rfl
+    rw [← hsubZ] at hdvd_cZ
+    exact Int.natCast_dvd_natCast.mp hdvd_cZ
+  · intro hdvd
+    have hdvd_Z : ((2 : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w) ∣
+        (c : ℤ) * genHornerDrift (2 : ℤ) (b : ℤ) w := by
+      rw [hw_len, hw_ones]
+      have hdvd_cZ : ((2 : ℤ) ^ S - (b : ℤ) ^ A) ∣ (c : ℤ) := by
+        have hsubZ : ((2 ^ S - b ^ A : ℕ) : ℤ) = (2 : ℤ) ^ S - (b : ℤ) ^ A := by
+          rw [Nat.cast_sub hlt.le]; push_cast; rfl
+        rw [← hsubZ]
+        exact Int.natCast_dvd_natCast.mpr hdvd
+      exact dvd_mul_of_dvd_left hdvd_cZ _
+    obtain ⟨x, hx_pos, hx_per, hstep⟩ := exists_pos_periodic_genAffineStep_of_den_dvd
+      b c hb_odd (by omega) hc_pos w (by rw [hw_len]; omega) (by rw [hw_ones]; exact hA)
+      (by rw [hw_len, hw_ones]; exact hlt) hdvd_Z
+    refine ⟨x, hx_pos, ?_, ?_⟩
+    · intro k; rw [← hw_len]; exact hx_per k
+    · intro k; rw [← hw_len]; exact hstep k
+
+private def powMod (base m : ℕ) : ℕ → ℕ
+  | 0 => 1 % m
+  | k + 1 => (base * powMod base m k) % m
+
+private theorem powMod_eq (base m : ℕ) (hm : 1 < m) (k : ℕ) :
+    powMod base m k = base ^ k % m := by
+  induction k with
+  | zero => simp [powMod, Nat.mod_eq_of_lt hm]
+  | succ k ih =>
+    simp only [powMod, ih, pow_succ']
+    rw [Nat.mul_mod_mod]
+
+private theorem pow_mod_period {base m p : ℕ} (hm : 1 < m) (_hp : 0 < p)
+    (hper : base ^ p % m = 1) (k : ℕ) :
+    base ^ k % m = powMod base m (k % p) := by
+  rw [powMod_eq base m hm]
+  have hdiv : k = p * (k / p) + k % p := (Nat.div_add_mod k p).symm
+  conv_lhs => rw [hdiv, pow_add, pow_mul, Nat.mul_mod, Nat.pow_mod, hper, one_pow,
+    Nat.mod_eq_of_lt hm, one_mul, Nat.mod_mod]
+
+/-- **Elementary Pillai Solver for `2^S - 3^A = 5` (Zero Transcendence):**
+the only integer solutions in `S, A ≥ 0` are `(3, 1)` and `(5, 3)`. -/
+theorem two_pow_sub_three_pow_eq_five_iff (S A : ℕ) :
+    (2 : ℤ) ^ S - (3 : ℤ) ^ A = 5 ↔ (S = 3 ∧ A = 1) ∨ (S = 5 ∧ A = 3) := by
+  constructor
+  · intro h
+    have hN : 2 ^ S = 3 ^ A + 5 := by
+      have : ((3 ^ A + 5 : ℕ) : ℤ) = ((2 ^ S : ℕ) : ℤ) := by push_cast; linarith
+      exact (Int.ofNat.inj this).symm
+    by_cases hS6 : S < 6
+    · have h2S : 2 ^ S < 2 ^ 6 := Nat.pow_lt_pow_right (by decide : 1 < 2) hS6
+      have h3A : 3 ^ A < 3 ^ 4 := by norm_num at h2S; omega
+      have hA4 : A < 4 := (Nat.pow_lt_pow_iff_right (by decide : 1 < 3)).mp h3A
+      interval_cases S <;> interval_cases A <;> simp_all
+    · exfalso
+      have h64 : 64 ∣ 2 ^ S := by
+        obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (by omega : 6 ≤ S)
+        rw [hk, pow_add]
+        exact dvd_mul_right (2 ^ 6) _
+      have hmod64 : 3 ^ A % 64 = 59 := by
+        have h2mod : 2 ^ S % 64 = 0 := Nat.mod_eq_zero_of_dvd h64
+        omega
+      have hper64 : 3 ^ 16 % 64 = 1 := by decide
+      rw [pow_mod_period (by decide : 1 < 64) (by decide : 0 < 16) hper64 A] at hmod64
+      have hcheck64 : ∀ r : Fin 16, powMod 3 64 r.1 = 59 → r.1 = 11 := by decide
+      have hA16 : A % 16 = 11 := hcheck64 ⟨A % 16, Nat.mod_lt A (by decide)⟩ hmod64
+      have hper3_17 : 3 ^ 16 % 17 = 1 := by decide
+      have h3_17 : 3 ^ A % 17 = 7 := by
+        rw [pow_mod_period (by decide : 1 < 17) (by decide : 0 < 16) hper3_17 A, hA16]
+        decide
+      have h2_17 : 2 ^ S % 17 = 12 := by
+        rw [hN, Nat.add_mod, h3_17]
+      have hper2_17 : 2 ^ 8 % 17 = 1 := by decide
+      rw [pow_mod_period (by decide : 1 < 17) (by decide : 0 < 8) hper2_17 S] at h2_17
+      have hcheck17 : ∀ s : Fin 8, powMod 2 17 s.1 ≠ 12 := by decide
+      exact hcheck17 ⟨S % 8, Nat.mod_lt S (by decide)⟩ h2_17
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
+
+/-- **Elementary Pillai Solver for `2^S - 3^A = 13` (Zero Transcendence):**
+the only integer solutions in `S, A ≥ 0` are `(4, 1)` and `(8, 5)`. -/
+theorem two_pow_sub_three_pow_eq_thirteen_iff (S A : ℕ) :
+    (2 : ℤ) ^ S - (3 : ℤ) ^ A = 13 ↔ (S = 4 ∧ A = 1) ∨ (S = 8 ∧ A = 5) := by
+  constructor
+  · intro h
+    have hN : 2 ^ S = 3 ^ A + 13 := by
+      have : ((3 ^ A + 13 : ℕ) : ℤ) = ((2 ^ S : ℕ) : ℤ) := by push_cast; linarith
+      exact (Int.ofNat.inj this).symm
+    by_cases hS9 : S < 9
+    · have h2S : 2 ^ S < 2 ^ 9 := Nat.pow_lt_pow_right (by decide : 1 < 2) hS9
+      have h3A : 3 ^ A < 3 ^ 6 := by norm_num at h2S; omega
+      have hA6 : A < 6 := (Nat.pow_lt_pow_iff_right (by decide : 1 < 3)).mp h3A
+      interval_cases S <;> interval_cases A <;> simp_all
+    · exfalso
+      have h512 : 512 ∣ 2 ^ S := by
+        obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (by omega : 9 ≤ S)
+        rw [hk, pow_add]
+        exact dvd_mul_right (2 ^ 9) _
+      have hmod512 : 3 ^ A % 512 = 499 := by
+        have h2mod : 2 ^ S % 512 = 0 := Nat.mod_eq_zero_of_dvd h512
+        omega
+      have hper512 : 3 ^ 128 % 512 = 1 := by decide
+      rw [pow_mod_period (by decide : 1 < 512) (by decide : 0 < 128) hper512 A] at hmod512
+      have hcheck512 : ∀ r : Fin 128, powMod 3 512 r.1 = 499 → r.1 = 69 := by decide
+      have hA128 : A % 128 = 69 := hcheck512 ⟨A % 128, Nat.mod_lt A (by decide)⟩ hmod512
+      have hA256 : A % 256 = 69 ∨ A % 256 = 197 := by
+        have h1 : (A % 256) % 128 = 69 := by
+          rw [← hA128]
+          exact Nat.mod_mod_of_dvd A ⟨2, by decide⟩
+        have h2 : A % 256 < 256 := Nat.mod_lt A (by decide)
+        omega
+      have h3_16 : 3 ^ 16 % 257 = 249 := by decide
+      have h3_64 : 3 ^ 64 % 257 = 241 := by
+        rw [show 64 = 16 * 4 by decide, pow_mul, Nat.pow_mod, h3_16]
+      have h3_128 : 3 ^ 128 % 257 = 256 := by
+        rw [show 128 = 64 * 2 by decide, pow_mul, Nat.pow_mod, h3_64]
+      have hper3_257 : 3 ^ 256 % 257 = 1 := by
+        rw [show 256 = 128 * 2 by decide, pow_mul, Nat.pow_mod, h3_128]
+      have hper2_257 : 2 ^ 16 % 257 = 1 := by decide
+      have h2_257 : 2 ^ S % 257 = (3 ^ A % 257 + 13) % 257 := by
+        rw [hN, Nat.add_mod]
+      rw [pow_mod_period (by decide : 1 < 257) (by decide : 0 < 16) hper2_257 S,
+        pow_mod_period (by decide : 1 < 257) (by decide : 0 < 256) hper3_257 A,
+        powMod_eq 3 257 (by decide)] at h2_257
+      have h3_69 : 3 ^ 69 % 257 = 224 := by
+        rw [show 69 = 64 + 5 by decide, pow_add, Nat.mul_mod, h3_64]; decide
+      have h3_197 : 3 ^ 197 % 257 = 33 := by
+        rw [show 197 = 128 + 69 by decide, pow_add, Nat.mul_mod, h3_128, h3_69]
+      have hcheck : ∀ s : Fin 16, powMod 2 257 s.1 ≠ 237 ∧ powMod 2 257 s.1 ≠ 46 := by decide
+      have hs := hcheck ⟨S % 16, Nat.mod_lt S (by decide)⟩
+      rcases hA256 with h69 | h197
+      · rw [h69, h3_69] at h2_257; norm_num at h2_257; exact hs.1 h2_257
+      · rw [h197, h3_197] at h2_257; norm_num at h2_257; exact hs.2 h2_257
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
+
+/-- **Elementary Pillai Solver for `2^S - 5^A = 3` (`1 ≤ A`, Zero Transcendence):**
+the only solutions in `S ≥ 0, A ≥ 1` are `(3, 1)` and `(7, 3)`. -/
+theorem two_pow_sub_five_pow_eq_three_iff (S A : ℕ) (hA : 1 ≤ A) :
+    (2 : ℤ) ^ S - (5 : ℤ) ^ A = 3 ↔ (S = 3 ∧ A = 1) ∨ (S = 7 ∧ A = 3) := by
+  constructor
+  · intro h
+    have hN : 2 ^ S = 5 ^ A + 3 := by
+      have : ((5 ^ A + 3 : ℕ) : ℤ) = ((2 ^ S : ℕ) : ℤ) := by push_cast; linarith
+      exact (Int.ofNat.inj this).symm
+    by_cases hS9 : S < 9
+    · have h2S : 2 ^ S < 2 ^ 9 := Nat.pow_lt_pow_right (by decide : 1 < 2) hS9
+      have h5A : 5 ^ A < 5 ^ 4 := by norm_num at h2S; omega
+      have hA4 : A < 4 := (Nat.pow_lt_pow_iff_right (by decide : 1 < 5)).mp h5A
+      interval_cases S <;> interval_cases A <;> simp_all
+    · exfalso
+      have h512 : 512 ∣ 2 ^ S := by
+        obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (by omega : 9 ≤ S)
+        rw [hk, pow_add]
+        exact dvd_mul_right (2 ^ 9) _
+      have hmod512 : 5 ^ A % 512 = 509 := by
+        have h2mod : 2 ^ S % 512 = 0 := Nat.mod_eq_zero_of_dvd h512
+        omega
+      have hper512 : 5 ^ 128 % 512 = 1 := by decide
+      rw [pow_mod_period (by decide : 1 < 512) (by decide : 0 < 128) hper512 A] at hmod512
+      have hcheck512 : ∀ r : Fin 128, powMod 5 512 r.1 = 509 → r.1 = 35 := by decide
+      have hA128 : A % 128 = 35 := hcheck512 ⟨A % 128, Nat.mod_lt A (by decide)⟩ hmod512
+      have hA256 : A % 256 = 35 ∨ A % 256 = 163 := by
+        have h1 : (A % 256) % 128 = 35 := by
+          rw [← hA128]
+          exact Nat.mod_mod_of_dvd A ⟨2, by decide⟩
+        have h2 : A % 256 < 256 := Nat.mod_lt A (by decide)
+        omega
+      have h5_16 : 5 ^ 16 % 257 = 225 := by decide
+      have h5_32 : 5 ^ 32 % 257 = 253 := by
+        rw [show 32 = 16 * 2 by decide, pow_mul, Nat.pow_mod, h5_16]
+      have h5_128 : 5 ^ 128 % 257 = 256 := by
+        rw [show 128 = 32 * 4 by decide, pow_mul, Nat.pow_mod, h5_32]
+      have hper5_257 : 5 ^ 256 % 257 = 1 := by
+        rw [show 256 = 128 * 2 by decide, pow_mul, Nat.pow_mod, h5_128]
+      have hper2_257 : 2 ^ 16 % 257 = 1 := by decide
+      have h2_257 : 2 ^ S % 257 = (5 ^ A % 257 + 3) % 257 := by
+        rw [hN, Nat.add_mod]
+      rw [pow_mod_period (by decide : 1 < 257) (by decide : 0 < 16) hper2_257 S,
+        pow_mod_period (by decide : 1 < 257) (by decide : 0 < 256) hper5_257 A,
+        powMod_eq 5 257 (by decide)] at h2_257
+      have h5_35 : 5 ^ 35 % 257 = 14 := by
+        rw [show 35 = 32 + 3 by decide, pow_add, Nat.mul_mod, h5_32]; decide
+      have h5_163 : 5 ^ 163 % 257 = 243 := by
+        rw [show 163 = 128 + 35 by decide, pow_add, Nat.mul_mod, h5_128, h5_35]
+      have hcheck : ∀ s : Fin 16, powMod 2 257 s.1 ≠ 17 ∧ powMod 2 257 s.1 ≠ 246 := by decide
+      have hs := hcheck ⟨S % 16, Nat.mod_lt S (by decide)⟩
+      rcases hA256 with h35 | h163
+      · rw [h35, h5_35] at h2_257; norm_num at h2_257; exact hs.1 h2_257
+      · rw [h163, h5_163] at h2_257; norm_num at h2_257; exact hs.2 h2_257
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
+
+private theorem dvd_prime_nat_iff {d p : ℕ} (hp : Nat.Prime p) (_hd : 0 < d) :
+    d ∣ p ↔ d = 1 ∨ d = p := by
+  exact Nat.dvd_prime hp
+
+/-- **Complete Balanced (`Δ = 1`) Classification for `3x + 5`:**
+across all coprime `1 ≤ A < S` with `3^A < 2^S`, `mechList S A` carries a positive `S`-periodic
+`IsGenAffineStep 2 3 5` trajectory **if and only if** `(S, A) ∈ {(2, 1), (3, 1), (5, 3)}`
+(yielding `{5, 10}`, `{1, 4, 2}`, and `{23, 37, 58, 29, 46}`). -/
+theorem three_x_plus_five_balanced_classification
+    (A S : ℕ) (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S) (hlt : 3 ^ A < 2 ^ S) :
+    (∃ x : ℕ → ℕ, (∀ k, 1 ≤ x k) ∧ (∀ k, x (k + S) = x k) ∧
+      (∀ k, IsGenAffineStep 2 3 5 (wordAt (mechList S A) (k % S)) (x k : ℤ) (x (k + 1) : ℤ))) ↔
+      ((S = 2 ∧ A = 1) ∨ (S = 3 ∧ A = 1) ∨ (S = 5 ∧ A = 3)) := by
+  have hiff := balanced_two_b_c_cycle_iff_den_dvd_shift 3 5 A S (by decide) (by decide) (by decide)
+    hA hAS h_cop hlt 0
+  simp only [rotateWordLeft] at hiff
+  norm_num at hiff
+  rw [hiff]
+  constructor
+  · intro hdvd
+    have hD_pos : 0 < 2 ^ S - 3 ^ A := by omega
+    rcases (dvd_prime_nat_iff (by decide : Nat.Prime 5) hD_pos).mp hdvd with h1 | h5
+    · have hEq : 2 ^ S = 3 ^ A + 1 := by omega
+      obtain ⟨rfl, hb⟩ := (two_pow_sub_odd_pow_eq_one_iff (by decide) (by decide) hA).mp hEq
+      have hS2 : S = 2 := by
+        rcases le_or_gt S 1 with h1' | hge2
+        · omega
+        · rcases (by omega : S = 2 ∨ 3 ≤ S) with rfl | h3
+          · rfl
+          · have h8 : 8 ≤ 2 ^ S := calc
+              8 = 2 ^ 3 := by decide
+              _ ≤ 2 ^ S := Nat.pow_le_pow_right (by decide) h3
+            omega
+      exact Or.inl ⟨hS2, rfl⟩
+    · have hZ : (2 : ℤ) ^ S - (3 : ℤ) ^ A = 5 := by
+        have : ((2 ^ S - 3 ^ A : ℕ) : ℤ) = 5 := by exact_mod_cast h5
+        rw [Nat.cast_sub hlt.le] at this
+        push_cast at this
+        exact this
+      rcases (two_pow_sub_three_pow_eq_five_iff S A).mp hZ with h | h
+      · exact Or.inr (Or.inl h)
+      · exact Or.inr (Or.inr h)
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> decide
+
+private def orbit3x5_19 (k : ℕ) : ℕ :=
+  match k % 5 with
+  | 0 => 19
+  | 1 => 31
+  | 2 => 49
+  | 3 => 76
+  | _ => 38
+
+/-- **Same-`(5, 3)` Non-Balanced `Δ = 2` Companion under `3x + 5`:**
+at `(S, A) = (5, 3)`, `w19 = [true, true, true, false, false]` (`11100`, `Δ = 2`) generates the
+genuine positive cycle `{19, 31, 49, 76, 38}` alongside the balanced cycle `{23, 37, 58, 29, 46}`. -/
+theorem three_x_plus_five_delta2_cycle_19 :
+    let w19 : List Bool := [true, true, true, false, false]
+    w19.length = 5 ∧ shortcutOnes w19 = 3 ∧
+      shortcutOnes (w19.take 2) = 2 ∧ shortcutOnes ((rotateWordLeft 3 w19).take 2) = 0 ∧
+      (∀ k, 19 ≤ orbit3x5_19 k ∧ orbit3x5_19 k ≤ 76) ∧
+      (∀ k, orbit3x5_19 (k + 5) = orbit3x5_19 k) ∧
+      (∀ k, IsGenAffineStep 2 3 5 (wordAt w19 (k % 5))
+        (orbit3x5_19 k : ℤ) (orbit3x5_19 (k + 1) : ℤ)) := by
+  refine ⟨by decide, by decide, by decide, by decide, ?_, ?_, ?_⟩
+  · intro k
+    have h5 : k % 5 < 5 := Nat.mod_lt k (by decide)
+    rcases (by omega : k % 5 = 0 ∨ k % 5 = 1 ∨ k % 5 = 2 ∨ k % 5 = 3 ∨ k % 5 = 4) with
+      h | h | h | h | h <;> simp [orbit3x5_19, h]
+  · intro k
+    simp only [orbit3x5_19, show (k + 5) % 5 = k % 5 by omega]
+  · intro k
+    have h5 : k % 5 < 5 := Nat.mod_lt k (by decide)
+    have hadd : (k + 1) % 5 = (k % 5 + 1) % 5 := by omega
+    rcases (by omega : k % 5 = 0 ∨ k % 5 = 1 ∨ k % 5 = 2 ∨ k % 5 = 3 ∨ k % 5 = 4) with
+      h | h | h | h | h <;>
+    · simp [orbit3x5_19, wordAt, IsGenAffineStep, hadd, h]
+
+/-- **Complete Balanced (`Δ = 1`) Classification for `3x + 13`:**
+across all coprime `1 ≤ A < S` with `3^A < 2^S`, `mechList S A` carries a positive `S`-periodic
+`IsGenAffineStep 2 3 13` trajectory **if and only if** `(S, A) ∈ {(2, 1), (4, 1), (8, 5)}`.
+In particular, Foil 5's `211` cycle at `(8, 5)` is balanced whereas `131` at `(24, 15)` cannot be
+balanced. -/
+theorem three_x_plus_thirteen_balanced_classification
+    (A S : ℕ) (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S) (hlt : 3 ^ A < 2 ^ S) :
+    (∃ x : ℕ → ℕ, (∀ k, 1 ≤ x k) ∧ (∀ k, x (k + S) = x k) ∧
+      (∀ k, IsGenAffineStep 2 3 13 (wordAt (mechList S A) (k % S)) (x k : ℤ) (x (k + 1) : ℤ))) ↔
+      ((S = 2 ∧ A = 1) ∨ (S = 4 ∧ A = 1) ∨ (S = 8 ∧ A = 5)) := by
+  have hiff := balanced_two_b_c_cycle_iff_den_dvd_shift 3 13 A S (by decide) (by decide) (by decide)
+    hA hAS h_cop hlt 0
+  simp only [rotateWordLeft] at hiff
+  norm_num at hiff
+  rw [hiff]
+  constructor
+  · intro hdvd
+    have hD_pos : 0 < 2 ^ S - 3 ^ A := by omega
+    rcases (dvd_prime_nat_iff (by decide : Nat.Prime 13) hD_pos).mp hdvd with h1 | h13
+    · have hEq : 2 ^ S = 3 ^ A + 1 := by omega
+      obtain ⟨rfl, hb⟩ := (two_pow_sub_odd_pow_eq_one_iff (by decide) (by decide) hA).mp hEq
+      have hS2 : S = 2 := by
+        rcases le_or_gt S 1 with h1' | hge2
+        · omega
+        · rcases (by omega : S = 2 ∨ 3 ≤ S) with rfl | h3
+          · rfl
+          · have h8 : 8 ≤ 2 ^ S := calc
+              8 = 2 ^ 3 := by decide
+              _ ≤ 2 ^ S := Nat.pow_le_pow_right (by decide) h3
+            omega
+      exact Or.inl ⟨hS2, rfl⟩
+    · have hZ : (2 : ℤ) ^ S - (3 : ℤ) ^ A = 13 := by
+        have : ((2 ^ S - 3 ^ A : ℕ) : ℤ) = 13 := by exact_mod_cast h13
+        rw [Nat.cast_sub hlt.le] at this
+        push_cast at this
+        exact this
+      rcases (two_pow_sub_three_pow_eq_thirteen_iff S A).mp hZ with h | h
+      · exact Or.inr (Or.inl h)
+      · exact Or.inr (Or.inr h)
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> decide
+
+/-- **Complete Balanced (`Δ = 1`) Classification for `5x + 3`:**
+since `5` is non-Mersenne (`2^S - 5^A ≠ 1`), across all coprime `1 ≤ A < S` with `5^A < 2^S`,
+`mechList S A` carries a positive `S`-periodic `IsGenAffineStep 2 5 3` trajectory **if and only if**
+`(S, A) ∈ {(3, 1), (7, 3)}`. -/
+theorem five_x_plus_three_balanced_classification
+    (A S : ℕ) (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S) (hlt : 5 ^ A < 2 ^ S) :
+    (∃ x : ℕ → ℕ, (∀ k, 1 ≤ x k) ∧ (∀ k, x (k + S) = x k) ∧
+      (∀ k, IsGenAffineStep 2 5 3 (wordAt (mechList S A) (k % S)) (x k : ℤ) (x (k + 1) : ℤ))) ↔
+      ((S = 3 ∧ A = 1) ∨ (S = 7 ∧ A = 3)) := by
+  have hiff := balanced_two_b_c_cycle_iff_den_dvd_shift 5 3 A S (by decide) (by decide) (by decide)
+    hA hAS h_cop hlt 0
+  simp only [rotateWordLeft] at hiff
+  norm_num at hiff
+  rw [hiff]
+  constructor
+  · intro hdvd
+    have hD_pos : 0 < 2 ^ S - 5 ^ A := by omega
+    rcases (dvd_prime_nat_iff (by decide : Nat.Prime 3) hD_pos).mp hdvd with h1 | h3
+    · exfalso
+      have hEq : 2 ^ S = 5 ^ A + 1 := by omega
+      obtain ⟨_, hb⟩ := (two_pow_sub_odd_pow_eq_one_iff (by decide) (by decide) hA).mp hEq
+      rcases le_or_gt S 2 with h2 | h3'
+      · interval_cases S <;> norm_num at hb
+      · have h8 : 8 ≤ 2 ^ S := calc
+          8 = 2 ^ 3 := by decide
+          _ ≤ 2 ^ S := Nat.pow_le_pow_right (by decide) h3'
+        omega
+    · have hZ : (2 : ℤ) ^ S - (5 : ℤ) ^ A = 3 := by
+        have : ((2 ^ S - 5 ^ A : ℕ) : ℤ) = 3 := by exact_mod_cast h3
+        rw [Nat.cast_sub hlt.le] at this
+        push_cast at this
+        exact this
+      exact (two_pow_sub_five_pow_eq_three_iff S A hA).mp hZ
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> decide
+
 end CollatzAnalytic.AffineCycleSharpness
 
 #print axioms CollatzAnalytic.AffineCycleSharpness.three_x_plus_five_synchronous_sharpness
@@ -1313,3 +1913,12 @@ end CollatzAnalytic.AffineCycleSharpness
 #print axioms CollatzAnalytic.AffineCycleSharpness.no_balanced_cycle_of_non_mersenne_odd
 #print axioms CollatzAnalytic.AffineCycleSharpness.five_x_plus_one_no_balanced_cycle
 #print axioms CollatzAnalytic.AffineCycleSharpness.balanced_two_b_drift_coprime
+#print axioms CollatzAnalytic.AffineCycleSharpness.exists_pos_periodic_genAffineStep_of_den_dvd
+#print axioms CollatzAnalytic.AffineCycleSharpness.balanced_two_b_c_cycle_iff_den_dvd_shift
+#print axioms CollatzAnalytic.AffineCycleSharpness.two_pow_sub_three_pow_eq_five_iff
+#print axioms CollatzAnalytic.AffineCycleSharpness.two_pow_sub_three_pow_eq_thirteen_iff
+#print axioms CollatzAnalytic.AffineCycleSharpness.two_pow_sub_five_pow_eq_three_iff
+#print axioms CollatzAnalytic.AffineCycleSharpness.three_x_plus_five_balanced_classification
+#print axioms CollatzAnalytic.AffineCycleSharpness.three_x_plus_five_delta2_cycle_19
+#print axioms CollatzAnalytic.AffineCycleSharpness.three_x_plus_thirteen_balanced_classification
+#print axioms CollatzAnalytic.AffineCycleSharpness.five_x_plus_three_balanced_classification
