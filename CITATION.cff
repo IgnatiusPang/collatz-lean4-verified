@@ -8,10 +8,10 @@ authors:
     affiliation: "Australian Proteome Analysis Facility (APAF), Macquarie University"
     orcid: "https://orcid.org/0000-0001-9703-5741"
 license: Apache-2.0
-version: "1.0.0"
-date-released: "2026-11-29"
+version: "1.1.0"
+date-released: "2026-12-04"
 repository-code: "https://github.com/IgnatiusPang/collatz-lean4-verified"
-doi: "10.5281/zenodo.24649155"
+doi: "10.5281/zenodo.24649154"
 keywords:
   - lean4
   - formal-verification

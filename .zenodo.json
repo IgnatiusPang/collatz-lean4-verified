@@ -1,0 +1,27 @@
+{
+  "title": "collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas",
+  "upload_type": "software",
+  "description": "<p><strong>collatz-lean4-verified</strong> is a multi-package Lean 4 (<code>v4.36.0</code>) formalisation spanning <strong>431 library modules</strong> (<code>435</code> <code>.lean</code> files including package roots across Mathlib-free <code>CollatzLean</code>, <code>CollatzAnalytic</code>, and <code>CollatzSynthesis</code>), built with zero <code>sorryAx</code>, zero <code>Lean.ofReduceBool</code> (<code>native_decide</code>), and zero custom axioms. Release <code>v1.1.0</code> expands the repository to <code>B-01</code>&ndash;<code>B-76</code> universally quantified barrier theorems in <code>BARRIER_LEDGER.md</code>, unconditional <code>&kappa; = 14</code> two-logarithm measure bounds, Tao (2019) logarithmic-density-1 almost-bounded orbits, Monks (2006) arithmetic-progression sufficiency, and universal <code>Z[a,b]</code> Stern-Brocot cocycle classifications. Note: it does <strong>not</strong> prove the Collatz conjecture; instead it certifies unconditional partial exclusions, reusable standalone Diophantine and carry-polynomial theorems, and a formal Barrier Ledger of ruled-out proof strategies.</p><p><strong>AI-Assistance Disclosure:</strong> Developed with AI assistance (Claude Opus 4.6 and Gemini via Antigravity IDE) and machine-checked end-to-end by Lean <code>v4.36.0</code>. Licensed under Apache-2.0.</p>",
+  "creators": [
+    {
+      "name": "Pang, Ignatius",
+      "affiliation": "Australian Proteome Analysis Facility (APAF), Macquarie University, Sydney, Australia",
+      "orcid": "0000-0001-9703-5741"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Collatz conjecture",
+    "Diophantine approximation",
+    "number theory",
+    "S-unit equations",
+    "Pillai conjecture",
+    "Mahler Z-numbers",
+    "BiRadixCarrySystem",
+    "barrier ledger"
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "v1.1.0"
+}

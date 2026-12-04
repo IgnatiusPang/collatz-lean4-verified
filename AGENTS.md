@@ -41,4 +41,11 @@ When using Python or SymPy to explore hypotheses, run multi-foil simulations, so
 
 Whenever searching for or testing a candidate Lyapunov potential, lag-credit table, transducer ranking, or difference-inequality density bound (after passing `collatz-kill-switches`), you **MUST** read and follow [`.agents/skills/farkas-lean-discovery/SKILL.md`](.agents/skills/farkas-lean-discovery/SKILL.md) rather than guessing weights by hand.
 
-<!-- APAF Bioinformatics | AGENTS.md | Approved | 2026-11-28 -->
+## Mandatory Git Push & Zenodo Sync Gate (`zenodo-git-push-sync`)
+
+Whenever pushing commits to `origin` (`git push`), you **MUST** read and follow [`.agents/skills/zenodo-git-push-sync/SKILL.md`](.agents/skills/zenodo-git-push-sync/SKILL.md):
+- Bump `CITATION.cff` and `.zenodo.json` (`python3 scripts/zenodo_deposit.py --bump patch` or `minor`) before committing, keeping `doi: "10.5281/zenodo.24649154"` (Concept RecID `24649154`).
+- Stage only explicit committed file paths (never `git add .` / `-A` while dirty working-tree items exist).
+- Run `python3 scripts/zenodo_deposit.py --sync-push` to tag `vX.Y.Z`, push `main` + `vX.Y.Z`, archive strictly from committed Git history, and publish the new Zenodo Version DOI.
+
+<!-- APAF Bioinformatics | AGENTS.md | Approved | 2026-12-04 -->
